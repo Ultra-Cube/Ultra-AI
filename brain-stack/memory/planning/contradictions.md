@@ -38,3 +38,17 @@ Each row: topic, source A, source B, resolution (ADR id or pending card).
 | C-11 | Ultra Core outbox location | P4/P4B plan text mentions `platform/packages/ultra-core-bridge` (A13) | Actual code lives at `platform/services/ultra-core-bridge`; `platform/packages/` has no bridge package | RESOLVED for planning — canonical path is `platform/services/ultra-core-bridge`; update P4B tasks to match code |
 | C-12 | Duplicate signed outbox | `platform/services/ultra-core-bridge` exports `ultra.event.v1` via `ExportTarget` | `platform/backend/outbox` also implements signed `ultra.event.v1` hash-chained events/store/cursors | PENDING — owner card: choose canonical outbox before P4B-05 exporter work |
 | C-13 | P4 status drift | `ULTRA_AI_TODO.md` P4-02/03/04 are IDEA | `README.md` marks S4-P4 Ultra Core bridge DONE and `platform/services/ultra-core-bridge` exists with tests | RESOLVED for docs — treat bridge as implemented-readiness; P4B remains contract/mock work |
+
+## Audit register crosswalk (added 2026-11, P4 consolidation)
+
+Canonical register: `docs/audit/conflict-register.md` (C-001…C-018). Rows below continue the C-NN series; audit IDs in parentheses.
+
+| # | Topic | Source A | Source B | Resolution |
+|---|-------|----------|----------|------------|
+| C-14 | OmniRoute backend runtime | `external/github-forks/OmniRoute` serves via `src/` + `open-sse/` workspaces | `MODULE_NOT_FOUND ./db/omp` on plain start | OPEN (audit C-002) — try `npm run build:backend` before runtime claims |
+| C-15 | OpenClaw deploy target | Engine supervisor catalog lists OpenClaw as engine | OpenClaw upstream repo is private (`fadhel-sh` fork) | OPEN (audit C-008) — owner decision on deploy/pin strategy |
+| C-16 | airllm `int8-quantize` | Listed as engine capability in catalog | Runtime path unverified | OPEN (audit C-011) — `UNVERIFIED — needs WSL` |
+| C-17 | Engine supervisor catalog vs reality | Static catalog entries | Hermes/OpenClaw/n8n not all runnable engines today | OPEN (audit C-014) — P6 scope |
+| C-18 | Submodule pointer drift | `control/{distribution,environments,infrastructure,platform}` gitlinks | Dirty/moved pointers in working tree | OPEN (audit C-015) — review before any push (P10) |
+| C-19 | WSL availability | All runtime verification assumes WSL | WSL hung; Docker Desktop won't start on Windows host | OPEN (audit C-017/C-016) — owner action PA-08 `Restart-Service WSLService -Force` |
+| C-20 | Helper-file pollution | ~471 dirty/untracked helper files (`.omni-*`, `.p*.py`, `.fix-*.py`) | Must never be committed; cleanup deferred to P10 | OPEN (audit C-018) — excluded from all audit commits |
