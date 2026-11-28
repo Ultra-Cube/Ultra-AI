@@ -1,0 +1,216 @@
+43ffe1ad,2026-11-28,fadhel,docs(audit): P0 environment probe, intake defaults, pending approvals
+5cb2425b,2026-11-28,Fadhel-SH,Merge branch 'master' into release/planning-study
+6b90d105,2026-11-27,Fadhel-SH,R10/R11: model family routing + /models endpoint (8 families)
+22f5b9f5,2026-11-26,Fadhel-SH,R12: bind platform skills into Hermes runtime and dashboard API
+f7e21845,2026-11-26,Fadhel-SH,R5: bind Hermes serve :9119 + dashboard :9120 + bridge :8642
+202f7034,2026-11-26,Fadhel-SH,R6b: document ollama-local provider + verified end-to-end chat via llama3.2:1b
+70805e39,2026-11-26,Fadhel-SH,R6c: expand ultra_ai_tools Open WebUI Function to 9 tools (v1.1.0)
+04ba9f36,2026-11-26,Fadhel-SH,V3-P2.1: document WebUI model providers (OmniRoute :20128 + Hermes bridge :8642) and theme/locale config (R6b)
+e1967ead,2026-11-26,Fadhel-SH,V3-P2.1: load dotenv in core-api server.ts so DATABASE_URL resolves under tsx (R6 — unblocks Open WebUI Function tools)
+010deba3,2026-11-26,Fadhel-SH,feat(webui): __manifest__ metadata + LF endings for Ultra AI Function (R6)
+06143f31,2026-11-26,Fadhel-SH,docs(webui): fix mangled platform-tools section (R6)
+a67dd1eb,2026-11-26,Fadhel-SH,feat(webui): V3-P2.1 Ultra AI tools Function + functions mount (R6)
+8d8126fd,2026-11-26,Fadhel-SH,feat(hermes): V3-P2.7 agent teams API + /hermes dashboard surface (R9, R5)
+7082b2fb,2026-11-26,Fadhel-SH,docs(audit): R27-R29 multi-agent prompt + heartbeat verification
+d506ade2,2026-11-26,Fadhel-SH,chore(rights): V3-P5.3 apply Kombai-style banner to 32 changed files (R17)
+f74876eb,2026-11-26,Fadhel-SH,feat(skills): V3-P4 platform skills SKILL.md + artcraft + catalog (R12/R13)
+69b0d66e,2026-11-26,Fadhel-SH,feat(agent-os): V3-P3 model families LLM/LCM/LAM/MoE/VLM/SLM/MLM/SAM + DeepSeek/Kimi catalog (R10/R11/R14)
+7316f5a2,2026-11-26,Fadhel-SH,docs(readme): V3 restructure — Integration Layer diagram, service map, V3 status rows, license fix
+56c36e51,2026-11-26,Fadhel-SH,feat(engines): V3-P2.11 register hermes + obsidian in engine supervisor and core-api (R23)
+83bda9f8,2026-11-26,Fadhel-SH,feat(agents): V3-P2.6 agent team profiles — Dot/Muse/GrokBot/SkillTree/AnyModelBot (R9)
+0d0aeefe,2026-11-26,Fadhel-SH,docs(audit): V3-P1.5 OSS support scan + kiri evaluation (R30, R34)
+768ca728,2026-11-26,Fadhel-SH,docs(legal): V3-P6a root LICENSE + third-party notices inventory (R31)
+0a1431f1,2026-11-26,Fadhel-SH,docs(audit): V3 audit artifacts — branch decision, conflict register, diagrams, G0 gate, prior-plans inventory
+985f3e16,2026-11-26,Fadhel-SH,fix(infra): V3-P12 n8n binary path + setsid detach in start-all.sh
+190424bc,2026-11-26,Fadhel-SH,fix(infra): V3-P12 detach OmniRoute via setsid so it survives launcher exit
+b4c4d9e2,2026-11-26,Fadhel-SH,chore(infra): V3-P12 WSL stack runtime fixes + OmniRoute launcher
+f82551d2,2026-11-26,Fadhel-SH,style(ui): V3-P11 color audit — semantic status tokens (--ok/--warn/--bad)
+5ef19571,2026-11-26,Fadhel-SH,feat(dcs): V3-P10 Directory-Control-Systems backend integration
+932d2d86,2026-11-26,Fadhel-SH,feat(hermes): V3-P9 Hermes command dashboard integrated with Ultra-AI
+639925a6,2026-11-26,Fadhel-SH,feat(apps): V3-P8 external-apps read-only control layer via /apps API
+992df96e,2026-11-25,Fadhel-SH,feat(customers): V3-P6 client CRUD + teams portal
+f0a3ed85,2026-11-25,Fadhel-SH,feat(ui): V3-P2 brand pages — /ultra-zone + /rights + brand theme
+c2143a80,2026-11-25,Fadhel-SH,docs(plan): Ultra-AI Master Plan V3 — phased plan, prompts, memory registry
+8d5ae38d,2026-11-22,Fadhel-SH,docs(status): record live sidecar + branch verification checkpoint
+141d1916,2026-11-22,Fadhel-SH,feat(bridge): FabricAssetsClient for fabric-gateway internal assets
+dff5d192,2026-11-21,Fadhel-SH,fix(auth): correct WebUI SSO middleware for two-layer auth model
+3fec638e,2026-11-21,Fadhel-SH,docs(status): record 2026-11-21 UI/auth/poller checkpoint
+a99789e7,2026-11-21,Fadhel-SH,feat(ui): dense-card pass on models/workspace/studio + poller tests
+ce467fb5,2026-11-21,Fadhel-SH,feat(auth): platform login + JWT-verified Open WebUI SSO
+9758b8b1,2026-11-21,Fadhel-SH,feat(webui-sso): middleware groundwork for trusted-header SSO
+72f49477,2026-11-21,Fadhel-SH,feat(dashboard): external-apps panel — live /api/apps status in aside
+bcc538b4,2026-11-21,Fadhel-SH,fix(bridge): eslint --fix sweep + drop unused import — lint clean, 70/70 tests
+5a454e08,2026-11-21,Fadhel-SH,docs(status): 2026-11-20 master-prompt checkpoint — brand PNGs, sidecar probe results, remaining work
+ea66b02c,2026-11-21,Fadhel-SH,bridge: consume real ingest callbacks via ultra.callback.v1 adapter
+71c89e21,2026-11-21,Fadhel-SH,feat(phase2-4): obsidian catalog entry, brand logo set, ADR-003 open-webui mount, sidecar runbook, bridge ingest-callbacks wiring
+2c5911c8,2026-11-21,Fadhel-SH,chore(phase0): record MP-0.x setup decisions, archive copilot-instructions, fix ledger mojibake
+a15bd290,2026-11-21,Fadhel-SH,frontend: same-origin Open WebUI proxy + SSO groundwork
+e0170f96,2026-11-21,Fadhel-SH,bridge: runnable daemon wiring outbox -> ultra-core-ingest
+1b23ab8f,2026-11-21,Fadhel-SH,docs: master 8h multi-agent prompt + plan reconciliation (P1G merge, commit audit)
+b7d7f055,2026-11-21,Fadhel-SH,fix(gateway): degrade gracefully when gateway upstream is unreachable
+461b8bae,2026-11-21,Fadhel-SH,bridge: send ingest token on credit reservation writes
+3a2528d0,2026-11-20,Fadhel-SH,gateway: dark theme, router status badge, real add-provider form
+8b516be4,2026-11-20,Fadhel-SH,fix(scripts): point docker:dev/prod at existing compose files
+9df48220,2026-11-20,Fadhel-SH,fix(frontend): workspace engines list + control-center unknown-state badge
+101ead5f,2026-11-20,Fadhel-SH,core-api: return known engine catalog when desktop bridge is offline
+6469f729,2026-11-20,Fadhel-SH,feat(brain-stack): file-backed CRUD API + management UI
+da51b31d,2026-11-20,Fadhel-SH,feat(automation): rebuild Automation Hub as n8n-integrated control panel
+bd64930c,2026-11-20,Fadhel-SH,docs: full run instructions in README + G-4.2 T2 legal opinion draft
+338fd09e,2026-11-20,Fadhel-SH,feat(frontend): gateway clarity pass + model management start/stop/probe controls
+cc32817d,2026-11-20,Fadhel-SH,fix(rights): banner spells ULTRA AI; repair comment-wrapper corruption
+d87df770,2026-11-20,Fadhel-SH,docs(t2): value-layer design doc (not enabled) + status: browser verification results
+8aa9451e,2026-11-19,Fadhel-SH,feat(core): P4B-13 settlement flow + clock-skew contract test; record owner decisions
+23595f9c,2026-11-19,Fadhel-SH,fix(rights): correct ASCII banner art to spell ULTRA
+b36afc90,2026-11-19,Fadhel-SH,docs(memory): sync status + core-integration gaps with integrations/palette/copyright work
+200fc9ce,2026-11-19,Fadhel-SH,chore(rights): enrich banner with GitHub org/repo, restore copy.txt, harden banner migration
+98433f84,2026-11-19,Devin,feat(integrations): external app connectors + read-only API proxy + /integrations page
+4c6b9398,2026-11-19,Fadhel-SH,style(frontend): migrate palette to dark gray + orange
+8bcf9112,2026-11-19,Fadhel-SH,chore(copyright): replace plain header with Kombai-style ASCII banner
+27329f13,2026-11-19,Fadhel-SH,fix(frontend): unify theme palette and repair sidebar collapse/mobile drawer
+733b7d7a,2026-11-19,Fadhel-SH,fix(guard): exclude manifest from its own checksum set
+627bd361,2026-11-19,Fadhel-SH,chore: refresh file manifest after docs addition
+4f4b3d58,2026-11-19,Fadhel-SH,docs: ownership headers and file-integrity guard usage
+822c8144,2026-11-19,Fadhel-SH,chore: add Ultra Cube copyright headers and file-integrity guard
+aecf3ab5,2026-11-19,Fadhel-SH,fix(lint+test): prettier drift in port-registry/engine-supervisor, stale agent-routing assertion
+14fed44d,2026-11-19,Fadhel-SH,docs(memory): record real Merkle proofs + mock prev_hash fix
+9b66a95c,2026-11-19,Fadhel-SH,feat(core): real Merkle inclusion proofs in mock + client-side verifyProof
+2eb3a770,2026-11-19,Fadhel-SH,docs: mark ultra-core-integration WORKING (mock-validated)
+d2feb711,2026-11-19,Fadhel-SH,docs(memory): status update — P4B mock ceiling + hermes-openai-bridge
+d3662d01,2026-11-19,Fadhel-SH,feat(hermes): add hermes-openai-bridge — OpenAI-compatible Hermes provider (P1C-04 partial)
+cd2994f8,2026-11-19,Fadhel-SH,feat(core): spending-cap guard + T1 credits E2E + Gate-OS reachability doc
+98666aa5,2026-11-19,Fadhel-SH,docs(adr): ADR-002 ultra-core receiver role + T0/T1/T2 tiers (P4B-02)
+cbb2c3e2,2026-11-19,Fadhel-SH,docs(core): P4B-14 evidence report + P4B-15 Question Card draft
+e2e76777,2026-11-19,Fadhel-SH,test(core): add P4B-13 E2E demo against ultra-core-mock
+f027781a,2026-11-19,Fadhel-SH,feat(core): add ops surface to ultra-core-bridge (P4B-12)
+e69e25ae,2026-11-19,Fadhel-SH,feat(core): extend UltraCoreClient per OpenAPI contract (P4B-09)
+c44a54a1,2026-11-19,Fadhel-SH,docs(memory): record P4B progress and G-4.1/G-4.2 owner approvals
+6e83e8b1,2026-11-19,Fadhel-SH,chore(frontend): commit Tailwind/PostCSS configs missed in 3ec4f82
+d47233a8,2026-11-19,Fadhel-SH,feat(core): add P4B-08 callback handler stubs and mark P4B-07/08 done
+f97e1079,2026-11-19,Fadhel-SH,feat(core): add InboundReceiver for signed Ultra Core callbacks (P4B-07)
+3ec4f822,2026-11-19,Fadhel-SH,feat(frontend): enable Tailwind CSS so utility classes render
+a9f20d27,2026-11-19,Fadhel Sh,feat(core): add mock run script, compose service, and failure-injection tests (P4B-10/11)
+7d518c96,2026-11-19,Fadhel Sh,feat(core): add ultra-core-mock server and contract tests (P4B-10/11)
+4d82c733,2026-11-18,Fadhel-SH,feat(ui): make Open WebUI the primary chat surface with Ultra AI chrome
+9bc4da57,2026-11-18,Fadhel Sh,fix(ui): unify page styling and wire brain-stack Register action
+0ed1b560,2026-11-18,Fadhel-Sh,style(ultra-core-bridge): normalize CRLF->LF and prettier formatting
+99800128,2026-11-18,Fadhel-Sh,feat(ultra-core-bridge): WS-F auth — bearer tokens for ingest receiver
+1dfa9ca3,2026-11-18,Fadhel Sh,fix(services): wire start/stop buttons to live EngineSupervisor engines
+1dab261e,2026-11-18,Fadhel Sh,fix(ui): anchor health strip and add service start/stop controls
+8d19cdcc,2026-11-18,Fadhel Sh,feat(contracts): add Ultra Core integration contract package (P4B-05)
+a171cfb6,2026-11-18,Fadhel Sh,chore(git): add Ultra Cube co-author commit hook
+84861e4c,2026-11-18,Fadhel Sh,docs(planning): add Ultra Core integration diagrams and reconciliation
+5ca3efbe,2026-11-18,Fadhel Sh,docs(planning): add P4B Ultra Core integration roadmap
+dee79511,2026-11-18,Fadhel-Sh,feat(ultra-core-bridge): WS-C producer side — http-target + core-client (G-4.1)
+4ddba6c0,2026-11-17,Fadhel-SH,feat(ui): make chat the Ultra AI home surface
+f0360e69,2026-11-17,Fadhel-SH,chore: ignore .cortex generated dir
+923fe0be,2026-11-16,Fadhel-SH,feat(chat): Open WebUI as primary chat surface + ZeroAI second tab
+be50c8f4,2026-11-16,Fadhel-SH,fix(frontend): guard dashboard host stats against missing fields
+e55efe18,2026-11-16,Fadhel-SH,style(frontend): eslint/prettier fixes + dashboard/settings/zeroai polish — production build green
+f9264376,2026-11-16,Fadhel-SH,fix(frontend): route Hermes proxy outside /api rewrite + inject local api_server key
+23b8d3f9,2026-11-16,Fadhel-SH,feat(frontend): redesign dashboard — live host/services/engines status, vector icons, no mock data
+28007661,2026-11-16,Fadhel-SH,feat(frontend): Ultra AI portals — brain-stack, models, customers, settings, about + brand icon
+7491ddc7,2026-11-16,Fadhel-SH,fix(monitoring): node-exporter rootfs mount — replace unsupported rslave with rprivate for WSL2/Docker Desktop
+28bd2e42,2026-11-15,Fadhel-SH,feat(frontend): services hub with live engine catalog, collapsible sidebar, vector icons
+667fc3e5,2026-11-15,Fadhel-SH,feat(ui+control): Ultra AI rebrand, Hermes agent surface, services manifests, DCS dispatcher fix
+0e40160b,2026-11-15,Fadhel-SH,feat(control): integrate Directory-Control-Systems as project control plane
+153dba93,2026-11-15,Fadhel-SH,docs(P1A-01): Hermes embed spike POSITIVE on WSL2 — api_server exposes OpenAI-compatible API on :8642
+2a57a68f,2026-11-15,Fadhel-SH,docs: archive completed-phase reports to docs/archive/2026-11, fix index links, add archive README
+ab255616,2026-11-14,Fadhel-SH,chore(spike): Hermes embed-mode spike harness + WSL2 blocked report (P1A-01)
+1cebff82,2026-11-14,Fadhel-SH,docs: update README status + brain-stack memory ops for P1A/P2 completion
+5a387a1e,2026-11-14,Fadhel-SH,docs(todo): reconcile P1A-06/07/12 markers — implementations exist and are wired
+53b1e495,2026-11-14,Fadhel-SH,feat(services): add @ultra-ai/memory-bridge Memory Bank<->Hermes pointer bridge (P1A-03)
+eae7e0e9,2026-11-14,Fadhel-SH,feat(services): add @ultra-ai/brain runtime package (P1A-02)
+767e497b,2026-11-14,Fadhel-SH,feat(edge-proxy): single-origin reverse proxy with SSO JWT + CSP (P1A-08)
+2f0885e6,2026-11-14,Fadhel-SH,feat(monitoring): P1A-11 sentinel targetFiles + engine health export
+bfd42f83,2026-11-14,Fadhel-SH,docs(todo): fix P1A-05 status marker
+67d149bf,2026-11-14,Fadhel-SH,feat(platform): P1A-05 mcp-hub package
+edce1040,2026-11-14,Fadhel-SH,docs(todo): fix P1A-04 status marker
+0cf89ae4,2026-11-14,Fadhel-SH,feat(platform): P1A-04 skill-registry package
+045e915d,2026-11-14,Fadhel-SH,docs(todo): mark P1A-09/P1A-10 done
+f53869c8,2026-11-14,Fadhel-SH,feat(platform): P1A-09 port-registry + P1A-10 secrets-vault packages
+5d4130c7,2026-11-14,Fadhel-SH,docs(ops): P2 desktop runtime complete — AppImage/installer artifacts + 47-check smoke green
+dc53b9da,2026-11-14,Fadhel-SH,feat(distribution): AppImage + Inno Setup artifacts, extended desktop smoke verifier
+5be58ca9,2026-11-14,Fadhel-SH,docs(ops): status log for P2 WSL2/.deb/studio/smoke commits
+96ad1190,2026-11-14,Fadhel-SH,test(distribution): desktop packaging E2E smoke verifier (P2-09/10)
+fdb45582,2026-11-14,Fadhel-SH,feat(frontend): /studio page — Ultra Studio runtime surface
+5fcb25c6,2026-11-14,Fadhel-SH,feat(engine-supervisor): WSL2 runtime for Python sidecars on Windows
+3531df95,2026-11-14,Fadhel-SH,feat(distribution): .deb package + third-party notices for desktop release
+a3d643f6,2026-11-14,Fadhel-SH,docs(ops): consolidate P1E-P2 status entries through workspace commit 74b85dd
+74b85ddd,2026-11-14,Fadhel-SH,feat(workspace): embedded OpenHands workspace client + bridge/core-api/UI chain (P2-06)
+73a35e98,2026-11-14,Fadhel-SH,feat(desktop): real install artifacts + CycloneDX SBOM in package-desktop
+3ae8ae8c,2026-11-14,Fadhel-SH,feat(desktop-ui): auto-updater lifecycle controller with platform adapter seam
+76760dc3,2026-11-14,Fadhel-SH,feat(desktop-ui): functional system tray with platform adapter seam
+8f606b10,2026-11-14,Fadhel-SH,feat(desktop-ui): first-run wizard with Jest tests (P2-05)
+2c768fd8,2026-11-14,Fadhel-SH,docs(adr): ADR-001 model-foundry v0 architecture decision
+2599c82d,2026-11-14,Fadhel-SH,feat(model-foundry): v0 dataset/recipe registries, licensing, model cards, Ollama bridge
+f4d6781b,2026-11-14,Fadhel-SH,feat(workflow-engine): unified WorkflowEngine port + sidecar probes + conformance suite (P1C)
+3998762e,2026-11-14,Fadhel-SH,feat(p1d): chat + automation hubs with ZeroAI adaptive UI
+9bfc7862,2026-11-14,Fadhel-SH,feat(zeroai): adaptive UI schema contract + bridge methods (P1D)
+89b17604,2026-11-14,Fadhel-SH,feat(core-api): model gateway proxy routes (P1B)
+a715ea6c,2026-11-14,Fadhel-SH,feat(desktop-bridge): expose model gateway over JSON-RPC (P1B)
+2da03e85,2026-11-14,Fadhel-SH,feat(model-gateway): provider adapters, routing, circuit breaker, metering (P1B)
+277f6550,2026-11-14,Fadhel-SH,feat(core-api): work-dispatch proxy routes
+4d71c213,2026-11-14,Fadhel-SH,feat(desktop-bridge): expose agent registry, task bus, delegation policy
+99650062,2026-11-14,Fadhel-SH,feat(work-dispatch): agent registry, task bus, delegation policy
+710a5b4c,2026-11-14,Fadhel-SH,feat(desktop-bridge): wire work-dispatch into JSON-RPC surface
+4271fce0,2026-11-14,Fadhel-SH,feat(work-dispatch): ultra.work-dispatch.v1 dispatcher package
+1c9cb697,2026-11-13,Fadhel-SH,docs(status): record engine lifecycle controls chain
+c9d446c4,2026-11-13,Fadhel-SH,feat(control-center): engine lifecycle controls with confirmation
+cecd8084,2026-11-13,Fadhel-SH,docs(ops): record live engine-state chain to control-center
+55e254a5,2026-11-13,Fadhel-SH,feat(control-center): surface live engine-supervisor state
+edfa78fe,2026-11-13,Fadhel-SH,feat(desktop-bridge): wire EngineSupervisor into JSON-RPC surface
+5f2fa665,2026-11-13,Fadhel-SH,feat(contracts): add ultra.work-dispatch.v1 for customer/agent work distribution
+4e81a484,2026-11-13,Fadhel-SH,feat(engine-supervisor): add Ultra Studio (Code-OSS/openvscode-server) + clean product.json for Open VSX
+ccc93770,2026-11-13,Fadhel-SH,feat(engine-supervisor): manifest-driven sidecar supervisor for embedded engines
+34a2111e,2026-11-13,Fadhel-SH,docs: mark 3D control center complete, next = Code-OSS dev experience
+7956c2d5,2026-11-13,Fadhel-SH,feat(control-center): functional 3D scene driven by live system metrics
+81a3a0b7,2026-11-13,Fadhel-SH,feat(zeroai): real local model lanes for ollama and 9router
+88ff4d75,2026-11-13,Fadhel-SH,docs: update status + project-map for ZeroAI edge chain and distribution
+53869a70,2026-11-13,Fadhel-SH,Wire ZeroAI edge execution through core-api to web UI
+d02fec63,2026-11-13,Fadhel-SH,desktop-bridge: expose ZeroAI local-first surface over JSON-RPC
+f31dddf7,2026-11-13,Fadhel-SH,docs: map zeroai-edge service in project map
+a0e77864,2026-11-13,Fadhel-SH,feat(zeroai): local-first execution contract (@ultra-ai/zeroai-edge)
+c6920ee3,2026-11-13,Fadhel-SH,Add desktop packaging script for Linux/Windows bundles
+646c3cf0,2026-11-13,Fadhel-SH,Reconcile Prisma schema relocation and add release packaging script
+68587997,2026-11-13,Fadhel-SH,feat(distribution): release packaging script for built workspace packages
+c5c2fe74,2026-11-13,Fadhel-SH,docs(memory): mark WP-1 outbox test expansion complete (20/20, commits 1dee54b+8fd31d3)
+8fd31d3b,2026-11-13,Fadhel-SH,test(outbox): cover chain-of-100, deletion/reorder/forgery, secrets, 10k verify budget
+1dee54b9,2026-11-13,Fadhel-SH,feat(outbox): signed canonical event outbox with durable per-target cursors
+e43ada32,2026-11-13,Fadhel-SH,feat(hermes-runtime): add process-backed CLI agent tool adapters
+9908782d,2026-11-13,Fadhel-SH,feat(hermes-runtime): add integration engine adapters for n8n, Langflow, Dify, OpenHands
+c0838e89,2026-11-13,Fadhel-SH,feat(hermes-runtime): tool registry, builtin tools, and HTTP MCP client
+f2538222,2026-11-13,Fadhel-SH,feat(hermes-runtime): real provider adapters — OpenAI-compatible + Anthropic
+016aa016,2026-11-13,Fadhel-SH,docs(ops): record full-repo verification green after S4-P4
+8325333c,2026-11-13,Fadhel-SH,S4-P4: Ultra Core bridge — signed hash-chained ultra.event.v1 outbox + ExportTarget port
+e985fd73,2026-11-13,Fadhel-SH,S4-P3: Gate-OS readiness — /v1 contract + gate-os-bridge service
+aefd591d,2026-11-12,Fadhel-SH,docs(ops): mark S4-P2 desktop bridge complete
+dfdae56e,2026-11-12,Fadhel-SH,S4-P2: @ultra-ai/desktop-bridge — JSON-RPC 2.0 over WebSocket control plane for Hermes runtime
+e47a54e8,2026-11-12,Fadhel-SH,S4-P1: platform core — @ultra-ai/hermes-runtime package
+23ab3d75,2026-11-12,Fadhel-SH,WP-2b: monitoring expansion — Hermes stack canonical layout + Sentinel /metrics
+556b65f7,2026-11-12,Fadhel-SH,WP-2: monitoring/sentinel — zero-dep Node watchdog
+8e9c3d7f,2026-11-12,Fadhel-SH,S3: release v0.3.0-planning — post-migration baseline
+593e0243,2026-11-12,Fadhel-SH,docs(readme): document post-migration repository layout + brain-stack memory/skills map
+6421532b,2026-11-12,Fadhel-SH,WP-0b: post-migration layout conformance — placeholders, brain-stack ops memory, legacy cleanup
+96d04230,2026-11-12,Fadhel-SH,WP-0: rewrite path references post-migration + restore lint/type-check green
+4279d8be,2026-11-12,Fadhel-SH,WP-0: fix verify-moves --post to diff against pre-move base ref
+fa7b5673,2026-11-12,Fadhel-SH,chore(wp-0): track core-api prisma migration 20260531_add_workflow
+6f0d2869,2026-11-12,Fadhel-SH,WP-0 STEP5: .env.example -> environments/development.env.example; ignore release-assets/
+41d82565,2026-11-12,Fadhel-SH,WP-0 STEP4: move docker/k8s/scripts/monitoring config to control/ + infrastructure/ + brain-stack/
+5497c3f3,2026-11-12,Fadhel-SH,chore(wp-0) STEP3: relocate monorepo code to platform/ layout
+4f3a771f,2026-11-12,Fadhel-SH,chore(wp-0) STEP2: archive root docs into docs/
+cbcfc9cd,2026-11-12,Fadhel-SH,chore(wp-0) STEP1: relocate new planning assets to target layout
+1507dcc0,2026-11-12,Fadhel-SH,chore(wp-0): migration tooling — moves-manifest generator, verify-moves, moves.tsv (58 rows, 0 violations)
+8e068ada,2026-11-12,Fadhel-SH,docs(planning): S3 — WP-0 layout-map.yaml + target-layout annotations in architecture diagrams
+5528c896,2026-11-11,Fadhel-SH,docs(planning): S3 — adopt build prompt v1.0, record owner decisions + errata
+498b7e78,2026-11-11,Fadhel-SH,docs(release): S3 — planning release notes for v0.2.0-planning
+93024ac7,2026-11-11,Fadhel-SH,Revert "chore: normalize file modes (100644 -> 100755 on scripts/docs, no content changes)"
+10dd5408,2026-11-11,Fadhel-SH,docs(memory): S2b leftovers — headings digest + progress tracker
+39ad9ee0,2026-11-11,Fadhel-SH,chore: normalize file modes (100644 -> 100755 on scripts/docs, no content changes)
+f8ad6769,2026-11-11,Fadhel-SH,docs(memory): S2a+S2b — semantic ingestion, facts corpus, diagram registry, skill deepening
+3611f44c,2026-11-11,Fadhel-SH,feat(skills): S1 — 33 project skills, ultra-ai-builder plugin, memory bank
+1abd04cf,2026-11-11,Fadhel-SH,docs(planning): P0 baseline — planning artifacts, question cards G-0.1–G-0.7, baseline sha256 fingerprints
+c863ef81,2026-11-09,Fadhel-SH,feat(skills): add higgsfield-ai/skills collection (9 skills)
+bd2e6bff,2026-11-09,Fadhel-SH,fix(agents): track officecli skill files instead of embedded gitlink
+6fe0ca99,2026-11-09,Fadhel-SH,feat(agents): merge skills from 17 GitHub forks + security triage
+0e123700,2026-11-08,Fadhel-SH,feat(agents): import mdskills.ai catalog - skills, rules, subagents, MCP config
+e20cd531,2026-11-06,Fadhel-SH,feat(agents): agent definitions, scoped instructions, and updated copilot docs
