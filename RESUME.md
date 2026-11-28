@@ -37,3 +37,12 @@
 - Phase 5: full type-check/lint/test + Playwright route sweep.
 - Bridge ingest-callbacks: write unit test + verify against Ultra-Core when QC-P4B-15 creds arrive (still gated).
 - G-4.2 legal opinion still needs counsel sign-off (gate stays closed).
+
+---
+
+## Audit P6 status note (2026-11-09)
+
+Repo-wide audit phases P0–P5 committed on `Release/Dev` (P0 `43ffe1ad` … P5 `5be5513a`).
+P6 (legal/release): `LICENSE` (proprietary, Ultra Cube Tech) and `docs/legal/THIRD_PARTY_NOTICES.md`
+(updated to full L-01…L-26 matrix coverage) verified; see `docs/audit/p6-legal-release.md`.
+Runtime checks remain `UNVERIFIED — needs WSL` (WSL hung; working from Windows side).

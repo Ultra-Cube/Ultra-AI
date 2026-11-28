@@ -43,3 +43,4 @@
 | C-016 | C-003 marked Docker RESOLVED but this env probe: Docker Desktop won't start on Windows host | Re-probe on WSL; monitoring stack stays optional until verified | OPEN → P3 |
 | C-017 | WSL distro hung — runtime verification (npm ci, tests, builds, engines) blocked; Windows-side static work only | PA-08 owner action: `Restart-Service WSLService -Force` or reboot | BLOCKED (owner) |
 | C-018 | ~468 dirty/untracked helper artifacts (`.omni-*.sh`, `.p*.py`, `.fix-*.py`, `.audit-dirs.sh`, …) pollute worktree | Never stage them; selective `git add` per phase only; cleanup decision deferred to P10 | OPEN → P10 |
+| C-019 | `package.json`/`platform/shared/package.json` declare `"license": "MIT"` while root `LICENSE` is proprietary (Ultra Cube Tech, internal use only) | package.json is `private: true` so no publish leak today; flag for owner decision before any release — set `"license": "UNLICENSED"` or remove field | OPEN → P6 owner decision |
