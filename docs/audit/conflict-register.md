@@ -40,3 +40,6 @@
 | C-013 | QC-P4B-15 Ultra-Core URL+creds | Awaiting owner input | BLOCKED (owner) |
 | C-014 | Engine supervisor static 10-service catalog | Needs Hermes/OpenClaw/n8n added as real engines (P2.8) | OPEN → P2 |
 | C-015 | Dirty submodule pointers (`control/{distribution,environments,infrastructure,platform}`) | Pre-existing local state; review before any commit/push | OPEN → P0.4 |
+| C-016 | C-003 marked Docker RESOLVED but this env probe: Docker Desktop won't start on Windows host | Re-probe on WSL; monitoring stack stays optional until verified | OPEN → P3 |
+| C-017 | WSL distro hung — runtime verification (npm ci, tests, builds, engines) blocked; Windows-side static work only | PA-08 owner action: `Restart-Service WSLService -Force` or reboot | BLOCKED (owner) |
+| C-018 | ~468 dirty/untracked helper artifacts (`.omni-*.sh`, `.p*.py`, `.fix-*.py`, `.audit-dirs.sh`, …) pollute worktree | Never stage them; selective `git add` per phase only; cleanup decision deferred to P10 | OPEN → P10 |
