@@ -273,3 +273,11 @@ Errata in the build prompt (tag `baseline/pre-planning-20261111`, `v0.2.0-planni
 | G-0.4 | 2026-11-09 | Rename monitoring to Sentinel | name clash with Hermes Agent | ADR-0002 |
 | G-0.5 | 2026-11-09 | New `platform/` tree beside legacy | legacy stays buildable | ADR-0001 |
 | G-0.6 | 2026-11-09 | Mirror into Ultra-Cube + `.gitmodules` after the tag | content recoverable, SHAs = tips | external-integrations/_PINS.md |
+
+---
+
+## Audit P6 status note (2026-11-09)
+
+Audit P0–P6 complete on `Release/Dev`; deliverables in `docs/audit/` (p0-intake … p6-legal-release).
+Open conflicts: C-002 OmniRoute module, C-008 OpenClaw private repo, C-011 airllm, C-014 engine supervisor,
+C-015 dirty submodule gitlinks, C-017 WSL hung, C-018 ~475 dirty helper files (unstaged, not committed).

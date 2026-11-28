@@ -57,8 +57,29 @@
 | Obsidian | Proprietary — detected at runtime, never bundled or auto-installed |
 | Manus | Closed commercial API — optional connector with user key only |
 
+## Additional components (from `docs/v2/legal-licensing.md` matrix)
+
+| Component | License | Stance / notes |
+|-----------|---------|----------------|
+| OpenManus (FoundationAgents) | MIT | Open agent framework; notices |
+| DeepSeek V4 weights (Pro/Flash) | MIT (verify per-checkpoint; earlier code models used DeepSeek License) | Notices; per-model check |
+| DeepSeek Harness (dsh) | MIT (preview) | Notices; maturity + licence check pending |
+| DeepSeek DeepSpec | MIT (SpecForge Apache-2.0, DFlash MIT) | Keep upstream notices; pin SHA |
+| GLM-5 / 5.1 / 5.2 (Z.ai) | MIT | Notices; Z.ai API has own terms |
+| Code-OSS / VSCodium build scripts | MIT | "Ultra Studio" optional; no Microsoft binaries/branding/telemetry |
+| AionUi | Apache-2.0 | Reference UI; NOTICE + changes stated |
+| OpenHands | MIT core; `enterprise/` source-available (PolyForm) | Exclude `enterprise/` from bundles |
+| Claude Code Game Studios | MIT | Pattern source; keep notice/credit if text copied |
+| AI-Models_Biome (orphan import) | GPL-3.0 | Separate-process only; never link into Ultra AI code |
+| AI-Tools_quant-mind (orphan) | MIT | Notices |
+| Tools_godmodeanimation (orphan) | Apache-2.0 | NOTICE |
+| Directory-Control-Systems (orphan) | MIT per package.json; no LICENSE file | Add LICENSE (pending) |
+| project-template (orphan) | MIT per package.json; no LICENSE file | Add LICENSE (pending) |
+
 ## Bundled skills inventory
 
 All skills under `.devin/skills/` retain their original licences; see
 `external/mdskills-catalog/security-scan-report.json` and per-skill
-`LICENSE*` files where present.
+`LICENSE*` files where present. The full authoritative matrix (L-01…L-26)
+with per-component obligations and statuses lives in
+`docs/v2/legal-licensing.md`.
