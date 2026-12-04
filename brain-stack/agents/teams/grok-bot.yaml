@@ -1,0 +1,28 @@
+# Grok Bot — AI-team coordinator
+# R9 / V3-P2.6 · spec: brain-stack/agents/teams.md
+# Q12 decision: internal Hermes team name only; xAI trademark not used externally.
+id: grok-bot
+name: Grok Bot
+role: ai-team-coordinator
+status: declared
+runtime: hermes
+target_port: 9119
+trigger:
+  type: event
+  events: [pr, issue, model-event]
+  n8n_workflow: grok-bot-team-coord
+members: []
+capabilities:
+  - coordination-summaries
+  - routing-decisions
+  - team-health-reporting
+outputs:
+  - coordination summaries
+  - routing decisions
+  - /api/agents registry entry
+policies:
+  internal_only: true # name is internal-only per Q12
+  external_apps: api-only
+notes: >-
+  Internal Hermes team identifier only; not affiliated with xAI Grok.
+  All routing mediated through Ultra AI API (R7).

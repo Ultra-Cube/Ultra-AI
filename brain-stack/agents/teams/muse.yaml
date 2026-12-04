@@ -1,0 +1,26 @@
+# Muse — personal assistant team
+# R9 / V3-P2.6 · spec: brain-stack/agents/teams.md
+id: muse
+name: Muse
+role: personal-assistant
+status: declared
+runtime: hermes
+target_port: 9119
+trigger:
+  type: on-demand
+  channel: chat
+  n8n_workflow: muse-personal-tasks
+members: []
+capabilities:
+  - personal-task-help
+  - notes
+  - reminders
+outputs:
+  - chat responses
+  - /api/agents registry entry
+policies:
+  internal_only: true
+  privacy: user-scoped-memory
+notes: >-
+  On-demand only; no autonomous scheduling. Memory writes go through
+  brain-stack memory service, never direct file edits.
