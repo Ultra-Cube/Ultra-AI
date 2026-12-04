@@ -1,0 +1,59 @@
+idea_id,source,description,target_phase,status,evidence
+R1,ULTRA_AI_MASTER_PLAN_V3.md,Review all changes on release/planning-study; verify files updated,P1,PARTIAL,git-audit.md covers branch topology; file-level review in verification-report
+R2,ULTRA_AI_MASTER_PLAN_V3.md,Review path tree; comment on issues,P1,DONE,git-audit.md churn hotspots + path inventory
+R3,ULTRA_AI_MASTER_PLAN_V3.md,Verify all original Brain-Stack skills exist,P1,PARTIAL,brain-stack/skills inventory in p4-brain-stack-memory.md
+R4,ULTRA_AI_MASTER_PLAN_V3.md,Verify prior plans/diagrams applied or reconciled,P0,DONE,plan-crosswalk + PLAN_RECONCILIATION_2026-11.md
+R5,ULTRA_AI_MASTER_PLAN_V3.md,Hermes = primary agent engine (customized NousResearch/hermes-agent),P2,PARTIAL,platform/backend/hermes-runtime exists; embedding spike open
+R6,ULTRA_AI_MASTER_PLAN_V3.md,Open WebUI = primary UI shell; features ported via API,P2,DECIDED-Q1,decision Q1: Next.js shell + OpenWebUI chat + Hermes dashboard linked
+R7,ULTRA_AI_MASTER_PLAN_V3.md,External apps separate, upstream-updated, API-only control,P2,DONE-policy,connect-only sidecar policy in conflict register C-009
+R8,ULTRA_AI_MASTER_PLAN_V3.md,OpenClaw = background backend assistant (private repo) powered by Hermes,P2,OPEN-C008,private repo access gated; facade spec in P7
+R9,ULTRA_AI_MASTER_PLAN_V3.md,Agent teams: Dot/Muse/Grok Bot/SkillTree/AnyModelBot via Hermes+OpenClaw+n8n,P2,IN-PROGRESS,v3.1 P5: brain-stack/agents/teams/*.yaml + platform/services/agent-teams
+R10,ULTRA_AI_MASTER_PLAN_V3.md,Agent OS = full model control (install/select/route/version/govern),P3,PLANNED,v3.1 deliverable: platform/backend/model-zoo + docs/models/model-zoo.md
+R11,ULTRA_AI_MASTER_PLAN_V3.md,Model families LLM/LCM/LAM/MoE/VLM/SLM/MLM/SAM dashboard-editable n8n-wired,P3,PLANNED,brain-stack/models/model-zoo.yaml schema (Appendix C)
+R12,ULTRA_AI_MASTER_PLAN_V3.md,8 platform skills: RAG/Agents/LLMOps/Evals/Fine-tuning/Guardrails/AI Agent/Agentic AI,P4,IN-PROGRESS,brain-stack/skills/ai-engineering/*/SKILL.md
+R13,ULTRA_AI_MASTER_PLAN_V3.md,ArtCraft/Craft-Anything reverse-engineering skill for self-extension,P4,IDEA,gated - needs owner source assets
+R14,ULTRA_AI_MASTER_PLAN_V3.md,New models: DeepSeek harness offline; Kimi K2/K3 open-weight,P3,PLANNED,model-zoo.yaml entries; permissive-only policy Q14
+R15,ULTRA_AI_MASTER_PLAN_V3.md,Brand: dark-gray cube + orange circuit lines Ultra-Zone-inspired Kombai,P5,DONE-audit,p5-design-brand.md; Kombai gap recorded Q5
+R16,ULTRA_AI_MASTER_PLAN_V3.md,Dark gray + orange all pages; redesign incomplete; /settings,P5,PARTIAL,p5-design-brand.md palette stragglers logged
+R17,ULTRA_AI_MASTER_PLAN_V3.md,copy.txt -> apply-copyright.mjs ASCII banner,P5,PARTIAL,verify banner script coverage in P10
+R18,ULTRA_AI_MASTER_PLAN_V3.md,/about dev team + owner/supporter + rights,P5,PARTIAL,check page exists; banner header standard
+R19,ULTRA_AI_MASTER_PLAN_V3.md,/brain-stack visual map + CRUD,P5,PARTIAL,page exists per prior audit; CRUD scope TBD
+R20,ULTRA_AI_MASTER_PLAN_V3.md,/customers gate per-client customization,P5,PARTIAL,customers CRUD landed per git-audit phase mapping
+R21,ULTRA_AI_MASTER_PLAN_V3.md,/models gate + Agent OS routing/policy,P3+P5,PLANNED,model-zoo backend + /models page wiring
+R22,ULTRA_AI_MASTER_PLAN_V3.md,Directory-Control-Systems complete + backend integration + README fix,P2,OPEN,needs verification of DCS state
+R23,ULTRA_AI_MASTER_PLAN_V3.md,Engine supervisor: add hermes/openclaw/n8n/omniroute/obsidian as real engines,P2,PARTIAL,engine-supervisor manifests.ts churn hotspot; C-014 open
+R24,ULTRA_AI_MASTER_PLAN_V3.md,Docker Grafana + Prometheus,P2,BLOCKED-C016,Docker Desktop host issue; compose v5 on Windows; <3GB guard Q6
+R25,ULTRA_AI_MASTER_PLAN_V3.md,OmniRoute :20128 MODULE_NOT_FOUND ./db/omp fix,P2,OPEN-C002,try build:backend else upstream clone; deferred P2.5
+R26,ULTRA_AI_MASTER_PLAN_V3.md,System installs Obsidian/Ollama/AirLLM,P2,DECIDED-Q7,Ollama+AirLLM install w/ consent; Obsidian detect-only
+R27,ULTRA_AI_MASTER_PLAN_V3.md,Multi-agent prompt: auditor/git historian/researcher/UI designer/integration owner,P0,DONE,this audit crew = realization
+R28,ULTRA_AI_MASTER_PLAN_V3.md,Work distribution research/plan/review/build/design/check/reports,P-all,DONE,this run structure
+R29,ULTRA_AI_MASTER_PLAN_V3.md,8-hour continuous run; heartbeat 30min,P-all,ACTIVE,heartbeat/hb-*.md artifacts
+R30,ULTRA_AI_MASTER_PLAN_V3.md,Evaluate kiri container building,P1,EVALUATED,oss-candidates.md
+R31,ULTRA_AI_MASTER_PLAN_V3.md,LICENSE -> GitHub; third-party licence inventory,P6,PARTIAL,p6-legal-release.md; C-019 license-field conflict open
+R32,ULTRA_AI_MASTER_PLAN_V3.md,U1-U11 phases + review/audit phases preserved,P0,DONE,plan-crosswalk.md
+R33,ULTRA_AI_MASTER_PLAN_V3.md,Complete project memory in brain-stack; APIs ready for diagram review,P1,PARTIAL,p4-brain-stack-memory.md; brain-stack/memory/project/** v3.1 gap
+R34,ULTRA_AI_MASTER_PLAN_V3.md,Everything internal; OSS allowed advanced phases,P2+,DONE-policy,internal-first Q3
+R35,ULTRA_AI_MASTER_PLAN_V3.md,Branch review & selection documented,P0.4,DECIDED-Q9-Q8,autopilot/2026-11-21 push-only; review/2026-11-14 merge decision open
+R36,ULTRA_AI_MASTER_PLAN_V3.md,English plan doc + phase registration in AI memory,done,DONE,docs/planning + memory index
+M1,Plan-Extension-2026-11-21,Open WebUI shell evaluation + spike-then-decide matrix,P-A,DONE-Q1,fixed matrix tie-break recorded in decisions-2026-11-21.md
+M2,Plan-Extension-2026-11-21,External app integration facades (platform/** + docs/integration runbooks),P-B,IN-PROGRESS,v3.1 P7: docs/integration/*.md
+M3,Plan-Extension-2026-11-21,Agent OS dashboard shell,P-C,PLANNED,model-zoo + agent-teams services
+M4,Plan-Extension-2026-11-21,Specialized model families wiring (8 families),P-C,PLANNED,model-zoo.yaml + n8n nodes
+M5,Plan-Extension-2026-11-21,n8n workflow pack for agent teams,P-D,PLANNED,platform/services/n8n-workflows/*.json
+M6,Plan-Extension-2026-11-21,Custom n8n nodes ultra-ai,P-D,PLANNED,platform/services/n8n-nodes-ultra-ai/
+M7,Plan-Extension-2026-11-21,Hermes<->OpenClaw bidirectional bridge,P-E,DECIDED-Q13,both directions; OpenClaw pinned upstream
+M8,Plan-Extension-2026-11-21,AI-engineering skill pack (8 skills),P-F,IN-PROGRESS,brain-stack/skills/ai-engineering/*/SKILL.md
+M9,Plan-Extension-2026-11-21,OSS evaluation research report,P-F,PLANNED,docs/research/oss-evaluation-2026-11.md
+M10,Plan-Extension-2026-11-21,Design/brand audit + Ultra Zone reference,P-F,IN-PROGRESS,p5-design-brand.md + v3.1 refresh
+B-P0a,ULTRA_AI_TODO.md,Pre-tag additions 16 tasks (facts F1-F10 baseline manifest gate cards skills plugin memory bank ingest mermaid contradictions ADRs licence matrix gitlinks),P0a,PARTIAL,board status tags; open rows in p2-idea-recovery.md
+B-P0b,ULTRA_AI_TODO.md,Post-tag foundation 7 tasks (lockfile CI LICENSE copilot-instructions Sentinel rename Gata-OS->Gate-OS API tests licence-gate),P0b,PARTIAL,mostly done; licence-gate allowlist open
+B-P1A,ULTRA_AI_TODO.md,Brain & supervisor 12 tasks,P1A,PARTIAL,brain pkg memory bridge skill registry MCP hub manifests supervisor edge proxy ports secrets metrics outbox
+B-P1B,ULTRA_AI_TODO.md,Model gateway 10 tasks,P1B,PARTIAL,adapter port providers routing data-classification catalog 9router metering evals
+B-P1C,ULTRA_AI_TODO.md,Embedded engines 10 tasks (Ollama OpenClaw 9router OpenWebUI Langflow Dify n8n OpenHands WorkflowEngine conformance),P1C,PARTIAL,connect-only sidecars; conformance suite open
+B-P1D,ULTRA_AI_TODO.md,Experience 9 tasks (console shell AR/EN RTL chat hub automation hub 3D views ZeroAI personas WCAG),P1D,PARTIAL,shell decisions pending Q1
+B-P1E,ULTRA_AI_TODO.md,Agents network 5 tasks,P1E,PARTIAL,registry task bus delegation audit Studio mapping
+B-P1F,ULTRA_AI_TODO.md,Model Foundry v0 7 tasks,P1F,IDEA,dataset pipeline SFT/LoRA eval gates
+B-P2,ULTRA_AI_TODO.md,Desktop app 10 tasks Tauri 2 installers wizard,P2,IDEA,deferred
+B-P3,ULTRA_AI_TODO.md,Gate-OS readiness 7 tasks /v1 contract,P3,IDEA,integration points only
+B-P4,ULTRA_AI_TODO.md,Ultra Core bridge 21 tasks contract-first,P4,PARTIAL,bridge services exist; contract-first
+B-P4B,ULTRA_AI_TODO.md,Ultra Core env 15 tasks outbox signer QC-P4B-15,P4B,BLOCKED-C013,owner creds awaited
