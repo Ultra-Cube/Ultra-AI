@@ -1,0 +1,26 @@
+# Dot — ongoing ops assistant team
+# R9 / V3-P2.6 · spec: brain-stack/agents/teams.md
+id: dot
+name: Dot
+role: ongoing-ops-assistant
+status: declared
+runtime: hermes
+target_port: 9119
+trigger:
+  type: schedule
+  cadence: continuous
+  n8n_workflow: dot-daily-review
+members: [] # populated from a00–a15 roster in P6
+capabilities:
+  - daily-status-digest
+  - anomaly-flags
+  - ops-heartbeat
+outputs:
+  - docs/audit/heartbeat/
+  - /api/agents registry entry
+policies:
+  internal_only: true
+  external_apps: api-only # R7
+notes: >-
+  Declarative definition only. Activation via /api/agents registry and
+  n8n schedule. See conflict register C-008/C-022 for naming constraints.
