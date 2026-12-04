@@ -29,7 +29,7 @@
 | R30 | kiri container eval | P1 | EVALUATED | `oss-candidates.md` |
 | R31 | LICENSE + third-party inventory | P10 | PARTIAL | `p6-legal-release.md`; C-019 license-field OPEN |
 | R32 | U1–U11 phases preserved | P0 | DONE | reconciliation mapping retained |
-| R33 | Project memory in brain-stack + API docs | P4 | PARTIAL | `p4-brain-stack-memory.md`; v3.1 `memory/project/**` gap |
+| R33 | Project memory in brain-stack + API docs | P4 | PARTIAL | `p4-brain-stack-memory.md`; v3.1 `memory/project/**` + `api-surface.md` added; doc freshness pending P10 |
 | R34 | Internal-first, OSS advanced phases | all | DONE-policy | Q3 |
 | R35 | Branch review & selection | P0.4 | DECIDED | Q8/Q9: push `autopilot/2026-11-21` only |
 | R36 | English plan doc + AI memory registration | P0 | DONE | `docs/planning` + memory index |
