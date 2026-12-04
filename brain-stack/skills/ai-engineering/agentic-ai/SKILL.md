@@ -1,0 +1,17 @@
+---
+name: ultra-ai-agentic-ai
+description: Agentic AI: durable workflows, human-in-the-loop, multi-step autonomy, verification loops. Part of Ultra-AI platform skill pack (v3.1 R12/M8).
+---
+
+# Ultra-AI Skill: agentic-ai
+
+Agentic AI: durable workflows, human-in-the-loop, multi-step autonomy, verification loops.
+
+## Scope
+Platform-internal skill for Ultra-AI Brain-Stack. Follow repo conventions in AGENTS.md.
+Verify changes with `npm run type-check && npm run lint` before commit.
+
+## Rules
+- No secrets in code or docs.
+- Prefer existing packages in platform/ before adding dependencies.
+- Evidence-first: mark unverified work as STUB, never claim VERIFIED without runtime proof.
