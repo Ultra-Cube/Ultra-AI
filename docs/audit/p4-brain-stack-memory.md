@@ -44,3 +44,34 @@ losing provenance. brain-stack/ remains temporary staging pending owner redistri
 
 Selective `git add` of the three memory artifacts + this report only. The ~471
 dirty helper files (C-018) and dirty submodule gitlinks (C-015) were NOT staged.
+
+---
+
+## v3.1 refresh (autopilot/2026-11-21)
+
+The prior P4 deliverables above were produced on `Release/Dev` (divergent base,
+C-022) and are carried forward unchanged. This run adds the missing
+`brain-stack/memory/project/**` store required by R33 ("Project memory in
+brain-stack + API docs").
+
+### Deliverables added (v3.1)
+
+| File | Purpose |
+|------|---------|
+| `brain-stack/memory/project/README.md` | Store index + read order + provenance rules |
+| `brain-stack/memory/project/identity.md` | Project identity, org, ownership, licence posture |
+| `brain-stack/memory/project/decisions.md` | Consolidated decision ledger (P0 cards, ADRs, conflicts) |
+| `brain-stack/memory/project/state.md` | Current audit state: branch, commits, phase status, probe results |
+| `brain-stack/memory/project/open-items.md` | Open items incl. C-024…C-027 and deferred cleanups |
+| `brain-stack/memory/project/api-surface.md` | API docs index for R33: ultra-core OpenAPI contract, core-api route map, doc pointers |
+
+### Status update
+
+- Runtime probes are no longer UNVERIFIED: P3 completed under WSL Node
+  v24.16.0 — type-check 36/36 PASS, build 31/31 PASS, test/lint/format:check
+  FAIL with findings logged as C-024…C-027 in `docs/audit/conflict-register.md`.
+- R33 remains PARTIAL: memory/project artifacts + API index now exist, but
+  `docs/API_DOCUMENTATION.md` freshness vs. route files is unverified (P10)
+  and no single OpenAPI spec covers all core-api routes.
+- Selective `git add` again: only `brain-stack/memory/project/` + this report.
+  ~468 untracked helpers and dirty gitlinks remain unstaged (C-018/C-023).
