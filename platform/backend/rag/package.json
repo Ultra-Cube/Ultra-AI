@@ -1,0 +1,1 @@
+{ "name": "@ultra-ai/rag", "version": "0.1.0", "private": true, "description": "Ultra-AI rag MVP module (v3.1 R12/M8)", "main": "dist/index.js", "scripts": { "build": "tsc -p tsconfig.json", "type-check": "tsc --noEmit" }, "devDependencies": { "typescript": "^5.6.0" } }

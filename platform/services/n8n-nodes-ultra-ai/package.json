@@ -1,0 +1,10 @@
+{
+  "name": "n8n-nodes-ultra-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Custom n8n nodes for Ultra-AI (model-zoo routing, agent-teams dispatch) — v3.1 M6",
+  "main": "dist/index.js",
+  "n8n": { "n8nNodesApiVersion": 1, "credentials": [], "nodes": ["dist/nodes/UltraAiModelZoo.node.js"] },
+  "scripts": { "build": "tsc -p tsconfig.json", "type-check": "tsc --noEmit" },
+  "devDependencies": { "typescript": "^5.6.0", "n8n-workflow": "^1.100.0" }
+}
