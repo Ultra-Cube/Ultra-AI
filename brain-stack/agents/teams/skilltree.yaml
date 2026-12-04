@@ -1,0 +1,26 @@
+# SkillTree — per-department teams
+# R9 / V3-P2.6 · spec: brain-stack/agents/teams.md
+id: skilltree
+name: SkillTree
+role: per-department-teams
+status: declared
+runtime: hermes
+target_port: 9119
+trigger:
+  type: schedule
+  cadence: per-department
+  n8n_workflow: skilltree-dept-teams
+members: []
+capabilities:
+  - department-skill-audits
+  - capability-reports
+  - skill-inventory
+outputs:
+  - department skill audit reports
+  - capability matrices
+  - /api/agents registry entry
+policies:
+  internal_only: true
+notes: >-
+  One logical team with per-department sub-scopes. Sub-scope roster
+  derives from brain-stack/skills inventory.

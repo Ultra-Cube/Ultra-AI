@@ -4,5 +4,5 @@
   "main": "src/index.ts",
   "types": "src/index.ts",
   "scripts": { "build": "echo noop", "test": "echo no tests" },
-  "license": "MIT"
+  "license": "UNLICENSED"
 }

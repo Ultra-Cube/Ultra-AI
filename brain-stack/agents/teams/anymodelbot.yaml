@@ -1,0 +1,27 @@
+# AnyModelBot — background code review
+# R9 / V3-P2.6 · spec: brain-stack/agents/teams.md
+id: anymodelbot
+name: AnyModelBot
+role: background-code-review
+status: declared
+runtime: hermes
+target_port: 9119
+trigger:
+  type: ci-hook
+  also: [schedule]
+  n8n_workflow: anymodelbot-code-review
+members: []
+capabilities:
+  - code-review-findings
+  - model-quality-scores
+  - review-summaries
+outputs:
+  - review findings
+  - model-quality scores
+  - /api/agents registry entry
+policies:
+  internal_only: true
+  read_only: true # reviews only; no writes to reviewed code
+notes: >-
+  CI-hook triggered; results surface via /hermes dashboard and
+  docs/audit/heartbeat/.
