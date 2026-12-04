@@ -1,21 +1,24 @@
-# Environment Probe — P0
+# Environment probe — v3.1 audit run (2026-11-21)
 
-Date: 2026-11-21 · Branch: `Release/Dev` @ `5cb2425b` · Host: Windows (repo accessed via `\\wsl.localhost\Ubuntu\...` UNC)
+Branch: `autopilot/2026-11-21` @ f01d2bfc · Host: WSL2 Ubuntu on Windows.
 
-| Tool | Result |
+## Toolchain (WSL)
+| Tool | Version / status |
 |---|---|
-| node | v25.8.0 (Windows) |
-| npm | 11.11.0 |
-| python | NOT FOUND on Windows (`python` alias only). UNVERIFIED inside WSL — WSL service hung at probe time |
-| docker | CLI v?? — `docker version` → "Docker Desktop is unable to start" (daemon down) |
-| docker compose | v5.0.2 (plugin present) |
-| disk | 427 GB free on C: (`df -h /`) |
-| playwright | UNVERIFIED — `npx` unusable over UNC path; needs WSL or local install |
-| GPU | UNVERIFIED |
-| network | GitHub reachable via HTTPS (fetch succeeded); SSH (`git@github.com`) fails on Windows — no key; key lives in WSL |
-| WSL | **HUNG** — `wsl.exe` commands block indefinitely; `vmmemWSL` stuck ~530 MB; needs `Restart-Service WSLService -Force` (admin) or reboot |
+| node (system) | v18.19.1 — **below repo minimum (>=20); do not use** |
+| node (nvm default) | v24.16.0 — **use this** (`source ~/.nvm/nvm.sh && nvm use 24`) |
+| npm | 11.13.0 (nvm) / 11.11.0 (system) |
+| python3 | not installed |
+| docker (WSL) | CLI absent — `docker`/`docker compose` unavailable inside WSL |
+| docker compose (Windows host) | v5.0.2 — Docker Desktop may be usable via Windows side, daemon unverified |
+| playwright | not installed as binary; `npx playwright` would fetch v1.65.2 |
+| GPU | none |
+| disk `/` | 889 GB free (8% used) |
+| network | github.com 200, registry.npmjs.org 200 |
 
-## Consequences
-- All runtime verification (services, ports, tests inside WSL) is `UNVERIFIED — needs WSL recovery`.
-- Git operations performed via Windows git over UNC; submodule gitlinks under `control/*` cannot be lstat'ed by Windows git — merges done via plumbing (`merge-tree`/`commit-tree`/`update-ref`).
-- Pushes must use HTTPS remote (GCM credentials work); `origin` still points to SSH.
+## Notes
+- `npm ci` first ran under system Node v18 (1366→1386 pkgs OK); re-running under nvm Node 24 for correctness.
+- `platform/frontend/next-env.d.ts` shows a modified banner-stripped generated file — auto-generated churn, left uncommitted.
+- Live Next.js preview still runs on the Windows copy at `http://localhost:3000` (outside this worktree).
+- Untracked helpers (`.omni-*.sh`, `.audit-dirs.sh`, `.banner-cleanup.mjs`, `nul`, …) remain in tree; excluded from commits.
+- Prior-run constraint stands: ~475 gitlink dirty entries (C-015/C-018) must never be staged.
