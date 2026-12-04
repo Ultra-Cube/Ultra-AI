@@ -1,0 +1,119 @@
+# Ultra-AI Model Zoo — 8 model families registry (v3.1 P6 / R10-R11, R14, R21)
+# Policy (Q14=A): permissive/commercial-OK licenses only by default.
+# Non-commercial or gated-license models are research-only and disabled.
+schema_version: "1.0"
+updated: "2026-12-04"
+policy:
+  default_license_class: permissive
+  research_only_families: [mlm, sam]
+  gated_models_disabled: true
+families:
+  llm:
+    name: Large Language Model
+    role: general reasoning, chat, agent planning
+    router_key: llm
+    candidates:
+      - id: deepseek-v3.2
+        provider: deepseek
+        license: mit
+        weights: open
+        harness: offline
+        status: registered
+      - id: kimi-k2
+        provider: moonshot
+        license: modified-mit
+        weights: open
+        status: registered
+      - id: kimi-k3
+        provider: moonshot
+        license: modified-mit
+        weights: open
+        status: planned
+  lcm:
+    name: Large Concept Model
+    role: abstract concept reasoning, planning compression
+    router_key: lcm
+    candidates:
+      - id: lcm-research-ref
+        provider: research
+        license: research-only
+        status: research-only
+  lam:
+    name: Large Audio/Multimodal Model
+    role: audio + multimodal understanding
+    router_key: lam
+    candidates:
+      - id: qwen2-audio
+        provider: alibaba
+        license: apache-2.0
+        status: registered
+  moe:
+    name: Mixture-of-Experts
+    role: sparse expert routing, cost-efficient scale
+    router_key: moe
+    candidates:
+      - id: mixtral-8x22b
+        provider: mistral
+        license: apache-2.0
+        status: registered
+      - id: deepseek-v3.2
+        provider: deepseek
+        license: mit
+        status: registered
+  vlm:
+    name: Vision-Language Model
+    role: image+text understanding, UI analysis
+    router_key: vlm
+    candidates:
+      - id: qwen2-vl-72b
+        provider: alibaba
+        license: apache-2.0
+        status: registered
+      - id: llava-1.6-34b
+        provider: research
+        license: apache-2.0
+        status: registered
+  slm:
+    name: Small Language Model
+    role: edge/on-device, low-latency tasks
+    router_key: slm
+    candidates:
+      - id: phi-4-mini
+        provider: microsoft
+        license: mit
+        status: registered
+      - id: gemma-3-4b
+        provider: google
+        license: gemma-terms
+        status: gated
+  mlm:
+    name: Masked Language Model
+    role: embeddings, classification, fill-mask
+    router_key: mlm
+    candidates:
+      - id: bge-m3
+        provider: research
+        license: mit
+        status: registered
+      - id: e5-large-v2
+        provider: microsoft
+        license: mit
+        status: registered
+  sam:
+    name: Segment Anything Model
+    role: image segmentation, visual grounding
+    router_key: sam
+    candidates:
+      - id: sam2
+        provider: research
+        license: apache-2.0
+        status: registered
+      - id: sam-3
+        provider: research
+        license: research-only
+        status: research-only
+routing:
+  default_family: llm
+  policy_engine: platform/backend/model-zoo
+  dashboard_page: /models
+  n8n_nodes_package: platform/services/n8n-nodes-ultra-ai

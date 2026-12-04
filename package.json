@@ -12,7 +12,7 @@
     "url": "https://github.com/Ultra-Cube/Ultra-AI/issues"
   },
   "author": "Ultra Cube Tech <info@ucubetech.com>",
-  "license": "MIT",
+  "license": "UNLICENSED",
   "engines": {
     "node": ">=20.0.0",
     "npm": ">=10.0.0"
