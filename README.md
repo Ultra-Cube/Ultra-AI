@@ -22,6 +22,9 @@
 
 # 🚀 Ultra AI Platform - Innovative AI Platform
 
+![Ultra AI](distribution/assets/branding/logos/ultra-ai-logo-512.png)
+
+
 ![Ultra Cube Tech Logo](https://www.ucubetech.com/logo.svg)
 
 **Version**: `0.1.0` (workspace) · `v0.3.0-planning` (planning tag) · `v0.9.0-p2` (desktop artifacts) · **V3** in progress | **Status**: Under Development 🔧 | **Architecture**: Distributed AI Platform | **Branch**: `release/planning-study`

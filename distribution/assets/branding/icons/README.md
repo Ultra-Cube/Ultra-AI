@@ -21,4 +21,4 @@
 
 # branding/icons
 
-**Status:** PLACEHOLDER — defined in the owner path map, awaiting implementation.
+**Status:** ACTIVE — Ultra AI logo masters and icon set added 2026-12-06 (source: repo-root `logo.png`, 1024x1024).
