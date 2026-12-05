@@ -1,0 +1,15 @@
+# Commit attribution identities — single source of truth (v3.1 attribution spec)
+# Resolved via GitHub REST API on 2026-12-04; cached in docs/attribution/IDENTITIES.md
+primary_author:
+  login: Fadhel-SH
+  name: Fadhel-SH
+  email: 172836087+Fadhel-SH@users.noreply.github.com
+co_authors:            # order = order in the commit message; only login required, rest resolved/cached
+  - { login: UltraCube-AI, name: 'Ultra AI',            email: '364963749+UltraCube-AI@users.noreply.github.com', role: ai-agent }
+  - { login: Ultra-Zone,   name: 'Ultra-Zone',          email: '231636225+Ultra-Zone@users.noreply.github.com',   role: dev-team }
+  - { login: ucubetech,    name: 'Ultra Cube Tech',     email: '212409486+ucubetech@users.noreply.github.com',      role: company }
+credits:
+  - { key: Organization, name: 'Ultra Cube', url: 'https://github.com/orgs/Ultra-Cube' }
+  - { key: Team,         name: 'Ultra Zone', url: 'https://github.com/orgs/Ultra-Cube/teams/ultra-zone' }
+apply_when_author_email_matches_primary: true   # never touch third-party contributors' commits
+ai_coauthor: always                              # always | when-used

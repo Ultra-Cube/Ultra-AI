@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# commit-msg — validates attribution trailers for primary-author commits.
+set -euo pipefail
+MSG_FILE="${1:-}"
+[ -n "$MSG_FILE" ] || exit 0
+ROOT="$(git rev-parse --show-toplevel)"
+python3 "$ROOT/scripts/check_commit_attribution.py" "$(git var GIT_AUTHOR_IDENT | sed -E 's/.*<([^>]+)>.*/\1/')" "$MSG_FILE"

@@ -1,0 +1,5 @@
+# Ultra-AI CODEOWNERS — org/team verified where possible.
+# Org Ultra-Cube resolves (type: Organization). Team slug ultra-zone could
+# not be publicly verified (GitHub API requires auth for team lookup) —
+# if review requests fail, remove the team line.
+* @Fadhel-SH @Ultra-Cube/ultra-zone

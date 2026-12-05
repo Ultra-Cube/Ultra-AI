@@ -1,0 +1,82 @@
+#!/usr/bin/env bash
+# prepare-commit-msg — appends Ultra-AI attribution trailers, idempotently.
+# Only applies when the committer/author email matches the primary author
+# (apply_when_author_email_matches_primary: true). Never reorders authors,
+# never duplicates trailers (interpret-trailers --if-exists addIfDifferent).
+set -euo pipefail
+
+MSG_FILE="${1:-}"
+SOURCE="${2:-}"
+[ -n "$MSG_FILE" ] || exit 0
+
+# Skip merge commits and squash/pick flows where the message is generated:
+# interpret-trailers still safe, but we only auto-add on normal/editor/-m/-F flows.
+case "$SOURCE" in
+  merge|squash) exit 0 ;;
+esac
+
+IDENT="$(git rev-parse --show-toplevel)/.github/commit-identities.yml"
+[ -f "$IDENT" ] || exit 0
+
+PRIMARY_EMAIL="$(grep -m1 'email:' "$IDENT" | sed -E 's/.*email:[[:space:]]*["'"'"']?([^"'"'"'[:space:]]+).*/\1/')"
+[ -n "$PRIMARY_EMAIL" ] || exit 0
+
+AUTHOR_EMAIL="$(git var GIT_AUTHOR_IDENT | sed -E 's/.*<([^>]+)>.*/\1/' | tr '[:upper:]' '[:lower:]')"
+PRIMARY_LC="$(printf '%s' "$PRIMARY_EMAIL" | tr '[:upper:]' '[:lower:]')"
+[ "$AUTHOR_EMAIL" = "$PRIMARY_LC" ] || exit 0
+
+# Build trailer lines (order fixed: co-authors then credits)
+# Flow-style YAML entries: `- { login: X, name: 'N', email: 'E', role: y }`
+# name/email resolved+c cached in commit-identities.yml (see docs/attribution/IDENTITIES.md)
+CO_AUTHORS="$(sed -n '/^co_authors:/,/^credits:/p' "$IDENT" | grep -E 'login:')"
+AI_MODE="$(grep -oE 'ai_coauthor:[[:space:]]*[a-z-]+' "$IDENT" | awk '{print $2}')"
+# when-used: only credit the ai-agent role if the message already signals AI use
+BODY_HINT="$(grep -icE '\bAI\b|assistant|copilot|generated' "$MSG_FILE" || true)"
+
+trailers=()
+while IFS= read -r line; do
+  [ -n "$line" ] || continue
+  login="$(printf '%s' "$line" | grep -oE 'login:[[:space:]]*[^,}[:space:]]+' | sed -E 's/^login:[[:space:]]*//')"
+  role="$(printf '%s' "$line" | grep -oE 'role:[[:space:]]*[a-z-]+' | awk '{print $2}')"
+  if [ "$AI_MODE" = "when-used" ] && [ "$role" = "ai-agent" ] && [ "${BODY_HINT:-0}" -eq 0 ]; then
+    continue
+  fi
+  name="$(printf '%s' "$line" | grep -oE "name:[[:space:]]*'[^']*'" | sed -E "s/^name:[[:space:]]*'//; s/'\$//")"
+  email="$(printf '%s' "$line" | grep -oE "email:[[:space:]]*'[^']*'" | sed -E "s/^email:[[:space:]]*'//; s/'\$//")"
+  [ -n "$login" ] || continue
+  [ -n "$name" ] || name="$login"
+  if [ -n "$email" ]; then
+    trailers+=("Co-authored-by: ${name} <${email}>")
+  else
+    # fallback: resolve from IDENTITIES.md cache (login -> noreply)
+    IDFILE="$(git rev-parse --show-toplevel)/docs/attribution/IDENTITIES.md"
+    email="$(grep -i "$login" "$IDFILE" 2>/dev/null | grep -oE '[0-9]+\+[A-Za-z0-9_-]+@users\.noreply\.github\.com' | head -1)"
+    [ -n "$email" ] && trailers+=("Co-authored-by: ${name} <${email}>")
+  fi
+done <<< "$CO_AUTHORS"
+
+CREDITS="$(sed -n '/^credits:/,$p' "$IDENT" | grep -E 'key:')"
+while IFS= read -r line; do
+  [ -n "$line" ] || continue
+  key="$(printf '%s' "$line" | grep -oE 'key:[[:space:]]*[^,}[:space:]]+' | sed -E 's/^key:[[:space:]]*//')"
+  name="$(printf '%s' "$line" | grep -oE "name:[[:space:]]*'[^']*'" | sed -E "s/^name:[[:space:]]*'//; s/'\$//")"
+  url="$(printf '%s' "$line" | grep -oE "url:[[:space:]]*'[^']*'" | sed -E "s/^url:[[:space:]]*'//; s/'\$//")"
+  [ -n "$key" ] && [ -n "$url" ] && trailers+=("${key}: ${name} <${url}>")
+done <<< "$CREDITS"
+
+[ "${#trailers[@]}" -gt 0 ] || exit 0
+
+# Idempotent append: collapse trailing blank lines, ensure one blank line
+# before the trailer block, then add missing trailers.
+python3 - "$MSG_FILE" <<'PY'
+import sys
+p = sys.argv[1]
+t = open(p).read().rstrip('\n') + '\n'
+open(p, 'w').write(t)
+PY
+printf '\n' >> "$MSG_FILE"
+for t in "${trailers[@]}"; do
+  git interpret-trailers --in-place --if-exists addIfDifferent --if-missing add \
+    --trailer "$t" "$MSG_FILE" 2>/dev/null || true
+done
+exit 0

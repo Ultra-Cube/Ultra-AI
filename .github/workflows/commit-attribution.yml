@@ -1,0 +1,34 @@
+name: commit-attribution
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+
+jobs:
+  check-attribution:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify commit trailers (primary-author commits)
+        run: |
+          set -euo pipefail
+          PRIMARY_EMAIL="$(grep -m1 'email:' .github/commit-identities.yml | sed -E 's/.*email:[[:space:]]*["'"'"']?([^"'"'"'[:space:]]+).*/\1/')"
+          BASE="${{ github.event.pull_request.base.sha }}"
+          HEAD="${{ github.event.pull_request.head.sha }}"
+          FAIL=0
+          for sha in $(git rev-list "$BASE..$HEAD"); do
+            AE="$(git show -s --format='%ae' "$sha")"
+            [ "$(echo "$AE" | tr '[:upper:]' '[:lower:]')" = "$(echo "$PRIMARY_EMAIL" | tr '[:upper:]' '[:lower:]')" ] || continue
+            git show -s --format=%B "$sha" > /tmp/msg.txt
+            if ! python3 scripts/check_commit_attribution.py "$AE" /tmp/msg.txt; then
+              echo "::error file=commit $sha::missing/invalid attribution trailers"
+              FAIL=1
+            fi
+          done
+          # squash-merge path: PR body must carry the trailers
+          if [ "${{ github.event.pull_request.body }}" != "" ]; then
+            : # PR body trailers are advisory; per-commit check above is authoritative for non-squash merges
+          fi
+          exit $FAIL

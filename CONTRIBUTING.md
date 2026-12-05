@@ -285,3 +285,9 @@ By contributing, you agree that your contributions will be licensed under the MI
 ---
 
 Thank you for contributing to Ultra AI Platform! 🚀
+
+## Commit Attribution
+
+Maintainer commits (author = Fadhel-SH) automatically carry org/team/AI co-author trailers via git hooks + CI. See docs/attribution/README.md for setup, identity lookup results (docs/attribution/IDENTITIES.md), and legitimate bypass (git commit --no-verify is still re-checked by CI - prefer fixing the message).
+
+External contributors: do NOT add Ultra-Cube/Ultra-Zone/UltraCube-AI trailers - the hooks skip non-primary authors, and adding them falsely claims org credit.

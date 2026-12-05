@@ -1,0 +1,14 @@
+# Commit message template — Ultra-AI attribution
+# Replace the placeholder subject/body, keep the trailer block at the end.
+# The prepare-commit-msg hook fills these in automatically; manual commits
+# must include them (commit-msg hook + CI enforce).
+
+type(scope): subject
+
+body
+
+Co-authored-by: Ultra AI <364963749+UltraCube-AI@users.noreply.github.com>
+Co-authored-by: Ultra-Zone <231636225+Ultra-Zone@users.noreply.github.com>
+Co-authored-by: Ultra Cube Tech <212409486+ucubetech@users.noreply.github.com>
+Organization: Ultra Cube <https://github.com/orgs/Ultra-Cube>
+Team: Ultra Zone <https://github.com/orgs/Ultra-Cube/teams/ultra-zone>
