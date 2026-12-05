@@ -75,3 +75,13 @@ maintainer commits → every remote branch SHA changes.
 **Do not rewrite.** The repo has 345 commits, active planning tags, and the
 forward-looking hook+CI system already guarantees attribution on all new
 commits. Rewrite cost (broken SHAs/tags/forks) outweighs cosmetic benefit.
+
+---
+
+## EXECUTION LOG — 2026-12-05 (approved by maintainer)
+
+- Backup: branch `backup/pre-attribution-20261204` pushed at pre-rewrite `d8148542` + bundle `/tmp/ultra-ai-pre-attribution.bundle` (616 MB, local).
+- Rewrite: `git filter-repo --commit-callback` on fresh `--mirror` clone; matched 5 maintainer emails; skipped commits already carrying `Organization: Ultra Cube` trailer and all non-primary authors (incl. `devin-ai-integration[bot]`).
+- Result: 344/345 commits carry the 5-trailer footer; 1 bot commit untouched. All 5 branches + 3 tags force-pushed; SHAs changed as predicted.
+- Local repo re-synced to rewritten `origin/Release/Dev` (`1de71ca7`).
+- Rollback: `git push --force origin backup/pre-attribution-20261204:Release/Dev` (and per-branch equivalents) restores pre-attribution history.
