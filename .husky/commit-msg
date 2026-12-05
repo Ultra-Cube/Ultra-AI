@@ -1,0 +1,5 @@
+#!/usr/bin/env sh
+# Shim: delegate to canonical attribution validator in .githooks/.
+root="$(git rev-parse --show-toplevel 2>/dev/null)" || exit 0
+[ -x "$root/.githooks/commit-msg" ] || exit 0
+exec "$root/.githooks/commit-msg" "$@"
