@@ -38,6 +38,13 @@ export const metadata: Metadata = {
   title: 'Ultra AI',
   description:
     'Ultra AI — multi-agent cognitive platform: Hermes core, ZeroAI local-first, model gateway, automation',
+  icons: {
+    icon: [
+      { url: '/brand/favicon-32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/brand/logo.png', sizes: '1024x1024', type: 'image/png' },
+    ],
+    apple: '/brand/favicon-180.png',
+  },
 };
 
 export default function RootLayout({
