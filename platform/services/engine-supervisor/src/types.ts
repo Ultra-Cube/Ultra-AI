@@ -66,6 +66,12 @@ export interface EngineManifest {
   licenseNote?: string;
   /** Whether the manifest may be started by the supervisor. */
   managed?: boolean;
+  /**
+   * Existing Docker container name managed via `docker start|stop`
+   * (for containers created with `docker run`, not compose).
+   * Takes precedence over the compose path when set.
+   */
+  dockerContainer?: string;
 }
 
 /** Runtime view of a managed engine. */

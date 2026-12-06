@@ -18,7 +18,9 @@
 // ╚══════════════════════════════════════════════════════════════════════════╝
 
 import { spawn } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import net from 'node:net';
+import { dirname, resolve } from 'node:path';
 
 import type {
   EngineManifest,
@@ -29,15 +31,88 @@ import type {
 } from './types';
 import { wslRunner, type WslRunnerOptions } from './wsl';
 
-const defaultRunner: ProcessRunner = (command, args, options) =>
-  spawn(command, args, {
+const defaultRunner: ProcessRunner = (command, args, options) => {
+  const proc = spawn(command, args, {
     cwd: options.cwd,
     env: { ...process.env, ...options.env },
     stdio: ['ignore', 'pipe', 'pipe'],
-  }) as unknown as SpawnedProcess;
+  }) as ReturnType<typeof spawn> & SpawnedProcess;
+  let settled = false;
+  let exitCode: number | null = null;
+  let exitSignal: string | null = null;
+  const cbs = new Set<(code: number | null, signal: string | null) => void>();
+  const fire = () => {
+    if (settled) return;
+    settled = true;
+    for (const cb of cbs) cb(exitCode, exitSignal);
+  };
+  proc.once('exit', (code, signal) => {
+    exitCode = code;
+    exitSignal = signal;
+    fire();
+  });
+  proc.once('error', () => {
+    exitCode = 1;
+    exitSignal = null;
+    fire();
+  });
+  proc.onExit = (cb) => {
+    if (settled) cb(exitCode, exitSignal);
+    else cbs.add(cb);
+  };
+  return proc;
+};
 
 const defaultFetch: FetchLike = (url, init) =>
   fetch(url, init).then((r) => ({ ok: r.ok, status: r.status }));
+
+/** Convert a Linux path to a Windows UNC path for docker.exe (WSL interop). */
+function toWindowsPath(linuxPath: string): string {
+  const m = linuxPath.match(/^\/home\/([^/]+)\/(.*)$/);
+  if (!m) return linuxPath.replace(/\//g, '\\');
+  const distro = process.env.WSL_DISTRO_NAME ?? 'Ubuntu';
+  return `\\\\wsl.localhost\\${distro}\\home\\${m[1]}\\${m[2].replace(/\//g, '\\')}`;
+}
+
+/**
+ * Detect which docker CLI can reach a daemon.
+ * Tries Linux `docker` first; on WSL2 falls back to `docker.exe` (Docker
+ * Desktop) when WSL integration is disabled and the npipe socket is absent.
+ */
+async function probeDockerCli(
+  runner: ProcessRunner
+): Promise<'docker' | 'docker.exe'> {
+  const tryCli = async (bin: string): Promise<boolean> =>
+    new Promise((res) => {
+      let proc: SpawnedProcess;
+      try {
+        proc = runner(bin, ['version', '--format', '{{.Server.Version}}'], {
+          cwd: process.cwd(),
+        });
+      } catch {
+        return res(false);
+      }
+      const timer = setTimeout(() => {
+        try {
+          proc.kill('SIGKILL');
+        } catch {
+          /* noop */
+        }
+        res(false);
+      }, 8000);
+      let out = '';
+      proc.stdout?.on('data', (d: string | Buffer) => {
+        out += d.toString();
+      });
+      proc.onExit((code) => {
+        clearTimeout(timer);
+        res(code === 0 && out.trim().length > 0);
+      });
+    });
+  if (await tryCli('docker')) return 'docker';
+  if (await tryCli('docker.exe')) return 'docker.exe';
+  return 'docker';
+}
 
 function sleep(ms: number): Promise<void> {
   return new Promise((r) => setTimeout(r, ms));
@@ -83,6 +158,7 @@ export class EngineSupervisor {
   private readonly healthIntervalMs: number;
   private readonly healthTimeoutMs: number;
   private readonly onStatus?: (s: EngineStatus) => void;
+  private dockerBin?: 'docker' | 'docker.exe';
 
   constructor(manifests: EngineManifest[], opts: SupervisorOptions = {}) {
     for (const m of manifests) {
@@ -122,6 +198,14 @@ export class EngineSupervisor {
     this.statuses.set(id, next);
     this.onStatus?.(next);
     return next;
+  }
+
+  /** Cached probe: pick the docker CLI that can reach a daemon. */
+  private async resolveDockerBin(): Promise<'docker' | 'docker.exe'> {
+    if (!this.dockerBin) {
+      this.dockerBin = await probeDockerCli(this.runner);
+    }
+    return this.dockerBin;
   }
 
   private effectivePort(m: EngineManifest): number {
@@ -173,11 +257,17 @@ export class EngineSupervisor {
     if (!m) throw new Error(`unknown engine: ${id}`);
     const cur = this.statuses.get(id)!;
     if (cur.state === 'running' || cur.state === 'starting') return cur;
-    if (m.managed === false) {
+    if (m.managed === false && m.command !== 'docker') {
       return this.setStatus(id, {
         state: 'stopped',
         lastError: 'manifest is not supervisor-managed (external command)',
       });
+    }
+    if (m.command === 'docker') {
+      if (m.dockerContainer) {
+        return this.dockerContainerAction(id, m, 'start');
+      }
+      return this.dockerComposeAction(id, m, 'up');
     }
     const missing = (m.requiredEnv ?? []).filter((k) => !process.env[k]);
     if (missing.length) {
@@ -257,11 +347,154 @@ export class EngineSupervisor {
     this.timers.delete(id);
   }
 
+  private repoRoot?: string;
+
+  private findRepoRoot(): string {
+    if (this.repoRoot) return this.repoRoot;
+    let dir = process.cwd();
+    for (let i = 0; i < 10; i += 1) {
+      if (
+        existsSync(
+          resolve(dir, 'control/config/docker/docker-compose.yml')
+        )
+      ) {
+        this.repoRoot = dir;
+        return dir;
+      }
+      const parent = dirname(dir);
+      if (parent === dir) break;
+      dir = parent;
+    }
+    this.repoRoot = process.cwd();
+    return this.repoRoot;
+  }
+
+  /**
+   * Docker-compose engines are one-shot actions (`compose up -d` / `compose
+   * stop`), not long-lived child processes. Run the compose command, then
+   * rely on the health probe for state.
+   */
+  private async dockerComposeAction(
+    id: string,
+    m: EngineManifest,
+    action: 'up' | 'stop'
+  ): Promise<EngineStatus> {
+    const fIdx = m.args?.indexOf('-f') ?? -1;
+    const rel = fIdx >= 0 ? m.args?.[fIdx + 1] : undefined;
+    const service = m.args?.[m.args.length - 1];
+    if (!rel || !service) {
+      return this.setStatus(id, {
+        state: 'failed',
+        lastError: 'docker manifest missing compose file or service',
+      });
+    }
+    const file = resolve(this.findRepoRoot(), rel);
+    // Prefer the Linux `docker` CLI; fall back to Windows `docker.exe`
+    // (Docker Desktop reachable via WSL interop when WSL integration is off).
+    const bin = await this.resolveDockerBin();
+    const composeFile = bin === 'docker.exe' ? toWindowsPath(file) : file;
+    const args =
+      action === 'up'
+        ? ['compose', '-f', composeFile, 'up', '-d', service]
+        : ['compose', '-f', composeFile, 'stop', service];
+    this.setStatus(id, { state: action === 'up' ? 'starting' : 'stopping' });
+    try {
+      const proc = this.runner(bin, args, {
+        cwd: this.findRepoRoot(),
+      });
+      const result = await new Promise<{
+        code: number | null;
+        signal: string | null;
+      }>((res) => proc.onExit((code, signal) => res({ code, signal })));
+      if (result.code !== 0) {
+        return this.setStatus(id, {
+          state: 'failed',
+          lastError: `docker compose ${action} exited ${
+            result.code ?? result.signal
+          }`,
+        });
+      }
+      if (action === 'stop') {
+        return this.setStatus(id, { state: 'stopped', pid: undefined });
+      }
+      await sleep(1000);
+      await this.probe(id);
+      if (this.statuses.get(id)!.state === 'starting') {
+        this.setStatus(id, {
+          state: 'degraded',
+          lastError: 'compose up ok but health probe failed',
+        });
+      }
+      this.startTimer(id);
+      return this.statuses.get(id)!;
+    } catch (err) {
+      return this.setStatus(id, {
+        state: 'failed',
+        lastError: err instanceof Error ? err.message : String(err),
+      });
+    }
+  }
+
+  /**
+   * Containers created via `docker run` (not compose) are managed with
+   * `docker start|stop <name>`. State is still derived from the health probe.
+   */
+  private async dockerContainerAction(
+    id: string,
+    m: EngineManifest,
+    action: 'start' | 'stop'
+  ): Promise<EngineStatus> {
+    const name = m.dockerContainer!;
+    const bin = await this.resolveDockerBin();
+    this.setStatus(id, { state: action === 'start' ? 'starting' : 'stopping' });
+    try {
+      const proc = this.runner(bin, [action, name], {
+        cwd: this.findRepoRoot(),
+      });
+      const result = await new Promise<{
+        code: number | null;
+        signal: string | null;
+      }>((res) => proc.onExit((code, signal) => res({ code, signal })));
+      if (result.code !== 0) {
+        return this.setStatus(id, {
+          state: 'failed',
+          lastError: `docker ${action} ${name} exited ${
+            result.code ?? result.signal
+          }`,
+        });
+      }
+      if (action === 'stop') {
+        return this.setStatus(id, { state: 'stopped', pid: undefined });
+      }
+      await sleep(1000);
+      await this.probe(id);
+      if (this.statuses.get(id)!.state === 'starting') {
+        this.setStatus(id, {
+          state: 'degraded',
+          lastError: 'container started but health probe failed',
+        });
+      }
+      this.startTimer(id);
+      return this.statuses.get(id)!;
+    } catch (err) {
+      return this.setStatus(id, {
+        state: 'failed',
+        lastError: err instanceof Error ? err.message : String(err),
+      });
+    }
+  }
+
   async stop(id: string): Promise<EngineStatus> {
     const m = this.engines.get(id);
     if (!m) throw new Error(`unknown engine: ${id}`);
     const cur = this.statuses.get(id)!;
     if (cur.state === 'stopped') return cur;
+    if (m.command === 'docker') {
+      if (m.dockerContainer) {
+        return this.dockerContainerAction(id, m, 'stop');
+      }
+      return this.dockerComposeAction(id, m, 'stop');
+    }
     this.setStatus(id, { state: 'stopping' });
     this.clearTimer(id);
     const proc = this.procs.get(id);
