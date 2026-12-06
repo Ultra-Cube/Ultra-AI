@@ -21,8 +21,8 @@ import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import type { FastifyInstance } from 'fastify';
 
-const REPO_ROOT = path.resolve(process.cwd(), ../../..);
-const BRAIN_STACK_DIR = path.join(REPO_ROOT, brain-stack);
+const REPO_ROOT = path.resolve(process.cwd(), '../../..');
+const BRAIN_STACK_DIR = path.join(REPO_ROOT, 'brain-stack');
 const REGISTRY_DIR = path.join(BRAIN_STACK_DIR, 'registry');
 const COMPONENTS_FILE = path.join(REGISTRY_DIR, 'components.json');
 const SKILLS_DIR = path.join(BRAIN_STACK_DIR, 'skills');

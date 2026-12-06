@@ -178,6 +178,53 @@ export default function DashboardPage() {
         </div>
       </header>
 
+      {/* Open WebUI-style prompt bar — chat is the primary action */}
+      <div
+        className="card"
+        style={{
+          padding: '14px 16px',
+          marginBottom: 20,
+          display: 'flex',
+          alignItems: 'center',
+          gap: 12,
+          flexWrap: 'wrap',
+        }}
+      >
+        <span style={{ fontSize: 18 }} aria-hidden>💬</span>
+        <input
+          readOnly
+          placeholder="Ask Ultra AI anything…"
+          onClick={() => {
+            window.location.href = '/chat';
+          }}
+          style={{
+            flex: '1 1 280px',
+            background: 'var(--bg-secondary, #1a1f27)',
+            border: '1px solid var(--border, #2a3140)',
+            borderRadius: 10,
+            padding: '10px 14px',
+            color: 'inherit',
+            cursor: 'pointer',
+          }}
+        />
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          {[
+            ['Platform status', '/chat'],
+            ['Engine health', '/services'],
+            ['Documentation', '/about'],
+          ].map(([label, href]) => (
+            <Link
+              key={label}
+              href={href}
+              className="btn-link"
+              style={{ fontSize: 12, padding: '4px 10px' }}
+            >
+              {label}
+            </Link>
+          ))}
+        </div>
+      </div>
+
       {/* Host metrics strip */}
       <div
         className="grid"
