@@ -1,2 +1,10 @@
 # Shell scripts must keep LF endings — they run inside WSL/bash.
 *.sh text eol=lf
+
+# Web sources: enforce LF (fixes CRLF lint failures — C-026)
+*.ts text eol=lf
+*.tsx text eol=lf
+*.js text eol=lf
+*.jsx text eol=lf
+*.mts text eol=lf
+*.cts text eol=lf

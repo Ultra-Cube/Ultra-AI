@@ -1,0 +1,30 @@
+# Dependencies & build output
+node_modules/
+dist/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+
+# Vendored / third-party trees (not our code — C-027)
+external-integrations/
+external/
+vendor/
+
+# Agent asset packs (imported catalogs, not project source)
+.devin/skills/
+
+# Lockfiles & generated
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+
+# Binary / large assets
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.ico
+*.pdf
+*.woff
+*.woff2

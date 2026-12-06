@@ -38,3 +38,13 @@ TypeScript monorepo (Turborepo, npm workspaces): `platform/` (frontend, backend,
 ## Conventions
 - Follow existing patterns; verify with `npm run lint` + `npm run type-check` before done
 - Database: Postgres (`DATABASE_URL`), Mongo, Redis via docker-compose
+
+## Operational Notes (learned 2026-12)
+
+- **Git:** run all git commands inside WSL (`wsl.exe -e bash -lc ...`). Windows git over `\wsl$` misreads exec bits and symlinks (`control/*` are symlinks, mode 120000) — committing from Windows strips `+x` from hooks and breaks symlinks.
+- **Node:** use Node 24 via `source ~/.nvm/nvm.sh && nvm use 24` (default node is v18, too old).
+- **Dev:** `npm run dev` fails — turbo has 29 persistent tasks > default concurrency 10. Use `npx turbo run dev --concurrency=30`. ~37 dev servers need ~6 GB RAM; WSL default 7.5 GB is tight — avoid running jest/build concurrently with dev.
+- **Prisma:** `npm ci` does NOT generate the client. Root `postinstall` now runs `db:generate` for `@ultra-ai/api` (schema: `platform/database/prisma/schema.prisma`). Manual fallback: `npm run db:generate --workspace=@ultra-ai/api`.
+- **Attribution:** commit hooks in `.githooks/` (via `.husky/` shims) auto-append Co-authored-by/Organization/Team trailers for the primary author — do not strip them; `commit-msg` validates them.
+- **Line endings:** `.gitattributes` enforces LF for web sources; keep scripts LF.
+- **History:** pre-attribution backup at `backup/pre-attribution-20261204`; Phase H rewrite executed 2026-12-05 (see `docs/attribution/HISTORY-REWRITE-DRYRUN.md`).
