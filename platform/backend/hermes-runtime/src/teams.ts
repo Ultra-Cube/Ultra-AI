@@ -76,7 +76,7 @@ export const AGENT_TEAMS: readonly AgentTeamProfile[] = [
     role: 'Per-department teams',
     trigger: 'scheduled per department',
     deliverable: 'Department skill audits, capability reports',
-    engine: 'openclaw',
+    engine: 'hermes',
     n8nWorkflow: 'skilltree-dept-teams',
   },
   {
@@ -85,7 +85,7 @@ export const AGENT_TEAMS: readonly AgentTeamProfile[] = [
     role: 'Background code review',
     trigger: 'CI hook / schedule',
     deliverable: 'Review findings, model-quality scores',
-    engine: 'openclaw',
+    engine: 'hermes',
     n8nWorkflow: 'anymodelbot-code-review',
   },
 ] as const;

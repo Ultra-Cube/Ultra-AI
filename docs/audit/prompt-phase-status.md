@@ -10,7 +10,7 @@ Status below maps every named phase to evidence. Branch: `Release/Dev`.
 |---|---|---|---|
 | P0 Reconciliation & Baseline | inventory, diagrams, conflicts, branch, prompt v3, memory | ✅ DONE | `docs/audit/{decisions-2026-11-21,branch-decision,conflict-register,diagrams-audit}.md` |
 | P1 Workflow Review & Verification | git audit, drift, skills audit, verification, OSS scan, memory | ✅ DONE | `docs/audit/git-audit.{md,csv}`, `p4-brain-stack-memory.md`, `oss-candidates.md` |
-| P2 Integration Layer | Open WebUI shell, port features, SSO, Hermes, OpenClaw, n8n+teams, OmniRoute, Docker, installs, DCS, supervisor | 🟡 PARTIAL | WebUI embed+SSO+proxy live (`/chat`, `/webui`, `middleware.ts`); OpenClaw :18789, n8n :5678, ollama :11434 up; OmniRoute blocked (OOM); Docker→WSL pending owner toggle; agent-teams YAMLs in progress (P5 todo) |
+| P2 Integration Layer | Open WebUI shell, port features, SSO, Hermes, OpenClaw, n8n+teams, OmniRoute, Docker, installs, DCS, supervisor | 🟡 PARTIAL | WebUI embed+SSO+proxy live (`/chat`, `/webui`, `middleware.ts`); OpenClaw :18789, n8n :5678, ollama :11434 up; OmniRoute blocked (OOM); Docker→WSL pending owner toggle; agent-teams done: 5 YAMLs w/ a00–a15 rosters, loader svc tested, /hermes/teams serves YAML source-of-truth (verified live :4000) |
 | P3 Agent OS + Model Governance | service scaffold, model families, new models, APIs/UI | 🟡 PARTIAL | `manifests.ts` 12 engine presets verified; models page exists (read-only); new-model additions runtime-gated |
 | P4 Skills Layer | 8 platform skills, ArtCraft, verification | 🟡 PARTIAL | `.devin/skills/` (~2,269 packs) + `brain-stack` skills committed; dashboard skills UI is read-only — functional edit/reload NOT built |
 | P5 Design & Brand | brand system, page redesign, copy.txt banner, content pages | 🟡 PARTIAL | Logo deployed (`distribution/assets/branding/`, `public/brand/`, layout metadata icons); prompt-bar UI on dashboard; full page sweep incomplete |
@@ -37,7 +37,7 @@ Status below maps every named phase to evidence. Branch: `Release/Dev`.
 | P3 full verification | ✅ DONE | Node 24 probes, `agent-prompt-verification.md` |
 | P4 project memory | ✅ DONE | `p4-brain-stack-memory.md` |
 | P5 OSS research | 🟡 PARTIAL | `oss-candidates.md`; waiting-queue items open |
-| P6 agent teams (HIGH) | 🟡 IN PROGRESS | `brain-stack/agents|teams/*.yaml`, `platform/services/agent-teams/` — active todo |
+| P6 agent teams (HIGH) | DONE | 5 team YAMLs populated (16-agent roster a00-a15), agent-teams loader + jest tests, core-api /hermes/teams wired to YAML source-of-truth, live verified on :4000 |
 | P7 integrations (WebUI/Docker/OmniRoute/DCS) | 🟡 PARTIAL | WebUI ✅; Docker toggle pending; OmniRoute OOM; DCS runtime-gated |
 | P8 Agent OS / Model Zoo / skills | 🟡 PARTIAL | manifests done; model zoo additions pending |
 | P9 design | 🟡 PARTIAL | brand+logo done; page redesign sweep pending |

@@ -10,7 +10,13 @@ trigger:
   type: schedule
   cadence: per-department
   n8n_workflow: skilltree-dept-teams
-members: []
+members:
+  - a02-skill-smith
+  - a06-brain-engineer
+  - a07-gateway-engineer
+  - a10-desktop-engineer
+  - a11-foundry-engineer
+
 capabilities:
   - department-skill-audits
   - capability-reports

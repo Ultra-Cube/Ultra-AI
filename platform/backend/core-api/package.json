@@ -28,7 +28,9 @@
     "@fastify/swagger-ui": "^3.1.0",
     "@prisma/client": "^5.8.0",
     "@types/express": "^5.0.6",
+    "@ultra-ai/agent-teams": "*",
     "@ultra-ai/ai-core": "*",
+    "@ultra-ai/hermes-runtime": "*",
     "dotenv": "^16.3.1",
     "express": "^5.2.1",
     "fastify": "^4.28.1",
@@ -38,8 +40,7 @@
     "redis": "^4.7.1",
     "uuid": "^9.0.1",
     "winston": "^3.19.0",
-    "ws": "^8.18.0",
-    "@ultra-ai/hermes-runtime": "*"
+    "ws": "^8.18.0"
   },
   "devDependencies": {
     "@types/jest": "^29.5.0",

@@ -11,7 +11,11 @@ trigger:
   type: event
   events: [pr, issue, model-event]
   n8n_workflow: grok-bot-team-coord
-members: []
+members:
+  - a00-orchestrator
+  - a03-architect
+  - a13-ledger-engineer
+
 capabilities:
   - coordination-summaries
   - routing-decisions

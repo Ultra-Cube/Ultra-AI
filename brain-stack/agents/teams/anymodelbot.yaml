@@ -10,7 +10,12 @@ trigger:
   type: ci-hook
   also: [schedule]
   n8n_workflow: anymodelbot-code-review
-members: []
+members:
+  - a04-legal-auditor
+  - a08-integrations-engineer
+  - a12-gateos-engineer
+  - a14-qa-security
+
 capabilities:
   - code-review-findings
   - model-quality-scores

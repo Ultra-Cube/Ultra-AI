@@ -28,7 +28,7 @@ export interface AgentTeam {
 
 const DEFAULT_TEAMS_DIR = resolve(
   __dirname,
-  "../../../brain-stack/agents/teams",
+  "../../../../brain-stack/agents/teams",
 );
 
 export function loadTeamFile(filePath: string): AgentTeam {

@@ -10,7 +10,10 @@ trigger:
   type: schedule
   cadence: continuous
   n8n_workflow: dot-daily-review
-members: [] # populated from a00–a15 roster in P6
+members:
+  - a01-archivist
+  - a05-runtime-engineer
+
 capabilities:
   - daily-status-digest
   - anomaly-flags

@@ -10,7 +10,10 @@ trigger:
   type: on-demand
   channel: chat
   n8n_workflow: muse-personal-tasks
-members: []
+members:
+  - a09-experience-engineer
+  - a15-docs-i18n
+
 capabilities:
   - personal-task-help
   - notes
