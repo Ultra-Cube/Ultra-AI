@@ -1,0 +1,231 @@
+{
+  "generatedFrom": "platform/**/package.json",
+  "nodes": [
+    {
+      "id": "@ultra-ai/web",
+      "path": "platform/frontend"
+    },
+    {
+      "id": "@ultra-ai/shared",
+      "path": "platform/shared"
+    },
+    {
+      "id": "@ultra-ai/api-gateway",
+      "path": "platform/api/gateway"
+    },
+    {
+      "id": "@ultra-ai/desktop-ui",
+      "path": "platform/apps/desktop-ui"
+    },
+    {
+      "id": "@ultra-ai/ai-core",
+      "path": "platform/backend/ai-core"
+    },
+    {
+      "id": "@ultra-ai/api",
+      "path": "platform/backend/core-api"
+    },
+    {
+      "id": "@ultra-ai/distributed",
+      "path": "platform/backend/distributed"
+    },
+    {
+      "id": "@ultra-ai/evals",
+      "path": "platform/backend/evals"
+    },
+    {
+      "id": "@ultra-ai/guardrails",
+      "path": "platform/backend/guardrails"
+    },
+    {
+      "id": "@ultra-ai/hermes-runtime",
+      "path": "platform/backend/hermes-runtime"
+    },
+    {
+      "id": "@ultra-ai/model-zoo",
+      "path": "platform/backend/model-zoo"
+    },
+    {
+      "id": "@ultra-ai/outbox",
+      "path": "platform/backend/outbox"
+    },
+    {
+      "id": "@ultra-ai/rag",
+      "path": "platform/backend/rag"
+    },
+    {
+      "id": "@ultra-ai/control-center",
+      "path": "platform/devtools/control-center"
+    },
+    {
+      "id": "@ultra-ai/desktop-bridge",
+      "path": "platform/devtools/desktop-bridge"
+    },
+    {
+      "id": "@ultra-ai/agent-teams",
+      "path": "platform/services/agent-teams"
+    },
+    {
+      "id": "@ultra-ai/brain",
+      "path": "platform/services/brain"
+    },
+    {
+      "id": "@ultra-ai/edge-proxy",
+      "path": "platform/services/edge-proxy"
+    },
+    {
+      "id": "@ultra-ai/engine-supervisor",
+      "path": "platform/services/engine-supervisor"
+    },
+    {
+      "id": "@ultra-ai/gate-os-bridge",
+      "path": "platform/services/gate-os-bridge"
+    },
+    {
+      "id": "@ultra-ai/hermes-openai-bridge",
+      "path": "platform/services/hermes-openai-bridge"
+    },
+    {
+      "id": "@ultra-ai/mcp-hub",
+      "path": "platform/services/mcp-hub"
+    },
+    {
+      "id": "@ultra-ai/memory-bridge",
+      "path": "platform/services/memory-bridge"
+    },
+    {
+      "id": "@ultra-ai/memory-optimizer",
+      "path": "platform/services/memory-optimizer"
+    },
+    {
+      "id": "@ultra-ai/mock-adapters",
+      "path": "platform/services/mock-adapters"
+    },
+    {
+      "id": "@ultra-ai/model-foundry",
+      "path": "platform/services/model-foundry"
+    },
+    {
+      "id": "@ultra-ai/model-gateway",
+      "path": "platform/services/model-gateway"
+    },
+    {
+      "id": "n8n-nodes-ultra-ai",
+      "path": "platform/services/n8n-nodes-ultra-ai"
+    },
+    {
+      "id": "@ultra-ai/port-registry",
+      "path": "platform/services/port-registry"
+    },
+    {
+      "id": "@ultra-ai/secrets-vault",
+      "path": "platform/services/secrets-vault"
+    },
+    {
+      "id": "@ultra-ai/skill-registry",
+      "path": "platform/services/skill-registry"
+    },
+    {
+      "id": "@ultra-ai/ultra-core-bridge",
+      "path": "platform/services/ultra-core-bridge"
+    },
+    {
+      "id": "@ultra-ai/voice-recognition",
+      "path": "platform/services/voice-recognition"
+    },
+    {
+      "id": "@ultra-ai/work-dispatch",
+      "path": "platform/services/work-dispatch"
+    },
+    {
+      "id": "@ultra-ai/workflow-engine",
+      "path": "platform/services/workflow-engine"
+    },
+    {
+      "id": "@ultra-ai/workspace",
+      "path": "platform/services/workspace"
+    },
+    {
+      "id": "@ultra-ai/zeroai-edge",
+      "path": "platform/services/zeroai-edge"
+    }
+  ],
+  "edges": [
+    {
+      "from": "@ultra-ai/api-gateway",
+      "to": "@ultra-ai/shared"
+    },
+    {
+      "from": "@ultra-ai/desktop-ui",
+      "to": "@ultra-ai/control-center"
+    },
+    {
+      "from": "@ultra-ai/desktop-ui",
+      "to": "@ultra-ai/shared"
+    },
+    {
+      "from": "@ultra-ai/api",
+      "to": "@ultra-ai/agent-teams"
+    },
+    {
+      "from": "@ultra-ai/api",
+      "to": "@ultra-ai/ai-core"
+    },
+    {
+      "from": "@ultra-ai/api",
+      "to": "@ultra-ai/hermes-runtime"
+    },
+    {
+      "from": "@ultra-ai/control-center",
+      "to": "@ultra-ai/shared"
+    },
+    {
+      "from": "@ultra-ai/desktop-bridge",
+      "to": "@ultra-ai/engine-supervisor"
+    },
+    {
+      "from": "@ultra-ai/desktop-bridge",
+      "to": "@ultra-ai/hermes-runtime"
+    },
+    {
+      "from": "@ultra-ai/desktop-bridge",
+      "to": "@ultra-ai/model-gateway"
+    },
+    {
+      "from": "@ultra-ai/desktop-bridge",
+      "to": "@ultra-ai/work-dispatch"
+    },
+    {
+      "from": "@ultra-ai/desktop-bridge",
+      "to": "@ultra-ai/workspace"
+    },
+    {
+      "from": "@ultra-ai/desktop-bridge",
+      "to": "@ultra-ai/zeroai-edge"
+    },
+    {
+      "from": "@ultra-ai/gate-os-bridge",
+      "to": "@ultra-ai/hermes-runtime"
+    },
+    {
+      "from": "@ultra-ai/hermes-openai-bridge",
+      "to": "@ultra-ai/hermes-runtime"
+    },
+    {
+      "from": "@ultra-ai/memory-optimizer",
+      "to": "@ultra-ai/shared"
+    },
+    {
+      "from": "@ultra-ai/ultra-core-bridge",
+      "to": "@ultra-ai/hermes-runtime"
+    },
+    {
+      "from": "@ultra-ai/voice-recognition",
+      "to": "@ultra-ai/shared"
+    },
+    {
+      "from": "@ultra-ai/workflow-engine",
+      "to": "@ultra-ai/hermes-runtime"
+    }
+  ]
+}

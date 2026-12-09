@@ -72,7 +72,7 @@ export default function UltraZonePage() {
             </g>
             {/* orange circuit outlines */}
             <g
-              stroke="#f97316"
+              stroke="var(--accent)"
               strokeWidth="1.4"
               strokeLinecap="round"
               fill="none"
@@ -89,7 +89,7 @@ export default function UltraZonePage() {
               <path d="M150 122 L128 134 L128 158 L110 165" strokeWidth="1" opacity="0.9" />
             </g>
             {/* electronic nodes */}
-            <g fill="#f97316">
+            <g fill="var(--accent)">
               <circle cx="70" cy="52" r="2.4" />
               <circle cx="92" cy="96" r="2.4" />
               <circle cx="150" cy="52" r="2.4" />
