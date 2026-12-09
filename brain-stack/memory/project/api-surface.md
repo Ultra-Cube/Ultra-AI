@@ -10,6 +10,8 @@
 | Ultra AI ⇄ Ultra-Core contract | `contracts/ultra-core/openapi.yaml` | OpenAPI 3.1.0, v0.1.0-draft, 10 paths — signed `ultra.event.v1` batches, readiness side |
 | Platform API docs | `docs/API_DOCUMENTATION.md` | Human-readable API reference |
 | Endpoint testing guide | `docs/API_ENDPOINT_TESTING_GUIDE.md` | Manual/smoke-test procedures |
+| **Full endpoint enumeration (v3.1)** | `docs/audit/api-catalogue.md` | Every core-api route grouped by domain, incl. dead-router notice |
+| Engine control matrix | `docs/audit/capability-matrix.md` | 13 engine presets × lifecycle/probe/UI/control-depth |
 
 ## Primary HTTP surface — `platform/backend/core-api`
 
@@ -37,6 +39,7 @@ Express routes under `platform/backend/core-api/src/routes/`:
 ## Gaps / notes
 
 - No single OpenAPI spec covers all core-api routes — only the ultra-core
-  contract is spec'd. Full endpoint enumeration lives in `docs/API_DOCUMENTATION.md`.
-- `docs/API_DOCUMENTATION.md` freshness vs. route files is unverified (P10).
+  contract is spec'd. Full endpoint enumeration now lives in
+  `docs/audit/api-catalogue.md` (v3.1); `docs/API_DOCUMENTATION.md` freshness
+  vs. route files remains unverified (P10).
 - Auth model, versioning, and error schema are not uniformly documented.

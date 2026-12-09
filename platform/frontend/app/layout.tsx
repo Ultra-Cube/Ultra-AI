@@ -59,6 +59,18 @@ export default function RootLayout({
             <ServiceHealthStrip />
             <main className="app-main">{children}</main>
             <AppDock />
+            <footer
+              style={{
+                padding: '10px 16px',
+                fontSize: 11,
+                color: 'var(--muted)',
+                borderTop: '1px solid var(--border)',
+                textAlign: 'center',
+              }}
+            >
+              Ultra AI — (c) Ultra Cube Tech — All rights reserved ·
+              ucubetech.com
+            </footer>
           </div>
         </div>
       </body>
