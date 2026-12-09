@@ -1,0 +1,223 @@
+{
+  "name": "grok-bot-team-coord",
+  "id": "grok-bot-team-coord",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "grok-bot-team-coord",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "grok-bot-team-coord-trigger",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "grok-bot-team-coord-hook"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "http://localhost:4000/hermes/teams/grok-bot/guardrails",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "grok-bot-team-coord-guard",
+      "name": "Fetch guardrails",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "grok-bot-team-coord-cond",
+              "leftValue": "={{ $json.guardrails.dryRunDefault }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "grok-bot-team-coord-if",
+      "name": "Dry-run team?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:4000/hermes/teams/grok-bot/dry-run",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "grok-bot-team-coord-dry",
+      "name": "Dry-run",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:4000/work/dispatch",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ team: 'grok-bot', trigger: 'event', workflow: 'grok-bot-team-coord' }) }}",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "grok-bot-team-coord-live",
+      "name": "Dispatch (live)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const t = $input.first().json.transcript;\nconst summary = t ? { team: t.team, allowed: t.allowed, blocked: t.blocked } : { team: 'grok-bot', dispatched: true };\nreturn [{ json: { ...summary, escalate: Boolean(t && t.blocked > 3) } }];"
+      },
+      "id": "grok-bot-team-coord-report",
+      "name": "Report",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:5678/webhook/team-escalation",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {}
+      },
+      "id": "grok-bot-team-coord-escalate",
+      "name": "Escalate",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1200,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Fetch guardrails",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch guardrails": {
+      "main": [
+        [
+          {
+            "node": "Dry-run team?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dry-run team?": {
+      "main": [
+        [
+          {
+            "node": "Dry-run",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Dispatch (live)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dry-run": {
+      "main": [
+        [
+          {
+            "node": "Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dispatch (live)": {
+      "main": [
+        [
+          {
+            "node": "Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Report": {
+      "main": [
+        [
+          {
+            "node": "Escalate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": [],
+  "meta": {
+    "generatedBy": "scripts/gen-team-artifacts.mjs",
+    "team": "grok-bot"
+  }
+}

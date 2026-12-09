@@ -1,0 +1,223 @@
+{
+  "name": "anymodelbot-code-review",
+  "id": "anymodelbot-code-review",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "anymodelbot-code-review",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "anymodelbot-code-review-trigger",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "anymodelbot-code-review-hook"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "http://localhost:4000/hermes/teams/anymodelbot/guardrails",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "anymodelbot-code-review-guard",
+      "name": "Fetch guardrails",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "anymodelbot-code-review-cond",
+              "leftValue": "={{ $json.guardrails.dryRunDefault }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "anymodelbot-code-review-if",
+      "name": "Dry-run team?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:4000/hermes/teams/anymodelbot/dry-run",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "anymodelbot-code-review-dry",
+      "name": "Dry-run",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:4000/work/dispatch",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ team: 'anymodelbot', trigger: 'ci-hook', workflow: 'anymodelbot-code-review' }) }}",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "anymodelbot-code-review-live",
+      "name": "Dispatch (live)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const t = $input.first().json.transcript;\nconst summary = t ? { team: t.team, allowed: t.allowed, blocked: t.blocked } : { team: 'anymodelbot', dispatched: true };\nreturn [{ json: { ...summary, escalate: Boolean(t && t.blocked > 3) } }];"
+      },
+      "id": "anymodelbot-code-review-report",
+      "name": "Report",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:5678/webhook/team-escalation",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {}
+      },
+      "id": "anymodelbot-code-review-escalate",
+      "name": "Escalate",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1200,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Fetch guardrails",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch guardrails": {
+      "main": [
+        [
+          {
+            "node": "Dry-run team?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dry-run team?": {
+      "main": [
+        [
+          {
+            "node": "Dry-run",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Dispatch (live)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dry-run": {
+      "main": [
+        [
+          {
+            "node": "Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dispatch (live)": {
+      "main": [
+        [
+          {
+            "node": "Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Report": {
+      "main": [
+        [
+          {
+            "node": "Escalate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": [],
+  "meta": {
+    "generatedBy": "scripts/gen-team-artifacts.mjs",
+    "team": "anymodelbot"
+  }
+}
