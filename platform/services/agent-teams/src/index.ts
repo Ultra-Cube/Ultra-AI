@@ -49,3 +49,6 @@ export function loadTeams(teamsDir: string = DEFAULT_TEAMS_DIR): AgentTeam[] {
 export function getTeam(id: string, teamsDir?: string): AgentTeam | undefined {
   return loadTeams(teamsDir).find((t) => t.id === id);
 }
+
+// Guardrails + dry-run (CP-C2 / AT-08, AT-09)
+export * from './guardrails';

@@ -17,7 +17,14 @@
 // ║                                                                          ║
 // ╚══════════════════════════════════════════════════════════════════════════╝
 
-import { loadTeams, getTeam, type AgentTeam } from '@ultra-ai/agent-teams';
+import {
+  loadTeams,
+  getTeam,
+  deriveGuardrails,
+  dryRun,
+  RateLimiter,
+  type AgentTeam,
+} from '@ultra-ai/agent-teams';
 import { AGENT_TEAMS, getAgentTeam } from '@ultra-ai/hermes-runtime';
 import type { FastifyInstance } from 'fastify';
 
@@ -63,6 +70,26 @@ function serializeTeam(team: AgentTeam) {
 }
 
 export async function hermesRoutes(app: FastifyInstance) {
+  // One limiter for the process so repeated dry-runs are rate limited like real runs.
+  const limiter = new RateLimiter();
+
+  app.get<{ Params: { id: string } }>('/hermes/teams/:id/guardrails', async (request, reply) => {
+    const team = getTeam(request.params.id);
+    if (!team) return reply.code(404).send({ error: 'unknown team' });
+    return { teamId: team.id, status: team.status, guardrails: deriveGuardrails(team) };
+  });
+
+  // Simulation only: never starts a workflow or calls an external app.
+  app.post<{ Params: { id: string } }>('/hermes/teams/:id/dry-run', async (request, reply) => {
+    const team = getTeam(request.params.id);
+    if (!team) return reply.code(404).send({ error: 'unknown team' });
+    const transcript = dryRun(team, Date.now(), limiter);
+    if (transcript.steps.some((s) => s.rule.startsWith('rateLimit') && !s.allowed)) {
+      return reply.code(429).send({ error: 'rate limited', transcript });
+    }
+    return { transcript };
+  });
+
   app.get('/hermes/teams', async () => {
     const teams = loadTeams().map(serializeTeam);
     // Surface any runtime profiles missing a YAML declaration so nothing

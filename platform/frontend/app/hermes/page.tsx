@@ -21,6 +21,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import TeamsPanel from './TeamsPanel';
 
 /**
  * Hermes — Ultra-AI command dashboard.
@@ -309,27 +310,8 @@ export default function HermesPage() {
         </div>
       </section>
 
-      {/* Agent teams (R9) */}
-      {teams.length > 0 && (
-        <section className="hermes-alerts card">
-          <h2>Agent Teams</h2>
-          <ul className="alert-list">
-            {teams.map((t) => (
-              <li key={t.id} className="alert-row sev-none">
-                <span className="alert-sev">{t.engine}</span>
-                <div>
-                  <strong>{t.displayName}</strong>
-                  <p className="muted">
-                    {t.role} · {t.trigger} · {t.n8nWorkflow}
-                  </p>
-                  <p className="muted">{t.deliverable}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
+      {/* Agent teams (R9, AT-07) */}
+      <TeamsPanel />
       {/* Active alerts */}
       <section className="hermes-alerts card">
         <h2>Active Alerts</h2>
