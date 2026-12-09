@@ -1,4 +1,5 @@
 # PROMPT.md — Full Phase & Requirement Status
+<!-- markdownlint-disable MD013 -->
 
 > Source: `PROMPT.md` (1,738 lines) contains **four embedded plans**. This file
 > tracks every phase, sub-task, and owner requirement (T/N/U items) with an
@@ -10,7 +11,7 @@
 ## 0. Plan map — what PROMPT.md actually contains
 
 | # | Plan | Lines | Role |
-|---|------|-------|------|
+| --- | --- | --- | --- |
 | A | Master Plan v3.0 | 1–319 | P0–P6 phases + gates G0–G6 + R1–R36 crosswalk |
 | B | Extension plan (Arabic) | 320–543 | P-A…P-F + M1–M10 numbered items |
 | C | Crew prompt v3.1 | 544–976 | P0–P11, 14 agents, T-01…T-20/N/U traceability — **authoritative** |
@@ -26,7 +27,7 @@ Plan E is treated as superseded; its phases map onto C (E-P6 Design → C-P9, E-
 ### P0 — Reconciliation & Baseline
 
 | Item | Status | Evidence / gap |
-|---|---|---|
+| --- | --- | --- |
 | P0.1 Prior-plan inventory | ✅ | `docs/audit/prior-plans-inventory.md` |
 | P0.2 Mermaid/diagram audit | ✅ | `docs/audit/diagrams-audit.md` (117 legacy + new) |
 | P0.3 Conflict register | ✅ | `docs/audit/conflict-register.md`; ADR-004/005 series |
@@ -38,7 +39,7 @@ Plan E is treated as superseded; its phases map onto C (E-P6 Design → C-P9, E-
 ### P1 — Workflow Review & Verification
 
 | Item | Status | Evidence / gap |
-|---|---|---|
+| --- | --- | --- |
 | P1.1 Git audit | ✅ | `git-audit.md` + `git-audit.csv` (per-commit classification) |
 | P1.2 File-drift & path-tree audit | ✅ | covered in git-audit + `verification-report.md` route sweep |
 | P1.3 Skills audit | ✅ | `.devin/skills/` ~2,269 packs + `brain-stack/skills/CATALOG.md` |
@@ -50,7 +51,7 @@ Plan E is treated as superseded; its phases map onto C (E-P6 Design → C-P9, E-
 ### P2 — Integration Layer
 
 | Item | Status | Evidence / gap |
-|---|---|---|
+| --- | --- | --- |
 | P2.1 Open WebUI as shell | 🟡 | ✅ container :8080 healthy, `/webui` proxy + `/chat` embed, SSO headers, `custom.css` theme. 🔴 B1.2 model-provider registration inside WebUI and B1.4 Ultra-API Tools/Functions **not done** |
 | P2.2 Port features into Open WebUI | 🔴 | Pages exist in Next.js (`/models`, `/workspace`, `/studio`, `/customers`, `/brain-stack`, `/settings`, `/about`, `/control-center`) but are **not exposed as WebUI Functions/Tools** — dashboard embeds only `/chat` |
 | P2.3 Auth/SSO | ✅ | `middleware.ts` trusted-identity headers + `WEBUI_AUTH`; verified live |
@@ -67,7 +68,7 @@ Plan E is treated as superseded; its phases map onto C (E-P6 Design → C-P9, E-
 ### P3 — Agent OS + Model Governance
 
 | Item | Status | Evidence / gap |
-|---|---|---|
+| --- | --- | --- |
 | P3.1 Service scaffold | 🟡 | `platform/backend/model-zoo/` exists (registry.ts, types.ts); **`platform/services/agent-os/` does NOT exist** — composition approach partial |
 | P3.2 Model families (R11) | 🟡 | `brain-stack/models/model-zoo.yaml` + registry; 8-family schema partially covered; n8n `model-router` workflow missing |
 | P3.3 New models (R14) | 🟡 | `deepseek-r1:1.5b` pull started in Ollama; **Kimi K2/K3 impossible locally (~1 TB) — needs Moonshot API key**; harness not built |
@@ -77,7 +78,7 @@ Plan E is treated as superseded; its phases map onto C (E-P6 Design → C-P9, E-
 ### P4 — Skills Layer
 
 | Item | Status | Evidence / gap |
-|---|---|---|
+| --- | --- | --- |
 | P4.1 Eight platform skills (R12) | 🟡 | All 8 exist at `brain-stack/skills/ai-engineering/{rag,agents,llmops,evals,fine-tuning,guardrails,ai-agent,agentic-ai}/SKILL.md` — **path deviation**: spec wanted `brain-stack/skills/<name>/`, they're nested under `ai-engineering/`; CATALOG has 3 references only; panel/registry binding unverified |
 | P4.2 ArtCraft / Craft-Anything (R13) | 🔴 | Source never identified (flagged in P5 research); per spec **nothing may be built until identified** — stays blocked |
 | P4.3 Skills verification | 🟡 | `/brain-stack` page has Skills tab fetching `/api/brain-stack/skills`; skill-check/audit on new skills not run |
@@ -86,7 +87,7 @@ Plan E is treated as superseded; its phases map onto C (E-P6 Design → C-P9, E-
 ### P5 — Design & Brand
 
 | Item | Status | Evidence / gap |
-|---|---|---|
+| --- | --- | --- |
 | P5.1 Brand system (R15/R16) | ✅ | Logo masters + 8 icon sizes + `icon.ico` in `distribution/assets/branding/`; `public/brand/` PNGs; `layout.tsx` metadata icons (ab081418) |
 | P5.2 Page redesign sweep | 🟡 | Dashboard prompt-bar (Open WebUI pattern) done; **full page sweep incomplete**; `/settings` exists |
 | P5.3 copy.txt banner (R17) | 🟡 | `copy.txt` + `scripts/apply-copyright.mjs` exist; Kombai-style update not verified |
@@ -96,7 +97,7 @@ Plan E is treated as superseded; its phases map onto C (E-P6 Design → C-P9, E-
 ### P6 — Legal, Licensing & Release Prep
 
 | Item | Status | Evidence / gap |
-|---|---|---|
+| --- | --- | --- |
 | P6.1 LICENSE (R31) | ✅ | Root `LICENSE` + `docs/legal/THIRD_PARTY_NOTICES.md` exist |
 | P6.2 Docs sync | 🟡 | `status.md`, `prompt-phase-status.md`, audit docs updated continuously; `RESUME.md`/`FINAL_REPORT.md` pending P11 |
 | P6.3 Final verification | 🟡 | `verification-report.md` exists; full re-run pending after latest changes |
@@ -109,7 +110,7 @@ Plan E is treated as superseded; its phases map onto C (E-P6 Design → C-P9, E-
 ### P-A — Audit & verification
 
 | Item | Status |
-|---|---|
+| --- | --- |
 | A1 git audit | ✅ `git-audit-2026-11` equivalent → `git-audit.md/.csv` |
 | A2 file drift vs moves.tsv | ✅ covered in P1.2 |
 | A3 routes → data source table | ✅ in verification-report |
@@ -120,7 +121,7 @@ Plan E is treated as superseded; its phases map onto C (E-P6 Design → C-P9, E-
 ### P-B — Open WebUI shell + external apps
 
 | Item | Status | Gap |
-|---|---|---|
+| --- | --- | --- |
 | B1.1 WebUI :8080 + `/webui` proxy | ✅ | healthy container, same-origin rewrites |
 | B1.2 Ultra AI as model provider in WebUI | 🔴 | not configured — needs Ollama/Hermes OpenAI-compat endpoint registered in WebUI admin |
 | B1.3 WebUI customization (CSS/locale/theme) | 🟡 | `custom.css` mounted; Arabic locale not configured |
@@ -144,7 +145,7 @@ Plan E is treated as superseded; its phases map onto C (E-P6 Design → C-P9, E-
 ### P-C — Agent OS
 
 | Component | Status |
-|---|---|
+| --- | --- |
 | Model Registry | 🟡 `platform/backend/model-zoo/registry.ts` + `model-zoo.yaml` |
 | Agent Registry | 🟡 `/hermes/teams` YAML-backed (cbacb518); no unified agent registry API |
 | Task Router | 🔴 not built |
@@ -157,7 +158,7 @@ Plan E is treated as superseded; its phases map onto C (E-P6 Design → C-P9, E-
 ### P-D — Eight platform skills
 
 | Item | Status |
-|---|---|
+| --- | --- |
 | D1 SKILL.md per skill | ✅ 8 files under `brain-stack/skills/ai-engineering/` |
 | D2 CATALOG + skill-registry registration | 🟡 CATALOG partial (3 refs); registry sync unverified |
 | D3 Skills tab in `/brain-stack` | 🟡 tab exists, fetches `/api/brain-stack/skills`; CRUD unverified |
@@ -166,7 +167,7 @@ Plan E is treated as superseded; its phases map onto C (E-P6 Design → C-P9, E-
 ### P-E — M1–M10
 
 | # | Item | Status |
-|---|---|---|
+| --- | --- | --- |
 | M1 | Full design + `/settings` page | 🟡 page exists; full audit pending |
 | M2 | Brand/logo final | ✅ logo deployed; SVG master still old cube — PNG official |
 | M3 | `/about` + rights/footer | 🟡 page exists; credits.json footer wiring unverified |
@@ -181,7 +182,7 @@ Plan E is treated as superseded; its phases map onto C (E-P6 Design → C-P9, E-
 ### P-F — Reports & close-out
 
 | Item | Status |
-|---|---|
+| --- | --- |
 | ULTRA_AI_TODO.md / status.md / RESUME.md update | 🟡 status.md current; RESUME pending P11 |
 | plan-vs-reality.md | ✅ exists (needs final refresh) |
 | heartbeat reports | 🟡 `docs/audit/heartbeat/` dir exists; cadence not enforced |
@@ -192,7 +193,7 @@ Plan E is treated as superseded; its phases map onto C (E-P6 Design → C-P9, E-
 ## C. Crew prompt v3.1 — authoritative P0–P11
 
 | Phase | Scope | Status | Remaining work |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | P0 Sync/probe/intake | env probe, decision cards Q1–Q16, branch | ✅ | — |
 | P1 Git/drift/skills audit | git-audit.csv, defect IDs, last-green | ✅ | sampled-commit worktree checks not fully evidenced |
 | P2 Idea recovery/reconciliation | traceability CSV, conflict register, plan-crosswalk, plan-vs-reality | ✅ | read-backlog P0-07b (84 docs→facts) ongoing/low priority |
@@ -209,7 +210,7 @@ Plan E is treated as superseded; its phases map onto C (E-P6 Design → C-P9, E-
 ## D. Crew prompt v3.0 (superseded)
 
 | Phase | Maps to | Status |
-|---|---|---|
+| --- | --- | --- |
 | E-P0 sync/probe | C-P0 | ✅ |
 | E-P1 git audit | C-P1 | ✅ |
 | E-P2 idea recovery | C-P2 | ✅ |
@@ -226,7 +227,7 @@ Plan E is treated as superseded; its phases map onto C (E-P6 Design → C-P9, E-
 ## E. Owner requirements traceability (Section 4)
 
 | ID | Requirement | Status | Note |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | T-01 | Review all modifications vs previous plan | ✅ | traceability matrix 0 unclassified; conflict register |
 | T-02 | Verify project works; diagrams; memory; git commits | ✅ | verification-report + git-audit + memory (P4 partial) |
 | T-03 | OSS research, build internally | ✅ | oss-candidates.md; internal-first honoured |
@@ -269,7 +270,7 @@ Plan E is treated as superseded; its phases map onto C (E-P6 Design → C-P9, E-
 ## F. Waiting queue — owner/external blocked (`docs/audit/waiting-queue.md`)
 
 | Item | Blocker | Unblocks |
-|---|---|---|
+| --- | --- | --- |
 | C-016 Docker→WSL integration | Owner: Docker Desktop → WSL Integration → Ubuntu | compose stack inside WSL, stable docker CLI |
 | WSL memory (.wslconfig 12GB) | Owner approval + `wsl --shutdown` | OmniRoute/Hermes builds, turbo concurrency headroom, stops 0x8007274c wedges |
 | C-002 OmniRoute MODULE_NOT_FOUND | above | B5.x, P2.7, U6, M6 |
