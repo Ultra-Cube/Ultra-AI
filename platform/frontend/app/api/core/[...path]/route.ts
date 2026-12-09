@@ -14,7 +14,10 @@ const ALLOW: Array<{ re: RegExp; methods: string[] }> = [
   { re: /^engines\/[a-z0-9-]+\/restart$/, methods: ['POST'] },
   { re: /^skills(\/.*)?$/, methods: ['GET', 'PUT', 'POST'] },
   { re: /^models\/(policy|entries(\/.*)?)$/, methods: ['GET', 'PUT'] },
-  { re: /^hermes\/teams(\/[a-z0-9-]+(\/(guardrails|dry-run))?)?$/, methods: ['GET', 'POST'] },
+  {
+    re: /^hermes\/teams(\/[a-z0-9-]+(\/(guardrails|dry-run))?)?$/,
+    methods: ['GET', 'POST'],
+  },
 ];
 
 async function forward(req: NextRequest, parts: string[]) {
@@ -36,10 +39,15 @@ async function forward(req: NextRequest, parts: string[]) {
     const text = await res.text();
     return new NextResponse(text, {
       status: res.status,
-      headers: { 'content-type': res.headers.get('content-type') ?? 'application/json' },
+      headers: {
+        'content-type': res.headers.get('content-type') ?? 'application/json',
+      },
     });
   } catch {
-    return NextResponse.json({ error: 'core-api unreachable' }, { status: 502 });
+    return NextResponse.json(
+      { error: 'core-api unreachable' },
+      { status: 502 }
+    );
   }
 }
 

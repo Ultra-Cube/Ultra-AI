@@ -16,7 +16,14 @@ export type EngineOperation = 'start' | 'stop' | 'restart' | 'probe';
 
 export interface EngineCapability {
   type: LifecycleType;
-  category: 'llm' | 'agent' | 'automation' | 'ide' | 'memory' | 'ui' | 'observability';
+  category:
+    | 'llm'
+    | 'agent'
+    | 'automation'
+    | 'ide'
+    | 'memory'
+    | 'ui'
+    | 'observability';
   operations: EngineOperation[];
   managed: boolean;
   notes?: string;
@@ -25,19 +32,90 @@ export interface EngineCapability {
 const ALL_OPS: EngineOperation[] = ['start', 'stop', 'restart', 'probe'];
 
 export const ENGINE_CAPABILITIES: Record<string, EngineCapability> = {
-  ollama: { type: 'dockerContainer', category: 'llm', operations: ALL_OPS, managed: true },
-  '9router': { type: 'native', category: 'llm', operations: ALL_OPS, managed: true, notes: 'OmniRoute build blocked by C-002 (OOM)' },
-  openclaw: { type: 'native', category: 'agent', operations: ALL_OPS, managed: true },
-  openhands: { type: 'native', category: 'agent', operations: ALL_OPS, managed: true },
-  langflow: { type: 'native', category: 'automation', operations: ALL_OPS, managed: true },
-  'openvscode-server': { type: 'native', category: 'ide', operations: ALL_OPS, managed: true },
-  dify: { type: 'dockerCompose', category: 'automation', operations: ALL_OPS, managed: false, notes: 'opt-in only' },
-  n8n: { type: 'dockerContainer', category: 'automation', operations: ALL_OPS, managed: true, notes: 'SUL: connect-only' },
-  airllm: { type: 'native', category: 'llm', operations: ALL_OPS, managed: true, notes: 'install needs owner consent' },
-  'open-webui': { type: 'dockerContainer', category: 'ui', operations: ALL_OPS, managed: true },
-  hermes: { type: 'native', category: 'agent', operations: ALL_OPS, managed: true, notes: 'not deployed yet' },
-  'hermes-dashboard': { type: 'native', category: 'agent', operations: ALL_OPS, managed: true },
-  obsidian: { type: 'detect-only', category: 'memory', operations: ['probe'], managed: false, notes: 'proprietary; never auto-installed' },
+  ollama: {
+    type: 'dockerContainer',
+    category: 'llm',
+    operations: ALL_OPS,
+    managed: true,
+  },
+  '9router': {
+    type: 'native',
+    category: 'llm',
+    operations: ALL_OPS,
+    managed: true,
+    notes: 'OmniRoute build blocked by C-002 (OOM)',
+  },
+  openclaw: {
+    type: 'native',
+    category: 'agent',
+    operations: ALL_OPS,
+    managed: true,
+  },
+  openhands: {
+    type: 'native',
+    category: 'agent',
+    operations: ALL_OPS,
+    managed: true,
+  },
+  langflow: {
+    type: 'native',
+    category: 'automation',
+    operations: ALL_OPS,
+    managed: true,
+  },
+  'openvscode-server': {
+    type: 'native',
+    category: 'ide',
+    operations: ALL_OPS,
+    managed: true,
+  },
+  dify: {
+    type: 'dockerCompose',
+    category: 'automation',
+    operations: ALL_OPS,
+    managed: false,
+    notes: 'opt-in only',
+  },
+  n8n: {
+    type: 'dockerContainer',
+    category: 'automation',
+    operations: ALL_OPS,
+    managed: true,
+    notes: 'SUL: connect-only',
+  },
+  airllm: {
+    type: 'native',
+    category: 'llm',
+    operations: ALL_OPS,
+    managed: true,
+    notes: 'install needs owner consent',
+  },
+  'open-webui': {
+    type: 'dockerContainer',
+    category: 'ui',
+    operations: ALL_OPS,
+    managed: true,
+  },
+  hermes: {
+    type: 'native',
+    category: 'agent',
+    operations: ALL_OPS,
+    managed: true,
+    notes: 'not deployed yet',
+  },
+  'hermes-dashboard': {
+    type: 'native',
+    category: 'agent',
+    operations: ALL_OPS,
+    managed: true,
+  },
+  obsidian: {
+    type: 'detect-only',
+    category: 'memory',
+    operations: ['probe'],
+    managed: false,
+    notes: 'proprietary; never auto-installed',
+  },
 };
 
 export interface LiveEngine {

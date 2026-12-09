@@ -58,7 +58,8 @@ function firstParagraph(text: string): string {
     .replace(/^---\n[\s\S]*?\n---\n?/, '');
   for (const block of body.split(/\n\s*\n/)) {
     const t = block.trim();
-    if (t && !t.startsWith('#') && !t.startsWith('//')) return t.split('\n')[0].slice(0, 240);
+    if (t && !t.startsWith('#') && !t.startsWith('//'))
+      return t.split('\n')[0].slice(0, 240);
   }
   return '';
 }
@@ -120,12 +121,16 @@ export class SkillsService {
 
   private saveOverrides(): void {
     fs.mkdirSync(path.dirname(this.overridesFile), { recursive: true });
-    fs.writeFileSync(this.overridesFile, JSON.stringify(this.overrides, null, 2));
+    fs.writeFileSync(
+      this.overridesFile,
+      JSON.stringify(this.overrides, null, 2)
+    );
   }
 
   private scan(): SkillRecord[] {
     const records: SkillRecord[] = [];
-    const rel = (p: string) => path.relative(this.repoRoot, p).split(path.sep).join('/');
+    const rel = (p: string) =>
+      path.relative(this.repoRoot, p).split(path.sep).join('/');
 
     const agentsDir = path.join(this.repoRoot, 'brain-stack', 'agents');
     try {
@@ -135,17 +140,38 @@ export class SkillsService {
         const text = safeRead(file);
         const fm = parseFrontmatter(text);
         const slug = f.replace(/\.md$/, '');
-        records.push(this.make(`agent:${slug}`, fm.name || slug, 'agent', fm.description || firstParagraph(text), rel(file)));
+        records.push(
+          this.make(
+            `agent:${slug}`,
+            fm.name || slug,
+            'agent',
+            fm.description || firstParagraph(text),
+            rel(file)
+          )
+        );
       }
     } catch {
       /* agents dir optional */
     }
 
-    for (const file of walkSkillFiles(path.join(this.repoRoot, 'brain-stack', 'skills'))) {
+    for (const file of walkSkillFiles(
+      path.join(this.repoRoot, 'brain-stack', 'skills')
+    )) {
       const text = safeRead(file);
       const fm = parseFrontmatter(text);
-      const slug = rel(path.dirname(file)).replace(/^brain-stack\/skills\//, '');
-      records.push(this.make(`brain-stack:${slug}`, fm.name || slug, 'brain-stack', fm.description || firstParagraph(text), rel(file)));
+      const slug = rel(path.dirname(file)).replace(
+        /^brain-stack\/skills\//,
+        ''
+      );
+      records.push(
+        this.make(
+          `brain-stack:${slug}`,
+          fm.name || slug,
+          'brain-stack',
+          fm.description || firstParagraph(text),
+          rel(file)
+        )
+      );
     }
 
     const devinDir = path.join(this.repoRoot, '.devin', 'skills');
@@ -154,12 +180,26 @@ export class SkillsService {
       if (!fs.existsSync(file)) continue;
       const text = safeRead(file);
       const fm = parseFrontmatter(text);
-      records.push(this.make(`devin:${name}`, fm.name || name, 'devin', fm.description || firstParagraph(text), rel(file)));
+      records.push(
+        this.make(
+          `devin:${name}`,
+          fm.name || name,
+          'devin',
+          fm.description || firstParagraph(text),
+          rel(file)
+        )
+      );
     }
     return records;
   }
 
-  private make(id: string, name: string, source: SkillSource, description: string, p: string): SkillRecord {
+  private make(
+    id: string,
+    name: string,
+    source: SkillSource,
+    description: string,
+    p: string
+  ): SkillRecord {
     const o = this.overrides[id];
     return {
       id,
@@ -181,14 +221,19 @@ export class SkillsService {
     return { count: this.cache.length };
   }
 
-  list(filter: { q?: string; source?: string; status?: string } = {}): SkillRecord[] {
+  list(
+    filter: { q?: string; source?: string; status?: string } = {}
+  ): SkillRecord[] {
     if (!this.cache) this.reload();
     const q = filter.q?.trim().toLowerCase();
     return (this.cache ?? []).filter(
       (s) =>
         (!filter.source || s.source === filter.source) &&
         (!filter.status || s.status === filter.status) &&
-        (!q || `${s.name} ${s.description} ${s.tags.join(' ')}`.toLowerCase().includes(q))
+        (!q ||
+          `${s.name} ${s.description} ${s.tags.join(' ')}`
+            .toLowerCase()
+            .includes(q))
     );
   }
 
@@ -209,26 +254,34 @@ export class SkillsService {
   /** Validates and stores an override. Returns the updated record or an error. */
   update(id: string, patch: unknown): { record?: SkillRecord; error?: string } {
     if (!this.get(id)) return { error: 'unknown skill' };
-    if (!patch || typeof patch !== 'object') return { error: 'body must be an object' };
+    if (!patch || typeof patch !== 'object')
+      return { error: 'body must be an object' };
     const p = patch as Record<string, unknown>;
     const next: SkillOverride = { ...(this.overrides[id] ?? {}) };
     if (p.description !== undefined) {
-      if (typeof p.description !== 'string' || p.description.length > 400) return { error: 'description must be a string up to 400 chars' };
+      if (typeof p.description !== 'string' || p.description.length > 400)
+        return { error: 'description must be a string up to 400 chars' };
       next.description = p.description;
     }
     if (p.status !== undefined) {
-      if (!STATUSES.includes(p.status as SkillStatus)) return { error: `status must be one of ${STATUSES.join(', ')}` };
+      if (!STATUSES.includes(p.status as SkillStatus))
+        return { error: `status must be one of ${STATUSES.join(', ')}` };
       next.status = p.status as SkillStatus;
     }
     if (p.tags !== undefined) {
-      if (!Array.isArray(p.tags) || p.tags.length > 12 || p.tags.some((t) => typeof t !== 'string' || t.length > 40)) {
+      if (
+        !Array.isArray(p.tags) ||
+        p.tags.length > 12 ||
+        p.tags.some((t) => typeof t !== 'string' || t.length > 40)
+      ) {
         return { error: 'tags must be up to 12 strings of up to 40 chars' };
       }
       next.tags = p.tags as string[];
     }
     for (const key of ['icon', 'color'] as const) {
       if (p[key] !== undefined) {
-        if (typeof p[key] !== 'string' || (p[key] as string).length > 40) return { error: `${key} must be a short string` };
+        if (typeof p[key] !== 'string' || (p[key] as string).length > 40)
+          return { error: `${key} must be a short string` };
         next[key] = p[key] as string;
       }
     }

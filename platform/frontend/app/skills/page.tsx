@@ -42,7 +42,11 @@ export default function SkillsPage() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
   const [editing, setEditing] = useState<Skill | null>(null);
-  const [draft, setDraft] = useState({ description: '', status: 'active' as Status, tags: '' });
+  const [draft, setDraft] = useState({
+    description: '',
+    status: 'active' as Status,
+    tags: '',
+  });
   const [saving, setSaving] = useState(false);
 
   const load = useCallback(async () => {
@@ -51,12 +55,16 @@ export default function SkillsPage() {
       const params = new URLSearchParams();
       if (q.trim()) params.set('q', q.trim());
       if (source) params.set('source', source);
-      const res = await fetch(`/api/core/skills?${params.toString()}`, { cache: 'no-store' });
+      const res = await fetch(`/api/core/skills?${params.toString()}`, {
+        cache: 'no-store',
+      });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       setData((await res.json()) as SkillsResponse);
       setError('');
     } catch (e) {
-      setError(`Could not load skills: ${e instanceof Error ? e.message : 'unknown error'}`);
+      setError(
+        `Could not load skills: ${e instanceof Error ? e.message : 'unknown error'}`
+      );
     } finally {
       setLoading(false);
     }
@@ -76,7 +84,11 @@ export default function SkillsPage() {
 
   const startEdit = (s: Skill) => {
     setEditing(s);
-    setDraft({ description: s.description, status: s.status, tags: s.tags.join(', ') });
+    setDraft({
+      description: s.description,
+      status: s.status,
+      tags: s.tags.join(', '),
+    });
   };
 
   const save = async () => {
@@ -88,16 +100,25 @@ export default function SkillsPage() {
         .split(',')
         .map((t) => t.trim())
         .filter(Boolean);
-      const res = await fetch(`/api/core/skills/${encodeURIComponent(editing.id)}`, {
-        method: 'PUT',
-        body: JSON.stringify({ description: draft.description, status: draft.status, tags }),
-      });
+      const res = await fetch(
+        `/api/core/skills/${encodeURIComponent(editing.id)}`,
+        {
+          method: 'PUT',
+          body: JSON.stringify({
+            description: draft.description,
+            status: draft.status,
+            tags,
+          }),
+        }
+      );
       const body = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(body?.error ?? `HTTP ${res.status}`);
       setEditing(null);
       await load();
     } catch (e) {
-      setError(`Save failed: ${e instanceof Error ? e.message : 'unknown error'}`);
+      setError(
+        `Save failed: ${e instanceof Error ? e.message : 'unknown error'}`
+      );
     } finally {
       setSaving(false);
     }
@@ -112,8 +133,9 @@ export default function SkillsPage() {
         <div>
           <h1>Skills</h1>
           <p className="muted">
-            {counts.total ?? '…'} skills: {counts['brain-stack'] ?? 0} Brain-Stack,{' '}
-            {counts.agent ?? 0} agents, {counts.devin ?? 0} Devin. Edits change metadata only; SKILL.md files are not rewritten.
+            {counts.total ?? '…'} skills: {counts['brain-stack'] ?? 0}{' '}
+            Brain-Stack, {counts.agent ?? 0} agents, {counts.devin ?? 0} Devin.
+            Edits change metadata only; SKILL.md files are not rewritten.
           </p>
         </div>
         <button className="secondary" onClick={() => void reload()}>
@@ -122,7 +144,14 @@ export default function SkillsPage() {
       </header>
 
       <section className="card">
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+        <div
+          style={{
+            display: 'flex',
+            gap: 8,
+            flexWrap: 'wrap',
+            alignItems: 'center',
+          }}
+        >
           <input
             aria-label="Search skills"
             placeholder="Search name, description, tag"
@@ -140,12 +169,18 @@ export default function SkillsPage() {
             </button>
           ))}
         </div>
-        {error && <p className="badge err" role="alert">{error}</p>}
+        {error && (
+          <p className="badge err" role="alert">
+            {error}
+          </p>
+        )}
       </section>
 
       <section className="card" aria-busy={loading}>
         <p className="muted">
-          {loading ? 'Loading…' : `${data?.total ?? 0} matches${(data?.total ?? 0) > rows.length ? ` (showing ${rows.length})` : ''}`}
+          {loading
+            ? 'Loading…'
+            : `${data?.total ?? 0} matches${(data?.total ?? 0) > rows.length ? ` (showing ${rows.length})` : ''}`}
         </p>
         <div style={{ overflowX: 'auto' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse' }}>
@@ -164,7 +199,11 @@ export default function SkillsPage() {
                   <td>
                     <strong>{s.name}</strong>
                     {s.tags.map((t) => (
-                      <span key={t} className="badge info" style={{ marginLeft: 6 }}>
+                      <span
+                        key={t}
+                        className="badge info"
+                        style={{ marginLeft: 6 }}
+                      >
                         {t}
                       </span>
                     ))}
@@ -198,14 +237,18 @@ export default function SkillsPage() {
               rows={3}
               maxLength={400}
               value={draft.description}
-              onChange={(e) => setDraft({ ...draft, description: e.target.value })}
+              onChange={(e) =>
+                setDraft({ ...draft, description: e.target.value })
+              }
             />
           </label>
           <label className="field">
             Status
             <select
               value={draft.status}
-              onChange={(e) => setDraft({ ...draft, status: e.target.value as Status })}
+              onChange={(e) =>
+                setDraft({ ...draft, status: e.target.value as Status })
+              }
             >
               <option value="active">active</option>
               <option value="disabled">disabled</option>
