@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# dev-stack.sh — start, stop, or check the Ultra-AI dev services inside WSL (CP-A).
+# Usage: bash scripts/dev-stack.sh [up|down|status]
+# Detached with setsid so the services survive the calling shell. Logs: /tmp/ua-*.log
+# Docker containers (n8n, ollama, open-webui, grafana, ...) are managed by Docker Desktop.
+set -u
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+# shellcheck disable=SC1090
+source "$HOME/.nvm/nvm.sh" && nvm use 24 >/dev/null
+
+up_port() { (exec 3<>"/dev/tcp/127.0.0.1/$1") 2>/dev/null; }
+wait_port() { for _ in $(seq 1 "${2:-60}"); do up_port "$1" && return 0; sleep 1; done; return 1; }
+
+start_hermes() {
+  up_port 9119 && { echo "hermes already up"; return; }
+  [ -x "$HOME/.local/bin/hermes" ] || { echo "hermes binary not found"; return; }
+  setsid nohup "$HOME/.local/bin/hermes" serve --port 9119 --host 127.0.0.1 --skip-build \
+    > /tmp/ua-hermes.log 2>&1 < /dev/null &
+  wait_port 9119 30 && echo "hermes up" || echo "hermes failed (see /tmp/ua-hermes.log)"
+}
+start_api() {
+  up_port 4000 && { echo "core-api already up"; return; }
+  (cd "$ROOT/platform/backend/core-api" && setsid nohup npx tsx src/server.ts \
+    > /tmp/ua-core-api.log 2>&1 < /dev/null &)
+  wait_port 4000 60 && echo "core-api up" || echo "core-api failed (see /tmp/ua-core-api.log)"
+}
+start_frontend() {
+  up_port 3000 && { echo "frontend already up"; return; }
+  (cd "$ROOT/platform/frontend" && setsid nohup npx next dev -p 3000 \
+    > /tmp/ua-frontend.log 2>&1 < /dev/null &)
+  wait_port 3000 60 && echo "frontend up" || echo "frontend failed (see /tmp/ua-frontend.log)"
+}
+
+case "${1:-status}" in
+  up) start_hermes; start_api; start_frontend ;;
+  down)
+    pkill -f 'tsx src/server.ts' 2>/dev/null
+    pkill -f 'next dev -p 3000' 2>/dev/null
+    pkill -f 'hermes serve' 2>/dev/null
+    echo "stopped core-api, frontend, hermes" ;;
+  status) ;;
+  *) echo "usage: $0 [up|down|status]"; exit 2 ;;
+esac
+bash "$ROOT/scripts/port-matrix.sh"

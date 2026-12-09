@@ -1,11 +1,15 @@
 export type ModelFamily = "llm" | "lcm" | "lam" | "moe" | "vlm" | "slm" | "mlm" | "sam";
-export type ModelStatus = "registered" | "planned" | "gated" | "research-only" | "disabled";
+export type ModelStatus = "registered" | "planned" | "gated" | "research-only" | "disabled" | "needs-key";
 export interface ModelCandidate {
   id: string;
   provider: string;
   license: string;
   weights?: "open" | "api" | "gated";
   harness?: string;
+  tier?: "local" | "cloud";
+  runtime?: "ollama" | "api" | "none";
+  ollama_tag?: string;
+  requires_env?: string;
   status: ModelStatus;
 }
 export interface ModelFamilyEntry {

@@ -146,7 +146,8 @@ export class SkillsService {
             fm.name || slug,
             'agent',
             fm.description || firstParagraph(text),
-            rel(file)
+            rel(file),
+            fm
           )
         );
       }
@@ -169,7 +170,8 @@ export class SkillsService {
           fm.name || slug,
           'brain-stack',
           fm.description || firstParagraph(text),
-          rel(file)
+          rel(file),
+          fm
         )
       );
     }
@@ -186,7 +188,8 @@ export class SkillsService {
           fm.name || name,
           'devin',
           fm.description || firstParagraph(text),
-          rel(file)
+          rel(file),
+          fm
         )
       );
     }
@@ -198,7 +201,8 @@ export class SkillsService {
     name: string,
     source: SkillSource,
     description: string,
-    p: string
+    p: string,
+    fm: Record<string, string> = {}
   ): SkillRecord {
     const o = this.overrides[id];
     return {
@@ -209,8 +213,8 @@ export class SkillsService {
       path: p,
       status: o?.status ?? 'active',
       tags: o?.tags ?? [],
-      icon: o?.icon,
-      color: o?.color,
+      icon: o?.icon ?? fm.icon,
+      color: o?.color ?? fm.color,
       overridden: Boolean(o),
     };
   }
@@ -231,7 +235,7 @@ export class SkillsService {
         (!filter.source || s.source === filter.source) &&
         (!filter.status || s.status === filter.status) &&
         (!q ||
-          `${s.name} ${s.description} ${s.tags.join(' ')}`
+          `${s.name} ${s.id} ${s.description} ${s.tags.join(' ')}`
             .toLowerCase()
             .includes(q))
     );

@@ -1,6 +1,8 @@
 ---
 name: ultra-ai-fine-tuning
 description: Fine-tuning: SFT/DPO/QLoRA, dataset prep, eval gates, GGUF export. Part of Ultra-AI platform skill pack (v3.1 R12/M8).
+icon: sliders
+color: "#fdba74"
 ---
 
 # Ultra-AI Skill: fine-tuning

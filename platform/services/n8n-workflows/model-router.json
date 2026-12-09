@@ -1,0 +1,114 @@
+{
+  "name": "model-router",
+  "id": "model-router",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "model-router",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "model-router-trigger",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "model-router-hook"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "http://localhost:4000/models/policy",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "model-router-policy",
+      "name": "Fetch policy",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "http://localhost:4000/models/entries",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "model-router-entries",
+      "name": "Fetch entries",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const family = $('Webhook').first().json.body?.family ?? $('Fetch policy').first().json.policy.defaultFamily;\nconst policy = $('Fetch policy').first().json.policy;\nconst rule = policy.rules.find((r) => r.family === family);\nconst ok = $input.first().json.entries.filter((e) => e.family === family && e.enabled && e.available && !(rule?.localOnly && e.tier !== 'local'));\nok.sort((a, b) => (policy.localFirst && a.tier !== b.tier ? (a.tier === \"local\" ? -1 : 1) : a.priority - b.priority));\nconst preferred = rule ? ok.find((e) => rule.prefer.includes(e.id)) : undefined;\nconst chosen = preferred ?? ok[0];\nreturn [{ json: { family, model: chosen?.id ?? null, tier: chosen?.tier ?? null, reason: chosen ? (preferred ? 'rule-prefer' : 'priority') : 'no-eligible-model' } }];"
+      },
+      "id": "model-router-pick",
+      "name": "Pick model",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Fetch policy",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch policy": {
+      "main": [
+        [
+          {
+            "node": "Fetch entries",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch entries": {
+      "main": [
+        [
+          {
+            "node": "Pick model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": [],
+  "meta": {
+    "generatedBy": "scripts/gen-team-artifacts.mjs",
+    "purpose": "T-18 model routing"
+  }
+}

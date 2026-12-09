@@ -1,6 +1,8 @@
 ---
 name: ultra-ai-rag
 description: Retrieval-Augmented Generation pipelines: chunking, embeddings, vector stores, hybrid search, reranking, citation. Part of Ultra-AI platform skill pack (v3.1 R12/M8).
+icon: search
+color: "#f97316"
 ---
 
 # Ultra-AI Skill: rag

@@ -328,6 +328,82 @@ function escalationWorkflow() {
   };
 }
 
+/** T-18 / P3.2: model-router workflow linking n8n steps to the model zoo policy. */
+function modelRouterWorkflow() {
+  const wf = 'model-router';
+  const hook = {
+    parameters: {
+      httpMethod: 'POST',
+      path: wf,
+      responseMode: 'lastNode',
+      options: {},
+    },
+    id: `${wf}-trigger`,
+    name: 'Webhook',
+    type: 'n8n-nodes-base.webhook',
+    typeVersion: 2,
+    position: [0, 0],
+    webhookId: `${wf}-hook`,
+  };
+  const policy = http(
+    `${wf}-policy`,
+    'Fetch policy',
+    'GET',
+    '/models/policy',
+    [240, 0]
+  );
+  const entries = http(
+    `${wf}-entries`,
+    'Fetch entries',
+    'GET',
+    '/models/entries',
+    [480, 0]
+  );
+  const pick = {
+    parameters: {
+      jsCode: [
+        "const family = $('Webhook').first().json.body?.family ?? $('Fetch policy').first().json.policy.defaultFamily;",
+        "const policy = $('Fetch policy').first().json.policy;",
+        'const rule = policy.rules.find((r) => r.family === family);',
+        "const ok = $input.first().json.entries.filter((e) => e.family === family && e.enabled && e.available && !(rule?.localOnly && e.tier !== 'local'));",
+        'ok.sort((a, b) => (policy.localFirst && a.tier !== b.tier ? (a.tier === "local" ? -1 : 1) : a.priority - b.priority));',
+        'const preferred = rule ? ok.find((e) => rule.prefer.includes(e.id)) : undefined;',
+        'const chosen = preferred ?? ok[0];',
+        "return [{ json: { family, model: chosen?.id ?? null, tier: chosen?.tier ?? null, reason: chosen ? (preferred ? 'rule-prefer' : 'priority') : 'no-eligible-model' } }];",
+      ].join('\n'),
+    },
+    id: `${wf}-pick`,
+    name: 'Pick model',
+    type: 'n8n-nodes-base.code',
+    typeVersion: 2,
+    position: [720, 0],
+  };
+  return {
+    name: wf,
+    id: wf,
+    active: false,
+    nodes: [hook, policy, entries, pick],
+    connections: {
+      [hook.name]: { main: [[{ node: policy.name, type: 'main', index: 0 }]] },
+      [policy.name]: {
+        main: [[{ node: entries.name, type: 'main', index: 0 }]],
+      },
+      [entries.name]: { main: [[{ node: pick.name, type: 'main', index: 0 }]] },
+    },
+    settings: { executionOrder: 'v1' },
+    tags: [],
+    meta: {
+      generatedBy: 'scripts/gen-team-artifacts.mjs',
+      purpose: 'T-18 model routing',
+    },
+  };
+}
+
+out.push({
+  path: join(N8N_DIR, 'model-router.json'),
+  text: JSON.stringify(modelRouterWorkflow(), null, 2) + '\n',
+});
+
 for (const t of teams) {
   out.push({ path: join(HERMES_DIR, `${t.id}.yaml`), text: hermesProfile(t) });
   out.push({
@@ -368,5 +444,5 @@ if (CHECK) {
   process.exit(drift ? 1 : 0);
 }
 console.log(
-  `generated ${out.length} files: ${teams.length} hermes profiles, ${teams.length} openclaw configs, ${teams.length + 1} n8n workflows`
+  `generated ${out.length} files: ${teams.length} hermes profiles, ${teams.length} openclaw configs, ${teams.length + 2} n8n workflows`
 );

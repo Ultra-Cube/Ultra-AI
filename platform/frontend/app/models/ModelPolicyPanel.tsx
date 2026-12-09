@@ -9,6 +9,9 @@ interface Entry {
   license: string;
   status: string;
   tier: 'local' | 'cloud';
+  requiresEnv?: string;
+  ollamaTag?: string;
+  available: boolean;
   displayName: string;
   enabled: boolean;
   notes: string;
@@ -308,7 +311,11 @@ export default function ModelPolicyPanel() {
                   />
                 </td>
                 <td>{e.family}</td>
-                <td>{e.tier}</td>
+                <td>
+                  {e.tier}
+                  {e.ollamaTag ? ` · ollama pull ${e.ollamaTag}` : ''}
+                  {e.requiresEnv ? ` · key ${e.requiresEnv}` : ''}
+                </td>
                 <td className="muted">{e.license}</td>
                 <td>
                   <span
@@ -340,7 +347,12 @@ export default function ModelPolicyPanel() {
                     type="checkbox"
                     aria-label={`Enable ${e.id}`}
                     checked={e.enabled}
-                    disabled={busy}
+                    disabled={busy || !e.available}
+                    title={
+                      e.available
+                        ? undefined
+                        : `Not available (${e.status}${e.requiresEnv ? `, set ${e.requiresEnv}` : ''})`
+                    }
                     onChange={(ev) =>
                       void patchEntry(e.id, { enabled: ev.target.checked })
                     }

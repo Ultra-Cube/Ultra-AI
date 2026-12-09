@@ -1,6 +1,8 @@
 ---
 name: ultra-ai-agents
 description: Agent design: tool use, planning, memory, multi-agent orchestration, handoffs. Part of Ultra-AI platform skill pack (v3.1 R12/M8).
+icon: users
+color: "#fb923c"
 ---
 
 # Ultra-AI Skill: agents

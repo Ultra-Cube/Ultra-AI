@@ -1,9 +1,9 @@
 import * as fs from "fs";
 import * as path from "path";
 import { parse } from "yaml";
-import type { ModelZoo, ModelFamily, ModelCandidate, RouteDecision } from "./types";
+import type { ModelZoo, ModelFamily, ModelFamilyEntry, ModelCandidate, RouteDecision } from "./types";
 
-const DEFAULT_ZOO_PATH = path.resolve(__dirname, "../../../brain-stack/models/model-zoo.yaml");
+const DEFAULT_ZOO_PATH = path.resolve(__dirname, "../../../../brain-stack/models/model-zoo.yaml");
 
 export class ModelZooRegistry {
   private zoo: ModelZoo;

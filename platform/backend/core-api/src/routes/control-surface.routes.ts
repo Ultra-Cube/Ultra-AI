@@ -26,6 +26,8 @@ import { SkillsService } from '../services/skills/skills-service';
 export interface ControlSurfaceOptions {
   repoRoot: string;
   dataDir: string;
+  /** Test hook: replaces the Ollama /api/tags lookup. */
+  listOllamaTags?: () => Promise<string[]>;
 }
 
 export async function controlSurfaceRoutes(
@@ -38,7 +40,8 @@ export async function controlSurfaceRoutes(
   );
   const models = new ModelPolicyStore(
     path.join(opts.repoRoot, 'brain-stack', 'models', 'model-zoo.yaml'),
-    path.join(opts.dataDir, 'model-policy.json')
+    path.join(opts.dataDir, 'model-policy.json'),
+    opts.listOllamaTags
   );
 
   const splat = (request: { params: unknown }) =>
@@ -125,6 +128,7 @@ export async function controlSurfaceRoutes(
   });
 
   app.get('/models/entries', async (request) => {
+    await models.refreshInstalled();
     const q = request.query as { family?: string };
     const entries = models
       .entries()
@@ -133,6 +137,7 @@ export async function controlSurfaceRoutes(
   });
 
   app.put('/models/entries/*', async (request, reply) => {
+    await models.refreshInstalled();
     const result = models.updateEntry(splat(request), request.body);
     if (result.error)
       return reply

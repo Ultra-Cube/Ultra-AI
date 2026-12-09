@@ -1,6 +1,8 @@
 ---
 name: ultra-ai-evals
 description: Evaluation: datasets, metrics, LLM-as-judge, regression suites, benchmarks. Part of Ultra-AI platform skill pack (v3.1 R12/M8).
+icon: check-circle
+color: "#3fb950"
 ---
 
 # Ultra-AI Skill: evals

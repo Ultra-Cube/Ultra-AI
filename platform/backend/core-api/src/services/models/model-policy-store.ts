@@ -47,6 +47,13 @@ export interface ZooCandidate {
   weights?: string;
   harness?: string;
   tier: 'local' | 'cloud';
+  runtime: string;
+  /** For ollama models: whether the tag is pulled on this host. */
+  installed?: boolean;
+  ollamaTag?: string;
+  requiresEnv?: string;
+  /** true when the model can be called now (registered, or a cloud key is set). */
+  available: boolean;
   displayName: string;
   enabled: boolean;
   notes: string;
@@ -179,14 +186,37 @@ const LOCAL_PROVIDERS = new Set([
   'research',
 ]);
 
+async function defaultOllamaTags(): Promise<string[]> {
+  const base = process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434';
+  const res = await fetch(`${base}/api/tags`, {
+    signal: AbortSignal.timeout(1500),
+  });
+  const body = (await res.json()) as { models?: { name: string }[] };
+  return (body.models ?? []).map((m) => m.name);
+}
+
 export class ModelPolicyStore {
   private data: StoreFile = { policy: DEFAULT_POLICY, entries: {} };
+  private installedTags = new Set<string>();
+  private installedAt = 0;
 
   constructor(
     private readonly zooFile: string,
-    private readonly storeFile: string
+    private readonly storeFile: string,
+    private readonly listOllamaTags: () => Promise<string[]> = defaultOllamaTags
   ) {
     this.load();
+  }
+
+  /** Refreshes the set of pulled Ollama tags (cached for 15 seconds). */
+  async refreshInstalled(): Promise<void> {
+    if (Date.now() - this.installedAt < 15_000) return;
+    try {
+      this.installedTags = new Set(await this.listOllamaTags());
+    } catch {
+      this.installedTags = new Set();
+    }
+    this.installedAt = Date.now();
   }
 
   private load(): void {
@@ -226,6 +256,7 @@ export class ModelPolicyStore {
   entries(): ZooCandidate[] {
     let doc: {
       families?: Record<string, { candidates?: Record<string, string>[] }>;
+      // candidate fields are plain strings in YAML
     } = {};
     try {
       doc = parse(fs.readFileSync(this.zooFile, 'utf8')) ?? {};
@@ -237,12 +268,36 @@ export class ModelPolicyStore {
       for (const c of def.candidates ?? []) {
         const o = this.data.entries[c.id];
         const tier: 'local' | 'cloud' =
-          c.harness === 'offline' || c.weights === 'open'
-            ? 'local'
-            : LOCAL_PROVIDERS.has(c.provider)
+          c.tier === 'local' || c.tier === 'cloud'
+            ? c.tier
+            : c.harness === 'offline' || c.weights === 'open'
               ? 'local'
-              : 'cloud';
+              : LOCAL_PROVIDERS.has(c.provider)
+                ? 'local'
+                : 'cloud';
+        const requiresEnv = c.requires_env;
+        const keyPresent = !requiresEnv || Boolean(process.env[requiresEnv]);
+        const runtime = c.runtime ?? (tier === 'cloud' ? 'api' : 'none');
+        const installed =
+          runtime === 'ollama' && c.ollama_tag
+            ? this.installedTags.has(c.ollama_tag) ||
+              this.installedTags.has(`${c.ollama_tag}:latest`)
+            : undefined;
+        // "none" means a catalog entry with no runner on this host.
+        const runnable =
+          runtime === 'ollama'
+            ? installed === true
+            : runtime === 'api'
+              ? keyPresent
+              : false;
+        const available =
+          (c.status === 'registered' || c.status === 'needs-key') && runnable;
         out.push({
+          runtime,
+          installed,
+          ollamaTag: c.ollama_tag,
+          requiresEnv,
+          available,
           id: c.id,
           family,
           provider: c.provider,
@@ -252,7 +307,7 @@ export class ModelPolicyStore {
           harness: c.harness,
           tier,
           displayName: o?.displayName ?? c.id,
-          enabled: o?.enabled ?? c.status === 'registered',
+          enabled: (o?.enabled ?? c.status === 'registered') && available,
           notes: o?.notes ?? '',
           priority: o?.priority ?? 100,
           overridden: Boolean(o),
@@ -277,6 +332,11 @@ export class ModelPolicyStore {
     ) {
       return {
         error: `entry ${id} has status ${current.status}; disable blockResearchOnly in the policy first`,
+      };
+    }
+    if (v.entry.enabled === true && !current.available) {
+      return {
+        error: `entry ${id} is not available (status ${current.status}${current.requiresEnv ? `, set ${current.requiresEnv}` : ''})`,
       };
     }
     this.data.entries[id] = { ...(this.data.entries[id] ?? {}), ...v.entry };

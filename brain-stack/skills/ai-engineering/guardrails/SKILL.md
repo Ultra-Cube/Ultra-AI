@@ -1,6 +1,8 @@
 ---
 name: ultra-ai-guardrails
 description: Guardrails: input/output filtering, PII, prompt-injection defense, policy enforcement. Part of Ultra-AI platform skill pack (v3.1 R12/M8).
+icon: shield
+color: "#e5534b"
 ---
 
 # Ultra-AI Skill: guardrails

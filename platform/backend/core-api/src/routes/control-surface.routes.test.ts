@@ -25,7 +25,7 @@ describe('control-surface routes', () => {
     );
     write(
       path.join(root, 'brain-stack/skills/ai-engineering/rag/SKILL.md'),
-      '---\nname: ultra-ai-rag\ndescription: "RAG pipelines"\n---\n# rag\n'
+      '---\nname: ultra-ai-rag\ndescription: "RAG pipelines"\nicon: search\ncolor: "#f97316"\n---\n# rag\n'
     );
     write(
       path.join(root, '.devin/skills/tdd-workflow/SKILL.md'),
@@ -37,8 +37,9 @@ describe('control-surface routes', () => {
         'families:',
         '  llm:',
         '    candidates:',
-        '      - { id: llama-3.2-1b, provider: meta, license: llama, weights: open, harness: offline, status: registered }',
+        '      - { id: llama-3.2-1b, provider: meta, license: llama, weights: open, harness: offline, tier: local, runtime: ollama, ollama_tag: "llama3.2:1b", status: registered }',
         '      - { id: sam-3, provider: research, license: research-only, status: research-only }',
+        '      - { id: kimi-test, provider: moonshot, license: modified-mit, tier: cloud, runtime: api, requires_env: UA_TEST_MISSING_KEY, status: needs-key }',
       ].join('\n')
     );
     app = Fastify();
@@ -67,6 +68,7 @@ describe('control-surface routes', () => {
     await app.register(controlSurfaceRoutes, {
       repoRoot: root,
       dataDir: path.join(root, 'data'),
+      listOllamaTags: async () => ['llama3.2:1b'],
     });
     await app.ready();
   });
@@ -126,6 +128,7 @@ describe('control-surface routes', () => {
     ).json();
     expect(rag.total).toBe(1);
     expect(rag.skills[0].id).toBe('brain-stack:ai-engineering/rag');
+    expect(rag.skills[0]).toMatchObject({ icon: 'search', color: '#f97316' });
     const devin = (
       await app.inject({ method: 'GET', url: '/skills?source=devin' })
     ).json();
@@ -209,7 +212,22 @@ describe('control-surface routes', () => {
     const list = (
       await app.inject({ method: 'GET', url: '/models/entries' })
     ).json();
-    expect(list.total).toBe(2);
+    expect(list.total).toBe(3);
+    const kimi = list.entries.find((e: { id: string }) => e.id === 'kimi-test');
+    expect(kimi).toMatchObject({
+      tier: 'cloud',
+      runtime: 'api',
+      available: false,
+      enabled: false,
+      requiresEnv: 'UA_TEST_MISSING_KEY',
+    });
+    const noKey = await app.inject({
+      method: 'PUT',
+      url: '/models/entries/kimi-test',
+      payload: { enabled: true },
+    });
+    expect(noKey.statusCode).toBe(400);
+    expect(noKey.json().error).toContain('UA_TEST_MISSING_KEY');
     expect(list.entries[0]).toMatchObject({
       id: 'llama-3.2-1b',
       tier: 'local',

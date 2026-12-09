@@ -1,6 +1,8 @@
 ---
 name: ultra-ai-ai-agent
 description: Single-agent patterns: ReAct, tool calling, structured output, error recovery. Part of Ultra-AI platform skill pack (v3.1 R12/M8).
+icon: bot
+color: "#fbbf24"
 ---
 
 # Ultra-AI Skill: ai-agent

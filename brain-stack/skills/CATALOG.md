@@ -81,3 +81,20 @@ Platform skill pack for Ultra AI. Each entry is a directory containing `SKILL.md
 ## Legacy
 
 `brain-stack/skills/legacy/` holds pre-V3 skills kept for reference.
+
+## Locations of the eight platform skills (CP-F / T-19)
+
+The eight skills above exist in two directories: `brain-stack/skills/ultra-ai-v2/<name>/` (registry copy)
+and `brain-stack/skills/ai-engineering/<name>/` (panel copy with `icon` and `color` frontmatter).
+`GET /skills?q=ai-engineering` lists the eight `ai-engineering` copies. Check with `bash scripts/cpf-live.sh`.
+
+| Skill | Icon | Color |
+|---|---|---|
+| `rag` | search | #f97316 |
+| `agents` | users | #fb923c |
+| `ai-agent` | bot | #fbbf24 |
+| `agentic-ai` | workflow | #f59e0b |
+| `llmops` | gauge | #ea580c |
+| `evals` | check-circle | #3fb950 |
+| `fine-tuning` | sliders | #fdba74 |
+| `guardrails` | shield | #e5534b |

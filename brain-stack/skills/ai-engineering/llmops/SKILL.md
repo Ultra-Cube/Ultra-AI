@@ -1,6 +1,8 @@
 ---
 name: ultra-ai-llmops
 description: LLMOps: prompt/version management, observability, cost tracking, deployment, drift detection. Part of Ultra-AI platform skill pack (v3.1 R12/M8).
+icon: gauge
+color: "#ea580c"
 ---
 
 # Ultra-AI Skill: llmops

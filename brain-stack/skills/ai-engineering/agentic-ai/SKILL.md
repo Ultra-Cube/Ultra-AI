@@ -1,6 +1,8 @@
 ---
 name: ultra-ai-agentic-ai
 description: Agentic AI: durable workflows, human-in-the-loop, multi-step autonomy, verification loops. Part of Ultra-AI platform skill pack (v3.1 R12/M8).
+icon: workflow
+color: "#f59e0b"
 ---
 
 # Ultra-AI Skill: agentic-ai

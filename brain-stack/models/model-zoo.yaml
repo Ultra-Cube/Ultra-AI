@@ -1,8 +1,12 @@
 # Ultra-AI Model Zoo — 8 model families registry (v3.1 P6 / R10-R11, R14, R21)
 # Policy (Q14=A): permissive/commercial-OK licenses only by default.
 # Non-commercial or gated-license models are research-only and disabled.
+# Candidate fields (CP-F): tier = local (runs on this host via Ollama) | cloud (API);
+#   runtime = ollama | api | none; ollama_tag = tag to `ollama pull`;
+#   requires_env = env var that must be set before a cloud model is usable;
+#   status needs-key = registered but unusable until requires_env is set.
 schema_version: "1.0"
-updated: "2026-12-04"
+updated: "2026-12-09"
 policy:
   default_license_class: permissive
   research_only_families: [mlm, sam]
@@ -13,22 +17,57 @@ families:
     role: general reasoning, chat, agent planning
     router_key: llm
     candidates:
+      - id: llama3.2-1b
+        provider: meta
+        license: llama-3.2-community
+        weights: open
+        harness: offline
+        tier: local
+        runtime: ollama
+        ollama_tag: "llama3.2:1b"
+        status: registered
+      - id: deepseek-r1-1.5b
+        provider: deepseek
+        license: mit
+        weights: open
+        harness: offline
+        tier: local
+        runtime: ollama
+        ollama_tag: "deepseek-r1:1.5b"
+        status: planned
       - id: deepseek-v3.2
         provider: deepseek
         license: mit
         weights: open
         harness: offline
-        status: registered
+        tier: cloud
+        runtime: api
+        requires_env: DEEPSEEK_API_KEY
+        status: needs-key
       - id: kimi-k2
         provider: moonshot
         license: modified-mit
         weights: open
-        status: registered
+        tier: cloud
+        runtime: api
+        requires_env: MOONSHOT_API_KEY
+        status: needs-key
       - id: kimi-k3
         provider: moonshot
         license: modified-mit
         weights: open
+        tier: cloud
+        runtime: api
+        requires_env: MOONSHOT_API_KEY
         status: planned
+      - id: claude-api
+        provider: anthropic
+        license: proprietary-api
+        weights: api
+        tier: cloud
+        runtime: api
+        requires_env: ANTHROPIC_API_KEY
+        status: needs-key
   lcm:
     name: Large Concept Model
     role: abstract concept reasoning, planning compression
@@ -56,10 +95,13 @@ families:
         provider: mistral
         license: apache-2.0
         status: registered
-      - id: deepseek-v3.2
+      - id: deepseek-v3.2-moe
         provider: deepseek
         license: mit
-        status: registered
+        tier: cloud
+        runtime: api
+        requires_env: DEEPSEEK_API_KEY
+        status: needs-key
   vlm:
     name: Vision-Language Model
     role: image+text understanding, UI analysis
@@ -81,6 +123,9 @@ families:
       - id: phi-4-mini
         provider: microsoft
         license: mit
+        tier: local
+        runtime: ollama
+        ollama_tag: "phi4-mini"
         status: registered
       - id: gemma-3-4b
         provider: google
@@ -94,6 +139,9 @@ families:
       - id: bge-m3
         provider: research
         license: mit
+        tier: local
+        runtime: ollama
+        ollama_tag: "bge-m3"
         status: registered
       - id: e5-large-v2
         provider: microsoft
