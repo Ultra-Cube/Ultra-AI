@@ -21,6 +21,8 @@
 
 import { useCallback, useEffect, useState } from 'react';
 
+import ModelPolicyPanel from './ModelPolicyPanel';
+
 interface Model {
   id: string;
   name: string;
@@ -284,6 +286,7 @@ export default function ModelsPage() {
         ))}
         {!filtered.length && <p className="muted">No models match.</p>}
       </div>
+      <ModelPolicyPanel />
     </div>
   );
 }

@@ -1,0 +1,56 @@
+import { NextRequest, NextResponse } from 'next/server';
+
+export const dynamic = 'force-dynamic';
+
+const API_URL = process.env.API_URL || 'http://localhost:4000';
+
+/**
+ * Allow-listed proxy to core-api for the control-surface pages (CP-B2).
+ * Only the listed path prefixes and methods are forwarded; everything else
+ * returns 404 so this cannot be used as an open relay to :4000.
+ */
+const ALLOW: Array<{ re: RegExp; methods: string[] }> = [
+  { re: /^engines\/matrix$/, methods: ['GET'] },
+  { re: /^engines\/[a-z0-9-]+\/restart$/, methods: ['POST'] },
+  { re: /^skills(\/.*)?$/, methods: ['GET', 'PUT', 'POST'] },
+  { re: /^models\/(policy|entries(\/.*)?)$/, methods: ['GET', 'PUT'] },
+  { re: /^hermes\/teams(\/[a-z0-9-]+(\/(guardrails|dry-run))?)?$/, methods: ['GET', 'POST'] },
+];
+
+async function forward(req: NextRequest, parts: string[]) {
+  const path = parts.map(decodeURIComponent).join('/');
+  const rule = ALLOW.find((r) => r.re.test(path));
+  if (!rule || !rule.methods.includes(req.method)) {
+    return NextResponse.json({ error: 'not found' }, { status: 404 });
+  }
+  const url = `${API_URL}/${parts.join('/')}${req.nextUrl.search}`;
+  const hasBody = req.method !== 'GET' && req.method !== 'HEAD';
+  try {
+    const res = await fetch(url, {
+      method: req.method,
+      headers: { 'content-type': 'application/json' },
+      body: hasBody ? await req.text() : undefined,
+      cache: 'no-store',
+      signal: AbortSignal.timeout(20000),
+    });
+    const text = await res.text();
+    return new NextResponse(text, {
+      status: res.status,
+      headers: { 'content-type': res.headers.get('content-type') ?? 'application/json' },
+    });
+  } catch {
+    return NextResponse.json({ error: 'core-api unreachable' }, { status: 502 });
+  }
+}
+
+type Ctx = { params: { path: string[] } };
+
+export async function GET(req: NextRequest, ctx: Ctx) {
+  return forward(req, ctx.params.path);
+}
+export async function PUT(req: NextRequest, ctx: Ctx) {
+  return forward(req, ctx.params.path);
+}
+export async function POST(req: NextRequest, ctx: Ctx) {
+  return forward(req, ctx.params.path);
+}

@@ -108,7 +108,9 @@ export default function ServicesPage() {
   const [openUrl, setOpenUrl] = useState<string | null>(null);
   const [openLabel, setOpenLabel] = useState('');
   const [loading, setLoading] = useState(true);
-  const [pending, setPending] = useState<Record<string, 'start' | 'stop'>>({});
+  const [pending, setPending] = useState<
+    Record<string, 'start' | 'stop' | 'restart'>
+  >({});
   const [actionError, setActionError] = useState('');
 
   const refresh = useCallback(async () => {
@@ -137,16 +139,22 @@ export default function ServicesPage() {
   }, []);
 
   const control = useCallback(
-    async (id: string, action: 'start' | 'stop') => {
+    async (id: string, action: 'start' | 'stop' | 'restart') => {
       if (
-        !window.confirm(`${action === 'start' ? 'Start' : 'Stop'} engine "${id}"?`)
+        !window.confirm(
+          `${action === 'start' ? 'Start' : action === 'stop' ? 'Stop' : 'Restart'} engine "${id}"?`
+        )
       ) {
         return;
       }
       setPending((p) => ({ ...p, [id]: action }));
       setActionError('');
       try {
-        const res = await fetch(`/api/control-center/engines/${id}/${action}`, {
+        const endpoint =
+          action === 'restart'
+            ? `/api/core/engines/${id}/restart`
+            : `/api/control-center/engines/${id}/${action}`;
+        const res = await fetch(endpoint, {
           method: 'POST',
           cache: 'no-store',
         });
@@ -349,6 +357,15 @@ export default function ServicesPage() {
                             : running
                               ? 'Stop'
                               : 'Start'}
+                      </button>
+                    )}
+                    {st !== undefined && bridgeOnline !== false && running && (
+                      <button
+                        className="svc-btn ghost"
+                        disabled={pending[ctlId] !== undefined}
+                        onClick={() => void control(ctlId, 'restart')}
+                      >
+                        {pending[ctlId] === 'restart' ? 'Restarting…' : 'Restart'}
                       </button>
                     )}
                     {e.up && e.embed && (

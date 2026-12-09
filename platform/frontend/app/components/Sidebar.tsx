@@ -99,6 +99,7 @@ const SECTIONS: NavSection[] = [
       { href: '/dashboard', label: 'Dashboard', icon: 'gauge' },
       { href: '/brain-stack', label: 'Brain Stack', icon: 'brain' },
       { href: '/models', label: 'Models', icon: 'route' },
+      { href: '/skills', label: 'Skills', icon: 'brain' },
       { href: '/customers', label: 'Customers & Teams', icon: 'agents' },
       { href: '/services', label: 'Services & Engines', icon: 'grid' },
       { href: '/integrations', label: 'Integrations', icon: 'external' },
