@@ -36,21 +36,21 @@ control/directory-control-systems/
 │   ├── environments-controller.js
 │   ├── infrastructure-controller.js
 │   └── platform-controller.js
-├── controller-manager.js   legacy, not loadable (see Known issues)
+├── controller-manager.js   small registry over the four controllers (not used by core-api)
+├── lib/repo-root.js        repo root resolution
+├── test/smoke.test.js      node --test smoke test
 ├── package.json
 ├── README.md
 └── LICENSE
 ```
 
-The controllers resolve their project root as `control/` (two levels above `controllers/`).
-They then read `control/distribution`, `control/environments`, `control/infrastructure`
-and `control/platform`. In this repo those four entries are absolute symlinks to
-`/home/pc/ucube/project/Ultra-AI/{distribution,environments,infrastructure,platform}`.
-If the repo is checked out at another path, the symlinks must be recreated.
+The controllers resolve the repo root with `lib/repo-root.js`: the `DCS_REPO_ROOT` environment
+variable if set (must be an existing directory), otherwise the first directory above this one whose
+`package.json` declares `workspaces`. They read `<root>/distribution`, `<root>/environments`,
+`<root>/infrastructure` and `<root>/platform`, so the checkout path does not matter and the
+`control/*` symlinks are not needed.
 
 The controllers use only Node built-ins (`fs`, `path`, `child_process`, `util`).
-The packages listed in `package.json` (`chalk`, `commander`, `inquirer`) are not required by
-`main.js` or the four controllers.
 
 ## CLI
 
@@ -138,14 +138,33 @@ curl -X POST http://localhost:4000/dcs/platform/start -H 'content-type: applicat
   -d '{"args":["frontend"],"confirm":"1"}'
 ```
 
-## Known issues
+## Tests
 
-- `controller-manager.js` requires `./dev-controller`, `./deploy-controller`, `./monitor-controller`,
-  `./database-controller`, `./build-controller`, `./env-loader` and `./config/*`, none of which exist in
-  this directory. It also imports `UltraCoreController` from `./main`, which `main.js` does not export.
-  It cannot be loaded and nothing in this repo uses it.
-- `package.json` declares `"license": "MIT"` and points at `github.com/Ultra-Cube/Ultra-Core`.
-  The repo licence is proprietary (see `LICENSE`). `package.json` was not changed in this documentation pass.
-- No automated tests exist for this directory. A search of core-api src *.test.ts files found no DCS test.
-- The CLI was not executed while writing this README. The behaviour above comes from reading
-  `main.js`, the controllers, `dcs.routes.ts` and `dcs-service.ts`.
+```bash
+source ~/.nvm/nvm.sh && nvm use 24
+node --test control/directory-control-systems/test/*.test.js   # from the repo root
+```
+
+`test/smoke.test.js` checks root resolution, loads `main.js` and `controller-manager.js`, and runs
+the read-only commands (`directory status`, `system check`, `<domain> status`) against a temporary
+fake repo selected with `DCS_REPO_ROOT`. It uses only the Node built-in test runner.
+Pass a glob, not a directory: Node 24 treats a directory argument as a module path.
+
+## Fixed 2026-12-10
+
+- `controller-manager.js` is loadable. The dead requires (`./dev-controller`, `./deploy-controller`,
+  `./monitor-controller`, `./database-controller`, `./build-controller`, `./env-loader`, `./config/*`,
+  `UltraCoreController` from `./main`) were removed. It is now a small registry over the four controllers
+  with `getController`, `getStatus`, `healthCheck` and `executeControllerCommand`.
+- `main.js` runs the CLI only when executed directly and exports
+  `{ controllers, runDomain, systemCheck, directoryStatus, USAGE }`.
+- `package.json`: `"license": "UNLICENSED"`, `"private": true`, repository/bugs/homepage point at
+  `github.com/Ultra-Cube/Ultra-AI`; unused `chalk`, `commander` and `inquirer` removed (nothing requires
+  them, no `bin` entry); `npm test` added. There is no lockfile in this directory.
+- Root resolution no longer depends on the `control/` symlinks or the checkout path.
+  `directory status` still reports `directory` as the `control/` folder.
+
+## Remaining
+
+- Mutating commands (`build`, `start`, `switch`, ...) are not covered by tests; the smoke test is read-only.
+- `distribution/releases` and `distribution/templates` do not exist in the repo, so distribution status reports them as errors.

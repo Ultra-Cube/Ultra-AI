@@ -34,7 +34,7 @@ const { promisify } = require('util');
 class PlatformController {
   constructor(masterController = null) {
     this.masterController = masterController;
-    this.projectRoot = masterController ? masterController.projectRoot : path.resolve(__dirname, '../..');
+    this.projectRoot = masterController ? masterController.projectRoot : require('../lib/repo-root').resolveRepoRoot(__dirname);
     this.platformPath = path.join(this.projectRoot, 'platform');
     
     this.components = {

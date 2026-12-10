@@ -33,7 +33,7 @@ const { promisify } = require('util');
 class DistributionController {
   constructor(masterController = null) {
     this.masterController = masterController;
-    this.projectRoot = masterController ? masterController.projectRoot : path.resolve(__dirname, '../..');
+    this.projectRoot = masterController ? masterController.projectRoot : require('../lib/repo-root').resolveRepoRoot(__dirname);
     this.distributionPath = path.join(this.projectRoot, 'distribution');
     this.releasesPath = path.join(this.distributionPath, 'releases');
     this.assetsPath = path.join(this.distributionPath, 'assets');
