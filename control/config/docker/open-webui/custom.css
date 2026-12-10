@@ -21,112 +21,93 @@
 
 /* Ultra AI brand theme — dark gray + orange (R15/R16) */
 
+/* Ultra AI palette: dark grey + orange. Source of truth: dashboard design tokens. */
 :root {
-  --ultra-bg-0: #0b0d10;
-  --ultra-bg-1: #12151a;
-  --ultra-bg-2: #1a1f27;
-  --ultra-accent: #ff7a1a;
-  --ultra-accent-2: #ffa14d;
-  --ultra-accent-3: #ff5e1a;
+  --ultra-bg: #14161a;
+  --ultra-bg-sidebar: #101216;
+  --ultra-card: #1c1f26;
+  --ultra-card-2: #22252d;
+  --ultra-text: #e8eaf0;
+  --ultra-muted: #9aa3b2;
+  --ultra-accent: #f97316;
+  --ultra-accent-2: #fbbf24;
+  --ultra-border: rgba(255, 255, 255, 0.08);
 }
-
+/* Open WebUI (Tailwind v4) reads its surfaces from the --color-gray-* scale, so
+   remapping the scale restyles every component without brittle class selectors.
+   950 sidebar, 900 app background, 850 cards and inputs, 800 raised cards. */
 html.dark {
-  --color-gray-50: #f2f4f7;
-  --color-gray-100: #e4e8ee;
-  --color-gray-200: #cdd4de;
-  --color-gray-300: #aeb8c6;
-  --color-gray-400: #8b96a8;
-  --color-gray-500: #6f7b8f;
-  --color-gray-600: #55617a;
-  --color-gray-700: #3d475e;
-  --color-gray-800: #242b3a;
-  --color-gray-850: #1a1f27;
-  --color-gray-900: #12151a;
-  --color-gray-950: #0b0d10;
-
-  --color-indigo-300: #ffb066;
-  --color-indigo-400: #ff9440;
-  --color-indigo-500: #ff7a1a;
-  --color-indigo-600: #e85f00;
-  --color-violet-300: #ffc48f;
-  --color-violet-400: #ffa14d;
-  --color-violet-500: #ff8a2a;
-  --color-violet-600: #e56f10;
-  --color-teal-400: #ff9440;
-  --color-teal-700: #c25e00;
-  --color-cyan-500: #ff7a1a;
-  --color-cyan-600: #e85f00;
-  --color-cyan-700: #c25e00;
-
+  --color-gray-50: #f3f4f7;
+  --color-gray-100: #e8eaf0;
+  --color-gray-200: #d0d5de;
+  --color-gray-300: #b7beca;
+  --color-gray-400: #9aa3b2;
+  --color-gray-500: #7d8696;
+  --color-gray-600: #4a5060;
+  --color-gray-700: #353a46;
+  --color-gray-800: #22252d;
+  --color-gray-850: #1c1f26;
+  --color-gray-900: #14161a;
+  --color-gray-950: #101216;
+  --color-indigo-300: #fdba74;
+  --color-indigo-400: #fb923c;
+  --color-indigo-500: #f97316;
+  --color-indigo-600: #ea580c;
+  --color-violet-300: #fcd34d;
+  --color-violet-400: #fbbf24;
+  --color-violet-500: #f59e0b;
+  --color-violet-600: #d97706;
+  --color-teal-400: #fb923c;
+  --color-teal-700: #c2410c;
+  --color-cyan-500: #f97316;
+  --color-cyan-600: #ea580c;
+  --color-cyan-700: #c2410c;
+  --color-blue-400: #fb923c;
+  --color-blue-500: #f97316;
+  --color-blue-600: #ea580c;
   --border-radius: 0.75rem;
   --radius-lg: 0.875rem;
   --radius-md: 0.75rem;
   --radius-sm: 0.5rem;
 }
-
 html.light {
-  --color-gray-50: #fafbfc;
-  --color-gray-100: #f1f3f6;
-  --color-gray-200: #e2e6ec;
-  --color-gray-300: #c6cdd8;
-  --color-gray-400: #9aa5b5;
-  --color-gray-500: #6f7b8f;
-  --color-gray-600: #55617a;
-  --color-gray-700: #3d475e;
-  --color-gray-800: #242b3a;
-  --color-gray-850: #1a1f27;
-  --color-gray-900: #12151a;
-  --color-gray-950: #0b0d10;
-
-  --color-indigo-300: #b35c00;
-  --color-indigo-400: #c96a00;
-  --color-indigo-500: #e05f00;
-  --color-indigo-600: #b84d00;
-  --color-violet-300: #a34d00;
-  --color-violet-400: #c25e00;
-  --color-violet-500: #9a4a00;
-  --color-violet-600: #7d3c00;
-  --color-teal-400: #c96a00;
-  --color-teal-700: #8f4a00;
-  --color-cyan-500: #c96a00;
-  --color-cyan-600: #a85400;
-  --color-cyan-700: #8f4a00;
+  --color-indigo-400: #c2410c;
+  --color-indigo-500: #c2410c;
+  --color-indigo-600: #9a3412;
+  --color-blue-500: #c2410c;
+  --color-blue-600: #9a3412;
 }
-
 html.dark body {
-  background-color: var(--ultra-bg-0);
-  color: var(--color-gray-100);
+  background-color: var(--ultra-bg);
+  color: var(--ultra-text);
 }
-
+html.dark ::placeholder {
+  color: var(--ultra-muted);
+  opacity: 1;
+}
 html.dark ::selection {
   background: color-mix(in srgb, var(--ultra-accent) 35%, transparent);
   color: #fff;
 }
-
 html.dark * {
-  scrollbar-color: var(--color-gray-700) var(--ultra-bg-0);
+  scrollbar-color: var(--color-gray-700) var(--ultra-bg);
   scrollbar-width: thin;
 }
-
 html.dark *::-webkit-scrollbar {
   width: 10px;
   height: 10px;
 }
-
 html.dark *::-webkit-scrollbar-thumb {
-  border: 2px solid var(--ultra-bg-0);
+  border: 2px solid var(--ultra-bg);
   border-radius: 999px;
   background: var(--color-gray-700);
 }
-
 html.dark *::-webkit-scrollbar-thumb:hover {
   background: var(--color-gray-600);
 }
-
 html.dark *::-webkit-scrollbar-track {
   background: transparent;
 }
-
 html.dark button,
 html.dark [role='button'],
 html.dark a {

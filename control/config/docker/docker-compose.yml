@@ -101,10 +101,15 @@ services:
     container_name: ultra-ai-open-webui
     environment:
       - OLLAMA_BASE_URL=http://host.docker.internal:11434
-      - OPENAI_API_BASE_URL=http://host.docker.internal:20128/v1
+      # Ultra AI core-api provider first, OmniRoute second. Open WebUI persists these in its DB
+      # after the first start, so scripts/openwebui-setup.sh re-applies them through the admin API.
+      - OPENAI_API_BASE_URLS=http://host.docker.internal:4000/v1;http://host.docker.internal:20128/v1
+      - OPENAI_API_KEYS=${ULTRA_PROVIDER_KEY:-ultra-ai-local};${OMNIROUTE_API_KEY:-none}
+      - DEFAULT_MODELS=ultra-ai/auto
       - WEBUI_AUTH=false
       - ENABLE_OLLAMA_API=true
       - WEBUI_NAME=Ultra AI
+      - ENABLE_VERSION_UPDATE_CHECK=false
       - ULTRA_CORE_API=http://host.docker.internal:4000
       # SSO (verified end-to-end — see docs/OPEN_WEBUI_INTEGRATION.md):
       # platform middleware (ULTRA_WEBUI_SSO=1) verifies the core-api JWT
@@ -124,6 +129,7 @@ services:
       - open-webui-data:/app/backend/data
       - ./open-webui/custom.css:/app/backend/open_webui/static/custom.css:ro
       - ./open-webui/functions:/app/backend/data/functions:ro
+      - ./open-webui/tools:/opt/ultra-ai/tools:ro
     networks:
       - ultra-ai-network
     extra_hosts:

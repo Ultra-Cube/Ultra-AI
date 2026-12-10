@@ -1,0 +1,176 @@
+#!/usr/bin/env bash
+# Ultra AI - provision Open WebUI as the primary operating shell. Idempotent.
+#
+# Installs/updates (via the Open WebUI REST API):
+#   - provider connections (Ultra AI core-api first, existing OmniRoute second)
+#   - default model, banner and prompt suggestions
+#   - tool     ultra_ai_control          (control/config/docker/open-webui/tools)
+#   - action   ultra_open_dashboard      (.../functions)
+#   - pipe     ultra_agent_os            (.../functions)
+#   - workspace model preset "Ultra Control" (ultra-ai/auto + the control tool)
+#
+# Auth: with WEBUI_AUTH=false the UI signs in as the built-in admin
+# (admin@localhost, empty password) through POST /api/v1/auths/signin. For an
+# auth-enabled instance export OWUI_EMAIL / OWUI_PASSWORD or OWUI_TOKEN.
+#
+# Env: OWUI_URL (default http://127.0.0.1:8080), OWUI_TOKEN, OWUI_EMAIL, OWUI_PASSWORD,
+#      ULTRA_PROVIDER_URL (default http://host.docker.internal:4000/v1),
+#      ULTRA_PROVIDER_KEY (default "ultra-ai-local"; core-api does not check it).
+# No secrets are written anywhere; existing provider keys are read back and re-sent.
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+export OWUI_DIR="$ROOT/control/config/docker/open-webui"
+export OWUI_URL="${OWUI_URL:-http://127.0.0.1:8080}"
+
+for _ in $(seq 1 30); do
+  curl -fsS "$OWUI_URL/health" >/dev/null 2>&1 && break
+  sleep 2
+done
+curl -fsS "$OWUI_URL/health" >/dev/null || { echo "Open WebUI not reachable at $OWUI_URL" >&2; exit 1; }
+
+exec python3 - <<'PY'
+import json, os, re, sys, urllib.request, urllib.error
+
+URL = os.environ["OWUI_URL"].rstrip("/")
+DIR = os.environ["OWUI_DIR"]
+PROVIDER = os.environ.get("ULTRA_PROVIDER_URL", "http://host.docker.internal:4000/v1")
+PKEY = os.environ.get("ULTRA_PROVIDER_KEY", "ultra-ai-local")
+TOKEN = os.environ.get("OWUI_TOKEN", "")
+
+
+def call(method, path, body=None, ok=(200,), quiet=False):
+    data = json.dumps(body).encode() if body is not None else None
+    req = urllib.request.Request(URL + path, data=data, method=method)
+    req.add_header("Content-Type", "application/json")
+    if TOKEN:
+        req.add_header("Authorization", "Bearer " + TOKEN)
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            raw = r.read()
+            return r.status, (json.loads(raw) if raw else None)
+    except urllib.error.HTTPError as e:
+        raw = e.read().decode("utf-8", "replace")
+        if quiet:
+            return e.code, raw
+        print(f"  ! {method} {path} -> HTTP {e.code}: {raw[:300]}", file=sys.stderr)
+        return e.code, raw
+
+
+# --- auth ------------------------------------------------------------------
+if not TOKEN:
+    email = os.environ.get("OWUI_EMAIL", "admin@localhost")
+    pw = os.environ.get("OWUI_PASSWORD", "")
+    st, d = call("POST", "/api/v1/auths/signin", {"email": email, "password": pw})
+    if st != 200:
+        sys.exit("signin failed; set OWUI_TOKEN or OWUI_EMAIL/OWUI_PASSWORD")
+    TOKEN = d["token"]
+    print(f"auth: signed in as {d['email']} ({d['role']})")
+    if d["role"] != "admin":
+        sys.exit("admin role required")
+
+# --- provider --------------------------------------------------------------
+st, cfg = call("GET", "/openai/config")
+urls, keys, cfgs = list(cfg["OPENAI_API_BASE_URLS"]), list(cfg["OPENAI_API_KEYS"]), dict(cfg["OPENAI_API_CONFIGS"])
+# OPENAI_API_CONFIGS is keyed by connection position; keep it aligned while moving the Ultra URL to index 0.
+rest = [i for i in range(len(urls)) if urls[i] != PROVIDER]
+k = keys[urls.index(PROVIDER)] if PROVIDER in urls else PKEY
+shifted = {str(n + 1): cfgs[str(i)] for n, i in enumerate(rest) if str(i) in cfgs}
+urls = [urls[i] for i in rest]
+keys = [keys[i] for i in rest]
+urls.insert(0, PROVIDER)
+keys.insert(0, k)
+shifted["0"] = {"enable": True, "tags": [{"name": "ultra-ai"}], "prefix_id": "", "model_ids": [],
+                "connection_type": "external", "auth_type": "bearer"}
+st, _ = call("POST", "/openai/config/update", {
+    "ENABLE_OPENAI_API": True, "OPENAI_API_BASE_URLS": urls, "OPENAI_API_KEYS": keys, "OPENAI_API_CONFIGS": shifted})
+print("provider:", "ok" if st == 200 else "FAILED", urls)
+
+# --- defaults --------------------------------------------------------------
+st, m = call("GET", "/api/v1/configs/models")
+if st == 200:
+    m["DEFAULT_MODELS"] = "ultra-ai/auto"
+    st, _ = call("POST", "/api/v1/configs/models", m)
+    print("default model:", "ok" if st == 200 else "FAILED")
+
+banner = [{"id": "ultra-ai-shell", "type": "info", "title": "Ultra AI",
+           "content": "Open WebUI is the Ultra AI shell. Pick **Ultra Control** to manage engines, skills, models and teams from chat.",
+           "dismissible": True, "timestamp": 0}]
+st, _ = call("POST", "/api/v1/configs/banners", {"banners": banner})
+print("banner:", "ok" if st == 200 else "FAILED")
+
+sugg = [
+    {"title": ["Engine status", "Which engines are running?"], "content": "Show the engine matrix and tell me what is down."},
+    {"title": ["Find skills", "Search the skill catalog"], "content": "List skills matching 'react' and summarize the top results."},
+    {"title": ["Model policy", "Show routing policy"], "content": "Show the model policy and the registered model entries."},
+    {"title": ["Hermes teams", "Teams and guardrails"], "content": "List the Hermes teams and show the guardrails of anymodelbot."},
+    {"title": ["Brain map", "Open the knowledge graph"], "content": "Show the brain map and the graph statistics."},
+    {"title": ["Route a task", "Which model would Agent OS pick?"], "content": "Route this task through Agent OS: summarize a long PDF."},
+]
+st, _ = call("POST", "/api/v1/configs/suggestions", {"suggestions": sugg})
+print("prompt suggestions:", "ok" if st == 200 else "FAILED")
+
+
+# --- tools & functions -----------------------------------------------------
+def read(rel):
+    with open(os.path.join(DIR, rel), encoding="utf-8") as f:
+        return f.read()
+
+
+def front(src, key):
+    m = re.search(rf"^{key}:\s*(.+)$", src, re.M)
+    return m.group(1).strip() if m else ""
+
+
+def upsert(kind, id_, rel):
+    base = "/api/v1/tools" if kind == "tool" else "/api/v1/functions"
+    src = read(rel)
+    body = {"id": id_, "name": front(src, "title"), "content": src,
+            "meta": {"description": front(src, "description"), "manifest": {}}}
+    st, _ = call("GET", f"{base}/id/{id_}", quiet=True)
+    if st == 200:
+        st, _ = call("POST", f"{base}/id/{id_}/update", body)
+        verb = "updated"
+    else:
+        st, _ = call("POST", f"{base}/create", body)
+        verb = "created"
+    print(f"{kind} {id_}:", verb if st == 200 else "FAILED")
+    return st == 200
+
+
+upsert("tool", "ultra_ai_control", "tools/ultra_ai_control.py")
+for fid, rel in (("ultra_open_dashboard", "functions/ultra_open_dashboard_action.py"),
+                 ("ultra_agent_os", "functions/ultra_agent_os_pipe.py")):
+    if upsert("function", fid, rel):
+        st, f = call("GET", f"/api/v1/functions/id/{fid}")
+        if not f.get("is_active"):
+            call("POST", f"/api/v1/functions/id/{fid}/toggle")
+        if f.get("type") == "action":
+            st, f = call("GET", f"/api/v1/functions/id/{fid}")
+            if not f.get("is_global"):
+                call("POST", f"/api/v1/functions/id/{fid}/toggle/global")
+        st, f = call("GET", f"/api/v1/functions/id/{fid}")
+        print(f"  {fid}: type={f.get('type')} active={f.get('is_active')} global={f.get('is_global')}")
+
+# --- workspace preset ------------------------------------------------------
+preset = {"id": "ultra-control", "base_model_id": "ultra-ai/auto", "name": "Ultra Control",
+          "meta": {"description": "Ultra AI operator: chat with the control tools (engines, skills, models, teams, brain map) enabled.",
+                   "toolIds": ["ultra_ai_control"], "actionIds": ["ultra_open_dashboard"],
+                   "suggestion_prompts": [{"content": s["content"]} for s in sugg[:4]]},
+          "params": {"system": "You are the Ultra AI operator. Use the Ultra AI Control tools to answer questions about the "
+                              "platform. Never call engine start/stop/restart with confirm=true unless the user explicitly agreed."},
+          "access_grants": None, "is_active": True}
+st, _ = call("GET", "/api/v1/models/model?id=ultra-control", quiet=True)
+if st == 200:
+    st, _ = call("POST", "/api/v1/models/model/update", preset)
+    verb = "updated"
+else:
+    st, _ = call("POST", "/api/v1/models/create", preset)
+    verb = "created"
+print("workspace model ultra-control:", verb if st == 200 else "FAILED")
+
+# --- verify ----------------------------------------------------------------
+st, d = call("GET", "/api/models")
+ids = [x["id"] for x in (d.get("data", []) if isinstance(d, dict) else [])]
+print("models visible:", len(ids), "| ultra-ai/auto:", "ultra-ai/auto" in ids, "| ultra-control:", "ultra-control" in ids)
+PY
