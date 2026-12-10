@@ -1,0 +1,96 @@
+# Ultra-AI: phases, achievements, and development proposals
+
+Date: 2026-12-09. Branch `Release/Dev`. Source of truth for statuses: `prompt-phase-status.md`.
+Phase codes (CP-*) are defined in `completion-phases.md`; commit hashes are in `final-completion-report.md`.
+
+## 1. Phase register
+
+| Code | Name | Description | Status | What was delivered |
+|---|---|---|---|---|
+| CP-A0 | Attribution verification | Re-check hooks, trailers, tests, CI | Done | 5/5 attribution tests, identity table, sample commit (`docs/attribution/CHECKPOINT-A.md`) |
+| CP-A | Environment stabilization | WSL memory, stack restart, port matrix | Done | `.wslconfig` 12 GB confirmed, `scripts/port-matrix.sh`, `scripts/dev-stack.sh` |
+| CP-E | Memory and documentation | Missing memory artifacts, colour sweep | Done | 16 files in `brain-stack/memory/project/`, 21 hard-coded accents replaced by `var(--accent)` |
+| CP-B1 | Dashboard backend | Engine matrix, skills API, model policy API | Done | `GET /engines/matrix`, `/skills`, `/models/policy`, `/models/entries`, restart route |
+| CP-B2 | Dashboard frontend | Skills, models, services controls | Done | `/skills` page, model policy panel, Restart button, allow-listed proxy |
+| CP-C1 | Agent-team activation | Profiles, configs, workflows | Done | 5 Hermes profiles, 5 OpenClaw configs, 7 n8n workflows (imported, inactive), AT-01 spike |
+| CP-C2 | Agent-team guardrails | Limits, dry-run, Teams panel | Done | guardrails library, dry-run API, Teams panel on `/hermes`, transcripts for 5 teams |
+| CP-F | Model zoo and skills | Tiers, router, eight skills | Done | 18 candidates in 8 families, `model-router` workflow, 8 skills with icon and colour |
+| CP-G | AgentVerse-OS evaluation | Host evaluation | Done (pilot owner-gated) | `agentverse-os-evaluation.md`, pilot runbook, decision gate |
+| CP-I | Gates and final report | Status refresh, report | Done | 25 status rows updated, 43/43 type-check tasks pass |
+| CP-J | Interactive Brain-Stack visuals | Memory graph, skills map, detail panels | Done (browser click-through not run) | `GET /brain-stack/graph` (155 nodes, 87 edges, 0 dangling), `memory-file` preview, `Map` tab |
+| CP-K1 | Agent OS | Unified agents, models, routing overview and page | Done | `/agent-os/overview`, `/agent-os/agents`, `POST /agent-os/route`, `/agent-os` page, 8 tests |
+| CP-K2 | Docs closure | DCS README and LICENSE, OpenAPI for new endpoints, RESUME, plan-vs-reality | Done | `docs/api/openapi-control-surface.yaml` (15 paths, 0 unresolved refs), DCS README and LICENSE, RESUME and plan-vs-reality refreshed |
+
+## 2. Achievements in numbers
+
+- 10 commits in the first round, all with author Fadhel-SH and attribution trailers.
+- 2,342 skills indexed (16 agents, 53 brain-stack, 2,273 devin); 8 required skills verified.
+- 7 jest tests (control surface) and 8 (agent teams) added; workspace type-check 43 of 43.
+- Hermes (:9119) running natively; 7 n8n workflows imported.
+
+## 3. New phase CP-J: interactive Brain-Stack visuals
+
+Goal: turn the read-only Brain-Stack page into an explorable map (M8, U8).
+
+| Part | Content | Owner agent |
+|---|---|---|
+| CP-J1 backend | `GET /brain-stack/graph` (nodes and edges for memory, skills, agents, teams, components, engines) and `GET /brain-stack/memory-file` (safe markdown preview) | Agent A |
+| CP-J2 frontend | `BrainMap` tab: force layout, pan and zoom, drag, hover highlight, type filters, search, detail panel with memory preview and skill metadata | Agent B |
+| Acceptance | graph returns at least 100 nodes; clicking a memory node shows its text; clicking a skill links to `/skills`; keyboard focus and a text fallback list exist | verified by the lead |
+
+## 4. Remaining tasks (not owner-blocked)
+
+| ID | Task | Source item |
+|---|---|---|
+| CP-J1, CP-J2 | Interactive graph (above) | M8, U8 |
+| CP-K1 | `/agent-os` APIs and page: one view of agents, teams, models, routing decision | P3.1, P3.4, P-C |
+| CP-K2 | DCS README and LICENSE; OpenAPI file for the new endpoints; refresh `plan-vs-reality.md` and `RESUME.md` | P2.10, T-04, P6.2 |
+
+Everything else open is in `waiting-queue.md` and needs the owner (keys, legal, hosts, activation).
+
+## 5. Proposals for development and build
+
+Ordered by value for effort. None are started; each needs your approval where it changes behaviour.
+
+| # | Proposal | Why | Cost |
+|---|---|---|---|
+| 1 | Run heavy builds (OmniRoute) on a separate host or the AgentVerse-OS pilot | Two attempts wedged WSL | Host provisioning |
+| 2 | Add a `/health/stack` aggregate endpoint and a Prometheus scrape for core-api routes | One call replaces the port matrix; alerts on engine loss | Small |
+| 3 | Browser end-to-end tests (Playwright) for `/skills`, `/models`, `/hermes`, and the new map | Current checks are HTTP and type-check only | Medium |
+| 4 | Fix the core-api Jest parse error (`import.meta.url` in `brain-stack.routes.ts`) | Lets the full API suite run in CI | Small |
+| 5 | Run lint auto-fix on `voice-recognition` and `memory-optimizer` (CRLF and prettier, C-026) | `turbo run lint` currently fails | Small |
+| 6 | Move overrides (`skills-overrides.json`, `model-policy.json`) to the database | Multi-user safe, auditable | Medium |
+| 7 | Audit log for every control-surface write (who changed which skill or policy) | Governance and rollback | Small |
+| 8 | Real memory graph from vault notes (Obsidian) with link edges | Richer map than file-level nodes | Medium |
+| 9 | Validate OpenClaw agent configs against a live gateway, then finish AT-01 | Closes the last agent-team gap | Needs protocol docs |
+| 10 | Replace the in-house force layout with a worker-based layout if the graph passes about 2,000 nodes | Keeps the map smooth | Medium |
+| 11 | Arabic locale and RTL pass across all pages (G5) | Acceptance gate G5 | Medium |
+| 12 | Single `npm run stack:up` that wraps `dev-stack.sh` and the Docker containers | Fewer manual steps after restarts | Small |
+
+## 6. Working method for this round
+
+Three implementation agents run in parallel on disjoint files; the lead owns shared files
+(`index.ts`, the proxy allow-list, the sidebar), verifies, and makes the commits. Agents do not
+commit and do not run builds that can exhaust WSL memory.
+
+## 7. Round 2 results (2026-12-09)
+
+| Agent | Type of work | Result |
+|---|---|---|
+| A | backend, data | graph builder and memory-file route, 9 tests |
+| B | frontend, visual | `BrainMap` tab (force layout, pan, zoom, drag, filters, search, detail panel, list fallback); 1,500 nodes settle in 231 ms |
+| C | backend and page | Agent OS APIs and page, 8 tests |
+| D | documentation | DCS README and LICENSE, OpenAPI, RESUME, plan-vs-reality |
+
+Lead verification: 24 jest tests pass across the three suites; `tsc --noEmit` exits 0 for core-api and the frontend;
+the live API and the frontend proxy return the graph, a memory file, and the Agent OS overview; path traversal
+returns 400; `/brain-stack` and `/agent-os` return 200.
+
+## 8. Tasks left after round 2
+
+| Task | Why it is left | Next step |
+|---|---|---|
+| DCS defects found by Agent D | `controller-manager.js` requires missing modules; `package.json` says MIT; unused dependencies | Fix in a follow-up (listed in `control/directory-control-systems/README.md`) |
+| Browser click-through of the Map and Agent OS pages | No Playwright run yet | Proposal 3 |
+| `ENGINE_PORTS` copy in the Agent OS service can drift from `KNOWN_ENGINES` in `index.ts` | Local constant in `index.ts` | Extract a shared module |
+| Owner items | keys, legal, hosts, activation | `waiting-queue.md` W-01..W-18 |

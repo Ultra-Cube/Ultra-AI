@@ -56,6 +56,6 @@ Every commit has author and committer Fadhel-SH and the attribution trailers add
 
 ## Owner decisions still needed
 
-See `docs/audit/waiting-queue.md` (W-01 to W-12): Docker WSL integration (C-016), T2 legal sign-off (C-012),
+See `docs/audit/waiting-queue.md` (W-01 to W-18): Docker WSL integration (C-016), T2 legal sign-off (C-012),
 Ultra-Core credentials (C-013), cloud model keys, AirLLM consent, unidentified repos (ArtCraft, web3ui, kiri),
 team activation, an Ubuntu host for the AgentVerse-OS pilot, and the optional history rewrite (Phase H, default off).

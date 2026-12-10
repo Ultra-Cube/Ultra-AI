@@ -1,0 +1,980 @@
+openapi: 3.0.3
+info:
+  title: Ultra-AI core-api control surface
+  version: 0.1.0
+  description: |
+    Control-surface endpoints of `platform/backend/core-api` added in the completion phases
+    (CP-B1, CP-C2, CP-J, CP-K1). Document date: 2026-12-09.
+
+    Sources read for this file:
+    - `src/routes/control-surface.routes.ts` (engines matrix and restart, skills, model policy and entries)
+    - `src/routes/hermes.routes.ts` (team guardrails and dry-run)
+    - `src/services/skills/skills-service.ts`, `src/services/models/model-policy-store.ts`,
+      `src/services/engines/engine-matrix.ts`
+    - `platform/services/agent-teams/src/guardrails.ts`
+
+    Operations marked `x-status: in-progress` (`/brain-stack/graph`, `/brain-stack/memory-file`,
+    `/agent-os/*`) are written from an agreed contract. Their route files were still being
+    implemented when this file was written, so their code has not been read.
+
+    Authentication: none of the documented routes check credentials in the code that was read.
+  license:
+    name: Proprietary, Ultra Cube Tech
+    url: https://github.com/Ultra-Cube/Ultra-AI
+servers:
+  - url: http://localhost:4000
+    description: Local core-api
+tags:
+  - name: engines
+  - name: skills
+  - name: models
+  - name: teams
+  - name: brain-stack
+  - name: agent-os
+paths:
+  /engines/matrix:
+    get:
+      tags: [engines]
+      operationId: getEnginesMatrix
+      summary: Engine capability matrix
+      description: |
+        Calls `GET /engines` internally and merges the live engine list with the static capability
+        table. When the desktop bridge is offline, `connected` is false and the engine list comes
+        from the fallback catalogue.
+      responses:
+        '200':
+          description: Matrix of engines.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EngineMatrix'
+  /engines/{id}/restart:
+    post:
+      tags: [engines]
+      operationId: restartEngine
+      summary: Restart an engine (stop, then start)
+      description: |
+        Calls `POST /engines/{id}/stop` and then `POST /engines/{id}/start`. A stop status of 409
+        is tolerated (engine already stopped). Any other stop status of 400 or above aborts and is
+        returned with `error: "stop failed"`. Otherwise the status code of the start call is returned.
+        Start and stop need the desktop bridge (port 19477).
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Engine id, for example `ollama`, `openclaw`, `hermes`.
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Start call succeeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RestartResult'
+        '4XX':
+          description: Stop failed (status copied from the stop call) or start returned a client error.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/RestartStopFailed'
+                  - $ref: '#/components/schemas/RestartResult'
+        '5XX':
+          description: Stop or start returned a server error (status copied from that call).
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/RestartStopFailed'
+                  - $ref: '#/components/schemas/RestartResult'
+  /skills:
+    get:
+      tags: [skills]
+      operationId: listSkills
+      summary: List skills
+      description: |
+        Aggregates `brain-stack/agents/*.md`, `brain-stack/skills/**/SKILL.md` and
+        `.devin/skills/*/SKILL.md`. At most 500 records are returned; `total` is the count
+        after filtering.
+      parameters:
+        - name: q
+          in: query
+          description: Case-insensitive search over name, id, description and tags.
+          schema:
+            type: string
+        - name: source
+          in: query
+          schema:
+            $ref: '#/components/schemas/SkillSource'
+        - name: status
+          in: query
+          schema:
+            $ref: '#/components/schemas/SkillStatus'
+      responses:
+        '200':
+          description: Skill list.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SkillList'
+  /skills/reload:
+    post:
+      tags: [skills]
+      operationId: reloadSkills
+      summary: Rescan skill files and overrides
+      responses:
+        '200':
+          description: Rescan done.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [reloaded, count]
+                properties:
+                  reloaded:
+                    type: boolean
+                    example: true
+                  count:
+                    type: integer
+                    description: Number of skills found.
+  /skills/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: |
+          Skill id such as `agent:backend-architect`, `brain-stack:rag` or `devin:frontend-design`.
+          The route is a wildcard (`/skills/*`) and the id is URL-decoded, so ids that contain `/`
+          are accepted.
+        schema:
+          type: string
+    get:
+      tags: [skills]
+      operationId: getSkill
+      summary: Get one skill
+      responses:
+        '200':
+          description: The skill.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [skill]
+                properties:
+                  skill:
+                    $ref: '#/components/schemas/SkillRecord'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    put:
+      tags: [skills]
+      operationId: updateSkill
+      summary: Edit skill metadata
+      description: |
+        Stores an override in `data/skills-overrides.json`. The `SKILL.md` file is not changed.
+        Fields not sent keep their current override.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SkillPatch'
+      responses:
+        '200':
+          description: Updated skill.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [skill]
+                properties:
+                  skill:
+                    $ref: '#/components/schemas/SkillRecord'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /models/policy:
+    get:
+      tags: [models]
+      operationId: getModelPolicy
+      summary: Get the model routing policy
+      responses:
+        '200':
+          description: Current policy.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [policy]
+                properties:
+                  policy:
+                    $ref: '#/components/schemas/ModelPolicy'
+    put:
+      tags: [models]
+      operationId: setModelPolicy
+      summary: Replace the model routing policy
+      description: |
+        The body is validated as a whole. Up to 50 rules. Rule ids must be unique and match
+        `^[a-z0-9-]{1,40}$`. Stored in `data/model-policy.json`.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ModelPolicy'
+      responses:
+        '200':
+          description: Stored policy.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [policy]
+                properties:
+                  policy:
+                    $ref: '#/components/schemas/ModelPolicy'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+  /models/entries:
+    get:
+      tags: [models]
+      operationId: listModelEntries
+      summary: List model-zoo candidates with editable overrides
+      description: |
+        Reads `brain-stack/models/model-zoo.yaml` and merges the overrides. The set of pulled
+        Ollama tags is refreshed at most every 15 seconds.
+      parameters:
+        - name: family
+          in: query
+          description: Filter by family, for example `llm`.
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Entries.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [total, entries]
+                properties:
+                  total:
+                    type: integer
+                  entries:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ZooCandidate'
+  /models/entries/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: Model entry id from the model zoo. The route is a wildcard and the id is URL-decoded.
+        schema:
+          type: string
+    put:
+      tags: [models]
+      operationId: updateModelEntry
+      summary: Edit a model entry
+      description: |
+        Returns 400 when `enabled: true` is sent for an entry with status `research-only` or `gated`
+        while `blockResearchOnly` is true, or for an entry that is not `available`.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ModelEntryPatch'
+      responses:
+        '200':
+          description: Updated entry.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [entry]
+                properties:
+                  entry:
+                    $ref: '#/components/schemas/ZooCandidate'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /hermes/teams/{id}/guardrails:
+    get:
+      tags: [teams]
+      operationId: getTeamGuardrails
+      summary: Guardrails derived for a team
+      description: Derived from the team YAML `policies` and the trigger type. No I/O is performed.
+      parameters:
+        - $ref: '#/components/parameters/TeamId'
+      responses:
+        '200':
+          description: Guardrails.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [teamId, status, guardrails]
+                properties:
+                  teamId:
+                    type: string
+                  status:
+                    type: string
+                    description: Team status from the YAML, for example `declared` or `active`.
+                  guardrails:
+                    $ref: '#/components/schemas/TeamGuardrails'
+        '404':
+          $ref: '#/components/responses/UnknownTeam'
+  /hermes/teams/{id}/dry-run:
+    post:
+      tags: [teams]
+      operationId: dryRunTeam
+      summary: Simulate one team run
+      description: |
+        Simulation only. It does not start a workflow and does not call an external app.
+        The limiter lives in process memory and is shared by all teams. When the rate-limit
+        step is blocked, the response is 429 and still carries the transcript.
+      parameters:
+        - $ref: '#/components/parameters/TeamId'
+      responses:
+        '200':
+          description: Transcript of the simulated run.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [transcript]
+                properties:
+                  transcript:
+                    $ref: '#/components/schemas/DryRunTranscript'
+        '404':
+          $ref: '#/components/responses/UnknownTeam'
+        '429':
+          description: Rate limit reached for this team.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [error, transcript]
+                properties:
+                  error:
+                    type: string
+                    example: rate limited
+                  transcript:
+                    $ref: '#/components/schemas/DryRunTranscript'
+  /brain-stack/graph:
+    get:
+      tags: [brain-stack]
+      operationId: getBrainStackGraph
+      summary: Graph of memory, skills, agents, teams, components and engines
+      x-status: in-progress
+      description: |
+        Contract only. The route file was being written by another agent when this file was
+        produced. Check the implementation before relying on field details.
+      responses:
+        '200':
+          description: Graph.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BrainGraph'
+  /brain-stack/memory-file:
+    get:
+      tags: [brain-stack]
+      operationId: getBrainStackMemoryFile
+      summary: Safe preview of a memory file
+      x-status: in-progress
+      description: |
+        Contract only. Returns the text of one memory file, cut when large. The query parameter
+        name and the error codes were not part of the contract and are not documented here.
+      parameters:
+        - name: path
+          in: query
+          required: true
+          description: Memory file path. Parameter name is assumed to match the `path` field of the response.
+          schema:
+            type: string
+      responses:
+        '200':
+          description: File preview.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MemoryFile'
+  /agent-os/overview:
+    get:
+      tags: [agent-os]
+      operationId: getAgentOsOverview
+      summary: One view of agents, teams, models and engines
+      x-status: in-progress
+      description: Contract only. The item shapes inside the four arrays were not specified.
+      responses:
+        '200':
+          description: Overview.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AgentOsOverview'
+  /agent-os/agents:
+    get:
+      tags: [agent-os]
+      operationId: listAgentOsAgents
+      summary: List agents
+      x-status: in-progress
+      description: Contract only. The response shape was not specified; it is described as an open object.
+      responses:
+        '200':
+          description: Agents.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+  /agent-os/route:
+    post:
+      tags: [agent-os]
+      operationId: routeAgentOsTask
+      summary: Choose a model for a task family
+      x-status: in-progress
+      description: |
+        Contract only. Returns the chosen model, its tier, the reason and alternatives.
+        Error responses were not specified; 400 for a bad body is expected but not confirmed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AgentOsRouteRequest'
+      responses:
+        '200':
+          description: Routing decision.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AgentOsRouteResult'
+components:
+  parameters:
+    TeamId:
+      name: id
+      in: path
+      required: true
+      description: Team id from `platform/services/agent-teams` YAML files.
+      schema:
+        type: string
+  responses:
+    BadRequest:
+      description: Validation failed. `error` holds the reason.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    NotFound:
+      description: Unknown skill or model entry.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    UnknownTeam:
+      description: Unknown team.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+  schemas:
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+          example: unknown skill
+    LifecycleType:
+      type: string
+      enum: [dockerContainer, dockerCompose, native, detect-only]
+    EngineOperation:
+      type: string
+      enum: [start, stop, restart, probe]
+    EngineCategory:
+      type: string
+      enum: [llm, agent, automation, ide, memory, ui, observability]
+    EngineRow:
+      type: object
+      description: |
+        Live engine merged with its capability entry. `type`, `category`, `operations`, `managed`
+        and `notes` are present only when `known` is true.
+      required: [id, label, state, healthOk, known, canStart, canStop]
+      properties:
+        id:
+          type: string
+        label:
+          type: string
+        port:
+          type: integer
+        state:
+          type: string
+          description: Live state such as `running`; `unknown` when the bridge gives none.
+        healthOk:
+          type: boolean
+        lastError:
+          type: string
+        known:
+          type: boolean
+        type:
+          $ref: '#/components/schemas/LifecycleType'
+        category:
+          $ref: '#/components/schemas/EngineCategory'
+        operations:
+          type: array
+          items:
+            $ref: '#/components/schemas/EngineOperation'
+        managed:
+          type: boolean
+        notes:
+          type: string
+        canStart:
+          type: boolean
+        canStop:
+          type: boolean
+    EngineMatrix:
+      type: object
+      required: [connected, bridge, summary, engines]
+      properties:
+        connected:
+          type: boolean
+          description: Desktop bridge connection.
+        bridge:
+          type: string
+          example: offline
+        summary:
+          type: object
+          required: [total, running, healthy, controllable, byType]
+          properties:
+            total:
+              type: integer
+            running:
+              type: integer
+            healthy:
+              type: integer
+            controllable:
+              type: integer
+            byType:
+              type: object
+              additionalProperties:
+                type: integer
+        engines:
+          type: array
+          items:
+            $ref: '#/components/schemas/EngineRow'
+    RestartResult:
+      type: object
+      required: [stopped, start]
+      properties:
+        stopped:
+          type: boolean
+          description: True when the stop call returned a status below 400.
+        start:
+          type: object
+          additionalProperties: true
+          description: Body returned by `POST /engines/{id}/start`.
+    RestartStopFailed:
+      type: object
+      required: [error, detail]
+      properties:
+        error:
+          type: string
+          example: stop failed
+        detail:
+          type: object
+          additionalProperties: true
+          description: Body returned by `POST /engines/{id}/stop`.
+    SkillSource:
+      type: string
+      enum: [agent, brain-stack, devin]
+    SkillStatus:
+      type: string
+      enum: [active, disabled, deprecated]
+    SkillRecord:
+      type: object
+      required: [id, name, source, description, path, status, tags, overridden]
+      properties:
+        id:
+          type: string
+          example: devin:frontend-design
+        name:
+          type: string
+        source:
+          $ref: '#/components/schemas/SkillSource'
+        description:
+          type: string
+          maxLength: 400
+        path:
+          type: string
+          description: Path relative to the repository root.
+        status:
+          $ref: '#/components/schemas/SkillStatus'
+        tags:
+          type: array
+          items:
+            type: string
+        icon:
+          type: string
+        color:
+          type: string
+        overridden:
+          type: boolean
+          description: True when an entry exists in the overrides file.
+    SkillList:
+      type: object
+      required: [counts, total, skills]
+      properties:
+        counts:
+          type: object
+          description: Counts over the unfiltered list.
+          required: [total, agent, brain-stack, devin]
+          properties:
+            total:
+              type: integer
+            agent:
+              type: integer
+            brain-stack:
+              type: integer
+            devin:
+              type: integer
+        total:
+          type: integer
+          description: Number of skills after filtering, before the 500 cut.
+        skills:
+          type: array
+          maxItems: 500
+          items:
+            $ref: '#/components/schemas/SkillRecord'
+    SkillPatch:
+      type: object
+      description: All fields are optional. Unknown fields are ignored.
+      properties:
+        description:
+          type: string
+          maxLength: 400
+        status:
+          $ref: '#/components/schemas/SkillStatus'
+        tags:
+          type: array
+          maxItems: 12
+          items:
+            type: string
+            maxLength: 40
+        icon:
+          type: string
+          maxLength: 40
+        color:
+          type: string
+          maxLength: 40
+    RoutingRule:
+      type: object
+      required: [id, family, prefer, fallback, localOnly]
+      properties:
+        id:
+          type: string
+          pattern: '^[a-z0-9-]{1,40}$'
+        family:
+          type: string
+          pattern: '^[a-z0-9-]{2,24}$'
+        prefer:
+          type: array
+          items:
+            type: string
+            maxLength: 80
+        fallback:
+          type: array
+          items:
+            type: string
+            maxLength: 80
+        localOnly:
+          type: boolean
+        maxCostUsdPerMTok:
+          type: number
+          minimum: 0
+    ModelPolicy:
+      type: object
+      required: [defaultFamily, localFirst, blockResearchOnly, rules]
+      properties:
+        defaultFamily:
+          type: string
+          pattern: '^[a-z0-9-]{2,24}$'
+          example: llm
+        localFirst:
+          type: boolean
+        blockResearchOnly:
+          type: boolean
+          description: When true, entries with status `research-only` or `gated` cannot be enabled.
+        rules:
+          type: array
+          maxItems: 50
+          items:
+            $ref: '#/components/schemas/RoutingRule'
+    ModelEntryPatch:
+      type: object
+      description: All fields are optional.
+      properties:
+        displayName:
+          type: string
+          minLength: 1
+          maxLength: 80
+        enabled:
+          type: boolean
+        notes:
+          type: string
+          maxLength: 500
+        priority:
+          type: integer
+          minimum: 0
+          maximum: 1000
+    ZooCandidate:
+      type: object
+      required: [id, family, provider, license, status, tier, runtime, available, displayName, enabled, notes, priority, overridden]
+      properties:
+        id:
+          type: string
+        family:
+          type: string
+        provider:
+          type: string
+        license:
+          type: string
+        status:
+          type: string
+          description: Registry status, for example `registered`, `needs-key`, `research-only`, `gated`.
+        weights:
+          type: string
+        harness:
+          type: string
+        tier:
+          type: string
+          enum: [local, cloud]
+        runtime:
+          type: string
+          description: '`ollama`, `api` or `none` (catalogue entry with no runner on this host).'
+        installed:
+          type: boolean
+          description: Present for `ollama` runtime entries only. True when the tag is pulled.
+        ollamaTag:
+          type: string
+        requiresEnv:
+          type: string
+          description: Environment variable that must be set for cloud entries.
+        available:
+          type: boolean
+          description: True when the model can be called now.
+        displayName:
+          type: string
+        enabled:
+          type: boolean
+        notes:
+          type: string
+        priority:
+          type: integer
+          default: 100
+        overridden:
+          type: boolean
+    TeamGuardrails:
+      type: object
+      required: [teamId, rateLimit, allowList, readOnly, internalOnly, memoryScope, dryRunDefault]
+      properties:
+        teamId:
+          type: string
+        rateLimit:
+          type: object
+          required: [maxRunsPerHour, maxConcurrent]
+          properties:
+            maxRunsPerHour:
+              type: integer
+            maxConcurrent:
+              type: integer
+        allowList:
+          type: object
+          required: [apiHosts, tools, writePaths]
+          properties:
+            apiHosts:
+              type: array
+              items:
+                type: string
+            tools:
+              type: array
+              items:
+                type: string
+            writePaths:
+              type: array
+              items:
+                type: string
+        readOnly:
+          type: boolean
+        internalOnly:
+          type: boolean
+        memoryScope:
+          type: string
+          enum: [user-scoped, project]
+        dryRunDefault:
+          type: boolean
+          description: True while the team status is not `active`.
+    DryRunStep:
+      type: object
+      required: [n, actor, action, allowed, rule, note]
+      properties:
+        n:
+          type: integer
+        actor:
+          type: string
+        action:
+          type: string
+        allowed:
+          type: boolean
+        rule:
+          type: string
+          example: allowList.apiHosts
+        note:
+          type: string
+    DryRunTranscript:
+      type: object
+      required: [team, mode, trigger, guardrails, steps, blocked, allowed, outputs]
+      properties:
+        team:
+          type: string
+        mode:
+          type: string
+          enum: [dry-run]
+        trigger:
+          type: string
+          description: Trigger type, for example `schedule`, `on-demand`, `event`, `ci-hook`.
+        guardrails:
+          $ref: '#/components/schemas/TeamGuardrails'
+        steps:
+          type: array
+          items:
+            $ref: '#/components/schemas/DryRunStep'
+        blocked:
+          type: integer
+        allowed:
+          type: integer
+        outputs:
+          type: array
+          items:
+            type: string
+    GraphNode:
+      type: object
+      required: [id, label, type, group, size, color, icon, meta]
+      properties:
+        id:
+          type: string
+        label:
+          type: string
+        type:
+          type: string
+        group:
+          type: string
+        size:
+          type: number
+        color:
+          type: string
+        icon:
+          type: string
+        meta:
+          type: object
+          additionalProperties: true
+    GraphEdge:
+      type: object
+      required: [from, to, kind]
+      properties:
+        from:
+          type: string
+        to:
+          type: string
+        kind:
+          type: string
+    BrainGraph:
+      type: object
+      required: [nodes, edges, stats]
+      properties:
+        nodes:
+          type: array
+          items:
+            $ref: '#/components/schemas/GraphNode'
+        edges:
+          type: array
+          items:
+            $ref: '#/components/schemas/GraphEdge'
+        stats:
+          type: object
+          additionalProperties: true
+    MemoryFile:
+      type: object
+      required: [path, bytes, truncated, text]
+      properties:
+        path:
+          type: string
+        bytes:
+          type: integer
+        truncated:
+          type: boolean
+        text:
+          type: string
+    AgentOsOverview:
+      type: object
+      required: [generatedAt, agents, teams, models, engines]
+      properties:
+        generatedAt:
+          type: string
+          description: Timestamp of the snapshot (format not specified in the contract; assumed ISO 8601).
+        agents:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        teams:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        models:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        engines:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+    AgentOsRouteRequest:
+      type: object
+      required: [family]
+      properties:
+        family:
+          type: string
+          example: llm
+        task:
+          type: string
+        preferOffline:
+          type: boolean
+    AgentOsRouteResult:
+      type: object
+      required: [family, task, model, tier, reason, alternatives]
+      properties:
+        family:
+          type: string
+        task:
+          type: string
+        model:
+          type: string
+        tier:
+          type: string
+          description: Model tier. The model zoo uses `local` and `cloud`.
+        reason:
+          type: string
+        alternatives:
+          type: array
+          description: Item shape not specified in the contract.
+          items:
+            type: object
+            additionalProperties: true

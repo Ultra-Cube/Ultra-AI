@@ -61,7 +61,7 @@ Plan E is treated as superseded; its phases map onto C (E-P6 Design → C-P9, E-
 | P2.7 OmniRoute fix (R25) | ⛔ | 2026-12-09 retry at 12 GB: `build:backend` started (Turbopack) then WSL wedged (`0x8007274c`); installing the published `omniroute@3.8.55` package into a user prefix wedged WSL again at 2 GB. Both reverted. Needs a bigger or isolated host (see `agentverse-os-evaluation.md`) |
 | P2.8 Docker ops (R24) | 🟡 | Docker Desktop running; ollama/n8n/open-webui/grafana/prometheus/postgres containers up; **WSL integration toggle pending (owner)**; compose stack not in WSL |
 | P2.9 System installs (R26) | 🟡 | Ollama ✅ (container, `llama3.2:1b`); Obsidian detect-only ✅; **AirLLM not installed** |
-| P2.10 Directory-Control-Systems (R22) | 🟡 | `control/directory-control-systems/` exists; README repair + LICENSE addition pending |
+| P2.10 Directory-Control-Systems (R22) | 🟡 | CP-K2: README and LICENSE written; code defects documented in the README (controller-manager imports, MIT in package.json) and not fixed |
 | P2.11 Engine supervisor (R23) | ✅ | `dockerContainer` + `dockerComposeAction` lifecycle **verified live**: start/stop n8n, ollama, open-webui via core-api→desktop-bridge RPC (commit c8200757) |
 | **Gate G2** | 🟡 | External apps reachable; "controllable via dashboard API only" proven for docker engines; OmniRoute/Hermes/DCS gaps remain |
 
@@ -69,10 +69,10 @@ Plan E is treated as superseded; its phases map onto C (E-P6 Design → C-P9, E-
 
 | Item | Status | Evidence / gap |
 | --- | --- | --- |
-| P3.1 Service scaffold | 🟡 | `platform/backend/model-zoo/` exists (registry.ts, types.ts); **`platform/services/agent-os/` does NOT exist** — composition approach partial |
+| P3.1 Service scaffold | 🟡 | CP-K1: `services/agent-os/agent-os-service.ts` inside core-api (composition, no separate `platform/services/agent-os` package) |
 | P3.2 Model families (R11) | 🟡 | CP-F: 8 families, 18 candidates with tier/runtime/key requirements, `model-router` n8n workflow, policy API. Only `llama3.2-1b` is runnable on this host |
 | P3.3 New models (R14) | 🟡 | `deepseek-r1:1.5b` pull started in Ollama; **Kimi K2/K3 impossible locally (~1 TB) — needs Moonshot API key**; harness not built |
-| P3.4 APIs & UI | 🟡 | `/models` page exists (read-only); **`/agent-os` page does NOT exist**; agent-os CRUD endpoints not implemented |
+| P3.4 APIs & UI | ✅ | CP-K1: `/agent-os/*` endpoints and `/agent-os` page; model routing and policy editable on `/models` |
 | **Gate G3** | 🔴 | No install→select→route→observe end-to-end demo |
 
 ### P4 — Skills Layer
@@ -175,9 +175,9 @@ Plan E is treated as superseded; its phases map onto C (E-P6 Design → C-P9, E-
 | M5 | Docker Grafana/Prometheus | ✅ containers up :3001/:9090 |
 | M6 | OmniRoute :20128 | ⛔ OOM-blocked |
 | M7 | Obsidian/AirLLM/Ollama install | 🟡 Ollama ✅; Obsidian detect-only; AirLLM missing |
-| M8 | Brain-Stack panel + visual maps | 🟡 page exists; visual maps per section missing |
+| M8 | Brain-Stack panel + visual maps | ✅ | CP-J: interactive `Map` tab (graph of memory, skills, agents, teams, components, engines); no browser click-through yet |
 | M9 | Customers/teams portal fields | 🟡 page exists; scheduled tasks/per-client config missing |
-| M10 | Models portal + Agent OS routing | 🟡 page exists read-only; routing/policy missing |
+| M10 | Models portal + Agent OS routing | ✅ | `/models` policy panel and `POST /agent-os/route` (CP-B2, CP-K1) |
 
 ### P-F — Reports & close-out
 
@@ -231,7 +231,7 @@ Plan E is treated as superseded; its phases map onto C (E-P6 Design → C-P9, E-
 | T-01 | Review all modifications vs previous plan | ✅ | traceability matrix 0 unclassified; conflict register |
 | T-02 | Verify project works; diagrams; memory; git commits | ✅ | verification-report + git-audit + memory (P4 partial) |
 | T-03 | OSS research, build internally | ✅ | oss-candidates.md; internal-first honoured |
-| T-04 | Brain-Stack memory + platform-link APIs ready | 🟡 | memory partial; api-catalogue/OpenAPI/contract tests missing |
+| T-04 | Brain-Stack memory + platform-link APIs ready | ✅ | memory complete; `docs/api/openapi-control-surface.yaml` (15 paths); contract tests for the new routes (24 tests) |
 | T-05 | Ultra-Zone-style logo, own identity | ✅ | logo deployed (PNG official; SVG trace pending) |
 | T-06 | Full dashboard design via design skills | 🟡 | sweep incomplete |
 | T-07 | Hermes/Obsidian/OmniRoute/n8n as separate updatable apps, API-controlled | 🟡 | OpenClaw✅ n8n✅ ollama✅; Hermes🔴 OmniRoute⛔ Obsidian🟡; control proven for docker engines |
@@ -260,7 +260,7 @@ Plan E is treated as superseded; its phases map onto C (E-P6 Design → C-P9, E-
 | U5 | Docker → Grafana/Prometheus up | ✅ | :3001/:9090/:9093 live |
 | U6 | OmniRoute :20128 working | ⛔ | OOM |
 | U7 | Install Obsidian/AirLLM/Ollama system-level | 🟡 | Ollama✅; others pending |
-| U8 | Brain-Stack panel visual per part | 🟡 | page exists; visual maps missing |
+| U8 | Brain-Stack panel visual per part | ✅ | CP-J interactive map with memory preview and skill detail |
 | U9 | Clients/teams portal: customisation, model, scheduled tasks, notes, settings | 🟡 | page exists; fields missing |
 | U10 | Models control portal | ✅ | editable entries and routing policy on `/models` (CP-B1/B2) |
 | U11 | DCS complete, controls whole system backend | 🟡 | exists; README/LICENSE/tests pending |

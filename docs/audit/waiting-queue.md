@@ -18,9 +18,9 @@ Nothing below is abandoned — each has a named unblock step.
 
 | ID | Item | Blocker | Unblock action |
 |---|---|---|---|
-| W-07 | Activate the five agent teams | Teams are `declared`; workflows are imported inactive | Owner decision: set `status: active` in a team YAML, regenerate (`node scripts/gen-team-artifacts.mjs`), activate the n8n workflow |
-| W-08 | AT-01 JSON-RPC round trip OpenClaw to Hermes | No protocol document in the repo | Share the gateway method list or run the message exchange manually |
-| W-09 | Cloud model keys | `MOONSHOT_API_KEY`, `ANTHROPIC_API_KEY`, `DEEPSEEK_API_KEY` not set | Provide keys; entries become available automatically |
-| W-10 | More local models | Only `llama3.2:1b` is pulled | `ollama pull <ollama_tag>` for entries in `model-zoo.yaml` (disk and RAM cost is the owner's call) |
-| W-11 | AgentVerse-OS pilot | Needs an Ubuntu 22.04+ host | Provision VM or bare metal, then follow the runbook in `agentverse-os-evaluation.md` |
-| W-12 | History rewrite (Phase H) | Needs explicit written approval | See `docs/attribution/HISTORY-REWRITE-DRYRUN.md`; default is no rewrite |
+| W-13 | Activate the five agent teams | Teams are `declared`; workflows are imported inactive | Owner decision: set `status: active` in a team YAML, regenerate (`node scripts/gen-team-artifacts.mjs`), activate the n8n workflow |
+| W-14 | AT-01 JSON-RPC round trip OpenClaw to Hermes | No protocol document in the repo | Share the gateway method list or run the message exchange manually |
+| W-15 | Cloud model keys | `MOONSHOT_API_KEY`, `ANTHROPIC_API_KEY`, `DEEPSEEK_API_KEY` not set | Provide keys; entries become available automatically |
+| W-16 | More local models | Only `llama3.2:1b` is pulled | `ollama pull <ollama_tag>` for entries in `model-zoo.yaml` (disk and RAM cost is the owner's call) |
+| W-17 | AgentVerse-OS pilot | Needs an Ubuntu 22.04+ host | Provision VM or bare metal, then follow the runbook in `agentverse-os-evaluation.md` |
+| W-18 | History rewrite (Phase H) | Needs explicit written approval | See `docs/attribution/HISTORY-REWRITE-DRYRUN.md`; default is no rewrite |
