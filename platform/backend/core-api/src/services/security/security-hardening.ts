@@ -62,6 +62,11 @@ export class RateLimiter {
     this.config = config;
   }
 
+  /** Length of the sliding window, used for the Retry-After header. */
+  get windowMs(): number {
+    return this.config.windowMs;
+  }
+
   /**
    * Check if request is allowed
    */

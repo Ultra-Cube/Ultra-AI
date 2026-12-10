@@ -29,14 +29,15 @@ import { AICore, DEFAULT_MODEL, ANTHROPIC_MODELS } from '@ultra-ai/ai-core';
 import Fastify, { FastifyInstance } from 'fastify';
 
 import { swaggerOptions, swaggerUiOptions } from './config/swagger.config';
-import workflowRoutes from './routes/workflows.routes';
-import { brainStackRoutes } from './routes/brain-stack.routes';
-import { hermesRoutes } from './routes/hermes.routes';
-import { appsRoutes } from './routes/apps.routes';
-import { dcsRoutes } from './routes/dcs.routes';
-import { controlSurfaceRoutes } from './routes/control-surface.routes';
-import { brainGraphRoutes } from './routes/brain-graph.routes';
 import { agentOsRoutes } from './routes/agent-os.routes';
+import { appsRoutes } from './routes/apps.routes';
+import { brainGraphRoutes } from './routes/brain-graph.routes';
+import { brainStackRoutes } from './routes/brain-stack.routes';
+import { controlSurfaceRoutes } from './routes/control-surface.routes';
+import { dcsRoutes } from './routes/dcs.routes';
+import { hermesRoutes } from './routes/hermes.routes';
+import { openAiCompatRoutes } from './routes/openai-compat.routes';
+import workflowRoutes from './routes/workflows.routes';
 import { AgentStaffStore } from './services/agents/agent-staff-store';
 import { ModelGateway, createModelGateway } from './services/ai/model-gateway';
 import {
@@ -224,6 +225,10 @@ export async function buildApp(context?: AppContext): Promise<FastifyInstance> {
     repoRoot: path.resolve(process.cwd(), '../../..'),
     dataDir: path.join(process.cwd(), 'data'),
   });
+  await app.register(openAiCompatRoutes, {
+    repoRoot: path.resolve(process.cwd(), '../../..'),
+    dataDir: path.join(process.cwd(), 'data'),
+  });
   await app.register(agentOsRoutes, {
     repoRoot: path.resolve(process.cwd(), '../../..'),
     dataDir: path.join(process.cwd(), 'data'),
@@ -248,13 +253,26 @@ export async function buildApp(context?: AppContext): Promise<FastifyInstance> {
   const profileStore = context?.profileStore || new WorkspaceProfileStore();
 
   // Security services
+  const rateLimitWindowMs =
+    Number(process.env.RATE_LIMIT_WINDOW_MS) || 15 * 60 * 1000; // 15 minutes
   const rateLimiter =
     context?.rateLimiter ||
     new RateLimiter({
-      windowMs: 15 * 60 * 1000, // 15 minutes
-      maxRequests: 100, // 100 requests per window
+      windowMs: rateLimitWindowMs,
+      maxRequests: Number(process.env.RATE_LIMIT_MAX) || 100, // per window per IP
       keyPrefix: 'api-rate-limit',
     });
+  const exemptLocal =
+    process.env.RATE_LIMIT_EXEMPT_LOCAL !== undefined
+      ? process.env.RATE_LIMIT_EXEMPT_LOCAL === 'true'
+      : process.env.NODE_ENV !== 'production';
+  // Loopback, Docker bridge (172.16/12) and the IPv4-mapped forms of both.
+  const isLocalAddress = (ip: string) => {
+    const v4 = ip.startsWith('::ffff:') ? ip.slice(7) : ip;
+    if (v4 === '::1' || v4.startsWith('127.')) return true;
+    const m = /^172\.(\d+)\./.exec(v4);
+    return m !== null && Number(m[1]) >= 16 && Number(m[1]) <= 31;
+  };
 
   const complianceManager =
     context?.complianceManager ||
@@ -284,13 +302,23 @@ export async function buildApp(context?: AppContext): Promise<FastifyInstance> {
     }
 
     const clientKey = request.ip;
+    // The dashboard proxy, Open WebUI (Docker bridge) and agent tooling all call
+    // from local addresses and would exhaust the per-IP budget within minutes.
+    // Outside production they are exempt unless RATE_LIMIT_EXEMPT_LOCAL=false.
+    if (exemptLocal && isLocalAddress(clientKey)) {
+      return;
+    }
     if (!rateLimiter.isAllowed(clientKey)) {
       auditLogger.log('rate_limit_exceeded', 'api', 'failure', undefined, {
         ip: clientKey,
         endpoint: request.url,
       });
-      reply.status(429);
-      return { error: 'Too many requests, please try again later' };
+      // An async hook must send the reply itself; returning a value does not
+      // stop the request (previously the handler still ran with status 429).
+      return reply
+        .code(429)
+        .header('retry-after', String(Math.ceil(rateLimiter.windowMs / 1000)))
+        .send({ error: 'Too many requests, please try again later' });
     }
   });
 
@@ -1163,19 +1191,110 @@ export async function buildApp(context?: AppContext): Promise<FastifyInstance> {
   // Mirrors platform/services/engine-supervisor/src/manifests.ts presets.
   // Kept here so core-api can render service inventory even without the bridge.
   const KNOWN_ENGINES: KnownEngine[] = [
-    { id: 'ollama', label: 'Ollama', port: 11434, state: 'unknown', healthOk: false, manifest: { port: 11434, healthPath: '/api/tags' } },
-    { id: '9router', label: '9router / OmniRoute', port: 20128, state: 'unknown', healthOk: false, manifest: { port: 20128, healthPath: '/health' } },
-    { id: 'openclaw', label: 'OpenClaw', port: 18789, state: 'unknown', healthOk: false, manifest: { port: 18789, healthPath: '/health' } },
-    { id: 'openhands', label: 'OpenHands (agentic coding workspace)', port: 3300, state: 'unknown', healthOk: false, manifest: { port: 3300, healthPath: '/health' } },
-    { id: 'langflow', label: 'Langflow', port: 7860, state: 'unknown', healthOk: false, manifest: { port: 7860, healthPath: '/health' } },
-    { id: 'openvscode-server', label: 'Ultra Studio (Code-OSS web IDE, Open VSX)', port: 8443, state: 'unknown', healthOk: false, manifest: { port: 8443, healthPath: '/' } },
-    { id: 'dify', label: 'Dify', port: 5001, state: 'unknown', healthOk: false, manifest: { port: 5001, healthPath: '/health' } },
-    { id: 'n8n', label: 'n8n', port: 5678, state: 'unknown', healthOk: false, manifest: { port: 5678, healthPath: '/healthz' } },
-    { id: 'airllm', label: 'airllm (low-VRAM LLM inference)', port: 8090, state: 'unknown', healthOk: false, manifest: { port: 8090, healthPath: '/health' } },
-    { id: 'open-webui', label: 'Open WebUI (chat surface)', port: 8080, state: 'unknown', healthOk: false, manifest: { port: 8080, healthPath: '/' } },
-    { id: 'hermes', label: 'Hermes Agent backend (JSON-RPC/WebSocket gateway)', port: 9119, state: 'unknown', healthOk: false, manifest: { port: 9119 } },
-    { id: 'hermes-dashboard', label: 'Hermes Dashboard (web UI, isolated)', port: 9120, state: 'unknown', healthOk: false, manifest: { port: 9120, healthPath: '/api/health' } },
-    { id: 'obsidian', label: 'Obsidian (detect-only vault memory)', port: 27123, state: 'unknown', healthOk: false, manifest: { port: 27123 } },
+    {
+      id: 'ollama',
+      label: 'Ollama',
+      port: 11434,
+      state: 'unknown',
+      healthOk: false,
+      manifest: { port: 11434, healthPath: '/api/tags' },
+    },
+    {
+      id: '9router',
+      label: '9router / OmniRoute',
+      port: 20128,
+      state: 'unknown',
+      healthOk: false,
+      manifest: { port: 20128, healthPath: '/health' },
+    },
+    {
+      id: 'openclaw',
+      label: 'OpenClaw',
+      port: 18789,
+      state: 'unknown',
+      healthOk: false,
+      manifest: { port: 18789, healthPath: '/health' },
+    },
+    {
+      id: 'openhands',
+      label: 'OpenHands (agentic coding workspace)',
+      port: 3300,
+      state: 'unknown',
+      healthOk: false,
+      manifest: { port: 3300, healthPath: '/health' },
+    },
+    {
+      id: 'langflow',
+      label: 'Langflow',
+      port: 7860,
+      state: 'unknown',
+      healthOk: false,
+      manifest: { port: 7860, healthPath: '/health' },
+    },
+    {
+      id: 'openvscode-server',
+      label: 'Ultra Studio (Code-OSS web IDE, Open VSX)',
+      port: 8443,
+      state: 'unknown',
+      healthOk: false,
+      manifest: { port: 8443, healthPath: '/' },
+    },
+    {
+      id: 'dify',
+      label: 'Dify',
+      port: 5001,
+      state: 'unknown',
+      healthOk: false,
+      manifest: { port: 5001, healthPath: '/health' },
+    },
+    {
+      id: 'n8n',
+      label: 'n8n',
+      port: 5678,
+      state: 'unknown',
+      healthOk: false,
+      manifest: { port: 5678, healthPath: '/healthz' },
+    },
+    {
+      id: 'airllm',
+      label: 'airllm (low-VRAM LLM inference)',
+      port: 8090,
+      state: 'unknown',
+      healthOk: false,
+      manifest: { port: 8090, healthPath: '/health' },
+    },
+    {
+      id: 'open-webui',
+      label: 'Open WebUI (chat surface)',
+      port: 8080,
+      state: 'unknown',
+      healthOk: false,
+      manifest: { port: 8080, healthPath: '/' },
+    },
+    {
+      id: 'hermes',
+      label: 'Hermes Agent backend (JSON-RPC/WebSocket gateway)',
+      port: 9119,
+      state: 'unknown',
+      healthOk: false,
+      manifest: { port: 9119 },
+    },
+    {
+      id: 'hermes-dashboard',
+      label: 'Hermes Dashboard (web UI, isolated)',
+      port: 9120,
+      state: 'unknown',
+      healthOk: false,
+      manifest: { port: 9120, healthPath: '/api/health' },
+    },
+    {
+      id: 'obsidian',
+      label: 'Obsidian (detect-only vault memory)',
+      port: 27123,
+      state: 'unknown',
+      healthOk: false,
+      manifest: { port: 27123 },
+    },
   ];
 
   const probeTcpPort = (port: number, timeoutMs = 800) =>
