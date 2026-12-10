@@ -587,7 +587,7 @@ export default function BrainMap() {
         sn.id === hoverId ||
         isMatch ||
         (focusSet?.has(sn.id) && !!focusId) ||
-        (transform.k > 1.2 && sn.r >= 10);
+        (transform.k > 1.6 && sn.r >= 12);
       return (
         <g
           key={sn.id}

@@ -159,6 +159,11 @@ export default function BrainStackPage() {
   const [skills, setSkills] = useState<SkillEntry[]>([]);
   const [prompts, setPrompts] = useState<PromptEntry[]>([]);
   const [tab, setTab] = useState<'components' | 'skills' | 'prompts' | 'map'>('components');
+  // Deep link: /brain-stack?tab=map opens the interactive map directly.
+  useEffect(() => {
+    const t = new URLSearchParams(window.location.search).get('tab');
+    if (t === 'components' || t === 'skills' || t === 'prompts' || t === 'map') setTab(t);
+  }, []);
 
   const loadSkills = () =>
     fetch('/api/brain-stack/skills')

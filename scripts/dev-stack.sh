@@ -31,8 +31,29 @@ start_frontend() {
   wait_port 3000 60 && echo "frontend up" || echo "frontend failed (see /tmp/ua-frontend.log)"
 }
 
+# After `wsl --shutdown`, Docker Desktop keeps containers "Up" but their WSL port
+# forwarding can break (connection refused). Restart only the containers whose
+# published port does not answer.
+heal_docker() {
+  local D
+  # /usr/bin/docker can be Docker Desktop's "not available in this distro" stub (C-016),
+  # so only use it when it actually answers; otherwise call docker.exe on Windows.
+  D="docker"
+  docker version >/dev/null 2>&1 || D="/mnt/c/Program Files/Docker/Docker/resources/bin/docker.exe"
+  "$D" version >/dev/null 2>&1 || { echo "docker engine not reachable; start Docker Desktop"; return; }
+  local pair c p
+  for pair in ultra-ai-n8n:5678 hermes-grafana:3001 hermes-prometheus:9090 \
+              hermes-alertmanager:9093 ultra-ai-open-webui:8080 ultra-ai-ollama:11434; do
+    c="${pair%%:*}"; p="${pair##*:}"
+    curl -s -m3 -o /dev/null "http://127.0.0.1:$p/" && continue
+    "$D" inspect "$c" >/dev/null 2>&1 || continue
+    echo "restarting $c (port $p not answering)"
+    "$D" restart "$c" >/dev/null 2>&1 || "$D" start "$c" >/dev/null 2>&1
+  done
+}
+
 case "${1:-status}" in
-  up) start_hermes; start_api; start_frontend ;;
+  up) heal_docker; start_hermes; start_api; start_frontend; sleep 5 ;;
   down)
     pkill -f 'tsx src/server.ts' 2>/dev/null
     pkill -f 'next dev -p 3000' 2>/dev/null

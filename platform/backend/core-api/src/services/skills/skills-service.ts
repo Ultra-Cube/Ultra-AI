@@ -38,7 +38,11 @@ export interface SkillOverride {
 const STATUSES: SkillStatus[] = ['active', 'disabled', 'deprecated'];
 
 export function parseFrontmatter(text: string): Record<string, string> {
-  const normalized = text.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
+  // Some files start with an HTML copyright banner before the frontmatter.
+  const normalized = text
+    .replace(/^\uFEFF/, '')
+    .replace(/\r\n/g, '\n')
+    .replace(/^\s*<!--[\s\S]*?-->\s*/, '');
   if (!normalized.startsWith('---\n')) return {};
   const end = normalized.indexOf('\n---', 4);
   if (end === -1) return {};

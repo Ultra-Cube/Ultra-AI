@@ -153,7 +153,7 @@ export default function ModelPolicyPanel() {
             marginBottom: 12,
           }}
         >
-          <label>
+          <label className="ua-check">
             <input
               type="checkbox"
               checked={policy.localFirst}
@@ -164,7 +164,7 @@ export default function ModelPolicyPanel() {
             />{' '}
             Local first
           </label>
-          <label>
+          <label className="ua-check">
             <input
               type="checkbox"
               checked={policy.blockResearchOnly}
@@ -201,7 +201,7 @@ export default function ModelPolicyPanel() {
           No rules yet. The default family and local-first flag apply.
         </p>
       )}
-      <ul>
+      <ul className="ua-plain-list">
         {policy?.rules.map((r) => (
           <li key={r.id}>
             <strong>{r.id}</strong> ({r.family}): prefer{' '}
@@ -249,7 +249,7 @@ export default function ModelPolicyPanel() {
           value={newRule.fallback}
           onChange={(e) => setNewRule({ ...newRule, fallback: e.target.value })}
         />
-        <label>
+        <label className="ua-check">
           <input
             type="checkbox"
             checked={newRule.localOnly}

@@ -1449,3 +1449,46 @@ label.check input {
 @media (max-width:760px) {
   .uz-hero { grid-template-columns:1fr; }
 }
+
+/* ---- CP-L: shared controls for the control-surface pages ---- */
+button.chip {
+  background: var(--card-2) !important;
+  color: var(--muted) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: none !important;
+  font-weight: 500;
+}
+button.chip:hover { border-color: var(--accent) !important; color: var(--ink) !important; }
+button.chip.on {
+  background: var(--accent) !important;
+  color: #14161a !important;
+  border-color: var(--accent) !important;
+  font-weight: 700;
+}
+button.chip:focus-visible,
+.ua-check input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ua-check { display: inline-flex; align-items: center; gap: 8px; margin-right: 16px; color: var(--ink); }
+.ua-check input[type='checkbox'] { accent-color: var(--accent); width: 16px; height: 16px; margin: 0; }
+.ua-plain-list { list-style: none; padding: 0; margin: 0; }
+.ua-plain-list > li { margin: 0 0 6px; }
+.ua-team {
+  padding: 12px 14px;
+  margin: 0 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card-2);
+  color: var(--ink);
+}
+.ua-team p { margin: 6px 0 0; }
+.ua-team table { margin-top: 8px; }
+
+/* ---- CP-L: dark alert rows (globals.css still carries the old light-theme background) ---- */
+.alert-row {
+  background: var(--card-2);
+  border: 1px solid var(--border);
+  color: var(--ink);
+}
+.alert-row p { color: var(--muted); }
+.alert-row .alert-sev { background: rgba(255, 255, 255, 0.08); color: var(--ink); }
+.alert-row.sev-critical .alert-sev { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+.alert-row.sev-warning .alert-sev { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }

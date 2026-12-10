@@ -251,7 +251,7 @@ export default function AgentOsPage() {
             {families.length === 0 ? (
               <p className="muted">No models in the registry.</p>
             ) : (
-              <ul>
+              <ul className="ua-plain-list">
                 {families.map(([name, f]) => (
                   <li key={name}>
                     <strong>{name}</strong>{' '}
@@ -334,7 +334,7 @@ export default function AgentOsPage() {
                   {route.alternatives.length > 0 ? (
                     <>
                       <p>Alternatives</p>
-                      <ul>
+                      <ul className="ua-plain-list">
                         {route.alternatives.map((a) => (
                           <li key={a.id}>
                             {a.id} · {a.tier} · priority {a.priority}

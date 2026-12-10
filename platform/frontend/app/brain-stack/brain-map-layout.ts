@@ -84,11 +84,11 @@ export interface LayoutParams {
 }
 
 export const DEFAULT_PARAMS: LayoutParams = {
-  repulsion: 700,
-  cutoff: 140,
+  repulsion: 2400,
+  cutoff: 280,
   spring: 0.05,
-  restLength: 34,
-  gravity: 0.015,
+  restLength: 64,
+  gravity: 0.008,
   damping: 0.6,
   maxSpeed: 30,
   maxPerCell: 48,

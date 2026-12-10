@@ -227,3 +227,23 @@
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+/* ---- CP-L: readable states (global button gradient otherwise makes every control look active) ---- */
+.bmap-label { paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; }
+button.bmap-chip {
+  background: var(--card-2) !important; color: var(--muted) !important;
+  border: 1px solid var(--border) !important; box-shadow: none !important; opacity: 0.6;
+}
+button.bmap-chip[aria-pressed='true'] {
+  color: var(--ink) !important; border-color: var(--accent) !important; opacity: 1;
+}
+.bmap-bar button.btn:not(.primary), .tabs button.btn:not(.primary) {
+  background: var(--card-2) !important; color: var(--muted) !important;
+  border: 1px solid var(--border) !important; box-shadow: none !important;
+}
+.bmap-bar button.btn.primary, .tabs button.btn.primary {
+  background: var(--accent) !important; color: #14161a !important;
+  border: 1px solid var(--accent) !important; font-weight: 700;
+}
+.bmap-check { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); }
+.bmap-check input { accent-color: var(--accent); width: 16px; height: 16px; margin: 0; }

@@ -119,14 +119,14 @@ export default function TeamsPanel() {
         Hermes engine: {hermesState}. Teams run in dry-run until their status is
         active.
       </p>
-      <ul className="alert-list">
+      <ul className="ua-plain-list">
         {teams.map((t) => {
           const run = runs[t.id];
           const g = guards[t.id];
           return (
             <li
               key={t.id}
-              className="alert-row sev-none"
+              className="ua-team"
               style={{ display: 'block' }}
             >
               <div
