@@ -148,6 +148,57 @@ describe('brain-graph routes', () => {
     ).toBe(true);
   });
 
+  it('format=force renames fields for 3d-force-graph', async () => {
+    const base = await graph();
+    const f = await graph('?format=force');
+    expect(Object.keys(f).sort()).toEqual(['links', 'nodes']);
+    expect(f.nodes).toHaveLength(base.nodes.length);
+    expect(f.links).toHaveLength(base.edges.length);
+    const state = f.nodes.find(
+      (n: { id: string }) => n.id === 'memory:project/state.md'
+    );
+    const srcNode = base.nodes.find(
+      (n: { id: string }) => n.id === 'memory:project/state.md'
+    );
+    expect(state).toEqual({
+      id: srcNode.id,
+      name: srcNode.label,
+      group: srcNode.group,
+      type: srcNode.type,
+      val: srcNode.size,
+      color: srcNode.color,
+      meta: srcNode.meta,
+    });
+    for (const n of f.nodes) {
+      expect(typeof n.color).toBe('string');
+      expect(n).not.toHaveProperty('label');
+      expect(n).not.toHaveProperty('size');
+    }
+    expect(f.links).toEqual(
+      base.edges.map((e: { from: string; to: string; kind: string }) => ({
+        source: e.from,
+        target: e.to,
+        kind: e.kind,
+      }))
+    );
+  });
+
+  it('format=force honours types filter and ignores unknown formats', async () => {
+    const f = await graph('?types=team,agent&format=force');
+    expect(new Set(f.nodes.map((n: { type: string }) => n.type))).toEqual(
+      new Set(['team', 'agent'])
+    );
+    const d = await graph('?format=bogus');
+    expect(d).toHaveProperty('edges');
+    expect(d).toHaveProperty('stats');
+  });
+
+  it('default response stays identical after a force request (cache)', async () => {
+    const before = JSON.stringify(await graph());
+    await graph('?format=force');
+    expect(JSON.stringify(await graph())).toBe(before);
+  });
+
   const file = (p: string) =>
     app.inject({
       method: 'GET',

@@ -21,7 +21,14 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import dynamic from 'next/dynamic';
 import BrainMap from './BrainMap';
+import LiveMirror from './LiveMirror';
+
+const BrainMap3D = dynamic(() => import('./BrainMap3D'), {
+  ssr: false,
+  loading: () => <p className="muted">Loading 3D view…</p>,
+});
 
 interface Section {
   id: string;
@@ -29,7 +36,7 @@ interface Section {
   desc: string;
   icon: string;
   port?: number;
-  status: 'up' | 'down' | 'unknown';
+  status: 'up' | 'down' | 'unknown' | 'library';
   detail: string;
 }
 
@@ -78,9 +85,9 @@ const SECTIONS: Section[] = [
   {
     id: 'hermes',
     name: 'Hermes Agent',
-    desc: 'Cognitive core runtime + api_server (:8642)',
+    desc: 'Cognitive core runtime (hermes serve :9119)',
     icon: '🤖',
-    port: 8642,
+    port: 9119,
     status: 'unknown',
     detail: 'hermes agent',
   },
@@ -151,18 +158,32 @@ interface PromptEntry {
 export default function BrainStackPage() {
   const [sections, setSections] = useState(SECTIONS);
   const [selected, setSelected] = useState<string | null>(null);
-  const [adding, setAdding] = useState<'component' | 'skill' | 'prompt' | null>(null);
-  const [editing, setEditing] = useState<{ kind: string; id: string } | null>(null);
+  const [adding, setAdding] = useState<'component' | 'skill' | 'prompt' | null>(
+    null
+  );
+  const [editing, setEditing] = useState<{ kind: string; id: string } | null>(
+    null
+  );
   const [form, setForm] = useState({ name: '', desc: '', port: '' });
   const [formErr, setFormErr] = useState('');
   const [busy, setBusy] = useState(false);
   const [skills, setSkills] = useState<SkillEntry[]>([]);
   const [prompts, setPrompts] = useState<PromptEntry[]>([]);
-  const [tab, setTab] = useState<'components' | 'skills' | 'prompts' | 'map'>('components');
+  const [tab, setTab] = useState<
+    'components' | 'skills' | 'prompts' | 'map' | '3d' | 'live'
+  >('components');
   // Deep link: /brain-stack?tab=map opens the interactive map directly.
   useEffect(() => {
     const t = new URLSearchParams(window.location.search).get('tab');
-    if (t === 'components' || t === 'skills' || t === 'prompts' || t === 'map') setTab(t);
+    if (
+      t === 'components' ||
+      t === 'skills' ||
+      t === 'prompts' ||
+      t === 'map' ||
+      t === '3d' ||
+      t === 'live'
+    )
+      setTab(t);
   }, []);
 
   const loadSkills = () =>
@@ -207,27 +228,32 @@ export default function BrainStackPage() {
     loadComponents();
     loadSkills();
     loadPrompts();
-    const probes: Record<string, string> = {
-      gateway: 'http://localhost:20129/health',
-      hermes: 'http://localhost:8642/health',
-    };
-    SECTIONS.forEach((s) => {
-      const url = probes[s.id];
-      if (!url) return;
-      fetch(url, { signal: AbortSignal.timeout(2500) })
-        .then((r) => {
+    // Section health is checked server-side (/api/brain-stack/health): browser
+    // probes to other origins always failed and reported everything as down.
+    fetch('/api/brain-stack/health', { cache: 'no-store' })
+      .then((r) => r.json())
+      .then(
+        (d: {
+          checks?: Record<
+            string,
+            { status: Section['status']; detail: string }
+          >;
+        }) => {
+          const checks = d.checks ?? {};
           setSections((prev) =>
             prev.map((x) =>
-              x.id === s.id ? { ...x, status: r.ok ? 'up' : 'down' } : x
+              checks[x.id]
+                ? {
+                    ...x,
+                    status: checks[x.id].status,
+                    detail: checks[x.id].detail,
+                  }
+                : x
             )
           );
-        })
-        .catch(() =>
-          setSections((prev) =>
-            prev.map((x) => (x.id === s.id ? { ...x, status: 'down' } : x))
-          )
-        );
-    });
+        }
+      )
+      .catch(() => {});
   }, []);
 
   const apiCall = async (
@@ -275,13 +301,17 @@ export default function BrainStackPage() {
       const id = editing?.id;
       const res = await apiCall(
         editing ? 'PUT' : 'POST',
-        id ? `/api/brain-stack/components/${id}` : '/api/brain-stack/components',
+        id
+          ? `/api/brain-stack/components/${id}`
+          : '/api/brain-stack/components',
         { name, desc, port }
       );
       if (res.ok) {
         setSections((prev) =>
           editing
-            ? prev.map((x) => (x.id === id ? { ...x, name, desc: desc || x.desc, port } : x))
+            ? prev.map((x) =>
+                x.id === id ? { ...x, name, desc: desc || x.desc, port } : x
+              )
             : [
                 ...prev,
                 {
@@ -300,7 +330,8 @@ export default function BrainStackPage() {
       return;
     }
 
-    const kind = adding === 'skill' || editing?.kind === 'skill' ? 'skills' : 'prompts';
+    const kind =
+      adding === 'skill' || editing?.kind === 'skill' ? 'skills' : 'prompts';
     const id = editing?.id;
     const res = await apiCall(
       editing ? 'PUT' : 'POST',
@@ -314,9 +345,15 @@ export default function BrainStackPage() {
     }
   };
 
-  const removeItem = async (kind: 'components' | 'skills' | 'prompts', id: string) => {
+  const removeItem = async (
+    kind: 'components' | 'skills' | 'prompts',
+    id: string
+  ) => {
     if (!window.confirm(`Delete "${id}"?`)) return;
-    const res = await apiCall('DELETE', `/api/brain-stack/${kind}/${id}?force=1`);
+    const res = await apiCall(
+      'DELETE',
+      `/api/brain-stack/${kind}/${id}?force=1`
+    );
     if (!res.ok) return;
     if (kind === 'components') {
       setSections((prev) => prev.filter((x) => x.id !== id));
@@ -336,7 +373,10 @@ export default function BrainStackPage() {
         <div>
           <h1>Brain Stack</h1>
           <p className="muted">
-            Cognitive architecture — {up}/{sections.length} core services live
+            Cognitive architecture — {up}/
+            {sections.filter((x) => x.status !== 'library').length} runtime
+            services live ·{' '}
+            {sections.filter((x) => x.status === 'library').length} libraries
           </p>
         </div>
         <button
@@ -351,18 +391,32 @@ export default function BrainStackPage() {
       </header>
 
       <div className="tabs" style={{ margin: '12px 0' }}>
-        {(['components', 'skills', 'prompts', 'map'] as const).map((t) => (
+        {(
+          ['components', 'skills', 'prompts', 'map', '3d', 'live'] as const
+        ).map((t) => (
           <button
             key={t}
             className={`btn ${tab === t ? 'primary' : ''}`}
             onClick={() => setTab(t)}
           >
-            {t === 'components' ? 'Components' : t === 'skills' ? `Skills (${skills.length})` : t === 'map' ? 'Map' : `Prompts (${prompts.length})`}
+            {t === 'components'
+              ? 'Components'
+              : t === 'skills'
+                ? `Skills (${skills.length})`
+                : t === 'map'
+                  ? 'Map'
+                  : t === '3d'
+                    ? '3D'
+                    : t === 'live'
+                      ? 'Live'
+                      : `Prompts (${prompts.length})`}
           </button>
         ))}
       </div>
 
       {tab === 'map' && <BrainMap />}
+      {tab === '3d' && <BrainMap3D />}
+      {tab === 'live' && <LiveMirror />}
 
       {tab === 'components' && (
         <>
@@ -419,7 +473,11 @@ export default function BrainStackPage() {
                             className="btn"
                             onClick={() => {
                               setEditing({ kind: 'component', id: s.id });
-                              setForm({ name: s.name, desc: s.desc, port: s.port ? String(s.port) : '' });
+                              setForm({
+                                name: s.name,
+                                desc: s.desc,
+                                port: s.port ? String(s.port) : '',
+                              });
                             }}
                           >
                             Edit
@@ -443,7 +501,14 @@ export default function BrainStackPage() {
 
       {tab === 'skills' && (
         <div className="card">
-          <div className="card-head" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div
+            className="card-head"
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+            }}
+          >
             <h2>Brain Stack Skills</h2>
             <button
               className="btn primary"
@@ -456,29 +521,52 @@ export default function BrainStackPage() {
             </button>
           </div>
           {skills.length === 0 ? (
-            <p className="muted">No skills yet — add one to persist under <code>brain-stack/skills/</code>.</p>
+            <p className="muted">
+              No skills yet — add one to persist under{' '}
+              <code>brain-stack/skills/</code>.
+            </p>
           ) : (
             <table className="table">
               <thead>
-                <tr><th>Name</th><th>Description</th><th>Source</th><th></th></tr>
+                <tr>
+                  <th>Name</th>
+                  <th>Description</th>
+                  <th>Source</th>
+                  <th></th>
+                </tr>
               </thead>
               <tbody>
                 {skills.map((sk) => (
                   <tr key={sk.id}>
-                    <td><code>{sk.id}</code></td>
+                    <td>
+                      <code>{sk.id}</code>
+                    </td>
                     <td>{sk.description || sk.name}</td>
-                    <td><span className={`badge ${sk.managed ? 'up' : 'unknown'}`}>{sk.managed ? 'managed' : 'file'}</span></td>
+                    <td>
+                      <span
+                        className={`badge ${sk.managed ? 'up' : 'unknown'}`}
+                      >
+                        {sk.managed ? 'managed' : 'file'}
+                      </span>
+                    </td>
                     <td style={{ whiteSpace: 'nowrap' }}>
                       <button
                         className="btn"
                         onClick={() => {
                           setEditing({ kind: 'skill', id: sk.id });
-                          setForm({ name: sk.name || sk.id, desc: sk.description, port: '' });
+                          setForm({
+                            name: sk.name || sk.id,
+                            desc: sk.description,
+                            port: '',
+                          });
                         }}
                       >
                         Edit
                       </button>{' '}
-                      <button className="btn danger" onClick={() => removeItem('skills', sk.id)}>
+                      <button
+                        className="btn danger"
+                        onClick={() => removeItem('skills', sk.id)}
+                      >
                         Delete
                       </button>
                     </td>
@@ -492,7 +580,14 @@ export default function BrainStackPage() {
 
       {tab === 'prompts' && (
         <div className="card">
-          <div className="card-head" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div
+            className="card-head"
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+            }}
+          >
             <h2>Brain Stack Prompts</h2>
             <button
               className="btn primary"
@@ -505,29 +600,50 @@ export default function BrainStackPage() {
             </button>
           </div>
           {prompts.length === 0 ? (
-            <p className="muted">No prompts yet — add one to persist under <code>brain-stack/prompts/</code>.</p>
+            <p className="muted">
+              No prompts yet — add one to persist under{' '}
+              <code>brain-stack/prompts/</code>.
+            </p>
           ) : (
             <table className="table">
               <thead>
-                <tr><th>Name</th><th>Description</th><th>Source</th><th></th></tr>
+                <tr>
+                  <th>Name</th>
+                  <th>Description</th>
+                  <th>Source</th>
+                  <th></th>
+                </tr>
               </thead>
               <tbody>
                 {prompts.map((p) => (
                   <tr key={p.id}>
-                    <td><code>{p.id}</code></td>
+                    <td>
+                      <code>{p.id}</code>
+                    </td>
                     <td>{p.description || p.name}</td>
-                    <td><span className={`badge ${p.managed ? 'up' : 'unknown'}`}>{p.managed ? 'managed' : 'file'}</span></td>
+                    <td>
+                      <span className={`badge ${p.managed ? 'up' : 'unknown'}`}>
+                        {p.managed ? 'managed' : 'file'}
+                      </span>
+                    </td>
                     <td style={{ whiteSpace: 'nowrap' }}>
                       <button
                         className="btn"
                         onClick={() => {
                           setEditing({ kind: 'prompt', id: p.id });
-                          setForm({ name: p.name || p.id, desc: p.description, port: '' });
+                          setForm({
+                            name: p.name || p.id,
+                            desc: p.description,
+                            port: '',
+                          });
                         }}
                       >
                         Edit
                       </button>{' '}
-                      <button className="btn danger" onClick={() => removeItem('prompts', p.id)}>
+                      <button
+                        className="btn danger"
+                        onClick={() => removeItem('prompts', p.id)}
+                      >
                         Delete
                       </button>
                     </td>
@@ -556,7 +672,11 @@ export default function BrainStackPage() {
               <input
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
-                placeholder={adding === 'component' ? 'e.g. Vector Index' : 'e.g. code-review'}
+                placeholder={
+                  adding === 'component'
+                    ? 'e.g. Vector Index'
+                    : 'e.g. code-review'
+                }
               />
             </label>
             <label>
@@ -565,7 +685,11 @@ export default function BrainStackPage() {
                 value={form.desc}
                 onChange={(e) => setForm({ ...form, desc: e.target.value })}
                 rows={4}
-                placeholder={adding === 'component' ? '' : 'Skill body (markdown) or prompt text'}
+                placeholder={
+                  adding === 'component'
+                    ? ''
+                    : 'Skill body (markdown) or prompt text'
+                }
               />
             </label>
             {adding === 'component' && (

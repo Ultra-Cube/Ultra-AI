@@ -47,6 +47,11 @@
 | OpenManus | DEFER | MIT agent framework; Hermes already fills the agent role. |
 | Grafana + Prometheus | ADOPTED | Docker stack :3001/:9090. |
 | Directory-Control-Systems | ADOPTED | Integrated in P10; README repaired. |
+| **Agent Mirror** (Brain-Stack 3D live view) | **ADOPT (connect-only)** | 3D force graph with live WebSocket updates; runs on :3008 from a gitignored clone; fed by `GET /brain-stack/graph?format=force`. No LICENSE file upstream, so it is not vendored (`docs/audit/agent-mirror-integration.md`). |
+| Cortex viz (cdeust/cortex-viz) | DEFER | MIT, but renders the Cortex store (PostgreSQL) rather than our graph; heavy for this host. |
+| Synaptic (nomadsgalaxy) | REJECT | Licence forbids commercial replication and requires attribution; needs Go 1.25 and several Ollama containers. |
+| Agent Memory / Knowledge Compiler | DEFER | Several projects share these names; 3D not confirmed for any (`docs/audit/brain-stack-viz-projects.md`). |
+| Amnis | BLOCKED | Unidentified source; nothing may be built until the owner gives the exact project. |
 
 ## kiri detail (R30)
 

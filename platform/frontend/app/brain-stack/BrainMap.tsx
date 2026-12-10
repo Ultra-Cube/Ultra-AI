@@ -1,5 +1,6 @@
 'use client';
 
+import { BRAIN_TYPE_COLORS } from './brain-palette';
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import './brain-map.css';
@@ -25,14 +26,7 @@ import {
   type Transform,
 } from './brain-map-layout';
 
-const TYPE_COLORS: Record<NodeType, string> = {
-  memory: '#f97316',
-  skill: '#38bdf8',
-  agent: '#a78bfa',
-  team: '#34d399',
-  component: '#fbbf24',
-  engine: '#f472b6',
-};
+const TYPE_COLORS: Record<NodeType, string> = BRAIN_TYPE_COLORS;
 
 const GRAPH_URL = '/api/core/brain-stack/graph';
 const MEMORY_URL = '/api/core/brain-stack/memory-file';

@@ -39,6 +39,9 @@
 | Dify | Apache-2.0 + conditions | Single-tenant engine | No multi-tenant operation |
 | AirLLM | Apache-2.0 | Large-model inference | — |
 | LiteLLM | MIT | LLM gateway patterns | — |
+| Agent Mirror (gnufoo/agent-mirror @4f28b921) | No LICENSE file; README says MIT, package.json says ISC | Connect-only: gitignored clone, run by `scripts/agent-mirror.sh`, Brain-Stack Live tab (:3008) | Not redistributed; ask upstream to add a LICENSE before any vendoring (CP-N1) |
+| three.js 0.160.0 | MIT | npm dependency (frontend 3D view; local copy for Agent Mirror) | Keep copyright notice |
+| 3d-force-graph 1.73.4 | MIT | Local copy inside the Agent Mirror clone (no CDN) | Keep copyright notice |
 
 ## Restricted / conditional components
 

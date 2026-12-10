@@ -7,6 +7,7 @@ import {
   BRAIN_NODE_TYPES,
   buildGraph,
   type BrainGraph,
+  toForceGraph,
   type BrainNodeType,
 } from '../services/brain/graph-builder';
 
@@ -26,7 +27,12 @@ export async function brainGraphRoutes(
   const cache = new Map<string, { at: number; graph: BrainGraph }>();
 
   app.get('/brain-stack/graph', async (req) => {
-    const q = req.query as { types?: string; includeDevin?: string };
+    const q = req.query as {
+      types?: string;
+      includeDevin?: string;
+      format?: string;
+    };
+    const force = q.format === 'force';
     const types = (q.types ?? '')
       .split(',')
       .map((t) => t.trim())
@@ -36,14 +42,16 @@ export async function brainGraphRoutes(
     const includeDevin = q.includeDevin === '1' || q.includeDevin === 'true';
     const key = `${[...types].sort().join(',')}|${includeDevin ? 1 : 0}`;
     const hit = cache.get(key);
-    if (hit && Date.now() - hit.at < CACHE_MS) return hit.graph;
+    if (hit && Date.now() - hit.at < CACHE_MS) {
+      return force ? toForceGraph(hit.graph) : hit.graph;
+    }
     const graph = buildGraph(opts.repoRoot, {
       types,
       includeDevin,
       dataDir: opts.dataDir,
     });
     cache.set(key, { at: Date.now(), graph });
-    return graph;
+    return force ? toForceGraph(graph) : graph;
   });
 
   app.get('/brain-stack/memory-file', async (req, reply) => {

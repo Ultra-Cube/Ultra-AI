@@ -60,6 +60,27 @@ export interface BuildOptions {
   dataDir?: string;
 }
 
+export interface ForceNode {
+  id: string;
+  name: string;
+  group: string;
+  type: BrainNodeType;
+  val: number;
+  color: string;
+  meta: Record<string, MetaValue>;
+}
+
+export interface ForceLink {
+  source: string;
+  target: string;
+  kind: string;
+}
+
+export interface ForceGraph {
+  nodes: ForceNode[];
+  links: ForceLink[];
+}
+
 export const TYPE_COLORS: Record<BrainNodeType, string> = {
   memory: '#3fb950',
   skill: '#f97316',
@@ -101,6 +122,26 @@ function readText(file: string): string {
   } catch {
     return '';
   }
+}
+
+/** Adapter for 3d-force-graph style viewers: from/to -> source/target, size -> val, label -> name. */
+export function toForceGraph(graph: BrainGraph): ForceGraph {
+  return {
+    nodes: graph.nodes.map((n) => ({
+      id: n.id,
+      name: n.label,
+      group: n.group,
+      type: n.type,
+      val: n.size,
+      color: n.color ?? TYPE_COLORS[n.type],
+      meta: n.meta,
+    })),
+    links: graph.edges.map((e) => ({
+      source: e.from,
+      target: e.to,
+      kind: e.kind,
+    })),
+  };
 }
 
 export function buildGraph(
