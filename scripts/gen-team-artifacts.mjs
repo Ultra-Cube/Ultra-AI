@@ -86,15 +86,27 @@ function hermesProfile(t) {
 
 function openclawConfig(t) {
   const doc = {
-    $comment: `${HEADER} Schema ultra-ai/openclaw-agent@1; not yet validated against a live OpenClaw+Hermes pair (AT-01).`,
+    // Ultra-AI team manifest, not an OpenClaw config file: OpenClaw's own keys are
+    // agents.defaults, models.providers, gateway.auth and gateway.http.endpoints
+    // (docs/spikes/at-01-hermes-openclaw-interop.md, 2026-12-10 section).
+    $comment: `${HEADER} Schema ultra-ai/openclaw-agent@2. Transport and RPC verified 2026-12-10 (AT-01); wiring config not applied.`,
     id: t.id,
     name: t.name,
     gateway: {
       url: 'ws://127.0.0.1:18789',
       healthUrl: 'http://127.0.0.1:18789/health',
+      // OpenClaw gateway protocol: req/res frames, connect.challenge handshake.
+      protocol: 4,
+      // Token comes from gateway.auth.token in ~/.openclaw/openclaw.json; never written here.
+      auth: { mode: 'token', tokenEnv: 'OPENCLAW_GATEWAY_TOKEN' },
     },
     hermes: {
       url: `http://127.0.0.1:${t.target_port ?? 9119}`,
+      // JSON-RPC 2.0 over WebSocket; ?token= is the session token from GET /.
+      rpcUrl: `ws://127.0.0.1:${t.target_port ?? 9119}/api/ws`,
+      // OpenAI-compatible api_server platform (not started by `hermes serve`).
+      openaiBaseUrl: 'http://127.0.0.1:8642/v1',
+      apiKeyEnv: 'API_SERVER_KEY',
       profile: `brain-stack/agents/profiles/hermes/${t.id}.yaml`,
     },
     tools: { allow: toolsFor(t), deny: ['shell', 'filesystem-write'] },
