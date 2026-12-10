@@ -52,6 +52,7 @@ import { AuthService } from './services/auth/auth-service';
 import { DatabaseUserService } from './services/auth/db-user-service';
 import { MultiLayerCache } from './services/caching/cache';
 import { registerHttpCachingMiddleware } from './services/caching/invalidation';
+import { ENGINE_CATALOG } from './services/engines/engine-catalog';
 import { FileStorageService } from './services/file-storage';
 import {
   registerMonitoringMiddleware,
@@ -1188,115 +1189,19 @@ export async function buildApp(context?: AppContext): Promise<FastifyInstance> {
     manifest?: { port?: number; healthPath?: string };
   }
 
-  // Mirrors platform/services/engine-supervisor/src/manifests.ts presets.
-  // Kept here so core-api can render service inventory even without the bridge.
-  const KNOWN_ENGINES: KnownEngine[] = [
-    {
-      id: 'ollama',
-      label: 'Ollama',
-      port: 11434,
-      state: 'unknown',
-      healthOk: false,
-      manifest: { port: 11434, healthPath: '/api/tags' },
-    },
-    {
-      id: '9router',
-      label: '9router / OmniRoute',
-      port: 20128,
-      state: 'unknown',
-      healthOk: false,
-      manifest: { port: 20128, healthPath: '/health' },
-    },
-    {
-      id: 'openclaw',
-      label: 'OpenClaw',
-      port: 18789,
-      state: 'unknown',
-      healthOk: false,
-      manifest: { port: 18789, healthPath: '/health' },
-    },
-    {
-      id: 'openhands',
-      label: 'OpenHands (agentic coding workspace)',
-      port: 3300,
-      state: 'unknown',
-      healthOk: false,
-      manifest: { port: 3300, healthPath: '/health' },
-    },
-    {
-      id: 'langflow',
-      label: 'Langflow',
-      port: 7860,
-      state: 'unknown',
-      healthOk: false,
-      manifest: { port: 7860, healthPath: '/health' },
-    },
-    {
-      id: 'openvscode-server',
-      label: 'Ultra Studio (Code-OSS web IDE, Open VSX)',
-      port: 8443,
-      state: 'unknown',
-      healthOk: false,
-      manifest: { port: 8443, healthPath: '/' },
-    },
-    {
-      id: 'dify',
-      label: 'Dify',
-      port: 5001,
-      state: 'unknown',
-      healthOk: false,
-      manifest: { port: 5001, healthPath: '/health' },
-    },
-    {
-      id: 'n8n',
-      label: 'n8n',
-      port: 5678,
-      state: 'unknown',
-      healthOk: false,
-      manifest: { port: 5678, healthPath: '/healthz' },
-    },
-    {
-      id: 'airllm',
-      label: 'airllm (low-VRAM LLM inference)',
-      port: 8090,
-      state: 'unknown',
-      healthOk: false,
-      manifest: { port: 8090, healthPath: '/health' },
-    },
-    {
-      id: 'open-webui',
-      label: 'Open WebUI (chat surface)',
-      port: 8080,
-      state: 'unknown',
-      healthOk: false,
-      manifest: { port: 8080, healthPath: '/' },
-    },
-    {
-      id: 'hermes',
-      label: 'Hermes Agent backend (JSON-RPC/WebSocket gateway)',
-      port: 9119,
-      state: 'unknown',
-      healthOk: false,
-      manifest: { port: 9119 },
-    },
-    {
-      id: 'hermes-dashboard',
-      label: 'Hermes Dashboard (web UI, isolated)',
-      port: 9120,
-      state: 'unknown',
-      healthOk: false,
-      manifest: { port: 9120, healthPath: '/api/health' },
-    },
-    {
-      id: 'obsidian',
-      label: 'Obsidian (detect-only vault memory)',
-      port: 27123,
-      state: 'unknown',
-      healthOk: false,
-      manifest: { port: 27123 },
-    },
-  ];
-
+  // Built from the static ENGINE_CATALOG so core-api can render service
+  // inventory even without the bridge (drift-guarded against engine-supervisor).
+  const KNOWN_ENGINES: KnownEngine[] = ENGINE_CATALOG.map((e) => ({
+    id: e.id,
+    label: e.label,
+    port: e.port,
+    state: 'unknown',
+    healthOk: false,
+    manifest:
+      e.healthPath === undefined
+        ? { port: e.port }
+        : { port: e.port, healthPath: e.healthPath },
+  }));
   const probeTcpPort = (port: number, timeoutMs = 800) =>
     new Promise<boolean>((resolve) => {
       const socket = net.connect({ host: '127.0.0.1', port });

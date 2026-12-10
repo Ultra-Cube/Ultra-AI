@@ -9,29 +9,17 @@ import path from 'node:path';
 
 import { deriveGuardrails, loadTeams } from '@ultra-ai/agent-teams';
 
+import { ENGINE_CATALOG } from '../engines/engine-catalog';
 import { ENGINE_CAPABILITIES } from '../engines/engine-matrix';
 import type { ModelPolicy, ZooCandidate } from '../models/model-policy-store';
 import { ModelPolicyStore } from '../models/model-policy-store';
 
 export const FAMILY_RE = /^[a-z0-9-]{2,24}$/;
 
-/** Mirrors KNOWN_ENGINES in src/index.ts (id -> TCP port). */
-export const ENGINE_PORTS: Record<string, number> = {
-  ollama: 11434,
-  '9router': 20128,
-  openclaw: 18789,
-  openhands: 3300,
-  langflow: 7860,
-  'openvscode-server': 8443,
-  dify: 5001,
-  n8n: 5678,
-  airllm: 8090,
-  'open-webui': 8080,
-  hermes: 9119,
-  'hermes-dashboard': 9120,
-  obsidian: 27123,
-};
-
+/** id -> TCP port, derived from the shared ENGINE_CATALOG. */
+export const ENGINE_PORTS: Record<string, number> = Object.fromEntries(
+  ENGINE_CATALOG.map((e) => [e.id, e.port])
+);
 export interface RouteAlternative {
   id: string;
   tier: 'local' | 'cloud';
