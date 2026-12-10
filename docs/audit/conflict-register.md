@@ -26,7 +26,7 @@
 | ID | Conflict | Resolution | Status |
 |----|----------|------------|--------|
 | C-001 | Hermes vs Open WebUI dashboard authority | ADR-004: Hermes engine/dashboard backend, Open WebUI UI shell; external apps backend-only via API | RESOLVED (recorded in plan §3) |
-| C-002 | OmniRoute `MODULE_NOT_FOUND ./db/omp` | Attempted `npm run build:backend` 2026-12-06 — Turbopack OOM (needs ~8 GB heap; WSL has 7.5 GB total). `npm run dev` also dies silently for same reason. Needs WSL memory increase (.wslconfig) or run on Windows host | OPEN → resource-gated |
+| C-002 | OmniRoute `MODULE_NOT_FOUND ./db/omp` | 2026-12-06: Turbopack OOM at 7.5 GB. 2026-12-09 retry with `.wslconfig` memory=12GB: `build:backend` started, then WSL wedged (`0x8007274c`) and needed `wsl --shutdown`. Second try, install of published `omniroute@3.8.55` into `~/.local/omniroute`: wedged again at 2 GB (removed). Do not retry on this host; use a larger or isolated host (see `agentverse-os-evaluation.md`) | OPEN → host-gated |
 | C-003 | Docker availability | RESOLVED 2026-11-21: Docker Desktop host integration works; Grafana/Prometheus unblocked | RESOLVED |
 | C-004 | `next-env.d.ts` banner stripped on `next dev` regen | Auto-generated file; banner script re-stamps on next run | ACCEPTED |
 | C-005 | Health route fallback shape could be misread as gateway-up | Verified: true-down returns `offline` + `offline:true`; honest rendering | CLOSED |
