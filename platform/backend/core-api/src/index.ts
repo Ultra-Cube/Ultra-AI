@@ -35,6 +35,8 @@ import { hermesRoutes } from './routes/hermes.routes';
 import { appsRoutes } from './routes/apps.routes';
 import { dcsRoutes } from './routes/dcs.routes';
 import { controlSurfaceRoutes } from './routes/control-surface.routes';
+import { brainGraphRoutes } from './routes/brain-graph.routes';
+import { agentOsRoutes } from './routes/agent-os.routes';
 import { AgentStaffStore } from './services/agents/agent-staff-store';
 import { ModelGateway, createModelGateway } from './services/ai/model-gateway';
 import {
@@ -218,6 +220,14 @@ export async function buildApp(context?: AppContext): Promise<FastifyInstance> {
   await app.register(hermesRoutes);
   await app.register(appsRoutes);
   await app.register(dcsRoutes);
+  await app.register(brainGraphRoutes, {
+    repoRoot: path.resolve(process.cwd(), '../../..'),
+    dataDir: path.join(process.cwd(), 'data'),
+  });
+  await app.register(agentOsRoutes, {
+    repoRoot: path.resolve(process.cwd(), '../../..'),
+    dataDir: path.join(process.cwd(), 'data'),
+  });
   await app.register(controlSurfaceRoutes, {
     repoRoot: path.resolve(process.cwd(), '../../..'),
     dataDir: path.join(process.cwd(), 'data'),

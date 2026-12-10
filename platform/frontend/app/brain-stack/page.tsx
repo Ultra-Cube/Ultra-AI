@@ -21,6 +21,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import BrainMap from './BrainMap';
 
 interface Section {
   id: string;
@@ -157,7 +158,7 @@ export default function BrainStackPage() {
   const [busy, setBusy] = useState(false);
   const [skills, setSkills] = useState<SkillEntry[]>([]);
   const [prompts, setPrompts] = useState<PromptEntry[]>([]);
-  const [tab, setTab] = useState<'components' | 'skills' | 'prompts'>('components');
+  const [tab, setTab] = useState<'components' | 'skills' | 'prompts' | 'map'>('components');
 
   const loadSkills = () =>
     fetch('/api/brain-stack/skills')
@@ -345,16 +346,18 @@ export default function BrainStackPage() {
       </header>
 
       <div className="tabs" style={{ margin: '12px 0' }}>
-        {(['components', 'skills', 'prompts'] as const).map((t) => (
+        {(['components', 'skills', 'prompts', 'map'] as const).map((t) => (
           <button
             key={t}
             className={`btn ${tab === t ? 'primary' : ''}`}
             onClick={() => setTab(t)}
           >
-            {t === 'components' ? 'Components' : t === 'skills' ? `Skills (${skills.length})` : `Prompts (${prompts.length})`}
+            {t === 'components' ? 'Components' : t === 'skills' ? `Skills (${skills.length})` : t === 'map' ? 'Map' : `Prompts (${prompts.length})`}
           </button>
         ))}
       </div>
+
+      {tab === 'map' && <BrainMap />}
 
       {tab === 'components' && (
         <>

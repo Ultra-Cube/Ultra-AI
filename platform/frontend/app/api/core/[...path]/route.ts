@@ -13,6 +13,8 @@ const ALLOW: Array<{ re: RegExp; methods: string[] }> = [
   { re: /^engines\/matrix$/, methods: ['GET'] },
   { re: /^engines\/[a-z0-9-]+\/restart$/, methods: ['POST'] },
   { re: /^skills(\/.*)?$/, methods: ['GET', 'PUT', 'POST'] },
+  { re: /^brain-stack\/(graph|memory-file)$/, methods: ['GET'] },
+  { re: /^agent-os\/(overview|agents|route)$/, methods: ['GET', 'POST'] },
   { re: /^models\/(policy|entries(\/.*)?)$/, methods: ['GET', 'PUT'] },
   {
     re: /^hermes\/teams(\/[a-z0-9-]+(\/(guardrails|dry-run))?)?$/,
