@@ -5,7 +5,7 @@ set -u
 declare -A PORTS=(
   [3000]=frontend [4000]=core-api [4100]=gateway [5678]=n8n [8080]=open-webui
   [11434]=ollama [18789]=openclaw [19477]=desktop-bridge [9090]=prometheus
-  [9093]=alertmanager [3001]=grafana [9119]=hermes [20128]=omniroute
+  [9093]=alertmanager [3001]=grafana [9119]=hermes [20128]=omniroute [3008]=agent-mirror
 )
 json=0; [ "${1:-}" = "--json" ] && json=1
 out=()

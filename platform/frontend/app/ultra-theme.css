@@ -1492,3 +1492,12 @@ button.chip:focus-visible,
 .alert-row .alert-sev { background: rgba(255, 255, 255, 0.08); color: var(--ink); }
 .alert-row.sev-critical .alert-sev { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
 .alert-row.sev-warning .alert-sev { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+
+/* CP-L3: the global label rule stacks label content in a column; inline toggles stay in a row. */
+label.ua-check,
+label.bmap-check,
+label.b3d-check {
+  flex-direction: row;
+  align-items: center;
+  margin-bottom: 0;
+}

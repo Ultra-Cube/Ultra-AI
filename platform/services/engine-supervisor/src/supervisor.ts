@@ -114,6 +114,9 @@ async function probeDockerCli(
   return 'docker';
 }
 
+/** Upper bound for waiting on a container's health after `docker start`. */
+const DOCKER_START_WAIT_MS = 15000;
+
 function sleep(ms: number): Promise<void> {
   return new Promise((r) => setTimeout(r, ms));
 }
@@ -239,7 +242,12 @@ export class EngineSupervisor {
     }
     const latencyMs = Date.now() - started;
     let state = st.state;
-    if (ok && st.state !== 'stopped' && st.state !== 'stopping')
+    // Docker engines are often started outside the supervisor (Docker Desktop
+    // restart policy). The container is the source of truth: a healthy one is
+    // running even if this supervisor never started it. Native processes keep
+    // the stricter rule because only spawned processes can be stopped.
+    const external = m.command === 'docker' && st.state === 'stopped';
+    if (ok && ((st.state !== 'stopped' && st.state !== 'stopping') || external))
       state = 'running';
     else if (!ok && st.state === 'running') state = 'degraded';
     return this.setStatus(id, {
@@ -354,9 +362,7 @@ export class EngineSupervisor {
     let dir = process.cwd();
     for (let i = 0; i < 10; i += 1) {
       if (
-        existsSync(
-          resolve(dir, 'control/config/docker/docker-compose.yml')
-        )
+        existsSync(resolve(dir, 'control/config/docker/docker-compose.yml'))
       ) {
         this.repoRoot = dir;
         return dir;
@@ -466,12 +472,19 @@ export class EngineSupervisor {
       if (action === 'stop') {
         return this.setStatus(id, { state: 'stopped', pid: undefined });
       }
-      await sleep(1000);
-      await this.probe(id);
-      if (this.statuses.get(id)!.state === 'starting') {
+      // Wait for the health probe (containers like n8n need ~10 s), but stay
+      // under the dashboard proxy timeout; the health timer keeps probing.
+      const deadline =
+        Date.now() +
+        Math.min(m.startupTimeoutMs ?? 15000, DOCKER_START_WAIT_MS);
+      do {
+        await sleep(1000);
+        await this.probe(id);
+      } while (!this.statuses.get(id)!.healthOk && Date.now() < deadline);
+      if (!this.statuses.get(id)!.healthOk) {
         this.setStatus(id, {
-          state: 'degraded',
-          lastError: 'container started but health probe failed',
+          state: 'starting',
+          lastError: 'container started; health probe not passing yet',
         });
       }
       this.startTimer(id);
@@ -488,7 +501,9 @@ export class EngineSupervisor {
     const m = this.engines.get(id);
     if (!m) throw new Error(`unknown engine: ${id}`);
     const cur = this.statuses.get(id)!;
-    if (cur.state === 'stopped') return cur;
+    // `docker stop` is idempotent, so Docker engines are always stopped for
+    // real; the cached state may be stale for externally started containers.
+    if (cur.state === 'stopped' && m.command !== 'docker') return cur;
     if (m.command === 'docker') {
       if (m.dockerContainer) {
         return this.dockerContainerAction(id, m, 'stop');

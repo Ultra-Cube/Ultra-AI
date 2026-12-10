@@ -36,7 +36,9 @@ export {
 
 import { DesktopBridgeServer, type BridgeOptions } from './server';
 
-const DEFAULT_PORT = Number(process.env.DESKTOP_BRIDGE_PORT ?? 9477);
+// 19477 matches the core-api client default (edge-bridge-client.ts DESKTOP_BRIDGE_URL)
+// and the port matrix; the old 9477 default left the dashboard "bridge offline".
+const DEFAULT_PORT = Number(process.env.DESKTOP_BRIDGE_PORT ?? 19477);
 const DEFAULT_HOST = process.env.DESKTOP_BRIDGE_HOST ?? '127.0.0.1';
 
 export async function startBridge(

@@ -29,12 +29,15 @@ async function forward(req: NextRequest, parts: string[]) {
     return NextResponse.json({ error: 'not found' }, { status: 404 });
   }
   const url = `${API_URL}/${parts.join('/')}${req.nextUrl.search}`;
-  const hasBody = req.method !== 'GET' && req.method !== 'HEAD';
+  const reqBody =
+    req.method !== 'GET' && req.method !== 'HEAD' ? await req.text() : '';
   try {
+    // Fastify rejects application/json with an empty body, so the header is
+    // only sent when there is a body (e.g. the Restart button posts nothing).
     const res = await fetch(url, {
       method: req.method,
-      headers: { 'content-type': 'application/json' },
-      body: hasBody ? await req.text() : undefined,
+      headers: reqBody ? { 'content-type': 'application/json' } : undefined,
+      body: reqBody || undefined,
       cache: 'no-store',
       signal: AbortSignal.timeout(20000),
     });
@@ -45,7 +48,8 @@ async function forward(req: NextRequest, parts: string[]) {
         'content-type': res.headers.get('content-type') ?? 'application/json',
       },
     });
-  } catch {
+  } catch (err) {
+    console.error('[api/core proxy]', req.method, url, err);
     return NextResponse.json(
       { error: 'core-api unreachable' },
       { status: 502 }

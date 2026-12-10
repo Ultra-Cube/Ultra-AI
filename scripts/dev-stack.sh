@@ -24,6 +24,13 @@ start_api() {
     > /tmp/ua-core-api.log 2>&1 < /dev/null &)
   wait_port 4000 60 && echo "core-api up" || echo "core-api failed (see /tmp/ua-core-api.log)"
 }
+start_bridge() {
+  # desktop-bridge (:19477) runs engine lifecycle RPC for the dashboard controls.
+  up_port 19477 && { echo "desktop-bridge already up"; return; }
+  (cd "$ROOT/platform/devtools/desktop-bridge" && setsid nohup npx tsx src/index.ts \
+    > /tmp/ua-bridge.log 2>&1 < /dev/null &)
+  wait_port 19477 40 && echo "desktop-bridge up" || echo "desktop-bridge failed (see /tmp/ua-bridge.log)"
+}
 start_frontend() {
   up_port 3000 && { echo "frontend already up"; return; }
   (cd "$ROOT/platform/frontend" && setsid nohup npx next dev -p 3000 \
@@ -53,12 +60,20 @@ heal_docker() {
 }
 
 case "${1:-status}" in
-  up) heal_docker; start_hermes; start_api; start_frontend; sleep 5 ;;
+  up)
+    heal_docker; start_hermes; start_bridge; start_api; start_frontend
+    # Agent Mirror (Brain-Stack Live tab) is optional: start it only if installed.
+    [ -d "$ROOT/external/github-forks/agent-mirror/node_modules" ] && bash "$ROOT/scripts/agent-mirror.sh" up
+    sleep 5 ;;
   down)
     pkill -f 'tsx src/server.ts' 2>/dev/null
     pkill -f 'next dev -p 3000' 2>/dev/null
     pkill -f 'hermes serve' 2>/dev/null
-    echo "stopped core-api, frontend, hermes" ;;
+    bash "$ROOT/scripts/agent-mirror.sh" down >/dev/null 2>&1
+    # The bridge runs as `tsx src/index.ts` (relative path), so stop it by port.
+    bpid=$(ss -ltnp 2>/dev/null | grep ':19477 ' | grep -oE 'pid=[0-9]+' | head -1 | cut -d= -f2)
+    [ -n "$bpid" ] && kill "$bpid" 2>/dev/null
+    echo "stopped core-api, frontend, hermes, desktop-bridge, agent-mirror" ;;
   status) ;;
   *) echo "usage: $0 [up|down|status]"; exit 2 ;;
 esac

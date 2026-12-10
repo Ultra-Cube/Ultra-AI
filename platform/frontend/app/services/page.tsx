@@ -308,6 +308,10 @@ export default function ServicesPage() {
               {items.map((e) => {
                 const st = sup[e.port];
                 const ctlId = st?.id ?? e.id;
+                // A native engine that answers its health probe but was not
+                // started by the supervisor (e.g. `hermes serve`, OpenClaw).
+                const external =
+                  st !== undefined && st.state === 'stopped' && st.healthOk;
                 const running =
                   st !== undefined
                     ? st.state === 'running' ||
@@ -325,9 +329,11 @@ export default function ServicesPage() {
                   <div className="svc-card-foot">
                     <span className="svc-status mono">
                       {st
-                        ? `${st.state}${st.healthOk ? ' · healthy' : ''}${
-                            st.pid ? ` · pid ${st.pid}` : ''
-                          }`
+                        ? external
+                          ? 'external · healthy'
+                          : `${st.state}${st.healthOk ? ' · healthy' : ''}${
+                              st.pid ? ` · pid ${st.pid}` : ''
+                            }`
                         : e.up
                           ? `up · ${e.latencyMs ?? '?'}ms`
                           : 'offline'}
@@ -335,6 +341,13 @@ export default function ServicesPage() {
                     <span className="spacer" />
                     {bridgeOnline === false ? (
                       <span className="svc-status mono">bridge offline</span>
+                    ) : external ? (
+                      <span
+                        className="svc-status mono"
+                        title="Running and healthy, but started outside the engine supervisor; stop it where it was started"
+                      >
+                        external
+                      </span>
                     ) : st === undefined ? (
                       <span
                         className="svc-status mono"
