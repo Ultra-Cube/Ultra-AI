@@ -19,18 +19,15 @@
 ╚══════════════════════════════════════════════════════════════════════════╝
 -->
 
-# RESUME: 2026-12-09 checkpoint (completion phases CP-A..CP-K2)
-
+# RESUME: 2026-12-10 checkpoint (completion phases CP-A..CP-R)
 Branch: `Release/Dev`. Commits are local; nothing is pushed. Check `git log` for the latest commit.
-
 ## Current state
-- CP-A0 to CP-I are done (see `docs/audit/final-completion-report.md`).
-- CP-J (Brain-Stack interactive map), CP-K1 (Agent OS) and CP-K2 (docs closure) were the work of the last round. Verify their status in `docs/audit/phases-and-achievements.md` before assuming they are finished.
-- Running when last checked: frontend :3000, grafana :3001, core-api :4000, n8n :5678, hermes :9119, ollama :11434, openclaw :18789.
-- Down: OmniRoute :20128 (blocked, needs a bigger host), desktop-bridge :19477, gateway :4100, Open WebUI :8080, Prometheus :9090, Alertmanager :9093.
+- CP-A0 to CP-R are done. Phase codes: `docs/audit/completion-phases.md`. Phase register, results and tasks left: `docs/audit/phases-and-achievements.md`. Final report: `docs/audit/final-completion-report.md`.
+- Open WebUI at :8080 is the primary shell (core-api `/v1` is its first connection, default model `ultra-ai/auto`). Setup is idempotent: `bash scripts/openwebui-setup.sh`. Details: `docs/audit/openwebui-primary-shell.md`.
+- Port matrix at last check: up 3000, 3001, 3008, 4000, 5678, 8080, 9090, 9093, 9119, 11434, 18789, 19477. Down 4100 and 20128 (OmniRoute, blocked, C-002).
+- Docker works inside WSL (C-016 closed 2026-12-10).
 - Teams are `declared` (dry-run only). n8n workflows are imported but inactive.
-- Only the model `llama3.2:1b` is installed in Ollama.
-
+- Only the model `llama3.2:1b` was installed in Ollama when last checked (2026-12-09).
 ## Pointers
 - Phase register and proposals: `docs/audit/phases-and-achievements.md`
 - Phase codes: `docs/audit/completion-phases.md`
@@ -43,12 +40,12 @@ Branch: `Release/Dev`. Commits are local; nothing is pushed. Check `git log` for
 ## Start the stack (WSL Ubuntu, repo at `/home/pc/ucube/project/Ultra-AI`)
 ```bash
 cd /home/pc/ucube/project/Ultra-AI
-bash scripts/dev-stack.sh up       # starts hermes (:9119), core-api (:4000), frontend (:3000) with Node 24
+bash scripts/dev-stack.sh up       # starts hermes (:9119), desktop-bridge (:19477), core-api (:4000), frontend (:3000), Agent Mirror (:3008, only if installed) with Node 24, and heals Docker containers whose port does not answer
 bash scripts/dev-stack.sh status   # only prints the port matrix
-bash scripts/dev-stack.sh down     # stops core-api, frontend, hermes
+bash scripts/dev-stack.sh down     # stops core-api, frontend, hermes, desktop-bridge, agent-mirror
 bash scripts/port-matrix.sh        # up/down for every known port
 ```
-Logs: `/tmp/ua-hermes.log`, `/tmp/ua-core-api.log`, `/tmp/ua-frontend.log`.
+Logs: `/tmp/ua-hermes.log`, `/tmp/ua-bridge.log`, `/tmp/ua-core-api.log`, `/tmp/ua-frontend.log`.
 Health check: `curl http://localhost:4000/health`.
 Node 24 comes from nvm: `source ~/.nvm/nvm.sh && nvm use 24`.
 
@@ -67,10 +64,8 @@ Details: `docs/audit/env-stabilization.md`.
 - Regenerate team artifacts with `node scripts/gen-team-artifacts.mjs` (add `--check` to verify).
 
 ## Next steps
-1. Confirm CP-J, CP-K1, CP-K2 results and commit them.
-2. Work through `docs/audit/waiting-queue.md` with the owner.
-3. See section 5 of `docs/audit/phases-and-achievements.md` for ordered development proposals.
-
+1. Work through `docs/audit/waiting-queue.md` with the owner.
+2. See section 10 of `docs/audit/phases-and-achievements.md` for tasks left and section 5 for ordered development proposals.
 ---
 
 ## Earlier checkpoint (2026-11-20 run)

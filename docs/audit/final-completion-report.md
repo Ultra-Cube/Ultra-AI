@@ -59,3 +59,50 @@ Every commit has author and committer Fadhel-SH and the attribution trailers add
 See `docs/audit/waiting-queue.md` (W-01 to W-18): Docker WSL integration (C-016), T2 legal sign-off (C-012),
 Ultra-Core credentials (C-013), cloud model keys, AirLLM consent, unidentified repos (ArtCraft, web3ui, kiri),
 team activation, an Ubuntu host for the AgentVerse-OS pilot, and the optional history rewrite (Phase H, default off).
+
+## Round 3-4 (2026-12-10)
+Work after commit `5ce006d2`. Local commits only; nothing is pushed.
+### Commits
+| Code | Name | Commit | Evidence |
+|---|---|---|---|
+| CP-J | Interactive Brain-Stack map | `a4f53724` | `phases-and-achievements.md` |
+| CP-K1 | Agent OS | `8b54aeef` | `phases-and-achievements.md` |
+| CP-K2 | Docs closure | `ea28f95f` | `docs/api/openapi-control-surface.yaml` |
+| CP-L | Visual QA, Docker recovery, C-016 closed | `5f032ad5` | `conflict-register.md` |
+| CP-M1 | Ultra AI provider, rate-limit fix | `b0b80b0b` | `conflict-register.md` (C-028) |
+| CP-M2 | Open WebUI as primary shell | `6a4e32ea` | `openwebui-primary-shell.md` |
+| CP-N | Brain-Stack interactive views | `e9433082` | `brain-stack-viz-projects.md`, `agent-mirror-integration.md` |
+| CP-O | Control path | `99eabcb1` | `conflict-register.md` (C-029, C-030) |
+| CP-P | AT-01 complete | `23b2fdde` | `docs/spikes/at-01-hermes-openclaw-interop.md` |
+| CP-Q | DCS repaired | `6655478e` | `control/directory-control-systems/README.md` |
+| CP-R | Engine catalogue refactor | `161108e1` | drift guard in core-api |
+### Verification
+| Check | Result |
+|---|---|
+| core-api jest | 65 (routes and engines suites), plus rate-limit 4 and index 8 |
+| engine-supervisor | 20 passed |
+| agent-teams | 8 passed |
+| DCS `node --test` | 7 passed |
+| attribution tests | 5 passed |
+| `node scripts/gen-team-artifacts.mjs --check` | 17 generated files match |
+| `tsc --noEmit` | exit 0 for core-api, frontend, desktop-bridge, engine-supervisor |
+| Live control proof | dashboard Restart on n8n restarted the container (StartedAt 21:37:47 to 22:21:47); 7 workflows intact |
+| Port matrix | up: 3000, 3001, 3008, 4000, 5678, 8080, 9090, 9093, 9119, 11434, 18789, 19477. Down: 4100, 20128 (OmniRoute, C-002) |
+### Gates re-assessed
+| Gate | Status | Basis |
+|---|---|---|
+| G2 | 🟡 | Hermes runs, desktop-bridge online, controls proven end to end; OmniRoute still blocked (C-002); DCS distribution domain degraded |
+| G3 | 🟡 | Ultra AI provider (`/v1`) routes through Agent OS `selectModel` to Ollama and is Open WebUI's default connection; no install-and-observe demo |
+| G4 | 🟡 | no change in this round |
+| G5 | 🟡 | screenshots of every control page and visual fixes done; Arabic locale not configured; contrast and RTL not measured |
+### Honest limits
+- Amnis could not be identified (`brain-stack-viz-projects.md`).
+- OmniRoute (:20128) is still down and blocked by host memory.
+- The five teams are `declared` and their n8n workflows are inactive.
+- Arabic locale is not configured.
+- Browser checks are headless screenshots, not click-through tests.
+- Agent Mirror has no upstream LICENSE (C-031): connect-only use.
+- AT-01 verified each gateway's round trip. There is no direct WS bridge between Hermes and OpenClaw without adapter code; config-based wiring is documented, not applied.
+- Dashboard :9120 for Hermes and the gateway :4100 are not running.
+### Owner items
+Unchanged from `waiting-queue.md` except W-04 and W-14, which are resolved: T2 legal sign-off (W-01), Ultra-Core credentials (W-02), OmniRoute host (W-03), team activation (W-13), cloud model keys (W-15), more local models (W-16), AgentVerse-OS host (W-17), history rewrite approval (W-18), Open WebUI written permission (W-08), Amnis source, and an upstream licence answer for Agent Mirror (C-031).
