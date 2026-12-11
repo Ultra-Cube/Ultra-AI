@@ -175,3 +175,9 @@ infrastructure/monitoring/stack/sentinel/status.json
 distribution/assets/releases/
 .cortex/
 *:Zone.Identifier
+
+# Kiro IDE steering (duplicates of .cursor/rules)
+.kiro/
+
+# Stray home-dir scratch inside repo
+/home/
