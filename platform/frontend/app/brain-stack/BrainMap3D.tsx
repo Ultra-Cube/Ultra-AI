@@ -1,61 +1,70 @@
 'use client';
 
-// Interactive 3D view of the Brain-Stack graph (three.js via @react-three/fiber).
-// Orbit/pan/zoom controls are implemented here (no drei dependency).
-import { Canvas, useFrame, useThree } from '@react-three/fiber';
+// Interactive 3D view of the Brain-Stack graph, rendered with 3d-force-graph
+// (three.js + d3-force-3d). The library touches `window`, so it is imported
+// dynamically on the client only.
+import type { ForceGraph3DInstance } from '3d-force-graph';
 import Link from 'next/link';
 import {
-  Component,
   useCallback,
   useEffect,
   useMemo,
   useRef,
   useState,
   type KeyboardEvent as ReactKeyboardEvent,
-  type MutableRefObject,
-  type ReactNode,
 } from 'react';
 import * as THREE from 'three';
+
 import './brain-map-3d.css';
 import {
   ACCENT_3D,
-  EDGE_COLOR_3D,
+  LINK_COLORS_3D,
+  LINK_COLOR_FALLBACK,
   TYPE_COLORS_3D,
-  boundingSphere,
   clamp,
-  fitDistance,
   formatClock,
-  graphSignature,
-  layoutGraph3D,
   nodeRadius3D,
-  type Vec3,
 } from './brain-map-3d';
-import {
-  NODE_TYPES,
-  buildAdjacency,
-  matchSet,
-  type GraphData,
-  type GraphNode,
-  type MetaValue,
-  type NodeType,
-} from './brain-map-layout';
+import { NODE_TYPES, type MetaValue, type NodeType } from './brain-map-layout';
+
+type NodeObject = object;
+type LinkObject = object;
 
 const GRAPH_URL = '/api/core/brain-stack/graph';
 const MEMORY_URL = '/api/core/brain-stack/memory-file';
 const POLL_MS = 15000;
-const NODE_CAP = 4096;
-const EDGE_CAP = 20000;
-const DEFAULT_THETA = 0.6;
-const DEFAULT_PHI = 1.25;
 const FALLBACK_BG = '#14161a';
+const INK = '#e8eaf0';
+const AUTO_ROTATE_RAD_PER_S = 0.05;
 
-function metaStr(n: GraphNode, key: string): string {
+interface ForceNode {
+  id: string;
+  name: string;
+  group: string;
+  type: NodeType;
+  val: number;
+  color?: string;
+  meta?: Record<string, MetaValue>;
+}
+interface ForceLinkIn {
+  source: string;
+  target: string;
+  kind?: string;
+}
+interface ForceData {
+  nodes: ForceNode[];
+  links: ForceLinkIn[];
+}
+/** Node as held by the force engine (positions are added by the library). */
+type UNode = ForceNode & { x?: number; y?: number; z?: number };
+
+function metaStr(n: ForceNode, key: string): string {
   const v = n.meta?.[key];
   if (v === undefined || v === null) return '';
   return Array.isArray(v) ? v.join(', ') : String(v);
 }
 
-function metaList(n: GraphNode, key: string): string[] {
+function metaList(n: ForceNode, key: string): string[] {
   const v: MetaValue | undefined = n.meta?.[key];
   if (v === undefined || v === null || v === '') return [];
   return Array.isArray(v) ? v.map(String) : [String(v)];
@@ -78,7 +87,137 @@ function webglAvailable(): boolean {
   }
 }
 
-/* ------------------------------------------------------------------ scene */
+function readBackground(): string {
+  try {
+    const raw = getComputedStyle(document.documentElement)
+      .getPropertyValue('--bg')
+      .trim();
+    return raw || FALLBACK_BG;
+  } catch {
+    return FALLBACK_BG;
+  }
+}
+
+function rgba(hex: string, alpha: number): string {
+  const c = new THREE.Color(hex);
+  return `rgba(${Math.round(c.r * 255)},${Math.round(c.g * 255)},${Math.round(c.b * 255)},${alpha})`;
+}
+
+function escapeHtml(s: string): string {
+  return s.replace(
+    /[&<>"']/g,
+    (ch) =>
+      ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;',
+      })[ch] ?? ch
+  );
+}
+
+function nodeColor(n: ForceNode): string {
+  return TYPE_COLORS_3D[n.type] ?? n.color ?? '#9ca3af';
+}
+
+function asUNode(n: NodeObject): UNode {
+  return n as unknown as UNode;
+}
+
+function endOf(v: unknown, lookup: Map<string, UNode>): UNode | undefined {
+  if (v && typeof v === 'object') return v as UNode;
+  return typeof v === 'string' ? lookup.get(v) : undefined;
+}
+
+function graphSignature(d: ForceData): string {
+  const n = d.nodes
+    .map((x) => `${x.id}|${x.type}|${x.val}|${x.color ?? ''}|${x.name}`)
+    .sort()
+    .join('\n');
+  const l = d.links
+    .map((x) => `${x.source}>${x.target}|${x.kind ?? ''}`)
+    .sort()
+    .join('\n');
+  return `${n}\n#\n${l}`;
+}
+
+function makeLabel(
+  text: string,
+  color: string
+): { sprite: THREE.Sprite; dispose: () => void } {
+  const label = text.length > 30 ? `${text.slice(0, 29)}…` : text;
+  const scale = 2;
+  const font = `${13 * scale}px system-ui, -apple-system, Segoe UI, sans-serif`;
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+  let w = 64;
+  const h = 24 * scale;
+  if (ctx) {
+    ctx.font = font;
+    w = Math.ceil(ctx.measureText(label).width) + 16 * scale;
+  }
+  canvas.width = w;
+  canvas.height = h;
+  if (ctx) {
+    ctx.font = font;
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = 'rgba(20,22,26,0.82)';
+    ctx.strokeStyle = rgba(color, 0.9);
+    ctx.lineWidth = 2;
+    const r = 8 * scale;
+    ctx.beginPath();
+    ctx.moveTo(r, 1);
+    ctx.arcTo(w - 1, 1, w - 1, h - 1, r);
+    ctx.arcTo(w - 1, h - 1, 1, h - 1, r);
+    ctx.arcTo(1, h - 1, 1, 1, r);
+    ctx.arcTo(1, 1, w - 1, 1, r);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = INK;
+    ctx.fillText(label, 8 * scale, h / 2 + 1);
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const mat = new THREE.SpriteMaterial({
+    map: tex,
+    transparent: true,
+    depthTest: false,
+    depthWrite: false,
+  });
+  const sprite = new THREE.Sprite(mat);
+  const worldH = 9;
+  sprite.scale.set((w / h) * worldH, worldH, 1);
+  sprite.renderOrder = 20;
+  return {
+    sprite,
+    dispose: () => {
+      tex.dispose();
+      mat.dispose();
+    },
+  };
+}
+
+interface NodeObj {
+  group: THREE.Group;
+  core: THREE.Mesh;
+  coreMat: THREE.MeshStandardMaterial;
+  glow: THREE.Mesh;
+  glowMat: THREE.MeshBasicMaterial;
+  r: number;
+  label: null | { sprite: THREE.Sprite; dispose: () => void };
+}
+
+interface StyleState {
+  selectedId: string | null;
+  hoverId: string | null;
+  matches: Set<string>;
+  searchActive: boolean;
+  enabled: Set<NodeType>;
+  adjacency: Map<string, Set<string>>;
+  reduced: boolean;
+}
 
 interface SceneApi {
   reset(): void;
@@ -87,616 +226,6 @@ interface SceneApi {
   rotate(dTheta: number, dPhi: number): void;
   zoom(factor: number): void;
 }
-
-interface SceneProps {
-  graph: GraphData | null;
-  visibleTypes: Set<NodeType>;
-  matches: Set<string>;
-  searchActive: boolean;
-  selectedId: string | null;
-  adjacency: Map<string, Set<string>>;
-  reducedMotion: boolean;
-  apiRef: MutableRefObject<SceneApi | null>;
-  onHover: (id: string | null) => void;
-  onSelect: (id: string | null) => void;
-}
-
-interface Item {
-  id: string;
-  type: NodeType;
-  r: number;
-  x: number;
-  y: number;
-  z: number;
-  tx: number;
-  ty: number;
-  tz: number;
-  s: number;
-  leaving: boolean;
-}
-
-function readBackground(): THREE.Color {
-  try {
-    const raw = getComputedStyle(document.documentElement)
-      .getPropertyValue('--bg')
-      .trim();
-    return new THREE.Color(raw || FALLBACK_BG);
-  } catch {
-    return new THREE.Color(FALLBACK_BG);
-  }
-}
-
-function Scene(props: SceneProps) {
-  const { gl, camera, scene } = useThree();
-  const P = useRef(props);
-  P.current = props;
-
-  const items = useRef<Map<string, Item>>(new Map());
-  const edgePairs = useRef<Array<[string, string]>>([]);
-  const sig = useRef({ nodes: '', edges: '' });
-  const hoverRef = useRef<string | null>(null);
-  const bg = useRef(new THREE.Color(FALLBACK_BG));
-  const slots = useRef<Item[][]>(NODE_TYPES.map(() => []));
-
-  const cam = useRef({
-    theta: DEFAULT_THETA,
-    phi: DEFAULT_PHI,
-    dist: 220,
-    gDist: 220,
-    target: new THREE.Vector3(),
-    gTarget: new THREE.Vector3(),
-    interacted: false,
-    px: 0,
-    py: 0,
-    inside: false,
-    dirty: false,
-    drag: null as null | {
-      x: number;
-      y: number;
-      sx: number;
-      sy: number;
-      pan: boolean;
-      moved: boolean;
-    },
-  });
-
-  const objs = useMemo(() => {
-    const group = new THREE.Group();
-    const geo = new THREE.SphereGeometry(1, 18, 14);
-    const mat = new THREE.MeshStandardMaterial({
-      roughness: 0.45,
-      metalness: 0.05,
-    });
-    const meshes = NODE_TYPES.map(() => {
-      const mesh = new THREE.InstancedMesh(geo, mat, NODE_CAP);
-      mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-      mesh.setColorAt(0, new THREE.Color('#ffffff'));
-      mesh.count = 0;
-      mesh.frustumCulled = false;
-      // Instances move every frame; a huge static sphere keeps raycasting valid.
-      mesh.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e7);
-      group.add(mesh);
-      return mesh;
-    });
-    const lineGeo = new THREE.BufferGeometry();
-    const linePos = new THREE.BufferAttribute(
-      new Float32Array(EDGE_CAP * 6),
-      3
-    );
-    const lineCol = new THREE.BufferAttribute(
-      new Float32Array(EDGE_CAP * 6),
-      3
-    );
-    linePos.setUsage(THREE.DynamicDrawUsage);
-    lineCol.setUsage(THREE.DynamicDrawUsage);
-    lineGeo.setAttribute('position', linePos);
-    lineGeo.setAttribute('color', lineCol);
-    lineGeo.setDrawRange(0, 0);
-    const lineMat = new THREE.LineBasicMaterial({ vertexColors: true });
-    const lines = new THREE.LineSegments(lineGeo, lineMat);
-    lines.frustumCulled = false;
-    group.add(lines);
-    const haloGeo = new THREE.SphereGeometry(1, 24, 16);
-    const haloMat = new THREE.MeshBasicMaterial({
-      color: ACCENT_3D,
-      transparent: true,
-      opacity: 0.28,
-      depthWrite: false,
-    });
-    const halo = new THREE.Mesh(haloGeo, haloMat);
-    halo.visible = false;
-    halo.raycast = () => undefined;
-    group.add(halo);
-    return {
-      group,
-      geo,
-      mat,
-      meshes,
-      lineGeo,
-      lineMat,
-      lines,
-      haloGeo,
-      haloMat,
-      halo,
-    };
-  }, []);
-
-  useEffect(() => {
-    return () => {
-      objs.geo.dispose();
-      objs.mat.dispose();
-      objs.lineGeo.dispose();
-      objs.lineMat.dispose();
-      objs.haloGeo.dispose();
-      objs.haloMat.dispose();
-      for (const m of objs.meshes) m.dispose();
-    };
-  }, [objs]);
-
-  useEffect(() => {
-    const c = readBackground();
-    bg.current = c;
-    scene.background = c;
-  }, [scene]);
-
-  const computeFit = useCallback(() => {
-    const p = P.current;
-    const pts: Array<Vec3 & { r: number }> = [];
-    items.current.forEach((it) => {
-      if (it.leaving || !p.visibleTypes.has(it.type)) return;
-      pts.push({ x: it.tx, y: it.ty, z: it.tz, r: it.r });
-    });
-    const bs = boundingSphere(pts);
-    const persp = camera as THREE.PerspectiveCamera;
-    const aspect =
-      gl.domElement.clientWidth / Math.max(1, gl.domElement.clientHeight);
-    return {
-      center: new THREE.Vector3(bs.cx, bs.cy, bs.cz),
-      dist: fitDistance(bs.r, persp.fov || 50, aspect),
-    };
-  }, [camera, gl]);
-
-  const fitTo = useCallback(
-    (snap: boolean) => {
-      const f = computeFit();
-      const c = cam.current;
-      c.gTarget.copy(f.center);
-      c.gDist = f.dist;
-      if (snap) {
-        c.target.copy(f.center);
-        c.dist = f.dist;
-      }
-    },
-    [computeFit]
-  );
-
-  /* ---- sync graph -> items (new / removed nodes animate) ---- */
-  const graph = props.graph;
-  useEffect(() => {
-    if (!graph) return;
-    const map = items.current;
-    const s = graphSignature(graph.nodes, graph.edges);
-    const nodesChanged = s.nodes !== sig.current.nodes;
-    sig.current = s;
-    const valid = new Set(graph.nodes.map((n) => n.id));
-    edgePairs.current = graph.edges
-      .filter((e) => e.from !== e.to && valid.has(e.from) && valid.has(e.to))
-      .map((e) => [e.from, e.to] as [string, string]);
-    if (!nodesChanged) return;
-
-    const first = map.size === 0;
-    const prev = new Map<string, Vec3>();
-    map.forEach((it) => {
-      if (!it.leaving) prev.set(it.id, { x: it.tx, y: it.ty, z: it.tz });
-    });
-    const pos = layoutGraph3D(graph.nodes, graph.edges, prev);
-    let added = 0;
-    let removed = 0;
-    for (const n of graph.nodes) {
-      const p = pos.get(n.id) ?? { x: 0, y: 0, z: 0 };
-      const ex = map.get(n.id);
-      if (ex) {
-        ex.tx = p.x;
-        ex.ty = p.y;
-        ex.tz = p.z;
-        ex.type = n.type;
-        ex.r = nodeRadius3D(n.size);
-        ex.leaving = false;
-      } else {
-        added++;
-        map.set(n.id, {
-          id: n.id,
-          type: n.type,
-          r: nodeRadius3D(n.size),
-          x: p.x,
-          y: p.y,
-          z: p.z,
-          tx: p.x,
-          ty: p.y,
-          tz: p.z,
-          s: first ? 1 : 0,
-          leaving: false,
-        });
-      }
-    }
-    map.forEach((it) => {
-      if (!valid.has(it.id) && !it.leaving) {
-        it.leaving = true;
-        removed++;
-      }
-    });
-    if (first) {
-      map.forEach((it) => {
-        it.x = it.tx;
-        it.y = it.ty;
-        it.z = it.tz;
-      });
-      fitTo(true);
-    } else if (added + removed > Math.max(8, graph.nodes.length * 0.25)) {
-      fitTo(false);
-    }
-  }, [graph, fitTo]);
-
-  /* ---- picking ---- */
-  const raycaster = useMemo(() => new THREE.Raycaster(), []);
-  const ndc = useMemo(() => new THREE.Vector2(), []);
-  const pick = useCallback(
-    (px: number, py: number): Item | null => {
-      const w = gl.domElement.clientWidth || 1;
-      const h = gl.domElement.clientHeight || 1;
-      ndc.set((px / w) * 2 - 1, -(py / h) * 2 + 1);
-      raycaster.setFromCamera(ndc, camera);
-      let bestD = Infinity;
-      let best: Item | null = null;
-      for (let t = 0; t < objs.meshes.length; t++) {
-        const mesh = objs.meshes[t];
-        if (mesh.count === 0) continue;
-        const hits = raycaster.intersectObject(mesh, false);
-        const h0 = hits[0];
-        if (h0 && h0.instanceId !== undefined && h0.distance < bestD) {
-          const it = slots.current[t][h0.instanceId];
-          if (it) {
-            bestD = h0.distance;
-            best = it;
-          }
-        }
-      }
-      return best;
-    },
-    [gl, camera, raycaster, ndc, objs]
-  );
-
-  /* ---- DOM controls ---- */
-  useEffect(() => {
-    const el = gl.domElement;
-    const c = cam.current;
-    el.style.touchAction = 'none';
-    const rel = (e: PointerEvent | MouseEvent) => {
-      const r = el.getBoundingClientRect();
-      return { x: e.clientX - r.left, y: e.clientY - r.top };
-    };
-    const onDown = (e: PointerEvent) => {
-      const q = rel(e);
-      c.drag = {
-        x: e.clientX,
-        y: e.clientY,
-        sx: e.clientX,
-        sy: e.clientY,
-        pan: e.button === 2 || e.button === 1 || e.shiftKey,
-        moved: false,
-      };
-      c.px = q.x;
-      c.py = q.y;
-      try {
-        el.setPointerCapture(e.pointerId);
-      } catch {
-        /* ignore */
-      }
-    };
-    const onMove = (e: PointerEvent) => {
-      const q = rel(e);
-      c.px = q.x;
-      c.py = q.y;
-      c.inside = true;
-      c.dirty = true;
-      const d = c.drag;
-      if (!d) return;
-      if (!d.moved && Math.hypot(e.clientX - d.sx, e.clientY - d.sy) < 4)
-        return;
-      d.moved = true;
-      c.interacted = true;
-      const dx = e.clientX - d.x;
-      const dy = e.clientY - d.y;
-      d.x = e.clientX;
-      d.y = e.clientY;
-      el.style.cursor = 'grabbing';
-      if (d.pan) {
-        const persp = camera as THREE.PerspectiveCamera;
-        const k =
-          (2 * c.dist * Math.tan(((persp.fov || 50) * Math.PI) / 360)) /
-          Math.max(1, el.clientHeight);
-        const right = new THREE.Vector3().setFromMatrixColumn(
-          camera.matrixWorld,
-          0
-        );
-        const up = new THREE.Vector3().setFromMatrixColumn(
-          camera.matrixWorld,
-          1
-        );
-        const shift = right
-          .multiplyScalar(-dx * k)
-          .add(up.multiplyScalar(dy * k));
-        c.target.add(shift);
-        c.gTarget.add(shift);
-      } else {
-        c.theta -= dx * 0.006;
-        c.phi = clamp(c.phi - dy * 0.006, 0.05, Math.PI - 0.05);
-      }
-    };
-    const onUp = (e: PointerEvent) => {
-      const d = c.drag;
-      c.drag = null;
-      el.style.cursor = hoverRef.current ? 'pointer' : 'grab';
-      try {
-        el.releasePointerCapture(e.pointerId);
-      } catch {
-        /* ignore */
-      }
-      if (d && !d.moved && e.button === 0) {
-        const q = rel(e);
-        const it = pick(q.x, q.y);
-        P.current.onSelect(it ? it.id : null);
-      }
-    };
-    const onLeave = () => {
-      c.inside = false;
-      if (hoverRef.current !== null) {
-        hoverRef.current = null;
-        P.current.onHover(null);
-      }
-    };
-    const onWheel = (e: WheelEvent) => {
-      e.preventDefault();
-      c.interacted = true;
-      c.gDist = clamp(c.gDist * Math.exp(e.deltaY * 0.0012), 4, 6000);
-    };
-    const onCtx = (e: Event) => e.preventDefault();
-    el.addEventListener('pointerdown', onDown);
-    el.addEventListener('pointermove', onMove);
-    el.addEventListener('pointerup', onUp);
-    el.addEventListener('pointercancel', onUp);
-    el.addEventListener('pointerleave', onLeave);
-    el.addEventListener('wheel', onWheel, { passive: false });
-    el.addEventListener('contextmenu', onCtx);
-    return () => {
-      el.removeEventListener('pointerdown', onDown);
-      el.removeEventListener('pointermove', onMove);
-      el.removeEventListener('pointerup', onUp);
-      el.removeEventListener('pointercancel', onUp);
-      el.removeEventListener('pointerleave', onLeave);
-      el.removeEventListener('wheel', onWheel);
-      el.removeEventListener('contextmenu', onCtx);
-    };
-  }, [gl, camera, pick]);
-
-  /* ---- imperative API ---- */
-  useEffect(() => {
-    const c = cam.current;
-    props.apiRef.current = {
-      reset() {
-        c.theta = DEFAULT_THETA;
-        c.phi = DEFAULT_PHI;
-        c.interacted = false;
-        fitTo(false);
-      },
-      fit() {
-        fitTo(false);
-      },
-      flyTo(id: string) {
-        const it = items.current.get(id);
-        if (!it) return;
-        c.interacted = true;
-        c.gTarget.set(it.tx, it.ty, it.tz);
-        c.gDist = clamp(Math.min(c.gDist, 70), 20, 6000);
-      },
-      rotate(dTheta: number, dPhi: number) {
-        c.interacted = true;
-        c.theta += dTheta;
-        c.phi = clamp(c.phi + dPhi, 0.05, Math.PI - 0.05);
-      },
-      zoom(factor: number) {
-        c.interacted = true;
-        c.gDist = clamp(c.gDist * factor, 4, 6000);
-      },
-    };
-    const ref = props.apiRef;
-    return () => {
-      ref.current = null;
-    };
-  }, [fitTo, props.apiRef]);
-
-  /* ---- per-frame update ---- */
-  const dummy = useMemo(() => new THREE.Object3D(), []);
-  const tmp = useMemo(() => new THREE.Color(), []);
-  const baseColors = useMemo(
-    () => NODE_TYPES.map((t) => new THREE.Color(TYPE_COLORS_3D[t])),
-    []
-  );
-  const edgeBase = useMemo(() => new THREE.Color(EDGE_COLOR_3D), []);
-  const accent = useMemo(() => new THREE.Color(ACCENT_3D), []);
-  const white = useMemo(() => new THREE.Color('#ffffff'), []);
-
-  useFrame((state, delta) => {
-    const dt = Math.min(delta, 0.1);
-    const p = P.current;
-    const c = cam.current;
-    const elapsed = state.clock.elapsedTime;
-
-    if (!c.interacted && !p.reducedMotion && !c.drag) c.theta += dt * 0.08;
-    const k = 1 - Math.exp(-dt * 6);
-    c.dist += (c.gDist - c.dist) * k;
-    c.target.lerp(c.gTarget, k);
-    const sp = Math.sin(c.phi);
-    camera.position.set(
-      c.target.x + c.dist * sp * Math.sin(c.theta),
-      c.target.y + c.dist * Math.cos(c.phi),
-      c.target.z + c.dist * sp * Math.cos(c.theta)
-    );
-    camera.lookAt(c.target);
-    camera.updateMatrixWorld();
-
-    // Animate items.
-    const e = 1 - Math.exp(-dt * 5);
-    const map = items.current;
-    const dead: string[] = [];
-    map.forEach((it) => {
-      it.x += (it.tx - it.x) * e;
-      it.y += (it.ty - it.y) * e;
-      it.z += (it.tz - it.z) * e;
-      it.s += ((it.leaving ? 0 : 1) - it.s) * Math.min(1, e * 1.3);
-      if (it.leaving && it.s < 0.02) dead.push(it.id);
-    });
-    for (const id of dead) map.delete(id);
-
-    // Fill instance buffers.
-    const sel = p.selectedId;
-    const nb = sel ? p.adjacency.get(sel) : undefined;
-    const hov = hoverRef.current;
-    const arrs = slots.current;
-    for (const a of arrs) a.length = 0;
-    map.forEach((it) => {
-      if (!p.visibleTypes.has(it.type)) return;
-      const ti = NODE_TYPES.indexOf(it.type);
-      if (ti >= 0 && arrs[ti].length < NODE_CAP) arrs[ti].push(it);
-    });
-    let selItem: Item | null = null;
-    for (let t = 0; t < NODE_TYPES.length; t++) {
-      const mesh = objs.meshes[t];
-      const arr = arrs[t];
-      for (let i = 0; i < arr.length; i++) {
-        const it = arr[i];
-        const isSel = it.id === sel;
-        const isHit = p.searchActive && p.matches.has(it.id);
-        let scale = it.r * it.s;
-        if (isSel) {
-          scale *= 1.5;
-          selItem = it;
-        } else if (it.id === hov) scale *= 1.25;
-        else if (isHit) scale *= 1.2;
-        dummy.position.set(it.x, it.y, it.z);
-        dummy.scale.setScalar(Math.max(scale, 0.0001));
-        dummy.updateMatrix();
-        mesh.setMatrixAt(i, dummy.matrix);
-        let dim = 1;
-        if (p.searchActive && !isHit) dim = 0.16;
-        else if (sel && !isSel && !(nb && nb.has(it.id))) dim = 0.45;
-        tmp.copy(baseColors[t]);
-        if (isSel) tmp.lerp(white, 0.45);
-        if (dim < 1) tmp.lerp(bg.current, 1 - dim);
-        mesh.setColorAt(i, tmp);
-      }
-      mesh.count = arr.length;
-      mesh.instanceMatrix.needsUpdate = true;
-      if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
-    }
-
-    // Selection halo.
-    const halo = objs.halo;
-    if (selItem) {
-      const pulse = p.reducedMotion ? 0 : Math.sin(elapsed * 3) * 0.08;
-      halo.visible = true;
-      halo.position.set(selItem.x, selItem.y, selItem.z);
-      halo.scale.setScalar(selItem.r * selItem.s * (2.3 + pulse));
-    } else {
-      halo.visible = false;
-    }
-
-    // Edges.
-    const pos = objs.lineGeo.getAttribute('position') as THREE.BufferAttribute;
-    const col = objs.lineGeo.getAttribute('color') as THREE.BufferAttribute;
-    const pa = pos.array as Float32Array;
-    const ca = col.array as Float32Array;
-    let ne = 0;
-    const pairs = edgePairs.current;
-    for (let i = 0; i < pairs.length && ne < EDGE_CAP; i++) {
-      const a = map.get(pairs[i][0]);
-      const b = map.get(pairs[i][1]);
-      if (!a || !b) continue;
-      if (!p.visibleTypes.has(a.type) || !p.visibleTypes.has(b.type)) continue;
-      const o = ne * 6;
-      pa[o] = a.x;
-      pa[o + 1] = a.y;
-      pa[o + 2] = a.z;
-      pa[o + 3] = b.x;
-      pa[o + 4] = b.y;
-      pa[o + 5] = b.z;
-      let f = 0.55;
-      let useAccent = false;
-      if (sel) {
-        if (a.id === sel || b.id === sel) {
-          useAccent = true;
-          f = 1;
-        } else f = 0.2;
-      } else if (p.searchActive) {
-        const ma = p.matches.has(a.id);
-        const mb = p.matches.has(b.id);
-        f = ma && mb ? 0.9 : ma || mb ? 0.5 : 0.12;
-      }
-      tmp.copy(useAccent ? accent : edgeBase);
-      const r = tmp.r * f + bg.current.r * (1 - f);
-      const g = tmp.g * f + bg.current.g * (1 - f);
-      const bl = tmp.b * f + bg.current.b * (1 - f);
-      ca[o] = ca[o + 3] = r;
-      ca[o + 1] = ca[o + 4] = g;
-      ca[o + 2] = ca[o + 5] = bl;
-      ne++;
-    }
-    objs.lineGeo.setDrawRange(0, ne * 2);
-    pos.needsUpdate = true;
-    col.needsUpdate = true;
-
-    // Hover picking.
-    if (c.dirty && c.inside && !c.drag?.moved) {
-      c.dirty = false;
-      const it = pick(c.px, c.py);
-      const id = it ? it.id : null;
-      if (id !== hoverRef.current) {
-        hoverRef.current = id;
-        gl.domElement.style.cursor = id ? 'pointer' : 'grab';
-        p.onHover(id);
-      }
-    }
-  });
-
-  return (
-    <>
-      <ambientLight intensity={0.9} />
-      <directionalLight position={[60, 90, 120]} intensity={1.5} />
-      <directionalLight position={[-80, -40, -60]} intensity={0.35} />
-      <primitive object={objs.group} />
-    </>
-  );
-}
-
-/* --------------------------------------------------------- error boundary */
-
-class CanvasBoundary extends Component<
-  { fallback: ReactNode; children: ReactNode },
-  { failed: boolean }
-> {
-  state = { failed: false };
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-  componentDidCatch() {
-    /* swallow: the fallback message is shown instead */
-  }
-  render() {
-    return this.state.failed ? this.props.fallback : this.props.children;
-  }
-}
-
-/* -------------------------------------------------------------- component */
 
 type MemState =
   | { state: 'idle' }
@@ -707,9 +236,11 @@ type MemState =
 export default function BrainMap3D() {
   const [mounted, setMounted] = useState(false);
   const [webgl, setWebgl] = useState<boolean | null>(null);
+  const [engineFailed, setEngineFailed] = useState(false);
+  const [engineReady, setEngineReady] = useState(false);
   const [reduced, setReduced] = useState(false);
   const [includeDevin, setIncludeDevin] = useState(false);
-  const [graph, setGraph] = useState<GraphData | null>(null);
+  const [graph, setGraph] = useState<ForceData | null>(null);
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>(
     'loading'
   );
@@ -726,12 +257,23 @@ export default function BrainMap3D() {
   const [mem, setMem] = useState<MemState>({ state: 'idle' });
   const [copied, setCopied] = useState('');
 
+  const wrapRef = useRef<HTMLDivElement | null>(null);
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const fgRef = useRef<ForceGraph3DInstance | null>(null);
   const apiRef = useRef<SceneApi | null>(null);
-  const tipRef = useRef<HTMLDivElement | null>(null);
-  const canvasWrapRef = useRef<HTMLDivElement | null>(null);
   const abortRef = useRef<AbortController | null>(null);
   const seqRef = useRef(0);
   const [retryTick, setRetryTick] = useState(0);
+
+  // Imperative engine state (kept out of React state on purpose).
+  const nodeMap = useRef<Map<string, UNode>>(new Map());
+  const objs = useRef<Map<string, NodeObj>>(new Map());
+  const sigRef = useRef('');
+  const fittedRef = useRef(false);
+  const rotateRef = useRef(true);
+  const flyUntil = useRef(0);
+  const styleRef = useRef<StyleState | null>(null);
+  const restyleRef = useRef<() => void>(() => undefined);
 
   useEffect(() => {
     setMounted(true);
@@ -739,6 +281,7 @@ export default function BrainMap3D() {
     setWebgl(webglAvailable());
   }, []);
 
+  /* ------------------------------------------------------------- data */
   const load = useCallback(
     async (silent: boolean) => {
       abortRef.current?.abort();
@@ -748,12 +291,12 @@ export default function BrainMap3D() {
       if (!silent) setBusy(true);
       try {
         const res = await fetch(
-          `${GRAPH_URL}?includeDevin=${includeDevin ? 1 : 0}`,
+          `${GRAPH_URL}?format=force&includeDevin=${includeDevin ? 1 : 0}`,
           { signal: ac.signal, cache: 'no-store' }
         );
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = (await res.json()) as GraphData;
-        if (!data || !Array.isArray(data.nodes) || !Array.isArray(data.edges)) {
+        const data = (await res.json()) as ForceData;
+        if (!data || !Array.isArray(data.nodes) || !Array.isArray(data.links)) {
           throw new Error('Unexpected response');
         }
         if (seq !== seqRef.current) return;
@@ -799,34 +342,63 @@ export default function BrainMap3D() {
 
   const nodes = useMemo(() => graph?.nodes ?? [], [graph]);
   const byId = useMemo(() => {
-    const m = new Map<string, GraphNode>();
+    const m = new Map<string, ForceNode>();
     for (const n of nodes) m.set(n.id, n);
     return m;
   }, [nodes]);
-  const adjacency = useMemo(() => buildAdjacency(graph?.edges ?? []), [graph]);
+  const adjacency = useMemo(() => {
+    const m = new Map<string, Set<string>>();
+    const add = (a: string, b: string) => {
+      let s = m.get(a);
+      if (!s) {
+        s = new Set();
+        m.set(a, s);
+      }
+      s.add(b);
+    };
+    for (const l of graph?.links ?? []) {
+      if (l.source === l.target) continue;
+      add(l.source, l.target);
+      add(l.target, l.source);
+    }
+    return m;
+  }, [graph]);
   const counts = useMemo(() => {
     const c: Record<string, number> = {};
     for (const n of nodes) c[n.type] = (c[n.type] || 0) + 1;
     return c;
   }, [nodes]);
   const searchActive = search.trim().length > 0;
-  const matches = useMemo(() => matchSet(nodes, search), [nodes, search]);
+  const matches = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    const out = new Set<string>();
+    if (!q) return out;
+    for (const n of nodes) {
+      if (
+        n.name.toLowerCase().includes(q) ||
+        n.id.toLowerCase().includes(q) ||
+        n.group.toLowerCase().includes(q) ||
+        n.type.includes(q)
+      )
+        out.add(n.id);
+    }
+    return out;
+  }, [nodes, search]);
 
   const selected = selectedId ? (byId.get(selectedId) ?? null) : null;
-  const hovered = hoverId ? (byId.get(hoverId) ?? null) : null;
 
   useEffect(() => {
     if (selectedId && graph && !byId.has(selectedId)) setSelectedId(null);
   }, [selectedId, graph, byId]);
 
   const connected = useMemo(() => {
-    if (!selected) return [] as GraphNode[];
-    const out: GraphNode[] = [];
+    if (!selected) return [] as ForceNode[];
+    const out: ForceNode[] = [];
     adjacency.get(selected.id)?.forEach((id) => {
       const n = byId.get(id);
       if (n) out.push(n);
     });
-    return out.sort((a, b) => a.label.localeCompare(b.label));
+    return out.sort((a, b) => a.name.localeCompare(b.name));
   }, [selected, adjacency, byId]);
 
   // Memory file preview.
@@ -865,6 +437,446 @@ export default function BrainMap3D() {
     return () => ac.abort();
   }, [memPath]);
 
+  /* ----------------------------------------------------------- engine */
+  // Keep the latest style inputs where the engine callbacks can read them.
+  styleRef.current = {
+    selectedId,
+    hoverId,
+    matches,
+    searchActive,
+    enabled,
+    adjacency,
+    reduced,
+  };
+
+  useEffect(() => {
+    if (!mounted || webgl !== true) return;
+    const stage = stageRef.current;
+    if (!stage) return;
+    let cancelled = false;
+    let raf = 0;
+    let ro: ResizeObserver | null = null;
+    let fg: ForceGraph3DInstance | null = null;
+    const sphere = new THREE.SphereGeometry(1, 24, 18);
+    const objMap = objs.current;
+
+    const ensureObj = (n: UNode): NodeObj => {
+      const have = objMap.get(n.id);
+      if (have) return have;
+      const color = new THREE.Color(nodeColor(n));
+      const r = nodeRadius3D(n.val);
+      const coreMat = new THREE.MeshStandardMaterial({
+        color,
+        emissive: color,
+        emissiveIntensity: 0.35,
+        roughness: 0.4,
+        metalness: 0.05,
+        transparent: true,
+      });
+      const core = new THREE.Mesh(sphere, coreMat);
+      core.scale.setScalar(r);
+      const glowMat = new THREE.MeshBasicMaterial({
+        color,
+        transparent: true,
+        opacity: 0.08,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+      });
+      const glow = new THREE.Mesh(sphere, glowMat);
+      glow.scale.setScalar(r * 1.9);
+      glow.raycast = () => undefined;
+      const group = new THREE.Group();
+      group.add(glow);
+      group.add(core);
+      const o: NodeObj = {
+        group,
+        core,
+        coreMat,
+        glow,
+        glowMat,
+        r,
+        label: null,
+      };
+      objMap.set(n.id, o);
+      return o;
+    };
+
+    const disposeObj = (o: NodeObj) => {
+      o.coreMat.dispose();
+      o.glowMat.dispose();
+      o.label?.dispose();
+    };
+
+    const restyle = () => {
+      const s = styleRef.current;
+      if (!s) return;
+      const nb = s.selectedId ? s.adjacency.get(s.selectedId) : undefined;
+      nodeMap.current.forEach((n, id) => {
+        const o = ensureObj(n);
+        const visible = s.enabled.has(n.type);
+        o.group.visible = visible;
+        const isSel = id === s.selectedId;
+        const isHover = id === s.hoverId;
+        const isNb = !!nb && nb.has(id);
+        const isHit = s.searchActive && s.matches.has(id);
+        let dim = 1;
+        if (s.searchActive && !isHit) dim = 0.14;
+        else if (s.selectedId && !isSel && !isNb) dim = 0.3;
+        o.coreMat.opacity = dim;
+        o.coreMat.emissiveIntensity = isSel
+          ? 1.5
+          : isHover || isHit
+            ? 1
+            : isNb
+              ? 0.65
+              : 0.35;
+        o.glowMat.opacity =
+          (isSel ? 0.38 : isHover || isHit ? 0.26 : isNb ? 0.16 : 0.08) * dim;
+        o.core.scale.setScalar(
+          o.r * (isSel ? 1.3 : isHover || isHit ? 1.15 : 1)
+        );
+        o.glow.scale.setScalar(o.r * (isSel ? 2.7 : 1.9));
+        const wantLabel =
+          isSel ||
+          isHover ||
+          isHit ||
+          ((n.type === 'team' || n.type === 'engine') && dim > 0.3);
+        if (wantLabel && !o.label) {
+          o.label = makeLabel(n.name, nodeColor(n));
+          o.label.sprite.position.set(0, o.r + 7, 0);
+          o.group.add(o.label.sprite);
+        }
+        if (o.label) {
+          o.label.sprite.visible = wantLabel && visible;
+          o.label.sprite.material.opacity = Math.max(dim, 0.5);
+        }
+      });
+    };
+    restyleRef.current = restyle;
+
+    const isEnabled = (n: UNode | undefined) =>
+      !!n && !!styleRef.current?.enabled.has(n.type);
+
+    const linkAlpha = (a: UNode | undefined, b: UNode | undefined) => {
+      const s = styleRef.current;
+      if (!s || !a || !b) return 0.35;
+      if (s.selectedId)
+        return a.id === s.selectedId || b.id === s.selectedId ? 0.95 : 0.08;
+      if (s.searchActive) {
+        const ma = s.matches.has(a.id);
+        const mb = s.matches.has(b.id);
+        return ma && mb ? 0.85 : ma || mb ? 0.4 : 0.06;
+      }
+      return 0.7;
+    };
+    const touchesSel = (a: UNode | undefined, b: UNode | undefined) => {
+      const sel = styleRef.current?.selectedId;
+      return !!sel && (a?.id === sel || b?.id === sel);
+    };
+
+    const applyLinkStyle = (g: ForceGraph3DInstance) => {
+      const ends = (l: LinkObject) => {
+        const lk = l as unknown as { source: unknown; target: unknown };
+        return [
+          endOf(lk.source, nodeMap.current),
+          endOf(lk.target, nodeMap.current),
+        ] as const;
+      };
+      g.linkVisibility((l) => {
+        const [a, b] = ends(l);
+        return isEnabled(a) && isEnabled(b);
+      })
+        .linkColor((l) => {
+          const [a, b] = ends(l);
+          const kind = (l as unknown as { kind?: string }).kind ?? '';
+          if (touchesSel(a, b)) return rgba(ACCENT_3D, 0.95);
+          return rgba(
+            LINK_COLORS_3D[kind] ?? LINK_COLOR_FALLBACK,
+            linkAlpha(a, b)
+          );
+        })
+        .linkWidth((l) => {
+          const [a, b] = ends(l);
+          return touchesSel(a, b) ? 3.2 : 1.6;
+        })
+        .linkDirectionalParticles((l) => {
+          const [a, b] = ends(l);
+          return touchesSel(a, b) ? 4 : 0;
+        });
+    };
+
+    const orbit = (dTheta: number, dPhi: number) => {
+      const g = fg;
+      if (!g) return;
+      const cam = g.camera();
+      const ctl = g.controls() as unknown as { target: THREE.Vector3 };
+      const v = cam.position.clone().sub(ctl.target);
+      const sph = new THREE.Spherical().setFromVector3(v);
+      sph.theta += dTheta;
+      sph.phi = clamp(sph.phi + dPhi, 0.05, Math.PI - 0.05);
+      v.setFromSpherical(sph).add(ctl.target);
+      g.cameraPosition({ x: v.x, y: v.y, z: v.z });
+    };
+
+    const fit = (ms: number) => {
+      fg?.zoomToFit(ms, 20, (n) => isEnabled(asUNode(n)));
+    };
+
+    let last = performance.now();
+    const tick = (t: number) => {
+      raf = requestAnimationFrame(tick);
+      const dt = Math.min(0.1, (t - last) / 1000);
+      last = t;
+      const s = styleRef.current;
+      if (!s) return;
+      if (rotateRef.current && !s.reduced && t > flyUntil.current) {
+        orbit(AUTO_ROTATE_RAD_PER_S * dt, 0);
+      }
+      if (s.selectedId && !s.reduced) {
+        const o = objMap.get(s.selectedId);
+        if (o) o.glow.scale.setScalar(o.r * (2.7 + Math.sin(t / 330) * 0.18));
+      }
+    };
+
+    void import('3d-force-graph')
+      .then((mod) => {
+        if (cancelled) return;
+        const Ctor = mod.default;
+        let g: ForceGraph3DInstance;
+        try {
+          g = Ctor({
+            controlType: 'trackball',
+            rendererConfig: { antialias: true, powerPreference: 'default' },
+          })(stage);
+        } catch {
+          setEngineFailed(true);
+          return;
+        }
+        fg = g;
+        fgRef.current = g;
+        g.backgroundColor(readBackground())
+          .showNavInfo(false)
+          .width(stage.clientWidth || 600)
+          .height(stage.clientHeight || 400)
+          .nodeId('id')
+          .nodeRelSize(1)
+          .nodeVal(1)
+          .nodeResolution(12)
+          .nodeOpacity(1)
+          .nodeVisibility((n) => isEnabled(asUNode(n)))
+          .nodeThreeObject((n) => ensureObj(asUNode(n)).group)
+          .nodeLabel((n) => {
+            const u = asUNode(n);
+            return `<div class="b3d-tip">${escapeHtml(u.name)}<small>${escapeHtml(u.type)}</small></div>`;
+          })
+          .linkOpacity(1)
+          .linkResolution(6)
+          .linkDirectionalParticleWidth(2.4)
+          .linkDirectionalParticleSpeed(0.008)
+          .linkDirectionalParticleColor(() => ACCENT_3D)
+          .d3AlphaDecay(0.03)
+          .d3VelocityDecay(0.32)
+          .warmupTicks(60)
+          .cooldownTime(9000)
+          .onNodeHover((n) => {
+            setHoverId(n ? asUNode(n).id : null);
+            stage.style.cursor = n ? 'pointer' : 'grab';
+          })
+          .onNodeClick((n) => setSelectedId(asUNode(n).id))
+          .onBackgroundClick(() => setSelectedId(null))
+          .onEngineStop(() => {
+            if (!fittedRef.current) {
+              fittedRef.current = true;
+              fit(700);
+            }
+          });
+        // Cluster tuning: stronger repulsion, short "contains" springs.
+        const charge = g.d3Force('charge') as
+          | {
+              strength: (v: number) => unknown;
+              distanceMax?: (v: number) => unknown;
+            }
+          | undefined;
+        charge?.strength(-28);
+        charge?.distanceMax?.(160);
+        const link = g.d3Force('link') as
+          | {
+              distance: (f: (l: object) => number) => unknown;
+              strength: (f: (l: object) => number) => unknown;
+            }
+          | undefined;
+        const kindOf = (l: object) => (l as { kind?: string }).kind;
+        link?.distance((l) => (kindOf(l) === 'contains' ? 14 : 30));
+        link?.strength((l) => (kindOf(l) === 'contains' ? 0.9 : 0.25));
+        applyLinkStyle(g);
+
+        const stopRotate = () => {
+          rotateRef.current = false;
+        };
+        stage.addEventListener('pointerdown', stopRotate);
+        stage.addEventListener('wheel', stopRotate, { passive: true });
+        ro = new ResizeObserver(() => {
+          g.width(stage.clientWidth || 600).height(stage.clientHeight || 400);
+        });
+        ro.observe(stage);
+
+        apiRef.current = {
+          reset() {
+            rotateRef.current = true;
+            fit(700);
+          },
+          fit() {
+            fit(600);
+          },
+          flyTo(id: string) {
+            const n = nodeMap.current.get(id);
+            if (!n || n.x === undefined) return;
+            rotateRef.current = false;
+            const x = n.x;
+            const y = n.y ?? 0;
+            const z = n.z ?? 0;
+            const d = Math.hypot(x, y, z);
+            const k = d > 1 ? 1 + 85 / d : 1;
+            flyUntil.current = performance.now() + 1100;
+            g.cameraPosition(
+              d > 1 ? { x: x * k, y: y * k, z: z * k } : { x, y, z: z + 85 },
+              { x, y, z },
+              900
+            );
+          },
+          rotate(dTheta, dPhi) {
+            rotateRef.current = false;
+            orbit(dTheta, dPhi);
+          },
+          zoom(factor) {
+            rotateRef.current = false;
+            const cam = g.camera();
+            const ctl = g.controls() as unknown as { target: THREE.Vector3 };
+            const v = cam.position
+              .clone()
+              .sub(ctl.target)
+              .multiplyScalar(factor)
+              .add(ctl.target);
+            g.cameraPosition({ x: v.x, y: v.y, z: v.z });
+          },
+        };
+        raf = requestAnimationFrame(tick);
+        setEngineReady(true);
+      })
+      .catch(() => {
+        if (!cancelled) setEngineFailed(true);
+      });
+
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(raf);
+      ro?.disconnect();
+      apiRef.current = null;
+      restyleRef.current = () => undefined;
+      setEngineReady(false);
+      sigRef.current = '';
+      fittedRef.current = false;
+      if (fg) {
+        try {
+          fg.pauseAnimation();
+          fg.graphData({ nodes: [], links: [] });
+          const r = fg.renderer();
+          r.dispose();
+          r.forceContextLoss();
+        } catch {
+          /* ignore */
+        }
+        fg._destructor?.();
+      }
+      fgRef.current = null;
+      objMap.forEach(disposeObj);
+      objMap.clear();
+      nodeMap.current.clear();
+      sphere.dispose();
+      stage.replaceChildren();
+    };
+  }, [mounted, webgl]);
+
+  // Push graph data into the engine (keeps positions of existing nodes).
+  useEffect(() => {
+    const g = fgRef.current;
+    if (!engineReady || !g || !graph) return;
+    const map = nodeMap.current;
+    const incoming = new Set<string>();
+    const nextNodes: UNode[] = [];
+    for (const n of graph.nodes) {
+      incoming.add(n.id);
+      const have = map.get(n.id);
+      if (have) {
+        Object.assign(have, n);
+        nextNodes.push(have);
+      } else {
+        const fresh: UNode = { ...n };
+        map.set(n.id, fresh);
+        nextNodes.push(fresh);
+      }
+    }
+    map.forEach((_, id) => {
+      if (incoming.has(id)) return;
+      map.delete(id);
+      const o = objs.current.get(id);
+      if (o) {
+        o.coreMat.dispose();
+        o.glowMat.dispose();
+        o.label?.dispose();
+        objs.current.delete(id);
+      }
+    });
+    const sig = graphSignature(graph);
+    if (sig === sigRef.current) return;
+    sigRef.current = sig;
+    // Rebuild objects of nodes whose look changed.
+    objs.current.forEach((o, id) => {
+      const n = map.get(id);
+      if (!n) return;
+      const wantR = nodeRadius3D(n.val);
+      if (
+        wantR !== o.r ||
+        o.coreMat.color.getHexString() !==
+          new THREE.Color(nodeColor(n)).getHexString()
+      ) {
+        o.coreMat.dispose();
+        o.glowMat.dispose();
+        o.label?.dispose();
+        objs.current.delete(id);
+      }
+    });
+    const links = graph.links
+      .filter((l) => incoming.has(l.source) && incoming.has(l.target))
+      .map((l) => ({ source: l.source, target: l.target, kind: l.kind }));
+    g.nodeThreeObject(g.nodeThreeObject());
+    g.graphData({ nodes: nextNodes as unknown as NodeObject[], links });
+    restyleRef.current();
+  }, [graph, engineReady]);
+
+  // Restyle on selection / hover / search / filter changes.
+  useEffect(() => {
+    const g = fgRef.current;
+    if (!engineReady || !g) return;
+    restyleRef.current();
+    g.linkColor(g.linkColor())
+      .linkWidth(g.linkWidth())
+      .linkVisibility(g.linkVisibility());
+  }, [engineReady, selectedId, hoverId, matches, searchActive, enabled, graph]);
+
+  useEffect(() => {
+    const g = fgRef.current;
+    if (!engineReady || !g) return;
+    g.linkDirectionalParticles(g.linkDirectionalParticles());
+    g.nodeVisibility(g.nodeVisibility());
+  }, [engineReady, selectedId, enabled]);
+
+  // Fly to a node chosen via click (the panel flies explicitly).
+  useEffect(() => {
+    if (selectedId) apiRef.current?.flyTo(selectedId);
+  }, [selectedId]);
+
+  /* ------------------------------------------------------------- ui */
   const toggleType = useCallback((t: NodeType) => {
     setEnabled((prev) => {
       const next = new Set(prev);
@@ -874,14 +886,8 @@ export default function BrainMap3D() {
     });
   }, []);
 
-  const onSceneSelect = useCallback(
-    (id: string | null) => setSelectedId(id),
-    []
-  );
-  const onSceneHover = useCallback((id: string | null) => setHoverId(id), []);
   const selectFromPanel = useCallback((id: string) => {
     setSelectedId(id);
-    apiRef.current?.flyTo(id);
   }, []);
 
   const copyPath = useCallback((p: string) => {
@@ -894,22 +900,12 @@ export default function BrainMap3D() {
     }
   }, []);
 
-  const onCanvasMove = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
-    const tip = tipRef.current;
-    const wrap = canvasWrapRef.current;
-    if (!tip || !wrap) return;
-    const r = wrap.getBoundingClientRect();
-    const x = Math.min(e.clientX - r.left + 14, Math.max(0, r.width - 200));
-    const y = Math.max(0, e.clientY - r.top + 14);
-    tip.style.transform = `translate(${x}px, ${y}px)`;
-  }, []);
-
   const onKeyDown = useCallback((e: ReactKeyboardEvent<HTMLElement>) => {
     if (e.key === 'Escape') {
       setSelectedId(null);
       return;
     }
-    if (e.target !== canvasWrapRef.current) return;
+    if (e.target !== wrapRef.current) return;
     const api = apiRef.current;
     if (!api) return;
     const step = 0.14;
@@ -921,10 +917,10 @@ export default function BrainMap3D() {
         api.rotate(-step, 0);
         break;
       case 'ArrowUp':
-        api.rotate(0, step);
+        api.rotate(0, -step);
         break;
       case 'ArrowDown':
-        api.rotate(0, -step);
+        api.rotate(0, step);
         break;
       case '+':
       case '=':
@@ -940,8 +936,10 @@ export default function BrainMap3D() {
     e.preventDefault();
   }, []);
 
+  const hovered = hoverId ? (byId.get(hoverId) ?? null) : null;
   const shown = nodes.filter((n) => enabled.has(n.type)).length;
   const empty = status === 'ready' && nodes.length === 0;
+  const noGl = webgl === false || engineFailed;
   const fallback = (
     <div className="b3d-overlay" role="alert">
       <span className="b3d-err">
@@ -955,17 +953,12 @@ export default function BrainMap3D() {
     <aside className="b3d-panel" aria-label="Node details">
       <p className="b3d-muted">
         Click a node to see details. Drag to rotate, scroll to zoom, right-drag
-        or Shift-drag to pan.
+        to pan.
       </p>
     </aside>
   ) : (
-    <aside className="b3d-panel" aria-label={`Details for ${selected.label}`}>
-      <h3>
-        {selected.icon ? (
-          <span aria-hidden="true">{selected.icon} </span>
-        ) : null}
-        {selected.label}
-      </h3>
+    <aside className="b3d-panel" aria-label={`Details for ${selected.name}`}>
+      <h3>{selected.name}</h3>
       <div className="b3d-muted">
         <span
           className="b3d-swatch"
@@ -1021,13 +1014,11 @@ export default function BrainMap3D() {
         <>
           <dl>
             <dt>Name</dt>
-            <dd>{metaStr(selected, 'name') || selected.label}</dd>
+            <dd>{metaStr(selected, 'name') || selected.name}</dd>
             <dt>Description</dt>
             <dd>{metaStr(selected, 'description') || '—'}</dd>
             <dt>Source</dt>
             <dd>{metaStr(selected, 'source') || '—'}</dd>
-            <dt>Icon</dt>
-            <dd>{selected.icon || '—'}</dd>
             <dt>Colour</dt>
             <dd>
               {selected.color ? (
@@ -1045,7 +1036,7 @@ export default function BrainMap3D() {
           </dl>
           <Link
             className="b3d-btn"
-            href={`/skills?q=${encodeURIComponent(selected.label)}`}
+            href={`/skills?q=${encodeURIComponent(selected.name)}`}
           >
             Open in Skills →
           </Link>
@@ -1093,13 +1084,13 @@ export default function BrainMap3D() {
                   type="button"
                   className="b3d-item"
                   onClick={() => selectFromPanel(c.id)}
-                  aria-label={`Fly to ${c.type} ${c.label}`}
+                  aria-label={`Fly to ${c.type} ${c.name}`}
                 >
                   <span
                     className="b3d-swatch"
                     style={{ background: TYPE_COLORS_3D[c.type] }}
                   />
-                  {c.label}
+                  {c.name}
                   <span className="b3d-muted"> {c.type}</span>
                 </button>
               </li>
@@ -1111,7 +1102,7 @@ export default function BrainMap3D() {
         )}
       </div>
       <div className="b3d-sr" role="status" aria-live="polite">
-        Selected {selected.type} {selected.label}
+        Selected {selected.type} {selected.name}
       </div>
       {copied && <p className="b3d-muted">{copied}</p>}
     </aside>
@@ -1195,62 +1186,19 @@ export default function BrainMap3D() {
       <div className="b3d-body">
         <div
           className="b3d-canvas"
-          ref={canvasWrapRef}
+          ref={wrapRef}
           tabIndex={0}
           role="application"
           aria-label="3D graph. Arrow keys rotate, plus and minus zoom, Escape clears selection."
-          onPointerMove={onCanvasMove}
         >
-          {mounted && webgl === true && (
-            <CanvasBoundary fallback={fallback}>
-              <Canvas
-                dpr={[1, 2]}
-                frameloop="always"
-                camera={{
-                  fov: 50,
-                  near: 0.5,
-                  far: 30000,
-                  position: [0, 0, 220],
-                }}
-                gl={{ antialias: true, powerPreference: 'default' }}
-              >
-                <Scene
-                  graph={graph}
-                  visibleTypes={enabled}
-                  matches={matches}
-                  searchActive={searchActive}
-                  selectedId={selectedId}
-                  adjacency={adjacency}
-                  reducedMotion={reduced}
-                  apiRef={apiRef}
-                  onHover={onSceneHover}
-                  onSelect={onSceneSelect}
-                />
-              </Canvas>
-            </CanvasBoundary>
+          {!noGl && <div className="b3d-stage" ref={stageRef} />}
+          {mounted && noGl && fallback}
+
+          {(!mounted || (status === 'loading' && !graph)) && !noGl && (
+            <div className="b3d-overlay" role="status">
+              Loading 3D graph…
+            </div>
           )}
-          {mounted && webgl === false && fallback}
-
-          <div
-            ref={tipRef}
-            className="b3d-tip"
-            role="tooltip"
-            style={{ display: hovered ? 'block' : 'none' }}
-          >
-            {hovered ? (
-              <>
-                {hovered.label}
-                <small>{hovered.type}</small>
-              </>
-            ) : null}
-          </div>
-
-          {(!mounted || (status === 'loading' && !graph)) &&
-            webgl !== false && (
-              <div className="b3d-overlay" role="status">
-                Loading 3D graph…
-              </div>
-            )}
           {status === 'error' && !graph && (
             <div className="b3d-overlay" role="alert">
               <span className="b3d-err">Could not load graph: {error}</span>
@@ -1264,8 +1212,13 @@ export default function BrainMap3D() {
               No nodes to show.
             </div>
           )}
+          {hovered && (
+            <span className="b3d-sr" aria-live="off">
+              {hovered.name} {hovered.type}
+            </span>
+          )}
           <div className="b3d-hint" aria-hidden="true">
-            drag: rotate · wheel: zoom · right/Shift-drag: pan
+            drag: rotate · wheel: zoom · right-drag: pan · click: select
           </div>
         </div>
         {panel}

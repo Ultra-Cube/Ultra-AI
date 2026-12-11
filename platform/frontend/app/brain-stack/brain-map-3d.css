@@ -136,11 +136,17 @@
   display: block;
   cursor: grab;
 }
-.b3d-tip {
+.b3d-stage {
   position: absolute;
-  left: 0;
-  top: 0;
-  pointer-events: none;
+  inset: 0;
+}
+.b3d-stage canvas {
+  outline: none;
+}
+.b3d-canvas .scene-tooltip {
+  z-index: 3;
+}
+.b3d-tip {
   padding: 4px 8px;
   border-radius: 6px;
   font-size: 12px;
@@ -151,7 +157,6 @@
   max-width: 280px;
   overflow: hidden;
   text-overflow: ellipsis;
-  z-index: 3;
 }
 .b3d-tip small {
   color: var(--muted);
