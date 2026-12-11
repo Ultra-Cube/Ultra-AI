@@ -1,0 +1,31 @@
+# OmniRoute (C-002) - official prebuilt image, never built locally.
+# Secrets come from ./.env (gitignored). See .env.example.
+name: ultra-ai-omniroute
+services:
+  omniroute:
+    image: diegosouzapw/omniroute:3.8.55
+    container_name: ultra-ai-omniroute
+    restart: unless-stopped
+    stop_grace_period: 40s
+    env_file: .env
+    environment:
+      PORT: "20128"
+      DATA_DIR: /app/data
+      BASE_URL: http://localhost:20128
+      NEXT_PUBLIC_BASE_URL: http://localhost:20128
+      REQUIRE_API_KEY: "false"
+      # needed so the local Ollama (host.docker.internal) passes the SSRF guard
+      OMNIROUTE_ALLOW_PRIVATE_PROVIDER_URLS: "true"
+    ports:
+      - "127.0.0.1:20128:20128"
+    volumes:
+      - omniroute-data:/app/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    mem_limit: 3g
+    memswap_limit: 3g
+    cpus: "4"
+    pids_limit: 512
+
+volumes:
+  omniroute-data:
