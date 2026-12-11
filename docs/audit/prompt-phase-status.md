@@ -3,7 +3,7 @@
 
 > Source: `PROMPT.md` (1,738 lines) contains **four embedded plans**. This file
 > tracks every phase, sub-task, and owner requirement (T/N/U items) with an
-> evidence-based status. Branch: `Release/Dev`. Last updated: 2026-12-10 (completion phases CP-A0..CP-R, see `completion-phases.md`).
+> evidence-based status. Branch: `Release/Dev`. Last updated: 2026-12-11 (round CP-T/U in progress — see §CP).
 >
 > **Status legend:** ✅ DONE (verified) · 🟡 PARTIAL · 🔴 NOT STARTED ·
 > ⛔ BLOCKED (needs owner/external) · ⚪ SUPERSEDED
@@ -266,6 +266,27 @@ Plan E is treated as superseded; its phases map onto C (E-P6 Design → C-P9, E-
 | U11 | DCS complete, controls whole system backend | 🟡 | CP-Q: loads, README, LICENSE, 7/7 tests; distribution domain degraded (missing `distribution/releases` and `templates`) |
 
 ---
+
+## CP. Master Audit round CP-T/U (2026-12-11, plan `plan-e8d064d7f36d6a1a`)
+
+New owner requirements raised this round (Arabic, 2026-12-10/11): parallel
+sub-agents for side tasks; Open WebUI as the primary shell absorbing all
+dashboard features (Ultra AI logo + Hermes + OmniRoute links + 3D views);
+AgentVerse-OS as optional hosting environment (run Ultra-AI with or without
+it); docs taxonomy/index/skill so every `*.md` lands in the right place;
+brain-stack master skill for request classification, model-strength routing,
+ultra-ai-core, complexity evaluator, full capability map, multi sub-agents,
+and a new `brain-stack/environments/` folder (dev/design/editing/inspection/
+business environments with per-environment skill/token/model/workflow rules).
+
+| Item | Status | Evidence / gap |
+| --- | --- | --- |
+| CP-T dirty-tree commit hygiene | ✅ | 25 dirty files grouped into 5 logical commits + pushed (`553ef477..c40d904a`): Open WebUI branding, OmniRoute env/compose, BrainMap3D/embed, cortex+hermes scripts, repo hygiene (`.kiro/`,`home/` gitignored, `PROMPT.md` tracked). `next-env.d.ts` banner restored before commit |
+| CP-U status doc update | 🟡 | this section + `docs/branch-guide.md` (97 lines) + `docs/DOCUMENTATION_INDEX.md` rebuilt (was stale Mar-2026 "18 files" → now maps all ~156 md files by folder) + `.devin/skills/docs-router/SKILL.md` registered + `brain-stack/memory/project/docs-taxonomy.md` precedents |
+| CP-V Open WebUI port audit | ⏳ | inventory CP-M2 merges vs remaining Next.js pages → `docs/audit/openwebui-port-audit.md` + Ultra AI logo + Hermes/OmniRoute connections + 3D/voice evaluation |
+| CP-W brain-stack routing design | ⏳ | `brain-stack-routing-design.md`: skill classifier, model-strength routing, ultra-ai-core, complexity evaluator, capability map, sub-agents, `environments/` spec |
+| CP-X AgentVerse-OS WSL attempt | ⏳ | expected ZFS/Incus failure inside current WSL → document failure point + dual-mode runbook (with/without AgentVerse) |
+| CP-Y close-out | ⏳ | status refresh + waiting-queue sync + final push |
 
 ## F. Waiting queue — owner/external blocked (`docs/audit/waiting-queue.md`)
 
