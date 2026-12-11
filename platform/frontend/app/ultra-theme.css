@@ -1501,3 +1501,25 @@ label.b3d-check {
   align-items: center;
   margin-bottom: 0;
 }
+
+/* ---- Embed mode: page shown inside the Open WebUI control panel (iframe / ?embed=1) ---- */
+[data-embed='1'] .ultra-sidebar,
+[data-embed='1'] .side-burger,
+[data-embed='1'] .side-overlay,
+[data-embed='1'] .topnav,
+[data-embed='1'] .health-strip,
+[data-embed='1'] .app-dock,
+[data-embed='1'] .ultra-main > footer {
+  display: none !important;
+}
+[data-embed='1'] .ultra-shell {
+  display: block;
+  min-height: 0;
+}
+[data-embed='1'] .ultra-main {
+  display: block;
+}
+[data-embed='1'] .app-main {
+  min-height: 0;
+  padding-bottom: 0;
+}

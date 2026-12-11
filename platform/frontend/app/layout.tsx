@@ -24,6 +24,7 @@ import './globals.css';
 import './design-system.css';
 import './ultra-theme.css';
 import AppDock from './components/AppDock';
+import EmbedMode from './components/EmbedMode';
 import ServiceHealthStrip from './components/ServiceHealthStrip';
 import Sidebar from './components/Sidebar';
 
@@ -53,6 +54,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${sora.variable} ${plexMono.variable}`}>
+        <EmbedMode />
         <div className="ultra-shell">
           <Sidebar />
           <div className="ultra-main">

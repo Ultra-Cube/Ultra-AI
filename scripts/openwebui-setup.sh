@@ -16,11 +16,15 @@
 # Env: OWUI_URL (default http://127.0.0.1:8080), OWUI_TOKEN, OWUI_EMAIL, OWUI_PASSWORD,
 #      ULTRA_PROVIDER_URL (default http://host.docker.internal:4000/v1),
 #      ULTRA_PROVIDER_KEY (default "ultra-ai-local"; core-api does not check it).
-# No secrets are written anywhere; existing provider keys are read back and re-sent.
+#      HERMES_ENV_FILE (default ~/.config/ultra-ai/hermes-api.env, key API_SERVER_KEY),
+#      OMNIROUTE_ENV_FILE (default control/config/docker/omniroute/.env, key OMNIROUTE_API_KEY).
+# Connections: core-api (ultra-ai), OmniRoute (key from its .env), Hermes (prefix 'hermes', tag 'paid',
+# only model hermes-agent). Keys are read at runtime, sent only to the admin API, never printed or stored.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 export OWUI_DIR="$ROOT/control/config/docker/open-webui"
+export OWUI_ROOT="$ROOT"
 export OWUI_URL="${OWUI_URL:-http://127.0.0.1:8080}"
 
 for _ in $(seq 1 30); do
@@ -34,6 +38,7 @@ import json, os, re, sys, urllib.request, urllib.error
 
 URL = os.environ["OWUI_URL"].rstrip("/")
 DIR = os.environ["OWUI_DIR"]
+ROOT_DIR = os.environ["OWUI_ROOT"]
 PROVIDER = os.environ.get("ULTRA_PROVIDER_URL", "http://host.docker.internal:4000/v1")
 PKEY = os.environ.get("ULTRA_PROVIDER_KEY", "ultra-ai-local")
 TOKEN = os.environ.get("OWUI_TOKEN", "")
@@ -70,21 +75,73 @@ if not TOKEN:
         sys.exit("admin role required")
 
 # --- provider --------------------------------------------------------------
+def read_env_key(path, name):
+    """Read NAME=value from an env file at runtime. The value is never printed."""
+    try:
+        with open(os.path.expanduser(path), encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if line.startswith(name + "="):
+                    return line.split("=", 1)[1].strip().strip("'\"")
+    except OSError:
+        pass
+    return ""
+
+
+OMNI_URL = os.environ.get("OMNIROUTE_URL", "http://host.docker.internal:20128/v1")
+OMNI_KEY = os.environ.get("OMNIROUTE_API_KEY") or read_env_key(
+    os.environ.get("OMNIROUTE_ENV_FILE", os.path.join(ROOT_DIR, "control/config/docker/omniroute/.env")),
+    "OMNIROUTE_API_KEY")
+HERMES_URL = os.environ.get("HERMES_API_URL", "http://host.docker.internal:8642/v1")
+HERMES_KEY = os.environ.get("API_SERVER_KEY") or read_env_key(
+    os.environ.get("HERMES_ENV_FILE", "/home/pc/.config/ultra-ai/hermes-api.env"), "API_SERVER_KEY")
+
 st, cfg = call("GET", "/openai/config")
-urls, keys, cfgs = list(cfg["OPENAI_API_BASE_URLS"]), list(cfg["OPENAI_API_KEYS"]), dict(cfg["OPENAI_API_CONFIGS"])
-# OPENAI_API_CONFIGS is keyed by connection position; keep it aligned while moving the Ultra URL to index 0.
-rest = [i for i in range(len(urls)) if urls[i] != PROVIDER]
-k = keys[urls.index(PROVIDER)] if PROVIDER in urls else PKEY
-shifted = {str(n + 1): cfgs[str(i)] for n, i in enumerate(rest) if str(i) in cfgs}
-urls = [urls[i] for i in rest]
-keys = [keys[i] for i in rest]
-urls.insert(0, PROVIDER)
-keys.insert(0, k)
-shifted["0"] = {"enable": True, "tags": [{"name": "ultra-ai"}], "prefix_id": "", "model_ids": [],
-                "connection_type": "external", "auth_type": "bearer"}
+old_urls, old_keys, old_cfgs = list(cfg["OPENAI_API_BASE_URLS"]), list(cfg["OPENAI_API_KEYS"]), dict(cfg["OPENAI_API_CONFIGS"])
+
+
+def existing(url):
+    if url in old_urls:
+        i = old_urls.index(url)
+        return old_keys[i], dict(old_cfgs.get(str(i), {}))
+    return "", {}
+
+
+base_cfg = {"enable": True, "tags": [], "prefix_id": "", "model_ids": [],
+            "connection_type": "external", "auth_type": "bearer"}
+k0, c0 = existing(PROVIDER)
+k1, c1 = existing(OMNI_URL)
+k2, c2 = existing(HERMES_URL)
+desired = [
+    (PROVIDER, k0 or PKEY, {**base_cfg, **c0, "tags": [{"name": "ultra-ai"}]}),
+    (OMNI_URL, OMNI_KEY or k1 or "none", {**base_cfg, **c1, "enable": True, "tags": [{"name": "omniroute"}]}),
+    (HERMES_URL, HERMES_KEY or k2, {**base_cfg, **c2, "enable": bool(HERMES_KEY or k2), "prefix_id": "hermes",
+                                    "tags": [{"name": "paid"}], "model_ids": ["hermes-agent"]}),
+]
+urls = [d[0] for d in desired]
+keys = [d[1] for d in desired]
+cfgs = {str(i): d[2] for i, d in enumerate(desired)}
+for i, u in enumerate(old_urls):  # keep any other connection untouched
+    if u not in urls:
+        cfgs[str(len(urls))] = old_cfgs.get(str(i), dict(base_cfg))
+        urls.append(u)
+        keys.append(old_keys[i])
 st, _ = call("POST", "/openai/config/update", {
-    "ENABLE_OPENAI_API": True, "OPENAI_API_BASE_URLS": urls, "OPENAI_API_KEYS": keys, "OPENAI_API_CONFIGS": shifted})
+    "ENABLE_OPENAI_API": True, "OPENAI_API_BASE_URLS": urls, "OPENAI_API_KEYS": keys, "OPENAI_API_CONFIGS": cfgs})
 print("provider:", "ok" if st == 200 else "FAILED", urls)
+print("  omniroute key:", "set" if OMNI_KEY else "not found (kept existing)",
+      "| hermes key:", "set" if HERMES_KEY else "not found (kept existing)")
+
+# Label the paid Hermes model so it is obvious in the model picker (display override only).
+hm = {"id": "hermes.hermes-agent", "base_model_id": None, "name": "Hermes Agent (PAID cloud model)",
+      "meta": {"description": "PAID: Hermes runs anthropic/claude-opus-4.6 via OpenRouter. Every message costs money and the agent can run terminal tasks."},
+      "params": {}, "access_grants": None, "is_active": True}
+st, _ = call("GET", "/api/v1/models/model?id=hermes.hermes-agent", quiet=True)
+if st == 200:
+    st, _ = call("POST", "/api/v1/models/model/update", hm)
+else:
+    st, _ = call("POST", "/api/v1/models/create", hm)
+print("hermes label:", "ok" if st == 200 else "FAILED")
 
 # --- defaults --------------------------------------------------------------
 st, m = call("GET", "/api/v1/configs/models")

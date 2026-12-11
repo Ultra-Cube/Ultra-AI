@@ -128,6 +128,19 @@ services:
     volumes:
       - open-webui-data:/app/backend/data
       - ./open-webui/custom.css:/app/backend/open_webui/static/custom.css:ro
+      # Ultra control navigation (rail button + in-app panel), see docs/audit/openwebui-primary-shell.md
+      - ./open-webui/loader.js:/app/backend/open_webui/static/loader.js:ro
+      # Ultra AI branding (internal single-owner deployment, <= 50 users: Open WebUI licence allows rebranding)
+      - ./open-webui/branding/logo.png:/app/backend/open_webui/static/logo.png:ro
+      - ./open-webui/branding/favicon.png:/app/backend/open_webui/static/favicon.png:ro
+      - ./open-webui/branding/favicon.svg:/app/backend/open_webui/static/favicon.svg:ro
+      - ./open-webui/branding/favicon.ico:/app/backend/open_webui/static/favicon.ico:ro
+      - ./open-webui/branding/favicon-96x96.png:/app/backend/open_webui/static/favicon-96x96.png:ro
+      - ./open-webui/branding/apple-touch-icon.png:/app/backend/open_webui/static/apple-touch-icon.png:ro
+      - ./open-webui/branding/splash.png:/app/backend/open_webui/static/splash.png:ro
+      - ./open-webui/branding/splash-dark.png:/app/backend/open_webui/static/splash-dark.png:ro
+      - ./open-webui/branding/web-app-manifest-192x192.png:/app/backend/open_webui/static/web-app-manifest-192x192.png:ro
+      - ./open-webui/branding/web-app-manifest-512x512.png:/app/backend/open_webui/static/web-app-manifest-512x512.png:ro
       - ./open-webui/functions:/app/backend/data/functions:ro
       - ./open-webui/tools:/opt/ultra-ai/tools:ro
     networks:
