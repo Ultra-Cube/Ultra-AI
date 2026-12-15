@@ -1,0 +1,212 @@
+# Ultra-AI Capability Map — brain-stack routing source of truth
+#
+# HAND-AUTHORED INITIAL MAP (CP-W / W-6 initial artifact).
+# Follow-up: scripts/gen-capability-map.mjs (W-6 full) will generate this
+# from CATALOG.md frontmatter, model-zoo.yaml, agents/*.md, teams/*.yaml,
+# .devin/mcp_config.json and the core-api route manifest. Until then this
+# file is authoritative — edit carefully and keep sections consistent.
+#
+# Consumers: skill-classifier (Tier A lookup), complexity-evaluator,
+# ultra-ai-core /route endpoint (W-5), environment files (skills_whitelist),
+# agent staff console, Open WebUI brain-stack tabs.
+#
+schema_version: "1.0"
+updated: "2026-12-09"
+
+capabilities:
+
+  # ---------- meta / routing ----------
+  - id: meta.routing
+    description: Request classification, complexity scoring, environment + model selection
+    skills: [skill-classifier, complexity-evaluator, model-policy, ask-with-options]
+    agents: [a00-orchestrator]
+    environments: [general]
+    models: { tier: [local, default] }
+    tools: []
+
+  - id: meta.docs
+    description: Documentation authoring, placement, indexing, EN/AR sync
+    skills: [doc-ingestion, memory-bank, docs-en-ar, adr-writing, diagram-registry]
+    agents: [a15-docs-i18n, a01-archivist]
+    environments: [research]
+    models: { tier: [default, strong] }
+    routes: []  # docs/* are repo files, not API routes
+
+  # ---------- dev ----------
+  - id: dev.api
+    description: core-api REST surface (engines, models, brain-stack CRUD, hermes, work bus, sessions, apps, n8n, DCS, zeroai, compliance, auth)
+    skills: [contract-first-api, provider-adapters, engine-adapter, test-strategy]
+    agents: [a05-runtime-engineer, a07-gateway-engineer]
+    environments: [development, devops]
+    models: { tier: [default, strong] }
+    routes:
+      - "GET /health, /system/*"
+      - "engines/* (13 engine presets)"
+      - "models/* (model-gateway via edgeBridge)"
+      - "brain-stack/* CRUD"
+      - "hermes/*"
+      - "work-bus/*, dispatch/*"
+      - "agent-staff/*"
+      - "workspace-sessions/*"
+      - "apps/* registry"
+      - "n8n/* workflows"
+      - "dcs/*"
+      - "zeroai/*"
+      - "compliance/*"
+      - "auth/*"
+      - note: "dead routers exist (control-center/gateway/admin.routes.ts unmounted) — see docs/audit/api-catalogue.md"
+
+  - id: dev.frontend
+    description: Next.js web UI — dashboard pages, Open WebUI integration, brand tokens
+    skills: [adaptive-ui-spec, i18n-rtl, contract-first-api, test-strategy]
+    agents: [a09-experience-engineer, a10-desktop-engineer]
+    environments: [development, design]
+    models: { tier: [default] }
+    routes: ["frontend :3000 pages/*"]
+
+  - id: dev.db
+    description: Prisma schema, migrations, Postgres access
+    skills: [contract-first-api, test-strategy]
+    agents: [a07-gateway-engineer]
+    environments: [development]
+    models: { tier: [default] }
+    notes: ["npm ci does not generate Prisma client — root postinstall runs db:generate"]
+
+  # ---------- design / media ----------
+  - id: design.ui
+    description: UI/UX design, design tokens, Overlay canvas, 3D brain views
+    skills: [adaptive-ui-spec, threejs-control-center, diagram-registry, i18n-rtl]
+    agents: [a09-experience-engineer]
+    environments: [design]
+    models: { tier: [vision-capable, default] }
+    tools: [overlay-mcp, agent-mirror:3008]
+
+  - id: media.editing
+    description: Video/audio editing, ffmpeg, Remotion, AI media generation
+    skills: [threejs-control-center, evidence-report]
+    agents: []
+    environments: [editing]
+    models: { tier: [default] }
+    tools: [ffmpeg, remotion, videodb, video-editing, manim-video]
+
+  # ---------- qa / security / ops ----------
+  - id: qa.testing
+    description: E2E/QA, evidence reports, eval harnesses
+    skills: [test-strategy, evidence-report, eval-harness, evals]
+    agents: [a14-qa-security]
+    environments: [qa]
+    models: { tier: [local, default] }
+    tools: [playwright, k6-load-testing]
+
+  - id: security.audit
+    description: Defensive security: threat models, guardrails, SBOM, license audit
+    skills: [threat-model, guardrails, sbom, license-audit, evidence-report]
+    agents: [a14-qa-security, a04-legal-auditor]
+    environments: [security, business]
+    models: { tier: [strong] }
+
+  - id: ops.infra
+    description: Dev stack lifecycle, ports, engines, sidecars, n8n, observability
+    skills: [engine-adapter, sidecar-lifecycle, reverse-proxy-sso, llmops, gate-os-contract]
+    agents: [a05-runtime-engineer, a12-gateos-engineer]
+    environments: [devops]
+    models: { tier: [local, default] }
+    tools:
+      - "dev-stack.sh up|down|status"
+      - "port-matrix.sh"
+      - "n8n :5678"
+      - "grafana :3001 / prometheus :9090 / alertmanager :9093"
+      - "open-webui :8080"
+
+  # ---------- business ----------
+  - id: business.legal
+    description: Contracts, ToS, licensing, compliance review
+    skills: [tos-review, license-audit, adr-writing]
+    agents: [a04-legal-auditor]
+    environments: [business]
+    models: { tier: [strong] }
+
+  # ---------- ai-engineering domains (ai-engineering skill pack) ----------
+  - id: ai.rag
+    description: RAG pipelines — ingestion, embeddings, vector search, grounded answers
+    skills: [rag, doc-ingestion]
+    agents: [a06-brain-engineer]
+    environments: [development, research]
+    models: { families: [llm, lcm, vlm] }
+  - id: ai.agents
+    description: Agent lifecycle, tool contracts, multi-agent teams
+    skills: [agents, ai-agent, agentic-ai]
+    agents: [a00-orchestrator, a03-architect, a06-brain-engineer]
+    environments: [development]
+    models: { families: [llm, moe] }
+    teams: [anymodelbot, dot, grok-bot, muse, skilltree]
+  - id: ai.llmops
+    description: Model lifecycle ops, monitoring, cost control
+    skills: [llmops, model-policy, model-foundry]
+    agents: [a11-foundry-engineer, a05-runtime-engineer]
+    environments: [devops]
+    models: { families: [llm, slm, moe] }
+  - id: ai.evals
+    description: Evaluation suites, LLM-as-judge, regression gates
+    skills: [evals, eval-harness, evidence-report]
+    agents: [a14-qa-security]
+    environments: [qa]
+    models: { families: [llm] }
+  - id: ai.finetuning
+    description: Dataset prep, LoRA/QLoRA, eval gates, registry deploy
+    skills: [fine-tuning]
+    agents: [a11-foundry-engineer]
+    environments: [development]
+    models: { families: [llm, moe] }
+  - id: ai.guardrails
+    description: Safety filters, injection defense, PII, policy enforcement
+    skills: [guardrails]
+    agents: [a14-qa-security]
+    environments: [security]
+    models: { families: [slm, llm] }
+
+  # ---------- agent runtime surfaces ----------
+  - id: runtime.hermes
+    description: Hermes Agent runtime — serve :9119, dashboard :9120, profiles
+    skills: [hermes-integration]
+    agents: [all]   # a00-a15 profiles exist under brain-stack/agents/profiles/hermes
+    environments: [devops, development]
+    tools: ["hermes serve :9119", "hermes dashboard :9120", "~/.hermes/"]
+  - id: runtime.openclaw
+    description: OpenClaw agent runtime :18789
+    skills: [agents]
+    agents: [all]
+    environments: [devops]
+    tools: ["openclaw :18789", "brain-stack/agents/profiles/openclaw"]
+
+  # ---------- model families (model-zoo.yaml) ----------
+  - id: models.zoo
+    description: 8 model families — llm, lcm, lam, moe, vlm, slm, mlm, sam
+    source: brain-stack/models/model-zoo.yaml
+    policy:
+      default_license_class: permissive
+      research_only: [mlm, sam]
+      gated_models_disabled: true
+    candidates:
+      local: [llama3.2-1b (ollama), deepseek-r1-1.5b (planned)]
+      cloud: [deepseek-v3.2 (needs DEEPSEEK_API_KEY), kimi-k2/k3 (needs MOONSHOT_API_KEY)]
+
+  # ---------- MCP servers ----------
+  - id: tools.mcp
+    description: Configured MCP servers for agent tool use
+    source: .devin/mcp_config.json (+ mcp_config.local.json, gitignored)
+    servers: [filesystem, github-readonly, playwright, memory, postgres(local)]
+    notes: ["project-local only — platform MCP registry is a W-5/W-6 follow-up"]
+
+# Routing shorthand used by skill-classifier Tier A:
+# domain -> environment -> capability ids above.
+environments_index:
+  general:    { skills_whitelist: "*" }
+  development:{ skills_whitelist: [dev.api, dev.frontend, dev.db, ai.*] }
+  design:     { skills_whitelist: [design.ui] }
+  editing:    { skills_whitelist: [media.editing] }
+  qa:         { skills_whitelist: [qa.testing, ai.evals] }
+  business:   { skills_whitelist: [business.legal] }
+  research:   { skills_whitelist: [meta.docs, ai.rag] }
+  security:   { skills_whitelist: [security.audit, ai.guardrails] }
+  devops:     { skills_whitelist: [ops.infra, ai.llmops, runtime.*] }

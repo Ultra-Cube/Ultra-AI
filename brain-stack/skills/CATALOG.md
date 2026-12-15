@@ -77,6 +77,8 @@ Platform skill pack for Ultra AI. Each entry is a directory containing `SKILL.md
 | `threejs-control-center` | Three.js control-center scene |
 | `tos-review` | Terms-of-service review workflow |
 | `adr-writing` | Architecture Decision Record authoring |
+| `skill-classifier` | Request → domain/skills/environment/model-tier router (CP-W; pairs with complexity-evaluator) |
+| `complexity-evaluator` | Request → 0-100 complexity score → model tier + skill cap (CP-W) |
 
 ## Legacy
 
