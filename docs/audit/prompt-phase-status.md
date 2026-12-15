@@ -283,10 +283,12 @@ business environments with per-environment skill/token/model/workflow rules).
 | --- | --- | --- |
 | CP-T dirty-tree commit hygiene | ✅ | 25 dirty files grouped into 5 logical commits + pushed (`553ef477..c40d904a`): Open WebUI branding, OmniRoute env/compose, BrainMap3D/embed, cortex+hermes scripts, repo hygiene (`.kiro/`,`home/` gitignored, `PROMPT.md` tracked). `next-env.d.ts` banner restored before commit |
 | CP-U status doc update | 🟡 | this section + `docs/branch-guide.md` (97 lines) + `docs/DOCUMENTATION_INDEX.md` rebuilt (was stale Mar-2026 "18 files" → now maps all ~156 md files by folder) + `.devin/skills/docs-router/SKILL.md` registered + `brain-stack/memory/project/docs-taxonomy.md` precedents |
-| CP-V Open WebUI port audit | ⏳ | inventory CP-M2 merges vs remaining Next.js pages → `docs/audit/openwebui-port-audit.md` + Ultra AI logo + Hermes/OmniRoute connections + 3D/voice evaluation |
-| CP-W brain-stack routing design | ⏳ | `brain-stack-routing-design.md`: skill classifier, model-strength routing, ultra-ai-core, complexity evaluator, capability map, sub-agents, `environments/` spec |
-| CP-X AgentVerse-OS WSL attempt | ⏳ | expected ZFS/Incus failure inside current WSL → document failure point + dual-mode runbook (with/without AgentVerse) |
-| CP-Y close-out | ⏳ | status refresh + waiting-queue sync + final push |
+| CP-V Open WebUI port audit | ✅ | `docs/audit/openwebui-port-audit.md` (`460578ab`): per-page matrix of CP-M2 merges vs remaining Next.js pages + Ultra AI branding/connections + 3D/voice eval |
+| CP-W brain-stack routing design | ✅ | `docs/design/brain-stack-routing-design.md` (`225e8cc4`): skill classifier, complexity evaluator, model-strength routing, ultra-ai-core, capability map, sub-agents, `environments/` spec — **implementation started this session** (environments/, classifier + evaluator skills, capability-map.yaml) |
+| CP-X AgentVerse-OS WSL attempt | ✅ | `docs/audit/agentverse-os-install-attempt.md` rewritten: prerequisite probe (ZFS/Incus/Tailscale absent) → documented failure point + dual-mode runbook (standalone / inside container / hybrid) + owner actions X-1/X-2/X-3 |
+| CP-Y close-out | ✅ | this table + waiting-queue sync + stray-clone note below + final push |
+
+**Note — stray nested clone:** `Ultra-AI/Ultra-AI/` (~1.1 GB, same remote, dirty working tree) exists inside the repo and is intentionally **left as-is** per owner decision. It is untracked and does not affect the build; delete manually if unwanted.
 
 ## F. Waiting queue — owner/external blocked (`docs/audit/waiting-queue.md`)
 
