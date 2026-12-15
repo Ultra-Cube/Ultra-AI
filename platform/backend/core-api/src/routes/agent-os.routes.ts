@@ -45,10 +45,34 @@ export async function agentOsRoutes(
     ) {
       return reply.code(400).send({ error: 'preferOffline must be boolean' });
     }
+    for (const key of ['specialty', 'domain', 'dataClass'] as const) {
+      const value = body[key];
+      if (
+        value !== undefined &&
+        (typeof value !== 'string' || value.length > 100)
+      ) {
+        return reply
+          .code(400)
+          .send({ error: `${key} must be a string up to 100 chars` });
+      }
+    }
+    if (
+      body.complexity !== undefined &&
+      typeof body.complexity !== 'number' &&
+      typeof body.complexity !== 'string'
+    ) {
+      return reply
+        .code(400)
+        .send({ error: 'complexity must be a number or string' });
+    }
     return service.route({
       family: body.family,
       task: body.task as string | undefined,
       preferOffline: body.preferOffline as boolean | undefined,
+      specialty: body.specialty as string | undefined,
+      domain: body.domain as string | undefined,
+      complexity: body.complexity as number | string | undefined,
+      dataClass: body.dataClass as string | undefined,
     });
   });
 }

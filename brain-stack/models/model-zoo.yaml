@@ -5,6 +5,12 @@
 #   runtime = ollama | api | none; ollama_tag = tag to `ollama pull`;
 #   requires_env = env var that must be set before a cloud model is usable;
 #   status needs-key = registered but unusable until requires_env is set.
+# Routing fields (CP-W4): strengths = capability tags (reasoning, code, arabic,
+#   vision, tool-calling, speed, audio, multilingual, embedding, segmentation,
+#   chat); specialties = task domains the model is preferred for;
+#   max_complexity = ceiling band (low|medium|high) the model can reliably serve;
+#   cost_tier = free|local|cheap|premium; data_class = highest sensitivity the
+#   candidate may process (public|internal|confidential — local runtimes only).
 schema_version: "1.0"
 updated: "2026-12-09"
 policy:
@@ -26,6 +32,11 @@ families:
         runtime: ollama
         ollama_tag: "llama3.2:1b"
         status: registered
+        strengths: [speed, chat]
+        specialties: [simple-qa, classification, guardrail-filter]
+        max_complexity: low
+        cost_tier: local
+        data_class: confidential
       - id: deepseek-r1-1.5b
         provider: deepseek
         license: mit
@@ -35,6 +46,11 @@ families:
         runtime: ollama
         ollama_tag: "deepseek-r1:1.5b"
         status: planned
+        strengths: [reasoning]
+        specialties: [math, logic-puzzles]
+        max_complexity: low
+        cost_tier: local
+        data_class: confidential
       - id: deepseek-v3.2
         provider: deepseek
         license: mit
@@ -44,6 +60,11 @@ families:
         runtime: api
         requires_env: DEEPSEEK_API_KEY
         status: needs-key
+        strengths: [reasoning, code, tool-calling]
+        specialties: [backend, algorithms]
+        max_complexity: high
+        cost_tier: cheap
+        data_class: internal
       - id: kimi-k2
         provider: moonshot
         license: modified-mit
@@ -52,6 +73,11 @@ families:
         runtime: api
         requires_env: MOONSHOT_API_KEY
         status: needs-key
+        strengths: [reasoning, code, tool-calling]
+        specialties: [agentic, frontend]
+        max_complexity: high
+        cost_tier: cheap
+        data_class: internal
       - id: kimi-k3
         provider: moonshot
         license: modified-mit
@@ -60,6 +86,11 @@ families:
         runtime: api
         requires_env: MOONSHOT_API_KEY
         status: planned
+        strengths: [reasoning, code, tool-calling]
+        specialties: [agentic, long-context]
+        max_complexity: high
+        cost_tier: premium
+        data_class: internal
       - id: claude-api
         provider: anthropic
         license: proprietary-api
@@ -68,6 +99,11 @@ families:
         runtime: api
         requires_env: ANTHROPIC_API_KEY
         status: needs-key
+        strengths: [reasoning, code, tool-calling, arabic]
+        specialties: [security-audit, architecture, long-context]
+        max_complexity: high
+        cost_tier: premium
+        data_class: internal
   lcm:
     name: Large Concept Model
     role: abstract concept reasoning, planning compression
@@ -77,6 +113,11 @@ families:
         provider: research
         license: research-only
         status: research-only
+        strengths: [reasoning]
+        specialties: [concept-reasoning, planning-compression]
+        max_complexity: high
+        cost_tier: free
+        data_class: public
   lam:
     name: Large Audio/Multimodal Model
     role: audio + multimodal understanding
@@ -86,6 +127,11 @@ families:
         provider: alibaba
         license: apache-2.0
         status: registered
+        strengths: [audio, multilingual]
+        specialties: [transcription, arabic-nlp]
+        max_complexity: medium
+        cost_tier: cheap
+        data_class: internal
   moe:
     name: Mixture-of-Experts
     role: sparse expert routing, cost-efficient scale
@@ -95,6 +141,11 @@ families:
         provider: mistral
         license: apache-2.0
         status: registered
+        strengths: [reasoning, multilingual]
+        specialties: [multilingual-nlp, summarization]
+        max_complexity: high
+        cost_tier: cheap
+        data_class: internal
       - id: deepseek-v3.2-moe
         provider: deepseek
         license: mit
@@ -102,6 +153,11 @@ families:
         runtime: api
         requires_env: DEEPSEEK_API_KEY
         status: needs-key
+        strengths: [reasoning, code]
+        specialties: [backend, cost-efficient-inference]
+        max_complexity: high
+        cost_tier: cheap
+        data_class: internal
   vlm:
     name: Vision-Language Model
     role: image+text understanding, UI analysis
@@ -111,10 +167,20 @@ families:
         provider: alibaba
         license: apache-2.0
         status: registered
+        strengths: [vision, reasoning, multilingual]
+        specialties: [ui-analysis, document-ocr, arabic-nlp]
+        max_complexity: high
+        cost_tier: cheap
+        data_class: internal
       - id: llava-1.6-34b
         provider: research
         license: apache-2.0
         status: registered
+        strengths: [vision]
+        specialties: [image-captioning, ui-analysis]
+        max_complexity: medium
+        cost_tier: cheap
+        data_class: internal
   slm:
     name: Small Language Model
     role: edge/on-device, low-latency tasks
@@ -127,10 +193,20 @@ families:
         runtime: ollama
         ollama_tag: "phi4-mini"
         status: registered
+        strengths: [reasoning, speed]
+        specialties: [classification, extraction]
+        max_complexity: medium
+        cost_tier: local
+        data_class: confidential
       - id: gemma-3-4b
         provider: google
         license: gemma-terms
         status: gated
+        strengths: [chat, multilingual]
+        specialties: [simple-qa]
+        max_complexity: medium
+        cost_tier: local
+        data_class: confidential
   mlm:
     name: Masked Language Model
     role: embeddings, classification, fill-mask
@@ -143,10 +219,20 @@ families:
         runtime: ollama
         ollama_tag: "bge-m3"
         status: registered
+        strengths: [embedding]
+        specialties: [rag-retrieval, multilingual-embedding]
+        max_complexity: low
+        cost_tier: local
+        data_class: confidential
       - id: e5-large-v2
         provider: microsoft
         license: mit
         status: registered
+        strengths: [embedding]
+        specialties: [rag-retrieval]
+        max_complexity: low
+        cost_tier: local
+        data_class: confidential
   sam:
     name: Segment Anything Model
     role: image segmentation, visual grounding
@@ -156,10 +242,20 @@ families:
         provider: research
         license: apache-2.0
         status: registered
+        strengths: [segmentation, vision]
+        specialties: [image-segmentation]
+        max_complexity: medium
+        cost_tier: free
+        data_class: confidential
       - id: sam-3
         provider: research
         license: research-only
         status: research-only
+        strengths: [segmentation, vision]
+        specialties: [image-segmentation, visual-grounding]
+        max_complexity: high
+        cost_tier: free
+        data_class: public
 routing:
   default_family: llm
   policy_engine: platform/backend/model-zoo

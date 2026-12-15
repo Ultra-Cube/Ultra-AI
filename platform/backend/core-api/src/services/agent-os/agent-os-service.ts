@@ -39,25 +39,71 @@ export interface RouteRequest {
   family: string;
   task?: string;
   preferOffline?: boolean;
+  /** Skill-domain specialty from the classifier (e.g. `backend`, `security-audit`). */
+  specialty?: string;
+  /** Alias for specialty — the classifier emits `domain`. */
+  domain?: string;
+  /**
+   * Task complexity: either a 0-100 score (complexity-evaluator bands
+   * trivial 0-30 / standard 31-65 / complex 66-100) or a level
+   * `low|medium|high`. Used against each candidate's `max_complexity`.
+   */
+  complexity?: number | string;
+  /** Data sensitivity of the request; candidates must be cleared for it. */
+  dataClass?: string;
+}
+
+const COMPLEXITY_RANK: Record<string, number> = { low: 0, medium: 1, high: 2 };
+const DATA_RANK: Record<string, number> = {
+  public: 0,
+  internal: 1,
+  confidential: 2,
+};
+const COMPLEXITY_LEVELS = new Set(['low', 'medium', 'high']);
+const DATA_CLASSES = new Set(['public', 'internal', 'confidential']);
+
+function requiredComplexity(req: RouteRequest): string | undefined {
+  const c = req.complexity;
+  if (typeof c === 'number' && Number.isFinite(c)) {
+    return c <= 30 ? 'low' : c <= 65 ? 'medium' : 'high';
+  }
+  if (typeof c === 'string' && COMPLEXITY_LEVELS.has(c)) return c;
+  return undefined;
 }
 
 /** Pure model selection. */
 export function selectModel(
   entries: Pick<
     ZooCandidate,
-    'id' | 'family' | 'enabled' | 'available' | 'tier' | 'priority'
+    | 'id'
+    | 'family'
+    | 'enabled'
+    | 'available'
+    | 'tier'
+    | 'priority'
+    | 'specialties'
+    | 'maxComplexity'
+    | 'dataClass'
   >[],
   policy: ModelPolicy,
   req: RouteRequest
 ): RouteResult {
   const task = req.task ?? '';
   const rule = policy.rules.find((r) => r.family === req.family);
+  const needComplexity = requiredComplexity(req);
+  const needData =
+    req.dataClass && DATA_CLASSES.has(req.dataClass) ? req.dataClass : undefined;
   const eligible = entries.filter(
     (e) =>
       e.family === req.family &&
       e.enabled &&
       e.available &&
-      !(rule?.localOnly && e.tier !== 'local')
+      !(rule?.localOnly && e.tier !== 'local') &&
+      (needComplexity === undefined ||
+        (COMPLEXITY_RANK[e.maxComplexity ?? 'high'] ?? 2) >=
+          COMPLEXITY_RANK[needComplexity]) &&
+      (needData === undefined ||
+        (DATA_RANK[e.dataClass ?? 'public'] ?? 0) >= DATA_RANK[needData])
   );
   const localFirst = policy.localFirst || req.preferOffline === true;
   eligible.sort((a, b) =>
@@ -70,7 +116,14 @@ export function selectModel(
   const preferred = rule
     ? eligible.find((e) => rule.prefer.includes(e.id))
     : undefined;
-  const chosen = preferred ?? eligible[0];
+  const needle = (req.specialty ?? req.domain ?? '').toLowerCase();
+  const specialtyMatch =
+    !preferred && needle
+      ? eligible.find((e) =>
+          e.specialties?.some((s) => s.toLowerCase() === needle)
+        )
+      : undefined;
+  const chosen = preferred ?? specialtyMatch ?? eligible[0];
   return {
     family: req.family,
     task,
@@ -79,7 +132,9 @@ export function selectModel(
     reason: chosen
       ? preferred
         ? 'rule-prefer'
-        : 'priority'
+        : specialtyMatch
+          ? 'specialty-match'
+          : 'priority'
       : 'no-eligible-model',
     alternatives: eligible
       .filter((e) => e !== chosen)

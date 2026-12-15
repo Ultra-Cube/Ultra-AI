@@ -1,5 +1,8 @@
 export type ModelFamily = "llm" | "lcm" | "lam" | "moe" | "vlm" | "slm" | "mlm" | "sam";
 export type ModelStatus = "registered" | "planned" | "gated" | "research-only" | "disabled" | "needs-key";
+export type ComplexityTier = "low" | "medium" | "high";
+export type CostTier = "free" | "local" | "cheap" | "premium";
+export type DataClass = "public" | "internal" | "confidential";
 export interface ModelCandidate {
   id: string;
   provider: string;
@@ -11,6 +14,11 @@ export interface ModelCandidate {
   ollama_tag?: string;
   requires_env?: string;
   status: ModelStatus;
+  strengths?: string[];
+  specialties?: string[];
+  max_complexity?: ComplexityTier;
+  cost_tier?: CostTier;
+  data_class?: DataClass;
 }
 export interface ModelFamilyEntry {
   name: string;

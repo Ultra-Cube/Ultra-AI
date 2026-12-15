@@ -149,7 +149,8 @@ describe('selectModel', () => {
   const e = (
     id: string,
     tier: 'local' | 'cloud',
-    priority: number
+    priority: number,
+    extra: Partial<Parameters<typeof selectModel>[0][number]> = {}
   ): Parameters<typeof selectModel>[0][number] => ({
     id,
     family: 'llm',
@@ -157,6 +158,7 @@ describe('selectModel', () => {
     available: true,
     tier,
     priority,
+    ...extra,
   });
   const entries = [e('cloud-a', 'cloud', 1), e('local-b', 'local', 50)];
   const policy = {
@@ -207,5 +209,44 @@ describe('selectModel', () => {
       ],
     };
     expect(selectModel(entries, only, { family: 'llm' }).model).toBe('local-b');
+  });
+
+  it('prefers a candidate whose specialties match the request', () => {
+    const spec = [
+      e('cloud-a', 'cloud', 1),
+      e('local-b', 'local', 50, { specialties: ['security-audit'] }),
+    ];
+    expect(
+      selectModel(spec, policy, {
+        family: 'llm',
+        specialty: 'security-audit',
+      })
+    ).toMatchObject({ model: 'local-b', reason: 'specialty-match' });
+  });
+
+  it('filters candidates below the required complexity', () => {
+    const mixed = [
+      e('small', 'local', 1, { maxComplexity: 'low' }),
+      e('big', 'cloud', 2, { maxComplexity: 'high' }),
+    ];
+    expect(
+      selectModel(mixed, policy, { family: 'llm', complexity: 80 })
+    ).toMatchObject({ model: 'big' });
+    expect(
+      selectModel(mixed, policy, { family: 'llm', complexity: 10 })
+    ).toMatchObject({ model: 'small' });
+  });
+
+  it('filters candidates not cleared for the data class', () => {
+    const cleared = [
+      e('public-only', 'local', 1, { dataClass: 'public' }),
+      e('cleared', 'cloud', 2, { dataClass: 'confidential' }),
+    ];
+    expect(
+      selectModel(cleared, policy, { family: 'llm', dataClass: 'internal' })
+    ).toMatchObject({ model: 'cleared' });
+    expect(
+      selectModel(cleared, policy, { family: 'llm', dataClass: 'confidential' })
+    ).toMatchObject({ model: 'cleared' });
   });
 });

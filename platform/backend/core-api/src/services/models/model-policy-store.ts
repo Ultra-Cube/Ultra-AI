@@ -52,6 +52,12 @@ export interface ZooCandidate {
   installed?: boolean;
   ollamaTag?: string;
   requiresEnv?: string;
+  /** CP-W4 routing metadata from model-zoo.yaml (strengths/specialties/etc.). */
+  strengths?: string[];
+  specialties?: string[];
+  maxComplexity?: string;
+  costTier?: string;
+  dataClass?: string;
   /** true when the model can be called now (registered, or a cloud key is set). */
   available: boolean;
   displayName: string;
@@ -176,6 +182,25 @@ export function validateEntry(input: unknown): {
   return { entry };
 }
 
+/** Candidate shape parsed from brain-stack/models/model-zoo.yaml. */
+interface ZooCandidateRaw {
+  id: string;
+  provider: string;
+  license: string;
+  status: string;
+  weights?: string;
+  harness?: string;
+  tier?: string;
+  runtime?: string;
+  ollama_tag?: string;
+  requires_env?: string;
+  strengths?: string[];
+  specialties?: string[];
+  max_complexity?: string;
+  cost_tier?: string;
+  data_class?: string;
+}
+
 const LOCAL_PROVIDERS = new Set([
   'meta',
   'ollama',
@@ -255,8 +280,7 @@ export class ModelPolicyStore {
   /** Registry candidates merged with editable overrides. */
   entries(): ZooCandidate[] {
     let doc: {
-      families?: Record<string, { candidates?: Record<string, string>[] }>;
-      // candidate fields are plain strings in YAML
+      families?: Record<string, { candidates?: ZooCandidateRaw[] }>;
     } = {};
     try {
       doc = parse(fs.readFileSync(this.zooFile, 'utf8')) ?? {};
@@ -297,6 +321,13 @@ export class ModelPolicyStore {
           installed,
           ollamaTag: c.ollama_tag,
           requiresEnv,
+          strengths: Array.isArray(c.strengths) ? (c.strengths as string[]) : undefined,
+          specialties: Array.isArray(c.specialties)
+            ? (c.specialties as string[])
+            : undefined,
+          maxComplexity: c.max_complexity,
+          costTier: c.cost_tier,
+          dataClass: c.data_class,
           available,
           id: c.id,
           family,
