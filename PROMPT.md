@@ -1736,3 +1736,324 @@ https://ultra-zone.ucubetech.com/
 
 ===============================================
 
+# Ultra-AI Master Audit — Round CP-T: New Owner Requests (Open WebUI shell, brain-stack routing, AgentVerse-OS, docs/commits)
+
+Review recent commits, commit pending work, extend prompt-phase-status.md with new owner-requested phases (Open WebUI primary shell, brain-stack routing, AgentVerse-OS host attempt, docs index, environments/), then produce design docs before implementation.
+
+## Context
+
+Last-3-day commits CP-A0…CP-S already delivered: WSL stabilization, project memory (16 files), dashboard backend+frontend, Hermes/OpenClaw profiles + 7 n8n workflows + guardrails + Teams panel, model zoo (8 families/18 candidates), AgentVerse-OS evaluation, Open WebUI as primary shell (CP-M1/M2), Brain-Stack interactive 3D map (CP-J/N/E), Agent OS page + Directory-Control-Systems (CP-K1/K2), engine catalogue refactor (CP-R), engine RPC fixes (CP-O/P/Q). `prompt-phase-status.md` is current through CP-S.
+
+User's new requests = new phases CP-T…CP-Z (below). User decisions: **AgentVerse-OS → attempt in current WSL**; **uncommitted files → group & commit all**; **Open WebUI port → audit first**; **brain-stack work → design doc first**.
+
+## Workstream T — Commit hygiene (task #4, do FIRST)
+
+25 dirty paths, all appear to be coherent work from the CP-M/N/O/P/Q/R/S sessions. Group into logical commits on `Release/Dev`:
+
+1. `control/config/docker/open-webui/` (branding/, loader.js) + `scripts/openwebui-setup.sh` + `control/config/docker/docker-compose.yml` (open-webui bits) → **feat: Open WebUI branding/loader**
+2. `control/config/docker/omniroute/` + `scripts/omniroute.sh` + `docs/audit/omniroute-docker.md` → **feat: OmniRoute docker config**
+3. `control/config/agent-mirror/ultra-ai-launcher.js` + `docs/audit/agent-mirror-integration.md` + `platform/frontend/app/brain-stack/*` (BrainMap3D.tsx/css/ts) + `app/layout.tsx` + `ultra-theme.css` + `next.config.js` + `package.json` + `next-env.d.ts` + `platform/frontend/app/components/EmbedMode.tsx` → **feat: Brain-Stack 3D map + embed mode + theming** (verify next-env.d.ts diff is generated noise)
+4. `scripts/cortex-sync.py` + `scripts/cortex-viz.sh` + `docs/audit/hermes-integration.md` + `scripts/hermes.sh` → **docs/scripts: cortex sync + hermes helpers**
+5. `home/` + `.kiro/` + `PROMPT.md` → check contents; `PROMPT.md`/`home/` likely should be **gitignored, not committed** — report to user if unsure
+
+Verify each commit builds/lints where applicable; `git push origin Release/Dev` after each group.
+
+## Workstream U — Status doc + branch guide + docs index (tasks #1, #5, #6)
+
+- Update `docs/audit/prompt-phase-status.md`: add section "CP-T round — owner requests 2026-12-11" listing every new phase below with ✅/🟡 status as work lands; keep MD013 disable comment.
+- New `docs/audit/branch-guide.md`: current branches (`Release/Dev` active, `master`/`main`/`release/planning-study`/`backup/pre-attribution-*`), recommended model (Release/Dev → master on release), which branches to create (e.g. `feat/agentverse-host`, `feat/openwebui-shell`) — document only.
+- Docs memory/index: verify `docs/DOCUMENTATION_INDEX.md` covers all `docs/` subdirs; create/extend a routing skill `brain-stack/skills/ultra-ai-v2/docs-router` (SKILL.md) teaching where each `*.md` type belongs (audit/, adr/, api/, architecture/, brain-stack memory, etc.) + update index where gaps found.
+
+## Workstream V — Open WebUI as primary shell (task #2, audit-first per user)
+
+- **Audit phase**: inventory what CP-M2 already embedded (control tool, dashboard action, Agent OS pipe, Ultra Control workspace, palette CSS) vs. remaining Next.js pages (`/services /models /brain-stack /hermes /control-center /settings /about /workspace /studio /customers`). Produce `docs/audit/openwebui-port-audit.md` mapping each page → Function/Tool/panel/embed strategy.
+- **Branding**: apply Ultra AI logo (exists in frontend assets — locate SVG) into `control/config/docker/open-webui/branding/`; verify WEBUI_NAME/logo via API.
+- **Integrations**: ensure Open WebUI connections include core-api `/v1` provider, Hermes (:9119 OpenAI-compat), OmniRoute (:20128 when up); add `ultra_ai_control` tool coverage for engines start/stop + teams.
+- **3D/voice**: evaluate embedding BrainMap3D (Agent Mirror live) + a voice-conversation project (user mentioned "المشروع المذكور سابقا في المخططات" — likely one of the viz projects; confirm from `docs/audit/brain-stack-viz-projects.md`) as Open WebUI iframe/panel or Function. Deliverable: audit doc + branding + connection wiring; full page port deferred until audit reviewed.
+
+## Workstream W — Brain-Stack design doc (task #7, design-first per user)
+
+Produce `docs/audit/brain-stack-routing-design.md` covering:
+
+1. **Skill classifier** — meta-skill that maps incoming request → skill category (of the 42 `ultra-ai-v2` packs + 2,269 `.devin/skills`); taxonomy by specialization; goal: reduce time/cost via early routing.
+2. **Model-strength routing** — extend `model-zoo.yaml`/`model-policy` with per-model strength/specialty tags; router picks model by task fit (link to existing `model-router` n8n workflow).
+3. **ultra-ai-core** — definition of the core orchestrator skill/agent (relates to a00-orchestrator + DCS); spec only.
+4. **Complexity scorer** — skill that rates request complexity → selects prompt depth + skill + model tier.
+5. **Capability map** — full brain-stack map of capabilities/tools/skills for correct routing (build on `capability-matrix.md`, `registry/components.json`, `skills/CATALOG.md`).
+6. **Sub-agents** — design for multi sub-agents each carrying skills/capabilities alongside main work (extends a00–a15 pool + teams YAMLs).
+7. **`brain-stack/environments/`** — new folder: per-environment instruction packs (development, design, video-editing, QA/testing, business, …) each specifying skills, model tier, token budget, workflow, device-resource rules, allowed apps.
+
+## Workstream X — AgentVerse-OS attempt in WSL (task #3, user chose "try")
+
+- Read `docs/audit/agentverse-os-evaluation.md` prerequisites; attempt install path in WSL honestly: check for ZFS (`zfs` cmd), Incus, systemd, Tailscale. Expected: WSL lacks ZFS/Incus support → document exact failure point.
+- Deliverables: `docs/audit/agentverse-wsl-attempt.md` with commands run, failures, and the dual-mode runbook — Ultra-AI standalone (current) vs. inside AgentVerse workspace (future host) — satisfying "run with or without AgentVerse-OS".
+- If a miracle path exists (e.g. Incus via apt + dir backend instead of ZFS), evaluate and try; otherwise stop at documented blocker — do NOT break the running stack.
+
+## Workstream Y — Status close-out
+
+- Update `prompt-phase-status.md` + `docs/audit/waiting-queue.md` with results; final `git push`.
+
+## Execution order
+
+T (commits) → U (docs) → V-audit → W (design doc) → X (AgentVerse attempt) → V-implementation per audit → Y.
+
+## Risks
+
+- Committing another session's half-finished work → mitigate by per-file review before each commit; anything broken gets fixed or reported, not silently committed.
+- AgentVerse-OS in WSL will very likely fail (no ZFS) — that's an acceptable documented outcome, not a blocker.
+- Open WebUI port is the largest item; audit-first keeps it reversible.
+- `home/` and `.kiro/` untracked dirs may contain user data — will inspect before deciding ignore vs commit.
+
+
+================================================
+
+
+1. إطلع على التعديلات الجديدة التي تمت حسب git commit ل3 أيام الأخيرة:
+الرمز	الاسم	الـ commit
+CP-A0 / CP-A	التحقق من الإسناد، وتثبيت بيئة WSL	dc4a74be
+CP-E	ملفات ذاكرة المشروع (16 ملفاً) ومسح الألوان الثابتة	86e2c0c4
+CP-B1	واجهات الخلفية: مصفوفة المحركات وAPI المهارات وسياسة النماذج	9382ebcb
+CP-B2	الواجهة: صفحة /skills، لوحة سياسة النماذج في /models، زر Restart في /services	39dbfd82
+CP-C1	ملفات Hermes وOpenClaw، و7 workflows في n8n	d292563a
+CP-C2	حدود الأمان لكل فريق، والتشغيل التجريبي، ولوحة الفرق في /hermes	7a7ee6f8
+CP-F	النماذج (8 عائلات، 18 مرشحاً) والتحقق من المهارات الثماني	b384eb42
+CP-G	تقييم AgentVerse-OS	5ce006d2
+CP-I	الحالة النهائية والتقرير الختامي	34b11b19
+
+2.أضف إلى prompt-phase-status.md
+المراحل الجديد /
+و التعديلات التي أضيفت و نوقشت سابقا :
+يجب أن يكون هناك عملاء و وكلاء فرعين للعمل على كل المهام الجانبية و الفرعية بغيت تسريع العمل
+يجب غستخدام عناصر open web ui للداشبورد الأصلي أو إضافة جميع المميزات و البناء عليه حيث أن يكون هو النظام المشغل الاساسي مع مراعات التنسيق و البناء الصحيح لكل العناصر السابقة
+أستخدم هذه المشاريع ليكونو العرض التفاعلي ل brain stack :
+مقارنة المشاريع
+المشروع
+3D
+
+Dashboard
+
+مراقبة مباشرة
+
+Agent Mirror
+
+نعم
+
+نعم
+
+نعم
+
+Synaptic
+
+نعم
+
+نعم
+
+نعم
+
+Cortex
+
+نعم
+
+نعم
+
+نعم
+
+Agent Memory
+
+نعم
+
+نعم
+
+حسب التكامل
+
+Amnis
+
+رسم Graph
+
+نعم
+
+إدارة الذاكرة
+
+Knowledge Compiler
+
+نعم
+
+عارض تفاعلي
+
+مقارنة المشاريع
+
+المشروع
+
+3D
+
+Dashboard
+
+مراقبة مباشرة
+
+Agent Mirror
+
+نعم
+
+نعم
+
+نعم
+
+Synaptic
+
+نعم
+
+نعم
+
+نعم
+
+Cortex
+
+نعم
+
+نعم
+
+نعم
+
+Agent Memory
+
+نعم
+
+نعم
+
+حسب التكامل
+
+Amnis
+
+رسم Graph
+
+نعم
+
+إدارة الذاكرة
+
+Knowledge Compiler
+
+نعم
+
+عارض تفاعلي
+
+لا
++
+في open web ui أضف جميع التبويبات المميزات لداشبورد الأساسي داخله ليكون هو لوحة التحكم الرئيسية بكل المميزات التي تم بنائها مع توافق التصميم و أجهعله مربوط بهرمز أيضا و أومني روت + أستقدم شعار الترا اي اي + للعروض ثلاثية الأبعاد أستخدم المشاريع الجاهزة التي أعطيتك إياها لتكون التصاميم ثلاثية الأبعاد أفضل بكثير
+هذه روابط المشاريع :
+https://github.com/gnufoo/agent-mirror?utm_source=chatgpt.com
+https://github.com/nomadsgalaxy/Synaptic?utm_source=chatgpt.com
+https://github.com/IASolutionOrg/Cortex?utm_source=chatgpt.com
+https://github.com/mrankitvish/agent-memory?utm_source=chatgpt.com
+https://github.com/mandoof1/amnis?utm_source=chatgpt.com
+https://googlecloudplatform.github.io/knowledge-compiler/?utm_source=chatgpt.com
+
+**1. مشاريع AI Mission Control**
+**1. Mission Control**
+أقوى تطابق مع طلبك
+ 
+[GitHub – Mission Control](https://github.com/builderz-labs/mission-control?utm_source=chatgpt.com)
+يقدم مركز تحكم واسعاً لإدارة وكلاء الذكاء الاصطناعي.
+أهم الإمكانيات:
+- إدارة Agents متعددة.
+- تشغيل المهام وتوزيعها على الوكلاء.
+- إدارة Skills والأدوات.
+- Memory Browser.
+- مراقبة Logs وTokens والتكاليف.
+- إدارة Cron Jobs والمهام المجدولة.
+- Webhooks وPipelines.
+- إدارة الأمان والصلاحيات.
+- تحديثات مباشرة باستخدام WebSocket وSSE.
+- دعم OpenClaw وCrewAI وLangGraph وAutoGen وClaude SDK.
+يحتوي على عشرات الأقسام الإدارية، لكنه ما زال في مرحلة Alpha؛ لذلك يحتاج اختباراً أمنياً قبل استخدامه في الإنتاج.
+GitHub
++1
+**2. Agent Hub**
+ [agent-hub.tools](https://agent-hub.tools/?utm_source=chatgpt.com)
+[GitHub – Agent Hub](https://github.com/elias-leslie/agent-hub?utm_source=chatgpt.com)
+مناسب لمن يريد إدارة منظومة AI متكاملة:
+- عدة مزودي نماذج AI.
+- Model Routing وFallbacks.
+- إدارة جلسات الوكلاء.
+- ذاكرة دائمة باستخدام PostgreSQL وpgvector.
+- إدارة Prompts.
+- Multi-Agent Orchestration.
+- مراقبة التكاليف والأداء.
+- صلاحيات وأدوات مركزية.
+هذا المشروع مثير للاهتمام إذا كنت تريد التحكم في البنية التشغيلية نفسها، وليس الواجهة فقط
+
+**نوع التحكم المطلوب**
+**الهدف**
+**المشروع الذي أبدأ به**
+إدارة ذاكرة AI
+Letta
+بناء وكلاء بصرياً
+Flowise
+تشغيل فرق الوكلاء
+Agno
+تجارب Multi-Agent
+AutoGen
+مراقبة الأداء
+Phoenix
+تحليل الاستهلاك والتكلفة
+Opik
+مراقبة GPU وLLM
+OpenLIT
+ذاكرة معرفية مترابطة
+Graphiti
+
+يمكن جمع عدة مشاريع في واجهة موحدة:
+- Letta + Mem0 لإدارة الذاكرة.
+- Agno لإدارة الوكلاء.
+- Flowise لبناء التدفقات.
+- Open WebUI للتفاعل مع النماذج.
+- Langfuse أو Phoenix للمراقبة.
+- Three.js لبناء الدماغ ثلاثي الأبعاد.
+- Grafana للإحصائيات والبنية التحتية.
+
+**Agentic OS**
+ [agentos.guide](https://agentos.guide/the-agent-operating-system?utm_source=chatgpt.com)
+[GitHub – Agentic OS](https://github.com/danrcosta/agentic-os?utm_source=chatgpt.com)
+مشروع قريب جداً من مفهوم نظام تشغيل للوكلاء:
+- عدة وكلاء يعملون معاً.
+- ذاكرة دائمة مشتركة.
+- جدولة المهام.
+- Skill Execution.
+- Cost Analytics.
+- تنسيق العمل بين أدوات برمجية مختلفة.
+
+**AI COMMAND CENTER**
+تصور معماري للمنصة
+**AI Brain**
+ذاكرة ومعرفة وعلاقات ثلاثية الأبعاد
+**Agent Fleet**
+إدارة الوكلاء والمهام والحالات
+**Workflow Studio**
+بناء وتعديل تدفقات العمل
+**Model Center**
+النماذج ومزودو الخدمات والتوجيه
+**Live Monitor**
+السجلات والأداء والاستهلاك
+**Security Center**
+الموافقات والصلاحيات والأمان
+**Central AI Orchestrator**
+مركز التنسيق والاتصال بين جميع المكونات
+
+بالإضافة إلى تشغيل المشروع المذكور سابقا في المخططات للتشغيل المحادثات الصوتية 
+
+3. أبدأ تهيئة النظام و البيئة الصحيحة إلى  AgentVerse-OS حتا نستطيع تشغيل المشروع بالكامل مع المشاريع المتصلة بداخلة لتكون بيئة كاملة على أن يكون هناك خيار لتشغيل ultra ai من داخل  AgentVerse-OS أو تشغيله بدون  AgentVerse-OS 
+
+4. قم بعمل git stauts  حيث يوجد هناك الكثير من الملفات عددها 116 بدون أي git commit قم بالتحقق منهم و عمل لهم git commit  المناسب حسب التعديل الخاص بهم و بعدها git push 
+
+5. قم بعمل دليل خاص ب branch مع ذكر البرانشات التي نحتاجها و التي يجب عملها 
+
+6. تحقق من دليل و مخطط مجلد docs حيث لا أرى أن الذكاء الصناعي يتذكر مكان المجلدات أو التقسيم و التصانيف التي عملنها يحتاج إلى دليل و ذاكرة و مهارة ليتم إرسال كل مستند *.md  لمكانه الصحيح و يكون هناك دليل فهرس صحيح 
+
+7.  قم بالعمل على مجلد brain stack و أنشء :
+   1. مهارة رئيسية تقوم بالتعرف و تصنيف الطلبات حسب نوع المهارات و يتم تصنيف المهارات الموجودة حسب التخصصات لتقليل الوقت و التكلفة 
+8. تصنيف المودل المستخدمين حسب قوة كل مدل و إستخدامه ليتم إستخدامه وفق قوته و التخصص الذي يعمل به و ويتم ربطه بالمهارات المتوفرة و الصحيحة 
+9. يكون هناك ultra ai core 
+10. أيضا قم بعمل مهارة لتقيم مستوى تعقيد الطلب حتى يتم توصيله إلى البرومت و المهارة المحدده و هذا سوف يسرع النتائج و يسهل العمل 
+5.قم بعمل خريطة كاملة دالخ brain stack للقدرات و الأدوات و المهارات ليتم التوجيه بشكل صحيح 
+6. العملاء الفرعين يجب بنائهم بشكل متعدد وكل واحد لديهم مهارات و قدرات يستخدمها بجانب االعمل الفعلي 
+7. في brain stack قم بإنشاء مجلد جديد أسمه environments ,i, وهو مجلد للبيئات حيث تكون به مهارة أو تعليمات واضحة ودقيقة لكل بيئة عمل تتعلق بالمهارات و التوكين و المودل و طريقة العمل و التخطيط و الورك فلو و أيضا طريقة إستخدام موارد الجهاز و التطبيقات التي يتم إستخداماه بناء على نوع البيئة مثل ( بيئة تطوير , بيئة تصميم , بيئة مونتاج , بيئة فحص , بيئة أعمال .... إلخ )
+==========================================
