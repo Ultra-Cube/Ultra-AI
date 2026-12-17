@@ -99,7 +99,7 @@ capabilities:
     tools: [playwright, k6-load-testing]
 
   - id: security.audit
-    description: Defensive security: threat models, guardrails, SBOM, license audit
+    description: "Defensive security: threat models, guardrails, SBOM, license audit"
     skills: [threat-model, guardrails, sbom, license-audit, evidence-report]
     agents: [a14-qa-security, a04-legal-auditor]
     environments: [security, business]
@@ -201,12 +201,21 @@ capabilities:
 # Routing shorthand used by skill-classifier Tier A:
 # domain -> environment -> capability ids above.
 environments_index:
-  general:    { skills_whitelist: "*" }
-  development:{ skills_whitelist: [dev.api, dev.frontend, dev.db, ai.*] }
-  design:     { skills_whitelist: [design.ui] }
-  editing:    { skills_whitelist: [media.editing] }
-  qa:         { skills_whitelist: [qa.testing, ai.evals] }
-  business:   { skills_whitelist: [business.legal] }
-  research:   { skills_whitelist: [meta.docs, ai.rag] }
-  security:   { skills_whitelist: [security.audit, ai.guardrails] }
-  devops:     { skills_whitelist: [ops.infra, ai.llmops, runtime.*] }
+  general:
+    skills_whitelist: "*"
+  development:
+    skills_whitelist: [dev.api, dev.frontend, dev.db, ai.*]
+  design:
+    skills_whitelist: [design.ui]
+  editing:
+    skills_whitelist: [media.editing]
+  qa:
+    skills_whitelist: [qa.testing, ai.evals]
+  business:
+    skills_whitelist: [business.legal]
+  research:
+    skills_whitelist: [meta.docs, ai.rag]
+  security:
+    skills_whitelist: [security.audit, ai.guardrails]
+  devops:
+    skills_whitelist: [ops.infra, ai.llmops, runtime.*]

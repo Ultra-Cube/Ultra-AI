@@ -37,6 +37,7 @@ import { controlSurfaceRoutes } from './routes/control-surface.routes';
 import { dcsRoutes } from './routes/dcs.routes';
 import { hermesRoutes } from './routes/hermes.routes';
 import { openAiCompatRoutes } from './routes/openai-compat.routes';
+import { routeRoutes } from './routes/route.routes';
 import workflowRoutes from './routes/workflows.routes';
 import { AgentStaffStore } from './services/agents/agent-staff-store';
 import { ModelGateway, createModelGateway } from './services/ai/model-gateway';
@@ -143,7 +144,9 @@ export async function buildApp(context?: AppContext): Promise<FastifyInstance> {
       request.url.startsWith('/n8n') ||
       request.url.startsWith('/agents') ||
       request.url.startsWith('/apps') ||
-      request.url.startsWith('/brain-stack')
+      request.url.startsWith('/brain-stack') ||
+      request.url.startsWith('/route') ||
+      request.url.startsWith('/capabilities')
     ) {
       return;
     }
@@ -162,7 +165,9 @@ export async function buildApp(context?: AppContext): Promise<FastifyInstance> {
       request.url.startsWith('/n8n') ||
       request.url.startsWith('/agents') ||
       request.url.startsWith('/apps') ||
-      request.url.startsWith('/brain-stack')
+      request.url.startsWith('/brain-stack') ||
+      request.url.startsWith('/route') ||
+      request.url.startsWith('/capabilities')
     ) {
       return;
     }
@@ -237,6 +242,9 @@ export async function buildApp(context?: AppContext): Promise<FastifyInstance> {
   await app.register(controlSurfaceRoutes, {
     repoRoot: path.resolve(process.cwd(), '../../..'),
     dataDir: path.join(process.cwd(), 'data'),
+  });
+  await app.register(routeRoutes, {
+    repoRoot: path.resolve(process.cwd(), '../../..'),
   });
 
   const aiCore =

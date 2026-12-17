@@ -30,6 +30,7 @@
     "@types/express": "^5.0.6",
     "@ultra-ai/agent-teams": "*",
     "@ultra-ai/ai-core": "*",
+    "@ultra-ai/core": "*",
     "@ultra-ai/hermes-runtime": "*",
     "dotenv": "^16.3.1",
     "express": "^5.2.1",

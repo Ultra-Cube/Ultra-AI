@@ -237,23 +237,70 @@ class Tools:
              ("runtime", "Runtime"), ("available", "Available"), ("enabled", "Enabled")],
         )
 
-    def route_task(self, task: str, family: str = "llm", prefer_offline: bool = False) -> str:
-        """Ask Agent OS which model it would route a task to.
+    def route_task(
+        self,
+        task: str,
+        domain: str = "",
+        data_class: str = "public",
+        log: bool = True,
+    ) -> str:
+        """Route a task through the brain-stack router (core-api /route).
 
-        :param task: Task description.
-        :param family: Model family: llm, slm, vlm, moe, lam, lcm, mlm or sam.
-        :param prefer_offline: Prefer offline models.
+        Returns the skill domain, intent, complexity band, environment and the
+        model family/candidate the router picked, plus the decision id for
+        explain_route.
+
+        :param task: Task description (up to 2000 chars).
+        :param domain: Optional domain hint, e.g. development, qa, design.
+        :param data_class: Data sensitivity: public, internal or confidential.
+        :param log: Append the decision to the route ledger (default true).
         """
-        d, err = self._req(
-            "POST", "/agent-os/route", {"family": family, "task": task[:2000], "preferOffline": bool(prefer_offline)}
-        )
+        body: dict = {
+            "task": task[:2000],
+            "dataClass": data_class or "public",
+            "log": bool(log),
+        }
+        if domain:
+            body["domain"] = domain
+        d, err = self._req("POST", "/route", body)
         if err:
             return err
-        return (
-            f"Route for family `{d.get('family')}`: **{d.get('model')}** "
-            f"(tier `{d.get('tier')}`, reason `{d.get('reason')}`)."
-            + (f" Alternatives: {_cell(d.get('alternatives'))}" if d.get("alternatives") else "")
-        )
+        cls = d.get("classification", {})
+        comp = d.get("complexity", {})
+        env = d.get("environment", {})
+        m = d.get("model_req", {})
+        sub = d.get("subagent", {})
+        lines = [
+            f"**Route decision** `{d.get('id', '?')}` — `{d.get('request_preview', '')}`",
+            "",
+            f"- domain: `{cls.get('domain')}` / intent: `{cls.get('intent')}` "
+            f"(confidence {cls.get('confidence')})",
+            f"- skills: {_cell(cls.get('skills')) or 'none'}",
+            f"- complexity: `{comp.get('score')}` → band `{comp.get('band')}` "
+            f"(max skills {comp.get('max_skills')}, subagents {'yes' if comp.get('subagent_allowed') else 'no'})",
+            f"- environment: `{env.get('name')}` (token budget {env.get('token_budget') or 'unbounded'})",
+            f"- model: tier `{m.get('tier')}`, family `{m.get('family')}`, "
+            f"candidate `{m.get('candidate_id') or 'none'}` — {m.get('reason')}",
+            f"- subagent: `{sub.get('allowed')}` profiles {_cell(sub.get('suggested_profiles')) or 'none'}",
+        ]
+        if d.get("needs_llm_fallback"):
+            lines.append("- ⚠ classifier confidence < 0.6 — LLM fallback advised")
+        lines.append("")
+        lines.append("**Rationale**")
+        lines.extend(f"- {r}" for r in d.get("rationale", [])[:8])
+        lines.append(f"\nUse `explain_route` with id `{d.get('id')}` for the stored decision.")
+        return "\n".join(lines)
+
+    def explain_route(self, decision_id: str) -> str:
+        """Fetch a stored brain-stack route decision by id.
+
+        :param decision_id: Decision id returned by route_task, e.g. rt-2026-12-16T12-28-06-437Z-b7fd15be.
+        """
+        d, err = self._req("GET", "/route/" + quote(decision_id, safe=''))
+        if err:
+            return err
+        dec = d.get("decision", d)
+        return "```json\n" + json.dumps(dec, indent=2, ensure_ascii=False)[:3000] + "\n```"
 
     # ----------------------------------------------------------------- teams
     def list_teams(self) -> str:
