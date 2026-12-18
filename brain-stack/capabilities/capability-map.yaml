@@ -1,17 +1,16 @@
 # Ultra-AI Capability Map — brain-stack routing source of truth
 #
-# HAND-AUTHORED INITIAL MAP (CP-W / W-6 initial artifact).
-# Follow-up: scripts/gen-capability-map.mjs (W-6 full) will generate this
-# from CATALOG.md frontmatter, model-zoo.yaml, agents/*.md, teams/*.yaml,
-# .devin/mcp_config.json and the core-api route manifest. Until then this
-# file is authoritative — edit carefully and keep sections consistent.
+# Hand-authored routing map with generated fields. scripts/gen-capability-map.mjs
+# rewrites only: ai.agents.teams, models.zoo.{description,source,policy,candidates}
+# and `updated`. Everything else is hand-written — edit carefully.
+# Run `node scripts/gen-capability-map.mjs [--check]` after changing brain-stack sources.
 #
 # Consumers: skill-classifier (Tier A lookup), complexity-evaluator,
 # ultra-ai-core /route endpoint (W-5), environment files (skills_whitelist),
 # agent staff console, Open WebUI brain-stack tabs.
 #
 schema_version: "1.0"
-updated: "2026-12-09"
+updated: "2026-12-18"
 
 capabilities:
 
@@ -188,8 +187,8 @@ capabilities:
       research_only: [mlm, sam]
       gated_models_disabled: true
     candidates:
-      local: [llama3.2-1b (ollama), deepseek-r1-1.5b (planned)]
-      cloud: [deepseek-v3.2 (needs DEEPSEEK_API_KEY), kimi-k2/k3 (needs MOONSHOT_API_KEY)]
+      local: [llama3.2-1b (ollama), deepseek-r1-1.5b (planned), phi-4-mini (ollama), bge-m3 (ollama)]
+      cloud: [deepseek-v3.2 (needs DEEPSEEK_API_KEY), kimi-k2 (needs MOONSHOT_API_KEY), kimi-k3 (planned, needs MOONSHOT_API_KEY), claude-api (needs ANTHROPIC_API_KEY), deepseek-v3.2-moe (needs DEEPSEEK_API_KEY)]
 
   # ---------- MCP servers ----------
   - id: tools.mcp

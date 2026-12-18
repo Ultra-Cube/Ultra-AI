@@ -27,10 +27,8 @@ Human-readable companion to `capability-map.yaml` — the routing source of
 truth for `skill-classifier`, `complexity-evaluator`, environment profiles,
 and (planned) `ultra-ai-core /route`.
 
-> **Status:** hand-authored initial map (CP-W / W-6 initial artifact).
-> `scripts/gen-capability-map.mjs` will replace this with a generated file
-> once `CATALOG.md` frontmatter, `model-zoo.yaml`, agents, teams, MCP config,
-> and the core-api route manifest are all parseable (W-6 full).
+> **Status:** partly generated. Tables between `GENERATED` markers are written by
+> `node scripts/gen-capability-map.mjs` (`--check` verifies). Everything else is hand-written.
 
 ## How routing uses this map
 
@@ -43,54 +41,74 @@ request → complexity-evaluator (score 0-100)
 ```
 
 ## Capability groups
-
+<!-- BEGIN GENERATED:groups -->
 | Group | Ids | Environments |
 | --- | --- | --- |
 | Meta/routing | `meta.routing`, `meta.docs` | general, research |
 | Development | `dev.api`, `dev.frontend`, `dev.db` | development, devops, design |
 | AI engineering | `ai.rag`, `ai.agents`, `ai.llmops`, `ai.evals`, `ai.finetuning`, `ai.guardrails` | development, research, devops, qa, security |
 | Design/media | `design.ui`, `media.editing` | design, editing |
-| Quality/security/ops | `qa.testing`, `security.audit`, `ops.infra` | qa, security, devops |
+| Quality/security/ops | `qa.testing`, `security.audit`, `ops.infra` | qa, security, business, devops |
 | Business | `business.legal` | business |
 | Runtimes | `runtime.hermes`, `runtime.openclaw` | devops, development |
-| Models | `models.zoo` (8 families) | all |
+| Models | `models.zoo` | all |
 | Tools | `tools.mcp` | all |
+<!-- END GENERATED:groups -->
+## Agent roster
+<!-- BEGIN GENERATED:roster -->
+`brain-stack/agents/` defines 16 agents (a00–a15). Capability ids come from the `agents:` lists in `capability-map.yaml`.
 
-## Agent roster (a00–a15)
-
-`brain-stack/agents/` defines 16 agents. Key routing assignments:
-
-| Agent | Domain |
-| --- | --- |
-| a00-orchestrator | meta.routing — fan-out coordinator |
-| a01-archivist | meta.docs, memory |
-| a02-skill-smith | meta — authoring new SKILL.md packs |
-| a03-architect | ai.agents, dev.api — design review |
-| a04-legal-auditor | business.legal, security.audit |
-| a05-runtime-engineer | ops.infra, runtime.* |
-| a06-brain-engineer | ai.rag, ai.agents — memory/RAG |
-| a07-gateway-engineer | dev.api — core-api/gateway |
-| a08-integrations-engineer | dev.api — external connectors |
-| a09-experience-engineer | dev.frontend, design.ui |
-| a10-desktop-engineer | dev.frontend — desktop shell |
-| a11-foundry-engineer | ai.llmops, ai.finetuning — model registry |
-| a12-gateos-engineer | ops.infra — Gate-OS boundary |
-| a13-ledger-engineer | audit ledger, signed events |
-| a14-qa-security | qa.testing, security.audit, ai.evals, ai.guardrails |
-| a15-docs-i18n | meta.docs — EN/AR documentation |
+| Agent | Role | Capabilities |
+| --- | --- | --- |
+| a00-orchestrator | owns the task board, dispatches Task Cards, is the only agent that talks to the owner. | `meta.routing`, `ai.agents` |
+| a01-archivist | ingests all repo docs into facts, skills, diagram registry; owns memory bank and docs/archive. | `meta.docs` |
+| a02-skill-smith | authors SKILL.md files and assembles the ultra-ai-builder plugin. | — |
+| a03-architect | owns ADRs and API contracts; resolves plan contradictions. | `ai.agents` |
+| a04-legal-auditor | license matrix, ToS review, THIRD_PARTY.md, SBOM. | `security.audit`, `business.legal` |
+| a05-runtime-engineer | runtime supervisor, sidecar lifecycle, reverse-proxy SSO. | `dev.api`, `ops.infra`, `ai.llmops` |
+| a06-brain-engineer | Hermes Agent integration — memory, skill registry, reasoning, MCP. | `ai.rag`, `ai.agents` |
+| a07-gateway-engineer | provider adapters, model policy, Chinese models, routing. | `dev.api`, `dev.db` |
+| a08-integrations-engineer | engine adapters for OpenClaw, Ollama, 9router, n8n, Langflow, Dify, Open WebUI, OpenHands. | — |
+| a09-experience-engineer | console app — adaptive ZeroAI-style UI, chat, automation, 3D control center. | `dev.frontend`, `design.ui` |
+| a10-desktop-engineer | Linux + Windows desktop app packaging and Devin-like workspace. | `dev.frontend` |
+| a11-foundry-engineer | model orchestration, LoRA/distill pipeline, eval on GPU host. | `ai.llmops`, `ai.finetuning` |
+| a12-gateos-engineer | versioned contract + packaging for Gate-OS readiness. Never modifies Gate-OS. | `ops.infra` |
+| a13-ledger-engineer | signed hash-chained event outbox preparing Ultra Core export. No chain keys held. | — |
+| a14-qa-security | test strategy, threat models, reviews every PR from A05-A13, dependency reviews. | `qa.testing`, `security.audit`, `ai.evals`, `ai.guardrails` |
+| a15-docs-i18n | English repo docs, Arabic owner-facing summaries, locales, glossary consistency. | `meta.docs` |
+<!-- END GENERATED:roster -->
 
 ## Teams
-
+<!-- BEGIN GENERATED:teams -->
 `brain-stack/agents/teams/`: anymodelbot, dot, grok-bot, muse, skilltree
 (YAML definitions; runtime profiles under `agents/profiles/{hermes,openclaw}`).
+<!-- END GENERATED:teams -->
 
 ## Model families (model-zoo.yaml)
-
-8 families: `llm, lcm, lam, moe, vlm, slm, mlm, sam`.
+<!-- BEGIN GENERATED:zoo -->
+8 families: `llm, lcm, lam, moe, vlm, slm, mlm, sam` (source: `brain-stack/models/model-zoo.yaml`).
 Policy: permissive licenses only; `mlm`+`sam` research-only; gated models disabled.
-Local candidates run via Ollama :11434 (`llama3.2:1b` registered,
-`deepseek-r1:1.5b` planned); cloud candidates need env keys
-(`DEEPSEEK_API_KEY`, `MOONSHOT_API_KEY`).
+Local candidates: `llama3.2:1b` (registered), `deepseek-r1:1.5b` (planned), `phi4-mini` (registered), `bge-m3` (registered).
+Cloud candidates: `deepseek-v3.2` (needs-key), `kimi-k2` (needs-key), `kimi-k3` (planned), `claude-api` (needs-key), `deepseek-v3.2-moe` (needs-key); env keys: `DEEPSEEK_API_KEY`, `MOONSHOT_API_KEY`, `ANTHROPIC_API_KEY`.
+<!-- END GENERATED:zoo -->
+
+## Inventory
+<!-- BEGIN GENERATED:inventory -->
+| Source | Count |
+| --- | --- |
+| Skills, `skills/ultra-ai-v2` | 48 |
+| Skills, `skills/ai-engineering` | 8 |
+| Skills, `skills/legacy` | 3 |
+| `CATALOG.md` entries | 48 |
+| Agents | 16 |
+| Teams | 5 |
+| Environments | 9 (business, design, development, devops, editing, general, qa, research, security) |
+| Model families / candidates | 8 / 18 |
+| Capabilities | 21 |
+
+Skills in `ultra-ai-v2` missing from `CATALOG.md`: none.
+`CATALOG.md` entries without a skill directory: none.
+<!-- END GENERATED:inventory -->
 
 ## Maintenance rules
 
@@ -100,4 +118,4 @@ Local candidates run via Ollama :11434 (`llama3.2:1b` registered,
    entry in the YAML.
 3. New core-api route group → update `dev.api.routes` in the YAML and
    `docs/audit/api-catalogue.md` together.
-4. When `gen-capability-map.mjs` lands, regenerate rather than hand-edit.
+4. After any change, run `node scripts/gen-capability-map.mjs`; never hand-edit the generated blocks.
