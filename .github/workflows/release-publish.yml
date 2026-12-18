@@ -1,0 +1,47 @@
+# Ultra AI — Ultra Cube Tech (ucubetech.com) — [UCUBETECH-COPYRIGHT]
+# Publishes a GitHub Release when an owner-approved version tag (vX.Y.Z) is pushed.
+# Builds every typed package (incl. the VS Code .vsix) from tracked files, verifies checksums,
+# then creates the release with the archives attached. The signed Windows installer is built
+# on the owner's Windows machine (distribution/scripts/package-desktop-launcher.ps1) and is
+# uploaded separately with `gh release upload` — the runner has no signing certificate.
+name: release-publish
+
+on:
+  push:
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build packages
+        run: node scripts/release-packages.mjs "$GITHUB_REF_NAME"
+
+      - name: Verify checksums
+        run: cd "release-assets/$GITHUB_REF_NAME" && sha256sum -c SHA256SUMS
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          dir="release-assets/$GITHUB_REF_NAME"
+          notes="$dir/RELEASE_NOTES.md"
+          [ -f "$notes" ] || notes=/dev/null
+          gh release create "$GITHUB_REF_NAME" \
+            --title "Ultra AI $GITHUB_REF_NAME" \
+            --notes-file "$notes" \
+            --verify-tag \
+            "$dir"/*

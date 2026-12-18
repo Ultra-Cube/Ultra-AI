@@ -1,7 +1,7 @@
 # Core-API Catalogue — every endpoint (audit v3.1, Workstream E)
 
 **Source of truth:** `platform/backend/core-api/src/index.ts` (inline routes) +
-`src/routes/{workflow,brain-stack,hermes,apps,dcs}.routes.ts` (registered plugins).
+`src/routes/{workflow,brain-stack,hermes,apps,dcs,omniroute,route,agent-os,customers,control-surface}.routes.ts` (registered plugins).
 Generated 2026-11 by static enumeration of `app.METHOD(...)` registrations.
 
 Base URL: `http://localhost:4000` (dev). Frontend proxies via `platform/frontend/app/api/**`.
@@ -67,7 +67,19 @@ Verified live 2026-11: POST→PUT→DELETE round-trip on `tmp-audit-test` skill 
 
 | Method | Path | Purpose |
 |---|---|---|
-| GET | `/hermes/teams` | agent teams merged from `platform/services/agent-teams/teams/*.yaml` + runtime profiles |
+| GET | `/hermes/teams` | agent teams merged from `platform/services/agent-teams/teams/*.yaml` + runtime profiles (5, all active, verified 2026-12-18) |
+| GET | `/hermes/teams/:id/guardrails` | derived team guardrails |
+| POST | `/hermes/teams/:id/dry-run` | evaluate planned actions against guardrails (not enforced at dispatch) |
+## OmniRoute bridge, routing, policy, Agent OS, customers (verified live 2026-12-18)
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/omniroute/health` | read-only probe of OmniRoute :20128 → `{up,status,url}` |
+| GET | `/omniroute/models` | read-only OmniRoute model list (273 at probe time) |
+| POST | `/route` | Task Router decision (classification, complexity); `@ultra-ai/core` |
+| GET/PUT | `/models/policy` | model-routing policy only (`defaultFamily`, `localFirst`, `blockResearchOnly`, `rules`) |
+| GET | `/agent-os/overview`, `/agent-os/agents` | Agent OS state |
+| POST | `/agent-os/route` | Agent OS model selection |
+| GET/PUT | `/customers` | file-backed clients/teams store |
 
 ## Work bus / dispatch
 
@@ -179,7 +191,7 @@ Verified live 2026-11: POST→PUT→DELETE round-trip on `tmp-audit-test` skill 
 
 `src/routes/control-center.routes.ts`, `gateway.routes.ts`, `admin.routes.ts`
 export Express `Router` factories (`createControlCenterRoutes`, etc.) that are
-**not imported anywhere** — verified by repo-wide grep 2026-11. They are not
+**not imported anywhere** (`gateway.routes.ts` also defines a `/route`; the live one is `route.routes.ts`) — verified by repo-wide grep 2026-11. They are not
 mounted on the Fastify app; the live `/api/control-center/*` surface is served
 by Next.js route handlers proxying to the endpoints above. Either mount them,
 wire them into a separate Express service, or delete — decision pending (P10).
