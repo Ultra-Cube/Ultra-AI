@@ -64,12 +64,15 @@ case "${1:-status}" in
     heal_docker; start_hermes; start_bridge; start_api; start_frontend
     # Agent Mirror (Brain-Stack Live tab) is optional: start it only if installed.
     [ -d "$ROOT/external/github-forks/agent-mirror/node_modules" ] && bash "$ROOT/scripts/agent-mirror.sh" up
+    # Cortex Viz (:3010) is optional: start it only if its venv exists.
+    [ -x "$ROOT/external/github-forks/cortex-viz/.venv/bin/python" ] && timeout 240 bash "$ROOT/scripts/cortex-viz.sh" up
     sleep 5 ;;
   down)
     pkill -f 'tsx src/server.ts' 2>/dev/null
     pkill -f 'next dev -p 3000' 2>/dev/null
     pkill -f 'hermes serve' 2>/dev/null
     bash "$ROOT/scripts/agent-mirror.sh" down >/dev/null 2>&1
+    bash "$ROOT/scripts/cortex-viz.sh" down >/dev/null 2>&1
     # The bridge runs as `tsx src/index.ts` (relative path), so stop it by port.
     bpid=$(ss -ltnp 2>/dev/null | grep ':19477 ' | grep -oE 'pid=[0-9]+' | head -1 | cut -d= -f2)
     [ -n "$bpid" ] && kill "$bpid" 2>/dev/null
