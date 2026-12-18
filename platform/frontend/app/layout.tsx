@@ -18,6 +18,7 @@
 // ╚══════════════════════════════════════════════════════════════════════════╝
 
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { Sora, IBM_Plex_Mono } from 'next/font/google';
 
 import './globals.css';
@@ -27,6 +28,7 @@ import AppDock from './components/AppDock';
 import EmbedMode from './components/EmbedMode';
 import ServiceHealthStrip from './components/ServiceHealthStrip';
 import Sidebar from './components/Sidebar';
+import { CREDITS, copyrightLine } from './credits';
 
 const sora = Sora({ subsets: ['latin'], variable: '--font-sora' });
 const plexMono = IBM_Plex_Mono({
@@ -70,8 +72,10 @@ export default function RootLayout({
                 textAlign: 'center',
               }}
             >
-              Ultra AI — (c) Ultra Cube Tech — All rights reserved ·
-              ucubetech.com
+              {CREDITS.product} — {copyrightLine()} ·{' '}
+              <a href={CREDITS.developer.url}>ucubetech.com</a> ·{' '}
+              <a href={CREDITS.team.url}>{CREDITS.team.name}</a> ·{' '}
+              <Link href="/rights">Credits</Link>
             </footer>
           </div>
         </div>

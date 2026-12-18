@@ -22,12 +22,7 @@
 import Link from 'next/link';
 import { Logo } from '../components/Sidebar';
 
-const TEAM_LINKS = [
-  { label: 'Ultra Zone — Developer Zone', href: 'https://ultra-zone.ucubetech.com/' },
-  { label: 'Ultra Cube Technology — Official Site', href: 'https://ucubetech.com/' },
-  { label: 'GitHub Organization — Ultra-Cube', href: 'https://github.com/Ultra-Cube' },
-  { label: 'Repository — Ultra-AI', href: 'https://github.com/Ultra-Cube/Ultra-AI' },
-];
+import { CREDIT_LINKS as TEAM_LINKS } from '../credits';
 
 const STACK = [
   'Hermes Agent — core agent runtime',

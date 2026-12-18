@@ -17,6 +17,8 @@
 // ║                                                                          ║
 // ╚══════════════════════════════════════════════════════════════════════════╝
 
+import { CREDITS, copyrightLine } from '../credits';
+
 export default function AboutPage() {
   return (
     <div className="page narrow">
@@ -98,18 +100,20 @@ export default function AboutPage() {
         <dl className="kv">
           <dt>Development team</dt>
           <dd>
-            <a
-              href="https://ultra-zone.ucubetech.com/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Ultra Zone — ultra-zone.ucubetech.com
+            <a href={CREDITS.team.url} target="_blank" rel="noreferrer">
+              {CREDITS.team.name} — ultra-zone.ucubetech.com
             </a>
           </dd>
           <dt>Owning &amp; supporting company</dt>
           <dd>
-            <a href="https://ucubetech.com/" target="_blank" rel="noreferrer">
-              UltraCube Technology — ucubetech.com
+            <a href={CREDITS.developer.url} target="_blank" rel="noreferrer">
+              {CREDITS.developer.name} — ucubetech.com
+            </a>
+          </dd>
+          <dt>Source</dt>
+          <dd>
+            <a href={CREDITS.repository.url} target="_blank" rel="noreferrer">
+              {CREDITS.repository.name}
             </a>
           </dd>
         </dl>
@@ -130,8 +134,7 @@ export default function AboutPage() {
           </li>
         </ul>
         <p className="muted small">
-          © {new Date().getFullYear()} UltraCube Technology. All rights
-          reserved.
+          {copyrightLine()}
         </p>
       </section>
     </div>

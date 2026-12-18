@@ -20,6 +20,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { CREDITS, copyrightLine } from '../credits';
 
 interface Settings {
   theme: string;
@@ -147,6 +149,21 @@ export default function SettingsPage() {
             <option value={30000}>30s</option>
           </select>
         </label>
+      </section>
+      <section className="card">
+        <h2>About</h2>
+        <p className="muted small">
+          {CREDITS.product} — {CREDITS.tagline}. Built by{' '}
+          <a href={CREDITS.team.url} target="_blank" rel="noreferrer">
+            {CREDITS.team.name}
+          </a>
+          , owned by{' '}
+          <a href={CREDITS.developer.url} target="_blank" rel="noreferrer">
+            {CREDITS.developer.name}
+          </a>
+          . <Link href="/about">About</Link> · <Link href="/rights">Rights &amp; Credits</Link>
+        </p>
+        <p className="muted small">{copyrightLine()}</p>
       </section>
     </div>
   );

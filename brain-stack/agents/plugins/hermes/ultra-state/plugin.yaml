@@ -1,0 +1,7 @@
+name: ultra-state
+version: 0.1.0
+description: "Read-only view of Ultra AI platform state for Hermes: engine matrix, Agent OS overview, agent teams, capability map, model policy. Calls core-api (default http://127.0.0.1:4000); never changes anything."
+author: Ultra Cube Tech
+kind: standalone
+provides_tools:
+  - ultra_state

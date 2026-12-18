@@ -29,6 +29,9 @@ interface Team {
   tasks: string[];
   schedule: string;
   notes: string;
+  enabled: boolean;
+  dataClass: string;
+  monthlyTokenBudget: number;
 }
 
 interface Client {
@@ -36,6 +39,55 @@ interface Client {
   name: string;
   plan: string;
   teams: number;
+  contact: string;
+  locale: string;
+  defaultModel: string;
+  status: string;
+  notes: string;
+}
+
+const STORAGE_KEY = 'ultra-customers';
+const STORAGE_VERSION = 2;
+const DATA_CLASSES = ['public', 'internal', 'confidential', 'restricted'];
+const LOCALES = ['en', 'ar'];
+const CLIENT_STATUS = ['active', 'paused'];
+
+/** "manual" or a 5-field cron expression (minute hour day month weekday). */
+function isValidSchedule(value: string): boolean {
+  const v = value.trim();
+  if (v === 'manual') return true;
+  const parts = v.split(/\s+/);
+  return parts.length === 5 && parts.every((p) => /^[0-9*/,-]+$/.test(p));
+}
+
+/** Fill fields added in v2 so data saved by earlier versions keeps loading. */
+function normalizeClient(c: Partial<Client>): Client {
+  return {
+    id: String(c.id ?? `c${Date.now()}`),
+    name: c.name ?? 'Client',
+    plan: c.plan ?? 'standard',
+    teams: c.teams ?? 0,
+    contact: c.contact ?? '',
+    locale: c.locale ?? 'en',
+    defaultModel: c.defaultModel ?? 'auto',
+    status: c.status ?? 'active',
+    notes: c.notes ?? '',
+  };
+}
+
+function normalizeTeam(t: Partial<Team>): Team {
+  return {
+    id: String(t.id ?? `t${Date.now()}`),
+    name: t.name ?? 'Team',
+    client: t.client ?? '',
+    model: t.model ?? 'auto',
+    tasks: Array.isArray(t.tasks) ? t.tasks : [],
+    schedule: t.schedule ?? 'manual',
+    notes: t.notes ?? '',
+    enabled: t.enabled ?? true,
+    dataClass: t.dataClass ?? 'internal',
+    monthlyTokenBudget: Number(t.monthlyTokenBudget ?? 0) || 0,
+  };
 }
 
 const MODELS = ['hermes-agent', 'omniroute', 'ollama', 'openrouter', 'auto'];
@@ -43,10 +95,16 @@ const TASKS = ['chat', 'automation', 'research', 'code', 'vision', 'scheduled'];
 
 export default function CustomersPage() {
   const [clients, setClients] = useState<Client[]>([
-    { id: 'c1', name: 'Ultra Cube Internal', plan: 'enterprise', teams: 2 },
+    normalizeClient({
+      id: 'c1',
+      name: 'Ultra Cube Internal',
+      plan: 'enterprise',
+      teams: 2,
+      contact: 'ops@ucubetech.com',
+    }),
   ]);
   const [teams, setTeams] = useState<Team[]>([
-    {
+    normalizeTeam({
       id: 't1',
       name: 'Platform Ops',
       client: 'c1',
@@ -54,8 +112,8 @@ export default function CustomersPage() {
       tasks: ['automation', 'scheduled'],
       schedule: '0 9 * * *',
       notes: 'Daily health sweep + incident triage',
-    },
-    {
+    }),
+    normalizeTeam({
       id: 't2',
       name: 'R&D Agents',
       client: 'c1',
@@ -63,7 +121,7 @@ export default function CustomersPage() {
       tasks: ['research', 'code'],
       schedule: 'manual',
       notes: 'Exploration + prototyping workloads',
-    },
+    }),
   ]);
   const [sel, setSel] = useState<string | null>(teams[0].id);
   const [editing, setEditing] = useState(false);
@@ -72,11 +130,11 @@ export default function CustomersPage() {
 
   useEffect(() => {
     try {
-      const raw = localStorage.getItem('ultra-customers');
+      const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const d = JSON.parse(raw);
-        if (d.clients) setClients(d.clients);
-        if (d.teams) setTeams(d.teams);
+        if (Array.isArray(d.clients)) setClients(d.clients.map(normalizeClient));
+        if (Array.isArray(d.teams)) setTeams(d.teams.map(normalizeTeam));
       }
     } catch {
       // ignore
@@ -84,8 +142,38 @@ export default function CustomersPage() {
   }, []);
 
   useEffect(() => {
-    localStorage.setItem('ultra-customers', JSON.stringify({ clients, teams }));
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ version: STORAGE_VERSION, clients, teams })
+    );
   }, [clients, teams]);
+
+  const scheduleError =
+    draft && !isValidSchedule(draft.schedule)
+      ? 'Use "manual" or a 5-field cron expression, e.g. 0 9 * * *'
+      : null;
+
+  const exportJson = () => {
+    const blob = new Blob(
+      [JSON.stringify({ version: STORAGE_VERSION, clients, teams }, null, 2)],
+      { type: 'application/json' }
+    );
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'ultra-customers.json';
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const deleteTeam = (id: string) => {
+    if (!window.confirm('Delete this team?')) return;
+    const rest = teams.filter((t) => t.id !== id);
+    setTeams(rest);
+    setSel(rest[0]?.id ?? null);
+    setEditing(false);
+    setDraft(null);
+  };
 
   const current = teams.find((t) => t.id === sel) || null;
 
@@ -106,7 +194,7 @@ export default function CustomersPage() {
   };
 
   const save = () => {
-    if (!draft) return;
+    if (!draft || !isValidSchedule(draft.schedule)) return;
     setTeams((prev) => prev.map((t) => (t.id === draft.id ? draft : t)));
     setEditing(false);
     setDraft(null);
@@ -135,15 +223,12 @@ export default function CustomersPage() {
         <button
           className="btn primary"
           onClick={() => {
-            const t: Team = {
+            const t: Team = normalizeTeam({
               id: `t${Date.now()}`,
               name: 'New Team',
               client: clients[0]?.id || '',
-              model: 'auto',
-              tasks: [],
-              schedule: 'manual',
-              notes: '',
-            };
+              model: clients[0]?.defaultModel || 'auto',
+            });
             setTeams((p) => [...p, t]);
             setSel(t.id);
             setDraft(t);
@@ -155,15 +240,15 @@ export default function CustomersPage() {
         <button
           className="btn"
           onClick={() =>
-            setClientDraft({
-              id: `c${Date.now()}`,
-              name: 'New Client',
-              plan: 'standard',
-              teams: 0,
-            })
+            setClientDraft(
+              normalizeClient({ id: `c${Date.now()}`, name: 'New Client' })
+            )
           }
         >
           + New Client
+        </button>
+        <button className="btn" onClick={exportJson}>
+          Export JSON
         </button>
       </header>
 
@@ -174,7 +259,8 @@ export default function CustomersPage() {
             <div key={c.id} className="list-item">
               <strong>{c.name}</strong>
               <span className="muted small">
-                {c.plan} · {c.teams} teams
+                {c.plan} · {teams.filter((t) => t.client === c.id).length} teams
+                {c.status === 'paused' ? ' · paused' : ''}
               </span>{' '}
               <button
                 className="btn-link muted small"
@@ -200,6 +286,7 @@ export default function CustomersPage() {
               <strong>{t.name}</strong>
               <span className="muted small">
                 {t.model} · {t.tasks.length} tasks
+                {t.enabled ? '' : ' · disabled'}
               </span>
             </button>
           ))}
@@ -220,6 +307,13 @@ export default function CustomersPage() {
                 >
                   Edit
                 </button>
+                <button
+                  className="btn"
+                  style={{ color: 'var(--bad)' }}
+                  onClick={() => deleteTeam(current.id)}
+                >
+                  Delete
+                </button>
               </div>
               <dl className="kv">
                 <dt>Client</dt>
@@ -236,6 +330,16 @@ export default function CustomersPage() {
                 <dt>Schedule</dt>
                 <dd>
                   <code>{current.schedule}</code>
+                </dd>
+                <dt>Status</dt>
+                <dd>{current.enabled ? 'enabled' : 'disabled'}</dd>
+                <dt>Data class</dt>
+                <dd>{current.dataClass}</dd>
+                <dt>Monthly token budget</dt>
+                <dd>
+                  {current.monthlyTokenBudget > 0
+                    ? current.monthlyTokenBudget.toLocaleString()
+                    : 'unlimited'}
                 </dd>
                 <dt>Notes</dt>
                 <dd>{current.notes || '—'}</dd>
@@ -303,6 +407,53 @@ export default function CustomersPage() {
                   }
                 />
               </label>
+              {scheduleError && (
+                <p className="muted small" style={{ color: 'var(--bad)' }}>
+                  {scheduleError}
+                </p>
+              )}
+              <label>
+                Data class
+                <select
+                  value={draft.dataClass}
+                  onChange={(e) =>
+                    setDraft({ ...draft, dataClass: e.target.value })
+                  }
+                >
+                  {DATA_CLASSES.map((d) => (
+                    <option key={d} value={d}>
+                      {d}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                Monthly token budget (0 = unlimited)
+                <input
+                  type="number"
+                  min={0}
+                  value={draft.monthlyTokenBudget}
+                  onChange={(e) =>
+                    setDraft({
+                      ...draft,
+                      monthlyTokenBudget: Math.max(
+                        0,
+                        Number(e.target.value) || 0
+                      ),
+                    })
+                  }
+                />
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                  checked={draft.enabled}
+                  onChange={(e) =>
+                    setDraft({ ...draft, enabled: e.target.checked })
+                  }
+                />{' '}
+                Enabled
+              </label>
               <label>
                 Notes
                 <textarea
@@ -323,7 +474,11 @@ export default function CustomersPage() {
                 >
                   Cancel
                 </button>
-                <button className="btn primary" onClick={save}>
+                <button
+                  className="btn primary"
+                  onClick={save}
+                  disabled={Boolean(scheduleError)}
+                >
                   Save
                 </button>
               </div>
@@ -359,6 +514,73 @@ export default function CustomersPage() {
                   </option>
                 ))}
               </select>
+            </label>
+            <label>
+              Contact
+              <input
+                value={clientDraft.contact}
+                onChange={(e) =>
+                  setClientDraft({ ...clientDraft, contact: e.target.value })
+                }
+              />
+            </label>
+            <label>
+              Default model
+              <select
+                value={clientDraft.defaultModel}
+                onChange={(e) =>
+                  setClientDraft({
+                    ...clientDraft,
+                    defaultModel: e.target.value,
+                  })
+                }
+              >
+                {MODELS.map((m) => (
+                  <option key={m} value={m}>
+                    {m}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Locale
+              <select
+                value={clientDraft.locale}
+                onChange={(e) =>
+                  setClientDraft({ ...clientDraft, locale: e.target.value })
+                }
+              >
+                {LOCALES.map((l) => (
+                  <option key={l} value={l}>
+                    {l}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Status
+              <select
+                value={clientDraft.status}
+                onChange={(e) =>
+                  setClientDraft({ ...clientDraft, status: e.target.value })
+                }
+              >
+                {CLIENT_STATUS.map((s) => (
+                  <option key={s} value={s}>
+                    {s}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Notes
+              <textarea
+                rows={3}
+                value={clientDraft.notes}
+                onChange={(e) =>
+                  setClientDraft({ ...clientDraft, notes: e.target.value })
+                }
+              />
             </label>
             <div className="modal-actions">
               {clients.some((c) => c.id === clientDraft.id) && (
