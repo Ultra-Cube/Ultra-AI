@@ -128,25 +128,70 @@ export default function CustomersPage() {
   const [draft, setDraft] = useState<Team | null>(null);
   const [clientDraft, setClientDraft] = useState<Client | null>(null);
 
+  // 'server' = persisted in core-api (/customers); 'local' = browser-only fallback.
+  const [storage, setStorage] = useState<'loading' | 'server' | 'local'>('loading');
+
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const d = JSON.parse(raw);
-        if (Array.isArray(d.clients)) setClients(d.clients.map(normalizeClient));
-        if (Array.isArray(d.teams)) setTeams(d.teams.map(normalizeTeam));
+    let cancelled = false;
+    const readLocal = () => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch {
+        return null;
       }
-    } catch {
-      // ignore
-    }
+    };
+    const apply = (d: { clients?: unknown; teams?: unknown } | null) => {
+      if (!d) return;
+      if (Array.isArray(d.clients)) setClients(d.clients.map(normalizeClient));
+      if (Array.isArray(d.teams)) setTeams(d.teams.map(normalizeTeam));
+    };
+    (async () => {
+      try {
+        const res = await fetch('/api/core/customers', { cache: 'no-store' });
+        if (!res.ok) throw new Error(String(res.status));
+        const doc = await res.json();
+        if (cancelled) return;
+        if (doc.exists) {
+          apply(doc);
+        } else {
+          // First run against the server: import what this browser had saved.
+          apply(readLocal());
+        }
+        setStorage('server');
+      } catch {
+        if (cancelled) return;
+        apply(readLocal());
+        setStorage('local');
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   useEffect(() => {
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify({ version: STORAGE_VERSION, clients, teams })
-    );
-  }, [clients, teams]);
+    if (storage === 'loading') return;
+    const body = JSON.stringify({
+      version: STORAGE_VERSION,
+      clients: clients.map(normalizeClient),
+      teams: teams.map(normalizeTeam),
+    });
+    localStorage.setItem(STORAGE_KEY, body);
+    if (storage !== 'server') return;
+    const t = setTimeout(() => {
+      fetch('/api/core/customers', {
+        method: 'PUT',
+        headers: { 'content-type': 'application/json' },
+        body,
+      })
+        .then((r) => {
+          if (!r.ok) setStorage('local');
+        })
+        .catch(() => setStorage('local'));
+    }, 400);
+    return () => clearTimeout(t);
+  }, [clients, teams, storage]);
 
   const scheduleError =
     draft && !isValidSchedule(draft.schedule)
@@ -250,6 +295,16 @@ export default function CustomersPage() {
         <button className="btn" onClick={exportJson}>
           Export JSON
         </button>
+        <span
+          className="muted"
+          title={
+            storage === 'server'
+              ? 'Saved in core-api (/customers)'
+              : 'core-api unreachable: changes are kept in this browser only'
+          }
+        >
+          {storage === 'server' ? 'Saved on server' : storage === 'local' ? 'Browser only (offline)' : 'Loading…'}
+        </span>
       </header>
 
       <div className="split">
