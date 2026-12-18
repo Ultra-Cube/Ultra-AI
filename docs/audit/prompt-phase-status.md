@@ -126,8 +126,8 @@ Plan E is treated as superseded; its phases map onto C (E-P6 Design → C-P9, E-
 | B1.2 Ultra AI as model provider in WebUI | ✅ | CP-M1/CP-M2: core-api `/v1` is the first connection in Open WebUI, default model `ultra-ai/auto`, routed by Agent OS to Ollama (9 tests) |
 | B1.3 WebUI customization (CSS/locale/theme) | 🟡 | Ultra palette CSS and update toast off applied (CP-M2); Arabic locale not configured |
 | B1.4 Ultra APIs as WebUI Tools | ✅ | CP-M2: tool `ultra_ai_control`, action `ultra_open_dashboard`, pipe `ultra_agent_os`, workspace model Ultra Control |
-| B2.1 Hermes dashboard + api_server + bridge | 🟡 | `hermes serve` live on :9119; desktop-bridge online on :19477; dashboard (:9120) not started |
-| B2.2 Hermes as WebUI model provider | 🔴 | depends B2.1 |
+| B2.1 Hermes dashboard + api_server + bridge | ✅ | `hermes serve` :9119, api_server :8642 and dashboard :9120 via `scripts/hermes.sh` (CP-Z1); desktop-bridge :19477 |
+| B2.2 Hermes as WebUI model provider | 🟡 | `scripts/openwebui-setup.sh` registers `HERMES_API_URL` (`host.docker.internal:8642/v1`); labelled paid, no prompts sent in verification |
 | B2.3 Hermes plugins exposing Ultra state | 🔴 | not built |
 | B2.4 Five Hermes agent profiles | ✅ | CP-C1: `brain-stack/agents/profiles/hermes/*.yaml` (5), generated from the team YAMLs |
 | B3.1 OpenClaw clone | ✅ | local fork clone present |
@@ -288,6 +288,8 @@ business environments with per-environment skill/token/model/workflow rules).
 | CP-X AgentVerse-OS WSL attempt | ✅ | `docs/audit/agentverse-os-install-attempt.md` rewritten: prerequisite probe (ZFS/Incus/Tailscale absent) → documented failure point + dual-mode runbook (standalone / inside container / hybrid) + owner actions X-1/X-2/X-3 |
 | CP-Y close-out | ✅ | this table + waiting-queue sync + stray-clone note below + final push |
 
+| CP-Z1 resume after pause | ✅ | Reconciled with CP-T…CP-Y; 4 pending commits pushed (`fe04abf8..8b32d990`); port matrix: 12/14 up (gateway :4100 and ollama :11434 probe down, to recheck). Open WebUI loader covers 6 groups / 27 sections (Control, Brain-Stack, Agents, Automation, Ops, System) with Hermes :9120, OmniRoute and Agent Mirror links. Not yet in loader: `/chat`, `/zeroai`, Prometheus, Alertmanager, Cortex viz |
+| CP-Z2 typed release packages | ✅ | `scripts/release-packages.mjs <version> [--type=…] [--list]`: builds tar.gz per type from **tracked files only** (no `.env`/secrets possible) + `manifest.json` + `SHA256SUMS` into gitignored `release-assets/<tag>/`. Types: skills, devin-skills, openwebui-bundle, docker-stack, automation, desktop-bridge, control-plane, docs, source-core. Run `0.4.0-dev`: 9 packages, `sha256sum -c` all OK, secret-pattern scan of archives empty. **Not built:** signed desktop installer (needs `package-desktop.mjs` + heavy build, WSL wedge risk), VS Code extension `.vsix`; **no git tag/GitHub release created** (owner approval needed) |
 **Note — stray nested clone:** `Ultra-AI/Ultra-AI/` (~1.1 GB, same remote, dirty working tree) exists inside the repo and is intentionally **left as-is** per owner decision. It is untracked and does not affect the build; delete manually if unwanted.
 
 ## F. Waiting queue — owner/external blocked (`docs/audit/waiting-queue.md`)
