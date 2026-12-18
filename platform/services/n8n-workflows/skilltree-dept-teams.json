@@ -26,7 +26,7 @@
     {
       "parameters": {
         "method": "GET",
-        "url": "http://localhost:4000/hermes/teams/skilltree/guardrails",
+        "url": "http://host.docker.internal:4000/hermes/teams/skilltree/guardrails",
         "options": {
           "timeout": 20000
         }
@@ -74,7 +74,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "http://localhost:4000/hermes/teams/skilltree/dry-run",
+        "url": "http://host.docker.internal:4000/hermes/teams/skilltree/dry-run",
         "options": {
           "timeout": 20000
         }
@@ -91,7 +91,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "http://localhost:4000/work/dispatch",
+        "url": "http://host.docker.internal:4000/work/dispatch",
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ team: 'skilltree', trigger: 'schedule', workflow: 'skilltree-dept-teams' }) }}",

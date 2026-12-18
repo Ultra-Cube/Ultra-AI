@@ -1,0 +1,73 @@
+# Ultra AI — Ultra Cube Tech (ucubetech.com) — [UCUBETECH-COPYRIGHT]
+# Manual release-package build. Produces workflow ARTIFACTS only.
+# It does NOT create git tags and does NOT create GitHub releases (owner-approved, manual step;
+# see docs/RELEASE_PACKAGING.md).
+name: release-packages
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version, e.g. 0.4.0-dev (a leading v is optional)"
+        required: true
+        type: string
+      types:
+        description: "Comma-separated package types (empty = all). See docs/RELEASE_PACKAGING.md"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # tags + history for RELEASE_NOTES.md
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Validate inputs
+        env:
+          VERSION: ${{ inputs.version }}
+          TYPES: ${{ inputs.types }}
+        run: |
+          [[ "$VERSION" =~ ^v?[0-9]+\.[0-9]+\.[0-9]+([-+][0-9A-Za-z.-]+)?$ ]] || { echo "bad version"; exit 1; }
+          [[ -z "$TYPES" || "$TYPES" =~ ^[a-z0-9,-]+$ ]] || { echo "bad types"; exit 1; }
+
+      - name: Build packages
+        env:
+          VERSION: ${{ inputs.version }}
+          TYPES: ${{ inputs.types }}
+        run: |
+          if [ -n "$TYPES" ]; then
+            node scripts/release-packages.mjs "$VERSION" "--type=$TYPES"
+          else
+            node scripts/release-packages.mjs "$VERSION"
+          fi
+
+      - name: Verify checksums
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          tag="v${VERSION#v}"
+          cd "release-assets/$tag"
+          sha256sum -c SHA256SUMS
+
+      - name: Upload artifacts
+        env:
+          VERSION: ${{ inputs.version }}
+        run: echo "tag=v${VERSION#v}" >> "$GITHUB_ENV"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ultra-ai-release-${{ env.tag }}
+          path: release-assets/${{ env.tag }}/
+          if-no-files-found: error
+          retention-days: 30

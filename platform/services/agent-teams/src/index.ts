@@ -15,7 +15,7 @@ export interface AgentTeam {
   id: string;
   name: string;
   role: string;
-  status: "declared" | "active" | "paused" | "retired";
+  status: "declared" | "activated" | "active" | "paused" | "retired";
   runtime: string;
   target_port?: number;
   trigger: AgentTeamTrigger;

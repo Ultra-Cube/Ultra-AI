@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { getTeam, loadTeamFile, loadTeams } from './index';
 
 describe('agent-teams registry', () => {
-  it('loads all five declared teams from brain-stack/agents/teams', () => {
+  it('loads all five activated teams from brain-stack/agents/teams', () => {
     const teams = loadTeams();
     expect(teams.map((t) => t.id).sort()).toEqual([
       'anymodelbot',
@@ -14,7 +14,7 @@ describe('agent-teams registry', () => {
       'skilltree',
     ]);
     for (const t of teams) {
-      expect(t.status).toBe('declared');
+      expect(t.status).toBe('activated');
       expect(t.runtime).toBe('hermes');
       expect(t.members.length).toBeGreaterThan(0);
       expect(t.trigger.n8n_workflow).toMatch(/^[a-z0-9-]+$/);

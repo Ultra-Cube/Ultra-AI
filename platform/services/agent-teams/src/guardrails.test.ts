@@ -15,7 +15,7 @@ describe('team guardrails', () => {
       const g = deriveGuardrails(t);
       expect(g.rateLimit.maxRunsPerHour).toBeGreaterThan(0);
       expect(g.internalOnly).toBe(true);
-      expect(g.dryRunDefault).toBe(true); // all teams are still "declared"
+      expect(g.dryRunDefault).toBe(true); // activated teams stay dry-run until "active"
     }
     expect(deriveGuardrails(getTeam('anymodelbot')!).readOnly).toBe(true);
     expect(deriveGuardrails(getTeam('muse')!).memoryScope).toBe('user-scoped');
@@ -87,5 +87,20 @@ describe('team guardrails', () => {
       expect(probes[2].allowed).toBe(false); // write to src/
       expect(a.blocked).toBeGreaterThanOrEqual(3);
     }
+  });
+});
+
+describe('activation state', () => {
+  it('only the "active" status leaves dry-run; "activated" does not', () => {
+    const base = getTeam('dot')!;
+    expect(base.status).toBe('activated');
+    expect(deriveGuardrails(base).dryRunDefault).toBe(true);
+    expect(deriveGuardrails({ ...base, status: 'declared' }).dryRunDefault).toBe(true);
+    expect(deriveGuardrails({ ...base, status: 'active' }).dryRunDefault).toBe(false);
+  });
+  it('dry-run of an activated team performs no live action and blocks probes', () => {
+    const t = dryRun(getTeam('anymodelbot')!, 0, new RateLimiter());
+    expect(t.steps.some((s) => !s.allowed)).toBe(true);
+    expect(t.steps.some((s) => s.rule === 'allowList.apiHosts' && !s.allowed)).toBe(true);
   });
 });

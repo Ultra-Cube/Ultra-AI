@@ -3,7 +3,7 @@
 id: anymodelbot
 name: AnyModelBot
 role: background-code-review
-status: declared
+status: activated  # n8n workflow published, dry-run enforced (docs/audit/agent-teams-activation-evidence.md)
 runtime: hermes
 target_port: 9119
 trigger:

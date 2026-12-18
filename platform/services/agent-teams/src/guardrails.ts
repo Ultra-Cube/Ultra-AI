@@ -15,7 +15,7 @@ export interface TeamGuardrails {
   readOnly: boolean;
   internalOnly: boolean;
   memoryScope: 'user-scoped' | 'project';
-  /** Teams stay in dry-run until their status is "active". */
+  /** Teams stay in dry-run until their status is "active" ("declared" and "activated" are dry-run). */
   dryRunDefault: boolean;
 }
 
