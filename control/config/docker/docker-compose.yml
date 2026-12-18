@@ -109,6 +109,9 @@ services:
       - WEBUI_AUTH=false
       - ENABLE_OLLAMA_API=true
       - WEBUI_NAME=Ultra AI
+      # UI language default. English stays the default; Arabic (ar / ar-BH) is selectable per user in
+      # Settings > General > Language. Start with OWUI_DEFAULT_LOCALE=ar to make Arabic the default.
+      - DEFAULT_LOCALE=${OWUI_DEFAULT_LOCALE:-en-US}
       - ENABLE_VERSION_UPDATE_CHECK=false
       - ULTRA_CORE_API=http://host.docker.internal:4000
       # SSO (verified end-to-end — see docs/OPEN_WEBUI_INTEGRATION.md):

@@ -36,7 +36,10 @@
         ['models', 'Models', 'dash', DASH + '/models', 'Model policy and entries'],
         ['gateway', 'Model Gateway', 'dash', DASH + '/gateway', 'Providers and routing'],
         ['control-center', 'Control Center', 'dash', DASH + '/control-center', 'Operations console'],
-        ['skills', 'Skills', 'dash', DASH + '/skills', 'Skill catalogue']
+        ['skills', 'Skills', 'dash', DASH + '/skills', 'Skill catalogue'],
+        ['chat', 'Ultra Chat', 'dash', DASH + '/chat', 'Ultra AI native chat page'],
+        ['zeroai', 'Zero AI', 'dash', DASH + '/zeroai', 'Zero AI edge panel'],
+        ['agents', 'Agents', 'dash', DASH + '/agents', 'Agent orb scene']
       ]
     },
     {
@@ -54,6 +57,7 @@
       title: 'Agents',
       items: [
         ['hermes-teams', 'Hermes Teams', 'dash', DASH + '/hermes', 'Teams panel'],
+        ['hermes-agent', 'Hermes Agent', 'dash', DASH + '/hermes/agent', 'Hermes agent chat page (paid model)'],
         ['hermes-dashboard', 'Hermes Dashboard', 'frame', 'http://' + HOST + ':9120/', 'Hermes web dashboard (chat costs money)'],
         ['agent-mirror', 'Agent Mirror', 'frame', 'http://' + HOST + ':3008/', 'Live agent mirror']
       ]
@@ -69,7 +73,10 @@
       title: 'Ops',
       items: [
         ['grafana', 'Grafana', 'tab', 'http://' + HOST + ':3001/', 'Metrics (forbids framing: opens in a new tab)'],
-        ['omniroute', 'OmniRoute Dashboard', 'tab', 'http://' + HOST + ':20128/dashboard', 'Router dashboard (forbids framing: opens in a new tab)']
+        ['omniroute', 'OmniRoute Dashboard', 'tab', 'http://' + HOST + ':20128/dashboard', 'Router dashboard (forbids framing: opens in a new tab)'],
+        ['prometheus', 'Prometheus', 'tab', 'http://' + HOST + ':9090/', 'Metrics and targets (opens in a new tab)'],
+        ['alertmanager', 'Alertmanager', 'tab', 'http://' + HOST + ':9093/', 'Alerts and silences (opens in a new tab)'],
+        ['cortex-viz', 'Cortex Viz', 'tab', 'http://' + HOST + ':3010/', 'Brain-Stack memory graph; start with scripts/cortex-viz.sh up (opens in a new tab)']
       ]
     },
     {

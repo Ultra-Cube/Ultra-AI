@@ -196,6 +196,7 @@ def upsert(kind, id_, rel):
 
 
 upsert("tool", "ultra_ai_control", "tools/ultra_ai_control.py")
+upsert("tool", "ultra_openclaw", "tools/ultra_openclaw.py")
 for fid, rel in (("ultra_open_dashboard", "functions/ultra_open_dashboard_action.py"),
                  ("ultra_agent_os", "functions/ultra_agent_os_pipe.py")):
     if upsert("function", fid, rel):
@@ -226,6 +227,13 @@ else:
     verb = "created"
 print("workspace model ultra-control:", verb if st == 200 else "FAILED")
 
+# --- locale ----------------------------------------------------------------
+# DEFAULT_LOCALE comes from the compose env (OWUI_DEFAULT_LOCALE, default en-US). Arabic (ar, ar-BH)
+# is always selectable per user. This only reports state; it never changes the default.
+st, pub = call("GET", "/api/config", quiet=True)
+dl = pub.get("default_locale") if st == 200 and isinstance(pub, dict) else None
+print("locale: default =", repr(dl) or "unknown", "| Arabic selectable per user (ar / ar-BH);",
+      "set OWUI_DEFAULT_LOCALE=ar and recreate open-webui to make it the default")
 # --- verify ----------------------------------------------------------------
 st, d = call("GET", "/api/models")
 ids = [x["id"] for x in (d.get("data", []) if isinstance(d, dict) else [])]
