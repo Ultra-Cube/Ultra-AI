@@ -1,4 +1,23 @@
 #!/usr/bin/env node
+// ╔══════════════════════════════════════════════════════════════════════════╗
+// ║                                                                          ║
+// ║ ██╗   ██╗ ██╗     ███████╗ ██████╗   █████╗            █████╗  ██╗       ║
+// ║ ██║   ██║ ██║    ╚══██╔══╝ ██╔══██╗ ██╔══██╗          ██╔══██╗ ██║       ║
+// ║ ██║   ██║ ██║       ██║    ██████╔╝ ███████║          ███████║ ██║       ║
+// ║ ╚██╗   ██╔╝██║       ██║    ██╔══██║ ██╔══██║          ██╔══██║ ██║      ║
+// ║  ╚████╔╝  ███████╗  ██║    ██║  ██║ ██║  ██║          ██║  ██║ ██║       ║
+// ║   ╚═══╝   ╚══════╝  ╚═╝    ╚═╝  ╚═╝ ╚═╝  ╚═╝          ╚═╝  ╚═╝ ╚═╝       ║
+// ║                                                                          ║
+// ║ Project   : Ultra AI — Proprietary AI Platform                           ║
+// ║ Developer : Ultra Cube Tech — ucubetech.com                              ║
+// ║ Team      : Ultra Zone Team — ultra-zone.ucubetech.com                   ║
+// ║ GitHub Org: github.com/Ultra-Cube                                        ║
+// ║ Repository: github.com/Ultra-Cube/Ultra-AI                               ║
+// ║ Copyright : (c) Ultra Cube Tech — All rights reserved                    ║
+// ║ [UCUBETECH-COPYRIGHT]                                                    ║
+// ║                                                                          ║
+// ╚══════════════════════════════════════════════════════════════════════════╝
+
 /**
  * gen-team-artifacts.mjs — CP-C1 (AT-04, AT-05, AT-06).
  *
@@ -373,36 +392,49 @@ function modelRouterWorkflow() {
     '/models/entries',
     [480, 0]
   );
+  // B5.4: OmniRoute model list through core-api (key stays server-side). Read-only;
+  // continueOnFail so the router still answers when OmniRoute is down.
+  const omni = {
+    ...http(`${wf}-omniroute`, 'Fetch OmniRoute models', 'GET', '/omniroute/models', [720, 0]),
+    continueOnFail: true,
+    alwaysOutputData: true,
+  };
   const pick = {
     parameters: {
       jsCode: [
         "const family = $('Webhook').first().json.body?.family ?? $('Fetch policy').first().json.policy.defaultFamily;",
         "const policy = $('Fetch policy').first().json.policy;",
         'const rule = policy.rules.find((r) => r.family === family);',
-        "const ok = $input.first().json.entries.filter((e) => e.family === family && e.enabled && e.available && !(rule?.localOnly && e.tier !== 'local'));",
+        "const ok = $('Fetch entries').first().json.entries.filter((e) => e.family === family && e.enabled && e.available && !(rule?.localOnly && e.tier !== 'local'));",
         'ok.sort((a, b) => (policy.localFirst && a.tier !== b.tier ? (a.tier === "local" ? -1 : 1) : a.priority - b.priority));',
         'const preferred = rule ? ok.find((e) => rule.prefer.includes(e.id)) : undefined;',
         'const chosen = preferred ?? ok[0];',
-        "return [{ json: { family, model: chosen?.id ?? null, tier: chosen?.tier ?? null, reason: chosen ? (preferred ? 'rule-prefer' : 'priority') : 'no-eligible-model' } }];",
+        'const omni = $input.first().json ?? {};',
+        'const omniModels = Array.isArray(omni.models) ? omni.models.map((m) => m.id) : [];',
+        "const omniroute = { up: omni.up === true, count: omniModels.length, models: omniModels.slice(0, 50) };",
+        "if (chosen) return [{ json: { family, model: chosen.id, tier: chosen.tier, via: 'model-zoo', reason: preferred ? 'rule-prefer' : 'priority', omniroute } }];",
+        "const fallback = !rule?.localOnly && omniroute.up ? omniModels[0] : undefined;",
+        "return [{ json: { family, model: fallback ?? null, tier: fallback ? 'omniroute' : null, via: fallback ? 'omniroute' : null, reason: fallback ? 'omniroute-fallback' : 'no-eligible-model', omniroute } }];",
       ].join('\n'),
     },
     id: `${wf}-pick`,
     name: 'Pick model',
     type: 'n8n-nodes-base.code',
     typeVersion: 2,
-    position: [720, 0],
+    position: [960, 0],
   };
   return {
     name: wf,
     id: wf,
     active: false,
-    nodes: [hook, policy, entries, pick],
+    nodes: [hook, policy, entries, omni, pick],
     connections: {
       [hook.name]: { main: [[{ node: policy.name, type: 'main', index: 0 }]] },
       [policy.name]: {
         main: [[{ node: entries.name, type: 'main', index: 0 }]],
       },
-      [entries.name]: { main: [[{ node: pick.name, type: 'main', index: 0 }]] },
+      [entries.name]: { main: [[{ node: omni.name, type: 'main', index: 0 }]] },
+      [omni.name]: { main: [[{ node: pick.name, type: 'main', index: 0 }]] },
     },
     settings: { executionOrder: 'v1' },
     tags: [],

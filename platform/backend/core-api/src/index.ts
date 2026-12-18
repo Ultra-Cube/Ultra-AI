@@ -35,6 +35,8 @@ import { brainGraphRoutes } from './routes/brain-graph.routes';
 import { brainStackRoutes } from './routes/brain-stack.routes';
 import { controlSurfaceRoutes } from './routes/control-surface.routes';
 import { dcsRoutes } from './routes/dcs.routes';
+import { customersRoutes } from './routes/customers.routes';
+import { omniRouteRoutes } from './routes/omniroute.routes';
 import { hermesRoutes } from './routes/hermes.routes';
 import { openAiCompatRoutes } from './routes/openai-compat.routes';
 import { routeRoutes } from './routes/route.routes';
@@ -244,6 +246,12 @@ export async function buildApp(context?: AppContext): Promise<FastifyInstance> {
     dataDir: path.join(process.cwd(), 'data'),
   });
   await app.register(routeRoutes, {
+    repoRoot: path.resolve(process.cwd(), '../../..'),
+  });
+  await app.register(customersRoutes, {
+    dataDir: path.join(process.cwd(), 'data'),
+  });
+  await app.register(omniRouteRoutes, {
     repoRoot: path.resolve(process.cwd(), '../../..'),
   });
 

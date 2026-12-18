@@ -56,14 +56,33 @@
     },
     {
       "parameters": {
-        "jsCode": "const family = $('Webhook').first().json.body?.family ?? $('Fetch policy').first().json.policy.defaultFamily;\nconst policy = $('Fetch policy').first().json.policy;\nconst rule = policy.rules.find((r) => r.family === family);\nconst ok = $input.first().json.entries.filter((e) => e.family === family && e.enabled && e.available && !(rule?.localOnly && e.tier !== 'local'));\nok.sort((a, b) => (policy.localFirst && a.tier !== b.tier ? (a.tier === \"local\" ? -1 : 1) : a.priority - b.priority));\nconst preferred = rule ? ok.find((e) => rule.prefer.includes(e.id)) : undefined;\nconst chosen = preferred ?? ok[0];\nreturn [{ json: { family, model: chosen?.id ?? null, tier: chosen?.tier ?? null, reason: chosen ? (preferred ? 'rule-prefer' : 'priority') : 'no-eligible-model' } }];"
+        "method": "GET",
+        "url": "http://host.docker.internal:4000/omniroute/models",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "model-router-omniroute",
+      "name": "Fetch OmniRoute models",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        0
+      ],
+      "continueOnFail": true,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const family = $('Webhook').first().json.body?.family ?? $('Fetch policy').first().json.policy.defaultFamily;\nconst policy = $('Fetch policy').first().json.policy;\nconst rule = policy.rules.find((r) => r.family === family);\nconst ok = $('Fetch entries').first().json.entries.filter((e) => e.family === family && e.enabled && e.available && !(rule?.localOnly && e.tier !== 'local'));\nok.sort((a, b) => (policy.localFirst && a.tier !== b.tier ? (a.tier === \"local\" ? -1 : 1) : a.priority - b.priority));\nconst preferred = rule ? ok.find((e) => rule.prefer.includes(e.id)) : undefined;\nconst chosen = preferred ?? ok[0];\nconst omni = $input.first().json ?? {};\nconst omniModels = Array.isArray(omni.models) ? omni.models.map((m) => m.id) : [];\nconst omniroute = { up: omni.up === true, count: omniModels.length, models: omniModels.slice(0, 50) };\nif (chosen) return [{ json: { family, model: chosen.id, tier: chosen.tier, via: 'model-zoo', reason: preferred ? 'rule-prefer' : 'priority', omniroute } }];\nconst fallback = !rule?.localOnly && omniroute.up ? omniModels[0] : undefined;\nreturn [{ json: { family, model: fallback ?? null, tier: fallback ? 'omniroute' : null, via: fallback ? 'omniroute' : null, reason: fallback ? 'omniroute-fallback' : 'no-eligible-model', omniroute } }];"
       },
       "id": "model-router-pick",
       "name": "Pick model",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        720,
+        960,
         0
       ]
     }
@@ -92,6 +111,17 @@
       ]
     },
     "Fetch entries": {
+      "main": [
+        [
+          {
+            "node": "Fetch OmniRoute models",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch OmniRoute models": {
       "main": [
         [
           {

@@ -1,4 +1,23 @@
 #!/usr/bin/env bash
+# ╔══════════════════════════════════════════════════════════════════════════╗
+# ║                                                                          ║
+# ║ ██╗   ██╗ ██╗     ███████╗ ██████╗   █████╗            █████╗  ██╗       ║
+# ║ ██║   ██║ ██║    ╚══██╔══╝ ██╔══██╗ ██╔══██╗          ██╔══██╗ ██║       ║
+# ║ ██║   ██║ ██║       ██║    ██████╔╝ ███████║          ███████║ ██║       ║
+# ║ ╚██╗   ██╔╝██║       ██║    ██╔══██║ ██╔══██║          ██╔══██║ ██║      ║
+# ║  ╚████╔╝  ███████╗  ██║    ██║  ██║ ██║  ██║          ██║  ██║ ██║       ║
+# ║   ╚═══╝   ╚══════╝  ╚═╝    ╚═╝  ╚═╝ ╚═╝  ╚═╝          ╚═╝  ╚═╝ ╚═╝       ║
+# ║                                                                          ║
+# ║ Project   : Ultra AI — Proprietary AI Platform                           ║
+# ║ Developer : Ultra Cube Tech — ucubetech.com                              ║
+# ║ Team      : Ultra Zone Team — ultra-zone.ucubetech.com                   ║
+# ║ GitHub Org: github.com/Ultra-Cube                                        ║
+# ║ Repository: github.com/Ultra-Cube/Ultra-AI                               ║
+# ║ Copyright : (c) Ultra Cube Tech — All rights reserved                    ║
+# ║ [UCUBETECH-COPYRIGHT]                                                    ║
+# ║                                                                          ║
+# ╚══════════════════════════════════════════════════════════════════════════╝
+
 # dev-stack.sh — start, stop, or check the Ultra-AI dev services inside WSL (CP-A).
 # Usage: bash scripts/dev-stack.sh [up|down|status]
 # Detached with setsid so the services survive the calling shell. Logs: /tmp/ua-*.log
@@ -23,6 +42,13 @@ start_api() {
   (cd "$ROOT/platform/backend/core-api" && setsid nohup npx tsx src/server.ts \
     > /tmp/ua-core-api.log 2>&1 < /dev/null &)
   wait_port 4000 60 && echo "core-api up" || echo "core-api failed (see /tmp/ua-core-api.log)"
+}
+start_gateway() {
+  # API gateway defaults to :20129 (src/server.ts); the port matrix expects :4100.
+  up_port 4100 && { echo "gateway already up"; return; }
+  (cd "$ROOT/platform/api/gateway" && GATEWAY_PORT=4100 setsid nohup npx tsx src/server.ts \
+    > /tmp/ua-gateway.log 2>&1 < /dev/null &)
+  wait_port 4100 40 && echo "gateway up" || echo "gateway failed (see /tmp/ua-gateway.log)"
 }
 start_bridge() {
   # desktop-bridge (:19477) runs engine lifecycle RPC for the dashboard controls.
@@ -61,7 +87,7 @@ heal_docker() {
 
 case "${1:-status}" in
   up)
-    heal_docker; start_hermes; start_bridge; start_api; start_frontend
+    heal_docker; start_hermes; start_bridge; start_api; start_gateway; start_frontend
     # Agent Mirror (Brain-Stack Live tab) is optional: start it only if installed.
     [ -d "$ROOT/external/github-forks/agent-mirror/node_modules" ] && bash "$ROOT/scripts/agent-mirror.sh" up
     # Cortex Viz (:3010) is optional: start it only if its venv exists.
@@ -76,7 +102,7 @@ case "${1:-status}" in
     # The bridge runs as `tsx src/index.ts` (relative path), so stop it by port.
     bpid=$(ss -ltnp 2>/dev/null | grep ':19477 ' | grep -oE 'pid=[0-9]+' | head -1 | cut -d= -f2)
     [ -n "$bpid" ] && kill "$bpid" 2>/dev/null
-    echo "stopped core-api, frontend, hermes, desktop-bridge, agent-mirror" ;;
+    echo "stopped core-api, gateway (via 'tsx src/server.ts' pkill), frontend, hermes, desktop-bridge, agent-mirror" ;;
   status) ;;
   *) echo "usage: $0 [up|down|status]"; exit 2 ;;
 esac
