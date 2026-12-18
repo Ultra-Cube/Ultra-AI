@@ -1,0 +1,59 @@
+{
+  "name": "ultra-ai-vscode",
+  "displayName": "Ultra AI",
+  "description": "Ultra AI control panel, dashboards, brain-stack routing and platform health inside VS Code, Kiro and Code-OSS.",
+  "version": "0.4.0",
+  "publisher": "ultra-cube",
+  "license": "SEE LICENSE IN LICENSE",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Ultra-Cube/Ultra-AI"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["AI", "Other"],
+  "icon": "icon.png",
+  "main": "./extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "commands": [
+      { "command": "ultraAi.openControlPanel", "title": "Open Control Panel", "category": "Ultra AI" },
+      { "command": "ultraAi.openDashboard", "title": "Open Dashboard", "category": "Ultra AI" },
+      { "command": "ultraAi.openHermesDashboard", "title": "Open Hermes Dashboard", "category": "Ultra AI" },
+      { "command": "ultraAi.routeSelection", "title": "Route Selection", "category": "Ultra AI" },
+      { "command": "ultraAi.showHealth", "title": "Show Platform Health", "category": "Ultra AI" }
+    ],
+    "menus": {
+      "editor/context": [
+        { "command": "ultraAi.routeSelection", "when": "editorHasSelection", "group": "navigation@99" }
+      ]
+    },
+    "configuration": {
+      "title": "Ultra AI",
+      "properties": {
+        "ultraAi.coreApiUrl": {
+          "type": "string",
+          "default": "http://localhost:4000",
+          "description": "Base URL of the Ultra AI core-api (used for /route, /health and /engines/matrix)."
+        },
+        "ultraAi.openWebUiUrl": {
+          "type": "string",
+          "default": "http://localhost:8080",
+          "description": "URL of the Open WebUI control panel."
+        },
+        "ultraAi.dashboardUrl": {
+          "type": "string",
+          "default": "http://localhost:3000",
+          "description": "URL of the Ultra AI dashboard (frontend)."
+        },
+        "ultraAi.hermesDashboardUrl": {
+          "type": "string",
+          "default": "http://localhost:9120",
+          "description": "URL of the Hermes dashboard."
+        }
+      }
+    }
+  }
+}

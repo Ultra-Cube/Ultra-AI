@@ -79,8 +79,37 @@ function composeBundle(dir, files) {
     "Some services use `build:` contexts that need the full source tree (see the `source-core` package); images are not bundled.\n");
 }
 
+/** VS Code / Kiro / Code-OSS extension (.vsix) built with vsce from tracked files copied to a temp dir.
+ *  Returns the built archive path, or null (with a warning) when vsce is unavailable. */
+function buildVsix(files, outDir) {
+  const tmp = mkdtempSync(join(tmpdir(), "ultra-vsix-"));
+  try {
+    const prefix = "platform/extensions/ultra-ai-vscode/";
+    const dir = join(tmp, "ext");
+    for (const f of files.filter((x) => x.startsWith(prefix))) {
+      const dest = join(dir, f.slice(prefix.length));
+      mkdirSync(dirname(dest), { recursive: true });
+      cpSync(join(ROOT, f), dest);
+    }
+    const pkg = JSON.parse(readFileSync(join(dir, "package.json"), "utf8"));
+    const name = `${pkg.name}-${pkg.version}.vsix`;
+    const archive = join(outDir, name);
+    try {
+      execFileSync("npx", ["--yes", "@vscode/vsce@latest", "package", "--no-dependencies", "-o", archive], { cwd: dir, stdio: "inherit", timeout: 600000 });
+    } catch (e) {
+      console.warn(`[warn] vsix: vsce unavailable or failed (${e.message}); skipping`);
+      return null;
+    }
+    return { name, archive };
+  } finally { rmSync(tmp, { recursive: true, force: true }); }
+}
 /** type -> { description, paths (git pathspecs), exclude (regex on file path) } */
 const TYPES = {
+  vsix: {
+    description: "Ultra AI extension (.vsix) for VS Code / Kiro / Code-OSS (needs npx + network for vsce)",
+    paths: ["platform/extensions/ultra-ai-vscode"],
+    custom: buildVsix,
+  },
   skills: {
     description: "Brain-stack skills, agents, commands, rules, hooks, environments, capability map",
     paths: ["brain-stack"],
@@ -196,6 +225,15 @@ for (const type of wanted) {
   if (def.exclude) files = files.filter((f) => !def.exclude.test(f));
   files = files.filter((f) => !SECRET_ENV.test(f) && existsSync(join(ROOT, f)));
   if (files.length === 0) { console.warn(`[skip] ${type}: no tracked files`); continue; }
+  if (def.custom) {
+    const built = def.custom(files, out);
+    if (!built) continue;
+    const digest = sha(built.archive);
+    sums.push(`${digest}  ${built.name}`);
+    manifest.packages.push({ type, description: def.description, file: built.name, files: files.length, bytes: statSync(built.archive).size, sha256: digest });
+    console.log(`[ok] ${type.padEnd(18)} ${String(files.length).padStart(6)} files  ${(statSync(built.archive).size / 1024).toFixed(0).padStart(7)} KiB`);
+    continue;
+  }
   const name = `ultra-ai-${type}-${tag}.tar.gz`;
   const prefix = `ultra-ai-${type}-${tag}`;
   const archive = join(out, name);
