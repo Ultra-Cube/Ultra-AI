@@ -3,7 +3,7 @@
 
 > Source: `PROMPT.md` (1,738 lines) contains **four embedded plans**. This file
 > tracks every phase, sub-task, and owner requirement (T/N/U items) with an
-> evidence-based status. Branch: `Release/Dev`. Last updated: 2026-12-11 (round CP-T/U in progress — see §CP).
+> evidence-based status. Branch: `Release/Dev`. Last updated: 2026-12-18 (CP-Z7 status reconciliation — see §CP). Teams/AT rows were not touched by CP-Z7.
 >
 > **Status legend:** ✅ DONE (verified) · 🟡 PARTIAL · 🔴 NOT STARTED ·
 > ⛔ BLOCKED (needs owner/external) · ⚪ SUPERSEDED
@@ -32,7 +32,7 @@ Plan E is treated as superseded; its phases map onto C (E-P6 Design → C-P9, E-
 | P0.2 Mermaid/diagram audit | ✅ | `docs/audit/diagrams-audit.md` (117 legacy + new) |
 | P0.3 Conflict register | ✅ | `docs/audit/conflict-register.md`; ADR-004/005 series |
 | P0.4 Branch review & selection | ✅ | `docs/audit/branch-decision.md` → `Release/Dev` |
-| P0.5 Master agent prompt v3 | 🟡 | PROMPT.md itself is the operative prompt; dedicated `brain-stack/prompts/ultra-ai-master-v3.md` roster file not confirmed |
+| P0.5 Master agent prompt v3 | ✅ | CP-Z7: `brain-stack/prompts/ultra-ai-master-v3.md` is tracked (`git ls-files brain-stack/prompts`: also `ultra-ai-master-build.md`, `ultra-ai-build-prompt.md`); PROMPT.md stays the operative prompt |
 | P0.6 Memory registration | ✅ | `brain-stack/memory/planning/` phase entries + `ops/status.md` |
 | **Gate G0** | ✅ | `docs/audit/g0-gate-report.md` |
 
@@ -52,26 +52,26 @@ Plan E is treated as superseded; its phases map onto C (E-P6 Design → C-P9, E-
 
 | Item | Status | Evidence / gap |
 | --- | --- | --- |
-| P2.1 Open WebUI as shell | 🟡 | CP-M2: Open WebUI v0.13.3 is the primary shell on :8080 (`docs/audit/openwebui-primary-shell.md`). core-api `/v1` is its first connection, default model `ultra-ai/auto`; tool `ultra_ai_control`, action `ultra_open_dashboard`, pipe `ultra_agent_os`, workspace model Ultra Control; Ultra palette CSS; update toast off; `scripts/openwebui-setup.sh` is idempotent. `/webui` proxy, `/chat` embed and SSO headers remain. Not every Next.js page is ported (P2.2); Arabic locale not configured |
-| P2.2 Port features into Open WebUI | 🟡 | CP-M2: the control tool, the dashboard action, the Agent OS pipe and the Ultra Control workspace model live in Open WebUI. The Next.js pages (`/models`, `/workspace`, `/studio`, `/customers`, `/brain-stack`, `/settings`, `/about`, `/control-center`) are still separate pages and are not ported as Functions or Tools |
+| P2.1 Open WebUI as shell | 🟡 | CP-M2: Open WebUI v0.13.3 is the primary shell on :8080 (`docs/audit/openwebui-primary-shell.md`). core-api `/v1` is its first connection, default model `ultra-ai/auto`; tool `ultra_ai_control`, action `ultra_open_dashboard`, pipe `ultra_agent_os`, workspace model Ultra Control; Ultra palette CSS; update toast off; `scripts/openwebui-setup.sh` is idempotent. CP-Z7 probe 2026-12-18: `:8080` 200, `/api/config` reports `Ultra AI (Open WebUI)` v0.13.3; `:3000/webui` 307 (proxy) and `:3000/chat` 200; `control/config/docker/open-webui/loader.js` now registers 35 sections (was 27 at CP-Z1); `openwebui-setup.sh` also upserts tool `ultra_openclaw`. Not every Next.js page is ported (P2.2); Arabic locale not configured (`/api/config` `default_locale` en-US, `i18n` empty) |
+| P2.2 Port features into Open WebUI | 🟡 | CP-M2: the control tool, the dashboard action, the Agent OS pipe and the Ultra Control workspace model live in Open WebUI. The Next.js pages (`/models`, `/workspace`, `/studio`, `/customers`, `/brain-stack`, `/settings`, `/about`, `/control-center`) are still separate pages and are not ported as Functions or Tools. CP-Z7: the loader embeds 35 sections (links/frames to those pages and to Hermes, OmniRoute, Agent Mirror), which is navigation, not a port; no new Functions/Tools beyond `ultra_openclaw` (`git ls-files control/config/docker/open-webui`) |
 | P2.3 Auth/SSO | ✅ | `middleware.ts` trusted-identity headers + `WEBUI_AUTH`; verified live |
-| P2.4 Hermes integration (R5) | 🟡 | Hermes runs natively (`hermes serve`, :9119, `/api/health` 200). CP-O: desktop-bridge online on :19477. CP-P: JSON-RPC 2.0 round trip verified (`gateway.ping`, `ping`, `gateway.capabilities`, `session.list`; `docs/spikes/at-01-hermes-openclaw-interop.md`). Dashboard :9120 not started |
+| P2.4 Hermes integration (R5) | 🟡 | Hermes runs natively (`hermes serve`, :9119, `/api/health` 200). CP-O: desktop-bridge online on :19477. CP-P: JSON-RPC 2.0 round trip verified (`gateway.ping`, `ping`, `gateway.capabilities`, `session.list`; `docs/spikes/at-01-hermes-openclaw-interop.md`). CP-Z7 probe 2026-12-18: `scripts/hermes.sh status` → `serve :9119` HTTP 200 (Hermes 0.23.1), `:19477` bridge up; **dashboard :9120 and api_server :8642 answer HTTP 000 (not running)**. Start with `scripts/hermes.sh` |
 | P2.5 OpenClaw (R8) | ✅ | `external-integrations/AI-assistant_openclaw` full clone; gateway **live :18789** (verified) |
 | P2.6 n8n + agent teams (R9) | ✅ | CP-C1: 7 workflows (5 team, `team-escalation`, `model-router`) generated by `scripts/gen-team-artifacts.mjs` and imported into `ultra-ai-n8n` (inactive by design while teams are declared) |
-| P2.7 OmniRoute fix (R25) | ⛔ | 2026-12-09 retry at 12 GB: `build:backend` started (Turbopack) then WSL wedged (`0x8007274c`); installing the published `omniroute@3.8.55` package into a user prefix wedged WSL again at 2 GB. Both reverted. Needs a bigger or isolated host (see `agentverse-os-evaluation.md`) |
-| P2.8 Docker ops (R24) | 🟡 | C-016 closed 2026-12-10: Docker Desktop WSL integration for Ubuntu enabled, `docker` works inside WSL. Prometheus, Alertmanager and Open WebUI recreated after stale bind mounts; ollama/n8n/grafana/postgres containers up. Compose stack inside WSL not re-verified |
-| P2.9 System installs (R26) | 🟡 | Ollama ✅ (container, `llama3.2:1b`); Obsidian detect-only ✅; **AirLLM not installed** |
-| P2.10 Directory-Control-Systems (R22) | 🟡 | CP-K2: README and LICENSE. CP-Q: controller-manager loads, repo-root resolution, package.json UNLICENSED and private, unused dependencies removed, `node --test` 7/7. Distribution domain degraded: `distribution/releases` and `templates` do not exist |
+| P2.7 OmniRoute fix (R25) | ✅ | Local build and npm install both wedged WSL (2026-12-09), so OmniRoute runs from the prebuilt image `diegosouzapw/omniroute:3.8.55` (container `ultra-ai-omniroute`, healthy, 3 GB cap; `docs/audit/omniroute-docker.md`, commit `e0495b6f`). CP-Z7 probe 2026-12-18: `/api/health` 200, `/` 307 → `/dashboard`, `/v1/models` 401 without key and 200 with the key from the gitignored `.env` (`scripts/omniroute.sh status`). Only the Ollama provider is configured; combos that need cloud providers do not work |
+| P2.8 Docker ops (R24) | ✅ | C-016 closed 2026-12-10. CP-Z7 probe 2026-12-18: `docker ps` inside WSL lists 15 running containers (`ultra-ai-open-webui`, `-omniroute`, `-ollama`, `-n8n`, `-postgres`, `-cortex-pg`, `hermes-prometheus`, `-alertmanager`, `-grafana`, `-node-exporter`, GateOS Gauzy set); `:9090` ready, `:9093`/`:3001` up in `scripts/port-matrix.sh` |
+| P2.9 System installs (R26) | 🟡 | Ollama ✅ (container; CP-Z7 `/api/tags` lists `llama3.2:1b` and `qwen3.8:27b`); Obsidian detect-only ✅ (not installed: no `~/.obsidian`, no Windows AppData dir); **AirLLM not installed** (no pip package, no clone under `external-integrations/`); owner consent needed |
+| P2.10 Directory-Control-Systems (R22) | ✅ | CP-K2: README and LICENSE. CP-Q: controller-manager loads, repo-root resolution, UNLICENSED/private. CP-Z5 (`bc73c698`) created the distribution domain: `distribution/releases/README.md` and `distribution/templates/` (4 templates + README) now exist. CP-Z7 re-run: `node --test` in `control/directory-control-systems` → 10 tests, 10 pass, 0 fail |
 | P2.11 Engine supervisor (R23) | ✅ | `dockerContainer` + `dockerComposeAction` lifecycle **verified live**: start/stop n8n, ollama, open-webui via core-api→desktop-bridge RPC (commit c8200757) |
-| **Gate G2** | 🟡 | Hermes runs, desktop-bridge online, controls proven end to end (dashboard Restart on n8n restarted the container, 7 workflows intact); OmniRoute still blocked (C-002); DCS distribution domain degraded |
+| **Gate G2** | 🟡 | Hermes :9119 runs, desktop-bridge online, controls proven end to end (dashboard Restart on n8n restarted the container, 7 workflows intact); OmniRoute now up via Docker (P2.7) and the DCS distribution domain exists (P2.10). Open: Hermes dashboard :9120 and api_server :8642 not running (P2.4), AirLLM not installed (P2.9) |
 
 ### P3 — Agent OS + Model Governance
 
 | Item | Status | Evidence / gap |
 | --- | --- | --- |
 | P3.1 Service scaffold | 🟡 | CP-K1: `services/agent-os/agent-os-service.ts` inside core-api (composition, no separate `platform/services/agent-os` package) |
-| P3.2 Model families (R11) | 🟡 | CP-F: 8 families, 18 candidates with tier/runtime/key requirements, `model-router` n8n workflow, policy API. Only `llama3.2-1b` is runnable on this host |
-| P3.3 New models (R14) | 🟡 | `deepseek-r1:1.5b` pull started in Ollama; **Kimi K2/K3 impossible locally (~1 TB) — needs Moonshot API key**; harness not built |
+| P3.2 Model families (R11) | 🟡 | CP-F: 8 families, 18 candidates with tier/runtime/key requirements, `model-router` n8n workflow, policy API. CP-Z7: Ollama holds two models (`llama3.2:1b`, `qwen3.8:27b`); `GET /models/entries` returns 18 entries; the rest are catalog-only |
+| P3.3 New models (R14) | 🟡 | `deepseek-r1:1.5b` is not in Ollama `/api/tags` on 2026-12-18 (pull not completed); **Kimi K2/K3 impossible locally (~1 TB) — needs Moonshot API key**; harness not built |
 | P3.4 APIs & UI | ✅ | CP-K1: `/agent-os/*` endpoints and `/agent-os` page; model routing and policy editable on `/models` |
 | **Gate G3** | 🟡 | select, route and execute proven end to end: `POST /v1/chat/completions` with `ultra-ai/auto` routes by policy to llama3.2:1b on Ollama (CP-M1), also from Open WebUI (CP-M2); no install (pull) and observe demo yet |
 
@@ -80,7 +80,7 @@ Plan E is treated as superseded; its phases map onto C (E-P6 Design → C-P9, E-
 | Item | Status | Evidence / gap |
 | --- | --- | --- |
 | P4.1 Eight platform skills (R12) | ✅ | CP-F: all 8 listed by `GET /skills` with icon and color; both locations documented in `brain-stack/skills/CATALOG.md` |
-| P4.2 ArtCraft / Craft-Anything (R13) | 🔴 | Source never identified (flagged in P5 research); per spec **nothing may be built until identified** — stays blocked |
+| P4.2 ArtCraft / Craft-Anything (R13) | 🟡 | CP-Z7: a generic `brain-stack/skills/ultra-ai-v2/artcraft/SKILL.md` (v0.1.0, commit `7095be0b`, "reverse-engineer a capability into a SKILL.md") exists, but the original ArtCraft/Craft-Anything source was never identified (`forgotten-features-recovery.md` row P4.2, owner row in waiting queue) and the skill has not been run or audited. Nothing further to be built until the owner identifies the source |
 | P4.3 Skills verification | 🟡 | `/skills` page (search, edit, reload) and `/brain-stack` Skills tab exist; skill-check/audit tooling not run on the new skills |
 | **Gate G4** | 🟡 | Skills exist on disk; "invocable + visible + governed" not fully proven |
 
@@ -91,7 +91,7 @@ Plan E is treated as superseded; its phases map onto C (E-P6 Design → C-P9, E-
 | P5.1 Brand system (R15/R16) | ✅ | Logo masters + 8 icon sizes + `icon.ico` in `distribution/assets/branding/`; `public/brand/` PNGs; `layout.tsx` metadata icons (ab081418) |
 | P5.2 Page redesign sweep | 🟡 | Dashboard prompt-bar (Open WebUI pattern) done; **full page sweep incomplete**; `/settings` exists |
 | P5.3 copy.txt banner (R17) | 🟡 | `copy.txt` + `scripts/apply-copyright.mjs` exist; Kombai-style update not verified |
-| P5.4 Content pages (R18–R20) | 🟡 | `/about`, `/brain-stack`, `/customers`, `/models` pages exist; **all read-only — no functional CRUD/gates** |
+| P5.4 Content pages (R18–R20) | 🟡 | CP-Z7: `/about`, `/brain-stack`, `/customers`, `/models`, `/skills`, `/settings`, `/automation` return 200. No longer all read-only: `/models` edits policy and entries (`PUT /api/core/models/policy`, `/models/entries/*`), `/skills` edits and reloads (`PUT`, `POST /api/core/skills/reload`), `/customers` has model/schedule/notes fields but saves only to browser `localStorage` (no backend route). No gates/approval flow |
 | **Gate G5** | 🟡 | Contrast/RTL/a11y acceptance not measured; page inventory incomplete |
 
 ### P6 — Legal, Licensing & Release Prep
@@ -99,7 +99,7 @@ Plan E is treated as superseded; its phases map onto C (E-P6 Design → C-P9, E-
 | Item | Status | Evidence / gap |
 | --- | --- | --- |
 | P6.1 LICENSE (R31) | ✅ | Root `LICENSE` + `docs/legal/THIRD_PARTY_NOTICES.md` exist |
-| P6.2 Docs sync | 🟡 | `status.md`, `prompt-phase-status.md`, audit docs updated continuously; `RESUME.md`/`FINAL_REPORT.md` pending P11 |
+| P6.2 Docs sync | 🟡 | `status.md`, `prompt-phase-status.md`, audit docs updated continuously. CP-Z7: root `RESUME.md` (last commit 2026-12-11) and `docs/audit/final-completion-report.md` (2026-12-09) exist but pre-date CP-Z; no `FINAL_REPORT.md`. Refresh pending P11 |
 | P6.3 Final verification | 🟡 | `verification-report.md` exists; full re-run pending after latest changes |
 | **Gate G6** | 🟡 | `g6-gate-report.md` + `g6-gate-report-v31.md` exist; release not declared — owner-blocked items open |
 
@@ -126,34 +126,34 @@ Plan E is treated as superseded; its phases map onto C (E-P6 Design → C-P9, E-
 | B1.2 Ultra AI as model provider in WebUI | ✅ | CP-M1/CP-M2: core-api `/v1` is the first connection in Open WebUI, default model `ultra-ai/auto`, routed by Agent OS to Ollama (9 tests) |
 | B1.3 WebUI customization (CSS/locale/theme) | 🟡 | Ultra palette CSS and update toast off applied (CP-M2); Arabic locale not configured |
 | B1.4 Ultra APIs as WebUI Tools | ✅ | CP-M2: tool `ultra_ai_control`, action `ultra_open_dashboard`, pipe `ultra_agent_os`, workspace model Ultra Control |
-| B2.1 Hermes dashboard + api_server + bridge | ✅ | `hermes serve` :9119, api_server :8642 and dashboard :9120 via `scripts/hermes.sh` (CP-Z1); desktop-bridge :19477 |
-| B2.2 Hermes as WebUI model provider | 🟡 | `scripts/openwebui-setup.sh` registers `HERMES_API_URL` (`host.docker.internal:8642/v1`); labelled paid, no prompts sent in verification |
-| B2.3 Hermes plugins exposing Ultra state | 🔴 | not built |
+| B2.1 Hermes dashboard + api_server + bridge | ✅ | `scripts/hermes.sh up` after the Docker/WSL restart: `:9119/api/health` 200, `:9120/api/health` 200, `:8642/v1/models` 200 (CP-Z8). Processes do not survive a WSL restart; rerun `bash scripts/hermes.sh up` (or `dev-stack.sh up`) |
+| B2.2 Hermes as WebUI model provider | 🟡 | `scripts/openwebui-setup.sh` registers `HERMES_API_URL` (`host.docker.internal:8642/v1`); labelled paid, no prompts sent in verification. CP-Z7: target `:8642` is not running now (HTTP 000) |
+| B2.3 Hermes plugins exposing Ultra state | 🟡 | CP-Z5 (`bc73c698`): `brain-stack/agents/plugins/hermes/ultra-state/{plugin.yaml,__init__.py,test_ultra_state.py}` tracked; read-only tool `ultra_state(section)`; unit tests 5/5 per `forgotten-features-recovery.md`. **Not installed** into `~/.hermes/plugins` (directory empty on 2026-12-18) and not exercised inside Hermes |
 | B2.4 Five Hermes agent profiles | ✅ | CP-C1: `brain-stack/agents/profiles/hermes/*.yaml` (5), generated from the team YAMLs |
 | B3.1 OpenClaw clone | ✅ | local fork clone present |
 | B3.2 OpenClaw as background service | ✅ | gateway live :18789 |
 | B3.3 OpenClaw ↔ Hermes wiring | 🟡 | CP-P: Hermes JSON-RPC 2.0 round trip and OpenClaw req/res round trip (`health`, `status`) verified. No direct WS bridge without adapter code; config-based wiring documented, not applied |
-| B3.4 OpenClaw → WebUI tool | 🔴 | not exposed |
+| B3.4 OpenClaw → WebUI tool | 🟡 | CP-Z5: `control/config/docker/open-webui/tools/ultra_openclaw.py` tracked and `scripts/openwebui-setup.sh` line 199 upserts it as tool `ultra_openclaw`; `openclaw_health` returned live against :18789 when run with a stub (`forgotten-features-recovery.md`). Registration in the running Open WebUI not verified in CP-Z7 (admin API needs a token) |
 | B4.1 n8n sidecar :5678 | ✅ | container up (SUL connect-only respected) |
 | B4.2 Six workflows | ✅ | CP-C1/CP-F: 7 workflow JSON files in `platform/services/n8n-workflows/`, imported (inactive) |
-| B4.3 `/automation` page → n8n status | 🟡 | `app/automation/page.tsx` exists; n8n status wiring unverified |
-| B5.1 OmniRoute MODULE_NOT_FOUND fix | ⛔ | OOM-blocked |
-| B5.2 OmniRoute :20128 gateway | ⛔ | same |
-| B5.3 OmniRoute as primary WebUI provider | ⛔ | same |
-| B5.4 OmniRoute → n8n model-router | ⛔ | same |
+| B4.3 `/automation` page → n8n status | ✅ | CP-Z7: `app/automation/page.tsx` calls `/api/n8n/workflows` and `/api/apps` (n8n entry, `online` flag); live: `:3000/automation` 200, `:3000/api/n8n/workflows?limit=5` 200, `/api/apps` lists n8n. HTTP-level only, no browser click-through |
+| B5.1 OmniRoute MODULE_NOT_FOUND fix | ✅ | Bypassed, not patched: the prebuilt Docker image has no local build step (see P2.7, `omniroute-docker.md`) |
+| B5.2 OmniRoute :20128 gateway | ✅ | `127.0.0.1:20128` container `ultra-ai-omniroute` healthy; `/api/health` 200; `/v1/models` 200 with key; chat `ollama-local/llama3.2:1b` answered 200 on 2026-12-11 (63 s cold) |
+| B5.3 OmniRoute as primary WebUI provider | 🟡 | `scripts/openwebui-setup.sh` registers OmniRoute (`OMNIROUTE_URL` default `http://host.docker.internal:20128/v1`, key read from the gitignored `.env`) as the second connection; core-api `/v1` stays first (not primary). Network path from the Open WebUI container verified in `omniroute-docker.md` (401 without key, 200 with). Live connection list not re-read in CP-Z7 |
+| B5.4 OmniRoute → n8n model-router | 🔴 | No longer blocked, but not wired: `grep -i omniroute platform/services/n8n-workflows` finds nothing; `model-router.json` reads Ultra model policy only |
 
 ### P-C — Agent OS
 
 | Component | Status |
 | --- | --- |
-| Model Registry | 🟡 `platform/backend/model-zoo/registry.ts` + `model-zoo.yaml` |
-| Agent Registry | 🟡 `/hermes/teams` YAML-backed (cbacb518); no unified agent registry API |
-| Task Router | 🔴 not built |
-| Policy Engine | 🔴 not built |
+| Model Registry | ✅ `platform/backend/model-zoo/` + core-api `GET /models/entries` → 200, 18 entries with strengths/specialties/maxComplexity (CP-Z7 probe) |
+| Agent Registry | ✅ core-api `GET /agent-os/agents` → 200 (16 agents from `brain-stack/agents/*.md` with team mapping) and `GET /agent-os/overview` (CP-Z7 probe); `/hermes/teams` remains the team view |
+| Task Router | ✅ `POST /route` (task → skill domain, complexity band, environment, model, subagents; ledger via `GET /route/:id`, `packages/core`), `POST /agent-os/route`, and `POST /v1/chat/completions` model `ultra-ai/auto`. CP-Z7 probe: `POST /route` with no task → 400 validation; `GET /capabilities` → 200; `agent-os.routes.test.ts` present |
+| Policy Engine | 🟡 model-routing policy only: `GET /models/policy` → `{defaultFamily:llm, localFirst:true, blockResearchOnly:true, rules:[]}`, enforced by `selectModel` and editable on `/models`; `dataClass` check in `POST /route`. `rules` list is empty and there is no per-agent action/guardrail policy engine |
 | Lifecycle Manager | 🟡 engine-supervisor covers docker engines only |
 | Observability | 🟡 Prometheus/Grafana up; per-agent traces not wired |
-| API endpoints (`/api/agent-os/*`) | 🔴 none exist |
-| `/agent-os` UI page | 🔴 `app/agent-os/` does not exist |
+| API endpoints (`/api/agent-os/*`) | ✅ exist, under core-api `/agent-os/overview`, `/agent-os/agents`, `/agent-os/route` plus `/route`, `/route/:id`, `/capabilities`, `/models/*`; the frontend reaches them as `/api/core/agent-os/*` (`:3000/api/core/agent-os/agents` → 200). There is no literal `/api/agent-os/*` prefix (`:3000/api/agent-os/policy` → 404) and no `/agent-os/policy` (policy lives at `/models/policy`) |
+| `/agent-os` UI page | ✅ `platform/frontend/app/agent-os/page.tsx`; `:3000/agent-os` → 200 |
 
 ### P-D — Eight platform skills
 
@@ -170,20 +170,20 @@ Plan E is treated as superseded; its phases map onto C (E-P6 Design → C-P9, E-
 | --- | --- | --- |
 | M1 | Full design + `/settings` page | 🟡 page exists; full audit pending |
 | M2 | Brand/logo final | ✅ logo deployed; SVG master still old cube — PNG official |
-| M3 | `/about` + rights/footer | 🟡 page exists; credits.json footer wiring unverified |
-| M4 | Modified Hermes fully linked | 🟡 Hermes runs, bridge online, JSON-RPC verified; dashboard :9120 and wiring to OpenClaw not done |
+| M3 | `/about` + rights/footer | ✅ CP-Z7: single source `platform/frontend/app/credits.ts` (not `credits.json`) imported by `layout.tsx` footer, `/about`, `/rights` and `/settings`; `:3000/about` 200 |
+| M4 | Modified Hermes fully linked | 🟡 Hermes :9119 runs, bridge online, JSON-RPC verified; dashboard :9120 not running (2026-12-18 probe) and wiring to OpenClaw not applied |
 | M5 | Docker Grafana/Prometheus | ✅ containers up :3001/:9090 |
-| M6 | OmniRoute :20128 | ⛔ OOM-blocked |
-| M7 | Obsidian/AirLLM/Ollama install | 🟡 Ollama ✅; Obsidian detect-only; AirLLM missing |
+| M6 | OmniRoute :20128 | ✅ Docker image, healthy, `/v1/models` 200 with key (see P2.7) |
+| M7 | Obsidian/AirLLM/Ollama install | 🟡 Ollama ✅ (2 models); Obsidian detect-only, not installed; AirLLM missing (owner consent) |
 | M8 | Brain-Stack panel + visual maps | ✅ CP-J/CP-N: interactive `Map` tab, built-in 3D tab, Live tab (Agent Mirror :3008, connect-only), `GET /brain-stack/graph?format=force`, server-side section health; verified by screenshots, no browser click-through |
-| M9 | Customers/teams portal fields | 🟡 page exists; scheduled tasks/per-client config missing |
+| M9 | Customers/teams portal fields | 🟡 CP-Z5: `/customers` has `model`, `schedule`, `notes` fields (`app/customers/page.tsx`) but they persist only in browser `localStorage`; no core-api customers route, no scheduler |
 | M10 | Models portal + Agent OS routing | ✅ `/models` policy panel and `POST /agent-os/route` (CP-B2, CP-K1); CP-M1 serves the routing through `/v1` |
 
 ### P-F — Reports & close-out
 
 | Item | Status |
 | --- | --- |
-| ULTRA_AI_TODO.md / status.md / RESUME.md update | 🟡 status.md current; RESUME pending P11 |
+| ULTRA_AI_TODO.md / status.md / RESUME.md update | 🟡 status.md current; root `RESUME.md` exists (last commit 2026-12-11) but pre-dates CP-Z; refresh pending P11 |
 | plan-vs-reality.md | ✅ exists (needs final refresh) |
 | heartbeat reports | 🟡 `docs/audit/heartbeat/` dir exists; cadence not enforced |
 | per-phase commits + push | ✅ all phase commits pushed to `Release/Dev` |
@@ -200,12 +200,12 @@ Plan E is treated as superseded; its phases map onto C (E-P6 Design → C-P9, E-
 | P3 Full verification | clean worktree, type-check/lint/test/build, diagrams, docker, HTTP sweep, guards | ✅ | Playwright/browser sweep HTTP-level only; prod build noted |
 | P4 Project memory | `brain-stack/memory/project/` 13 artifacts | ✅ | CP-E complete (16 files); regenerate with `scripts/gen-project-memory.py` |
 | P5 OSS research | rubric-scored candidate table | ✅ | `oss-candidates.md`; web3ui/kiri/ArtCraft flagged unidentified |
-| P6 Agent teams (HIGH) | AT-01…AT-09 | 🟡 | **Done:** YAMLs, loader, `/hermes/teams`, Hermes profiles (AT-04), OpenClaw configs (AT-05, manifests schema `ultra-ai/openclaw-agent@2`), 7 n8n workflows (AT-06), Teams panel on `/hermes` (AT-07), guardrails (AT-08), dry-run evidence for 5 teams (AT-09, `agent-teams-evidence.md`), AT-01 round trips (CP-P). **Open:** teams stay `declared` (dry-run) until the owner activates them; direct OpenClaw to Hermes wiring is documented, not applied |
-| P7 Integrations | capability matrix, EngineFacade writes+audit, upstream watcher, per-app items, DCS, API catalogue | 🟡 | Engine lifecycle RPC proven; capability matrix/OpenAPI/contracts/port-registry clash audit not produced; DCS README/LICENSE pending; Obsidian/AirLLM pending |
-| P8 Agent OS/Model Zoo/skills | 8.1 families, 8.3 registry+router, 8.4 panel, 8.5 n8n steps A–F, 8.6 eight skills, 8.7 MVP modules | 🟡 | model-zoo registry exists; `agent-os` service + `/agent-os` APIs + panel missing; `n8n-nodes-ultra-ai` package skeleton exists (step B partial); steps A/C–F not done; 8 SKILL.md exist (path deviation); MVP module tests unverified |
+| P6 Agent teams (HIGH) | AT-01…AT-09 | 🟡 | **Done:** YAMLs, loader, `/hermes/teams`, Hermes profiles (AT-04), OpenClaw configs (AT-05, manifests schema `ultra-ai/openclaw-agent@2`), 7 n8n workflows (AT-06), Teams panel on `/hermes` (AT-07), guardrails (AT-08), dry-run evidence for 5 teams (AT-09, `agent-teams-evidence.md`), AT-01 round trips (CP-P). **CP-Z8:** 5 teams `activated` (workflows published and active in n8n, `/hermes/teams` reports `activated`, dry-run enforced, webhook end to end verified; `docs/audit/agent-teams-activation-evidence.md`). **Open:** live `active` dispatch needs the paid Hermes path (owner approval); direct OpenClaw to Hermes wiring is documented, not applied |
+| P7 Integrations | capability matrix, EngineFacade writes+audit, upstream watcher, per-app items, DCS, API catalogue | 🟡 | Engine lifecycle RPC proven. CP-Z7: `docs/audit/capability-matrix.md` (48 lines; OmniRoute/Hermes rows still say "blocked on build"/native-only, stale), `docs/api-catalogue.md` (static route scan 2026-12-18), `docs/api/openapi-control-surface.yaml`, `contracts/ultra-core/`, DCS README/LICENSE/tests done. Open: port-registry clash audit doc (`platform/services/port-registry` exists, no audit doc), upstream watcher, Obsidian/AirLLM |
+| P8 Agent OS/Model Zoo/skills | 8.1 families, 8.3 registry+router, 8.4 panel, 8.5 n8n steps A–F, 8.6 eight skills, 8.7 MVP modules | 🟡 | CP-Z7: model-zoo registry, `services/agent-os/agent-os-service.ts` (inside core-api), `/agent-os/*` + `/route` APIs and the `/agent-os` page exist and respond. `n8n-nodes-ultra-ai` package skeleton exists (4 entries; step B partial); steps A/C–F not verified; 8 SKILL.md exist (path deviation); MVP module tests unverified |
 | P9 Design | logo set, page audit/redesign, settings, about/footer | 🟡 | logo ✅; settings/about exist; **page redesign sweep + measurable acceptance (contrast ≥4.5:1, RTL, 100% inventory) not done** |
-| P10 Fix/consolidate/licence | defect fixes, Apache-2.0 licence pass, lockfile, root cleanup, banner idempotence | 🟡 | C-024/025/026/027 fixed; LICENSE exists; package.json licence normalization + NOTICE + lockfile regen + copy.txt/moves.tsv cleanup unverified |
-| P11 Reporting/close-out | FINAL_REPORT, plan-vs-reality final, pending-approvals, RESUME | 🟡 | most audit docs exist; FINAL_REPORT.md + RESUME.md not written; awaiting owner-blocked items |
+| P10 Fix/consolidate/licence | defect fixes, Apache-2.0 licence pass, lockfile, root cleanup, banner idempotence | 🟡 | C-024/025/026/027 fixed; LICENSE exists; CP-Z7: root and `platform/shared` `package.json` set to `UNLICENSED` (C-019); no root `NOTICE` file (third-party notices live in `docs/legal/THIRD_PARTY_NOTICES.md`); no `.omni-*`/`.p*.py`/`.fix-*.py` helper files left (C-018); lockfile regen and copy.txt/moves.tsv cleanup unverified |
+| P11 Reporting/close-out | FINAL_REPORT, plan-vs-reality final, pending-approvals, RESUME | 🟡 | CP-Z7: `RESUME.md`, `docs/audit/final-completion-report.md`, `pending-approvals.md`, `plan-vs-reality.md` exist; all pre-date CP-Z and need a final refresh; no file named `FINAL_REPORT.md`; awaiting owner-blocked items |
 
 ## D. Crew prompt v3.0 (superseded)
 
@@ -215,7 +215,7 @@ Plan E is treated as superseded; its phases map onto C (E-P6 Design → C-P9, E-
 | E-P1 git audit | C-P1 | ✅ |
 | E-P2 idea recovery | C-P2 | ✅ |
 | E-P3 verification | C-P3 | ✅ |
-| E-P4 memory | C-P4 | 🟡 |
+| E-P4 memory | C-P4 | ✅ |
 | E-P5 OSS research | C-P5 | ✅ |
 | E-P6 Design | C-P9 | 🟡 |
 | E-P7 Integrations | C-P7 | 🟡 |
@@ -234,14 +234,14 @@ Plan E is treated as superseded; its phases map onto C (E-P6 Design → C-P9, E-
 | T-04 | Brain-Stack memory + platform-link APIs ready | ✅ | memory complete; `docs/api/openapi-control-surface.yaml` (15 paths); contract tests for the new routes (24 tests) |
 | T-05 | Ultra-Zone-style logo, own identity | ✅ | logo deployed (PNG official; SVG trace pending) |
 | T-06 | Full dashboard design via design skills | 🟡 | sweep incomplete |
-| T-07 | Hermes/Obsidian/OmniRoute/n8n as separate updatable apps, API-controlled | 🟡 | OpenClaw✅ n8n✅ ollama✅; Hermes🔴 OmniRoute⛔ Obsidian🟡; control proven for docker engines |
-| T-08 | Open WebUI as new dashboard | 🟡 | CP-M2: primary shell on :8080 with tool, action, pipe and workspace model; the Next.js pages remain separate (P2.2) |
+| T-07 | Hermes/Obsidian/OmniRoute/n8n as separate updatable apps, API-controlled | 🟡 | CP-Z7: OpenClaw✅ n8n✅ ollama✅ OmniRoute✅ (Docker) Hermes🟡 (:9119 up, :9120/:8642 down) Obsidian🟡 (detect-only); control proven for docker engines |
+| T-08 | Open WebUI as new dashboard | 🟡 | CP-M2: primary shell on :8080 with tool, action, pipe and workspace model; CP-Z7: loader embeds 35 sections; the Next.js pages remain separate (P2.2) |
 | T-09 | Multi-agent version with per-phase tasks | ✅ | this document set + crew structure |
 | T-10 | Work distribution, 8h unattended | ✅ | executed across sessions |
 | T-11 | Check changes to earlier plan | ✅ | plan-crosswalk.md + plan-diff |
 | T-12 | "Disappeared" diagrams/ideas reviewed | ✅ | idea-traceability.csv; LOST rows have recovery tasks |
 | T-13 | Hermes=agent, OpenClaw=backend, no radical changes | 🟡 | pinned clones preserved (empty-diff rule holds); Hermes runs natively; AT-01 round trips done; wiring between them documented, not applied |
-| T-14 | Five teams: Dot/Muse/GrokBot/SkillTree/AnyModelBot | 🟡 | YAMLs, Hermes profiles, OpenClaw configs, workflows, panel, guardrails done; each gateway round trip verified (AT-01); no direct OpenClaw to Hermes message exchange; teams `declared` |
+| T-14 | Five teams: Dot/Muse/GrokBot/SkillTree/AnyModelBot | 🟡 | YAMLs, Hermes profiles, OpenClaw configs, workflows, panel, guardrails done; each gateway round trip verified (AT-01); no direct OpenClaw to Hermes message exchange; teams `activated` (dry-run); live dispatch pending owner approval |
 | T-15 | Teams also built as n8n automations | ✅ | 5 team workflows + escalation imported into n8n (inactive) |
 | T-16 | Eight model families per need | ✅ | 8 families with local and cloud tiers (`model-zoo-evidence.md`); most local entries are catalog-only until pulled |
 | T-17 | Model Zoo in control panel, editable | ✅ | `/models` ModelPolicyPanel: edit entries, routing rules, policy toggles (CP-B2) |
@@ -251,19 +251,19 @@ Plan E is treated as superseded; its phases map onto C (E-P6 Design → C-P9, E-
 | N1 | Dark grey + orange everywhere | 🟡 | theme tokens exist; hard-coded colour grep not run |
 | N2 | copy.txt Kombai-style banner + apply-copyright.mjs | 🟡 | files exist; format update unverified |
 | N3 | Redesign remaining pages | 🟡 | same as T-06 |
-| N4 | External-app control via API (HIGH) | 🟡 | CP-O: dashboard Restart on n8n restarted the container (live proof); native external engines shown as "external"; OmniRoute blocked; full capability matrix not complete |
+| N4 | External-app control via API (HIGH) | 🟡 | CP-O: dashboard Restart on n8n restarted the container (live proof); native external engines shown as "external"; CP-Z7: OmniRoute now a Docker engine (`scripts/omniroute.sh`), capability matrix exists but its OmniRoute/Hermes rows are stale |
 | N5 | All diagrams/phases in memory; explain plan-vs-reality gap | ✅ | memory artifacts complete (CP-E); `plan-vs-reality.md` to refresh at final close-out |
 | N6 | Keep auditing/redesigning pages | 🟡 | ongoing |
 | U1 | Complete redesign + Settings page + external apps backend-only + WebUI chat | 🟡 | settings✅ chat✅; redesign sweep pending |
-| U2–U3 | Brand/logo + credits page/footer | 🟡 | logo✅; `/about`+`/rights` exist; footer credits wiring unverified |
-| U4 | Hermes modified & fully integrated | 🟡 | Hermes running natively, bridge online, JSON-RPC round trip verified; dashboard :9120 not started |
+| U2–U3 | Brand/logo + credits page/footer | ✅ | logo✅; `/about` and `/rights` 200; footer, `/about`, `/rights`, `/settings` all read `app/credits.ts` (CP-Z7 grep) |
+| U4 | Hermes modified & fully integrated | 🟡 | Hermes running natively (:9119 200), bridge online, JSON-RPC round trip verified; dashboard :9120 and api_server :8642 not running (2026-12-18) |
 | U5 | Docker → Grafana/Prometheus up | ✅ | :3001/:9090/:9093 live |
-| U6 | OmniRoute :20128 working | ⛔ | OOM |
+| U6 | OmniRoute :20128 working | ✅ | Docker image `omniroute:3.8.55`, `/api/health` 200, `/v1/models` 200 with key (P2.7) |
 | U7 | Install Obsidian/AirLLM/Ollama system-level | 🟡 | Ollama✅; others pending |
 | U8 | Brain-Stack panel visual per part | ✅ | CP-J interactive map with memory preview and skill detail; CP-N 3D tab and Live tab (Agent Mirror) |
-| U9 | Clients/teams portal: customisation, model, scheduled tasks, notes, settings | 🟡 | page exists; fields missing |
+| U9 | Clients/teams portal: customisation, model, scheduled tasks, notes, settings | 🟡 | fields (model, schedule, notes) exist since CP-Z5 but persist only in `localStorage`; no backend, no scheduler (M9) |
 | U10 | Models control portal | ✅ | editable entries and routing policy on `/models` (CP-B1/B2) |
-| U11 | DCS complete, controls whole system backend | 🟡 | CP-Q: loads, README, LICENSE, 7/7 tests; distribution domain degraded (missing `distribution/releases` and `templates`) |
+| U11 | DCS complete, controls whole system backend | ✅ | CP-Z7: loads, README, LICENSE, `node --test` 10/10; distribution domain present (`distribution/releases`, `templates`); CLI `system check` and per-domain status covered by tests (scope: DCS CLI/controllers, not live control of every app) |
 
 ---
 
@@ -290,6 +290,9 @@ business environments with per-environment skill/token/model/workflow rules).
 
 | CP-Z1 resume after pause | ✅ | Reconciled with CP-T…CP-Y; 4 pending commits pushed (`fe04abf8..8b32d990`); port matrix: 12/14 up (gateway :4100 and ollama :11434 probe down, to recheck). Open WebUI loader covers 6 groups / 27 sections (Control, Brain-Stack, Agents, Automation, Ops, System) with Hermes :9120, OmniRoute and Agent Mirror links. Not yet in loader: `/chat`, `/zeroai`, Prometheus, Alertmanager, Cortex viz |
 | CP-Z2 typed release packages | ✅ | `scripts/release-packages.mjs <version> [--type=…] [--list]`: builds tar.gz per type from **tracked files only** (no `.env`/secrets possible) + `manifest.json` + `SHA256SUMS` into gitignored `release-assets/<tag>/`. Types: skills, devin-skills, openwebui-bundle, docker-stack, automation, desktop-bridge, control-plane, docs, source-core. Run `0.4.0-dev`: 9 packages, `sha256sum -c` all OK, secret-pattern scan of archives empty. **Not built:** signed desktop installer (needs `package-desktop.mjs` + heavy build, WSL wedge risk), VS Code extension `.vsix`; **no git tag/GitHub release created** (owner approval needed) |
+| CP-Z3…Z6 | ✅ | `f2dcef03` capability-map generator `gen-capability-map.mjs --check`; `f30df33c` 4 skills (third-party-project-integration, reverse-engineering-analysis, multi-language-adapter, feature-recovery-audit); `bc73c698` forgotten-feature recovery (`docs/api-catalogue.md`, `forgotten-features-recovery.md`, DCS distribution domain 10/10, credits, customers fields, Hermes ultra-state plugin, OpenClaw tool); `8c49ceb8` Open WebUI loader 35 sections, `ultra_openclaw` tool registered, `OWUI_DEFAULT_LOCALE` option |
+| CP-Z8 teams + Cortex viz + release | ✅ | Teams `activated` (see P6); Cortex viz :3010 up, MIT, 30 memories/164 entities (`docs/audit/cortex-viz-status.md`); release types extended to 13 + SBOM + release notes + manual `release.yml` (`docs/RELEASE_PACKAGING.md`); Hermes :9120 and :8642 restarted after Docker/WSL restart (B2.1 back to verified) |
+| CP-Z7 status reconciliation | ✅ | 2026-12-18, docs only (no code, no commit). Every 🔴/🟡 row re-checked against the repo and live probes (core-api :4000, frontend :3000, Open WebUI :8080, OmniRoute :20128, Hermes :9119, Ollama :11434, `docker ps`, `node --test` in DCS). **Status changed (25):** P0.5 🟡→✅; P2.7 ⛔→✅; P2.8 🟡→✅; P2.10 🟡→✅; P4.2 🔴→🟡; B2.1 ✅→🟡 (downgrade: :9120/:8642 down); B2.3 🔴→🟡; B3.4 🔴→🟡; B4.3 🟡→✅; B5.1 ⛔→✅; B5.2 ⛔→✅; B5.3 ⛔→🟡; B5.4 ⛔→🔴; P-C Model Registry 🟡→✅, Agent Registry 🟡→✅, Task Router 🔴→✅, Policy Engine 🔴→🟡, API endpoints 🔴→✅, `/agent-os` page 🔴→✅; M3 🟡→✅; M6 ⛔→✅; E-P4 🟡→✅; U2–U3 🟡→✅; U6 ⛔→✅; U11 🟡→✅. **Evidence refreshed, status unchanged (23):** P2.1, P2.2, P2.4, P2.9, Gate G2, P3.2, P3.3, P5.4, P6.2, B2.2, M4, M7, M9, P-F docs row, P7, P8, P10, P11, T-07, T-08, U4, U9, N4. Also: §F rows WSL memory, C-002, Hermes deployment. **Not touched:** P6 agent teams, AT-xx, B2.4, B3.3, T-13, T-14, T-15. **Side facts:** Open WebUI loader now has 35 sections (CP-Z1 said 27); `scripts/gen-capability-map.mjs` exists (CP-W's open W-6 item is done); `docs/audit/capability-matrix.md` OmniRoute/Hermes rows are stale and still need an edit outside these three docs. |
 **Note — stray nested clone:** `Ultra-AI/Ultra-AI/` (~1.1 GB, same remote, dirty working tree) exists inside the repo and is intentionally **left as-is** per owner decision. It is untracked and does not affect the build; delete manually if unwanted.
 
 ## F. Waiting queue — owner/external blocked (`docs/audit/waiting-queue.md`)
@@ -297,9 +300,9 @@ business environments with per-environment skill/token/model/workflow rules).
 | Item | Blocker | Unblocks |
 | --- | --- | --- |
 | C-016 Docker→WSL integration | ✅ RESOLVED 2026-12-10: Docker Desktop WSL integration for Ubuntu enabled in `settings-store.json` | `docker` works inside WSL |
-| WSL memory (.wslconfig 12GB) | Owner approval + `wsl --shutdown` | OmniRoute/Hermes builds, turbo concurrency headroom, stops 0x8007274c wedges |
-| C-002 OmniRoute MODULE_NOT_FOUND | above | B5.x, P2.7, U6, M6 |
-| Hermes deployment (:9119) | needs runtime decision/resources | P2.4, B2.x, AT-01/04, T-13/14, U4, M4 |
+| WSL memory (.wslconfig 12GB) | ✅ DONE: `C:\Users\PC\.wslconfig` has `memory=12GB` (CP-Z7 read). 12 GB did not fix the OmniRoute build wedge; OmniRoute runs from a prebuilt image instead | Heavy local builds still unsafe |
+| C-002 OmniRoute MODULE_NOT_FOUND | ✅ RESOLVED by Docker image (2026-12-11); B5.1/B5.2/P2.7/U6/M6 ✅, B5.3 🟡, B5.4 🔴 not wired | n8n model-router → OmniRoute wiring |
+| Hermes deployment (:9119) | Running (:9119 200). Dashboard :9120 and api_server :8642 currently not running; restart with `scripts/hermes.sh` | P2.4, B2.1/B2.2, U4, M4 |
 | C-012 T2 legal sign-off | Owner decision (PA-05) | P6 legal closure |
 | C-013 Ultra-Core credentials | Owner URL+creds | ultra-core-bridge activation |
 | Kimi K2/K3 | ~1 TB model — Moonshot API key required | P3.3, model-zoo cloud tier |
