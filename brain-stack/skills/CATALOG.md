@@ -100,3 +100,11 @@ and `brain-stack/skills/ai-engineering/<name>/` (panel copy with `icon` and `col
 | `evals` | check-circle | #3fb950 |
 | `fine-tuning` | sliders | #fdba74 |
 | `guardrails` | shield | #e5534b |
+
+## Integration and recovery skills
+| Skill | Purpose |
+|-------|---------|
+| `third-party-project-integration` | Evaluate an external repo: licence gate, source check, sandbox clone, launcher, port, health probe, adapter, audit evidence; adopt / connect-only / reject |
+| `reverse-engineering-analysis` | Legally scoped static-first analysis of binaries, APIs, protocols, web apps; findings doc; refuses malware, DRM circumvention, unauthorized targets |
+| `multi-language-adapter` | One language per component boundary; JSON-RPC / OpenAPI / CLI-JSON contracts; no cross-language leakage; per-language tests |
+| `feature-recovery-audit` | Diff PROMPT.md and idea-traceability.csv against the repo; classify LOST / PARTIAL; create recovery tasks |
