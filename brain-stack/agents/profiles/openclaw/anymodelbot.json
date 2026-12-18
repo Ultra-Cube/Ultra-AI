@@ -30,7 +30,7 @@
     ]
   },
   "readOnly": true,
-  "dryRun": true,
+  "dryRun": false,
   "bindings": {
     "n8nWebhook": "http://localhost:5678/webhook/anymodelbot-code-review"
   }

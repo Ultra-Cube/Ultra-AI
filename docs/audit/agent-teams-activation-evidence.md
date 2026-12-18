@@ -63,3 +63,43 @@ bash scripts/n8n-import-workflows.sh            # N8N_ACTIVATE=0 to import only
 curl -s localhost:4000/hermes/teams
 curl -s -X POST localhost:4000/hermes/teams/dot/dry-run -H 'content-type: application/json' -d '{}'
 ```
+
+## CP-Z9 — teams `active` (live dispatch), 2026-12-18
+
+Owner approved live dispatch. All five teams are now `status: active`, so `dryRunDefault=false`
+and n8n takes the **Dispatch (live)** branch.
+
+**Path:** n8n team workflow → core-api `POST /work/dispatch` (bridge call timeout 180 s,
+`WORK_DISPATCH_TIMEOUT_MS`) → desktop-bridge `dispatch.run` → new `hermes` executor
+(`platform/devtools/desktop-bridge/src/hermes-executor.ts`) → Hermes api_server
+`:8642/v1/chat/completions` (`hermes-agent`) → Hermes provider `omniroute`
+(`http://127.0.0.1:20128/v1`) → `ollama-local/llama3.2:1b`.
+
+**Provider finding:** Hermes was configured for `anthropic/claude-opus-4.6` via OpenRouter but had
+**no OpenRouter key** (`RuntimeError: Hermes is not connected to any AI provider yet`). The first
+"completed" dispatch therefore returned an error turn. Fix: `~/.hermes/config.yaml` now uses
+`provider: omniroute`, `default: ollama-local/llama3.2:1b` and a `providers.omniroute` block with
+`key_env: OMNIROUTE_API_KEY` (key in `~/.hermes/.env`; backups `*.bak-provider-*`). Calls are
+therefore local and free. To use a paid cloud model later, add its key to OmniRoute (or Hermes)
+and change `model.default`.
+
+**Bounds:** `HERMES_DISPATCH_MAX_PER_DAY` (default 40 calls per UTC day, all teams),
+`HERMES_DISPATCH_MAX_TOKENS` (600), `HERMES_DISPATCH_TIMEOUT_MS` (120 s). The n8n live node
+waits up to 200 s.
+
+**Evidence**
+- `GET /hermes/teams` → `anymodelbot, dot, grok-bot, muse, skilltree` all `active`.
+- Direct api_server turn: `"content": "team Muse online."` (2055 tokens, local model).
+- `POST /work/dispatch` (target hermes, agent muse) → `status: completed`,
+  `trailRef: hermes://chatcmpl-0249d672…`; trail `received → dispatched → completed`.
+- n8n webhook `muse-personal-tasks` → `{"team":"muse","dispatched":true,"status":"completed","escalate":false}` (9.9 s).
+- n8n webhook `anymodelbot-code-review` → `status: completed`, `escalate:false` (24.8 s).
+
+**Side-effect decisions**
+- Stray envelope `bus-1` (empty dispatch from the earlier test): gone after the bridge restart
+  (the bus is in-memory); `POST /work/bus/ack` was added to core-api for future clean-ups.
+- Escalation threshold: per team `policies.escalate_blocked_over` (default 3).
+  AnyModelBot = 4 because it is read-only and its 4 write probes are blocked by design.
+  Live runs escalate only when the dispatch is not `completed`.
+- Dot (hourly) and SkillTree (daily) now run live on schedule: about 25 local calls per day,
+  inside the 40-call cap.

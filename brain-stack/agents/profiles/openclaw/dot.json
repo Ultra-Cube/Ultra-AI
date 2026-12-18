@@ -28,7 +28,7 @@
     ]
   },
   "readOnly": false,
-  "dryRun": true,
+  "dryRun": false,
   "bindings": {
     "n8nWebhook": "http://localhost:5678/webhook/dot-daily-review"
   }

@@ -91,9 +91,9 @@
         "url": "http://host.docker.internal:4000/work/dispatch",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ team: 'anymodelbot', trigger: 'ci-hook', workflow: 'anymodelbot-code-review' }) }}",
+        "jsonBody": "={{ JSON.stringify({ task: { kind: 'custom', sensitivity: 'internal', payload: { team: 'anymodelbot', trigger: 'ci-hook', workflow: 'anymodelbot-code-review', task: ($('Webhook').first().json.body?.task ?? null) } }, route: { target: 'hermes', agentId: 'anymodelbot' } }) }}",
         "options": {
-          "timeout": 20000
+          "timeout": 200000
         }
       },
       "id": "anymodelbot-code-review-live",
@@ -107,7 +107,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const t = $input.first().json.transcript;\nconst summary = t ? { team: t.team, allowed: t.allowed, blocked: t.blocked } : { team: 'anymodelbot', dispatched: true };\nreturn [{ json: { ...summary, escalate: Boolean(t && t.blocked > 3) } }];"
+        "jsCode": "const t = $input.first().json.transcript;\nconst r = $input.first().json.result;\nconst summary = t ? { team: t.team, allowed: t.allowed, blocked: t.blocked } : { team: 'anymodelbot', dispatched: true, status: r?.status ?? 'unknown', reason: r?.reason ?? null };\nconst escalate = t ? t.blocked > 4 : Boolean(r && r.status !== 'completed');\nreturn [{ json: { ...summary, escalate } }];"
       },
       "id": "anymodelbot-code-review-report",
       "name": "Report",

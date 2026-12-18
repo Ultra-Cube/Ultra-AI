@@ -3,7 +3,7 @@
 id: dot
 name: Dot
 role: ongoing-ops-assistant
-status: activated  # n8n workflow published, dry-run enforced (docs/audit/agent-teams-activation-evidence.md)
+status: active  # live dispatch via Hermes (OmniRoute -> local model), daily cap HERMES_DISPATCH_MAX_PER_DAY (docs/audit/agent-teams-activation-evidence.md)
 runtime: hermes
 target_port: 9119
 trigger:

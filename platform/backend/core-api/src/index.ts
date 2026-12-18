@@ -1412,9 +1412,12 @@ export async function buildApp(context?: AppContext): Promise<FastifyInstance> {
   // ---------------------------------------------------------------------------
   app.post('/work/dispatch', async (request, reply) => {
     try {
-      const result = await edgeBridge.call<unknown>('dispatch.run', {
-        request: request.body,
-      });
+      // Hermes-routed team dispatches run a model turn; allow up to 180 s.
+      const result = await edgeBridge.call<unknown>(
+        'dispatch.run',
+        { request: request.body },
+        { timeoutMs: Number(process.env.WORK_DISPATCH_TIMEOUT_MS ?? 180000) }
+      );
       return { connected: true, result };
     } catch (error) {
       reply.status(error instanceof EdgeBridgeOfflineError ? 503 : 500);
@@ -1519,6 +1522,21 @@ export async function buildApp(context?: AppContext): Promise<FastifyInstance> {
       return { connected: true, pending };
     } catch {
       return { connected: false, pending: [] as unknown[] };
+    }
+  });
+
+  app.post('/work/bus/ack', async (request, reply) => {
+    const busId = (request.body as { busId?: string })?.busId;
+    if (!busId) {
+      reply.status(400);
+      return { error: 'busId required' };
+    }
+    try {
+      const acked = await edgeBridge.call<unknown>('bus.ack', { busId });
+      return { connected: true, acked };
+    } catch (error) {
+      reply.status(error instanceof EdgeBridgeOfflineError ? 503 : 500);
+      return { error: error instanceof Error ? error.message : 'ack failed' };
     }
   });
 

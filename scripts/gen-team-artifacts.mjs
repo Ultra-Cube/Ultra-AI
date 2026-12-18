@@ -189,6 +189,7 @@ function triggerNode(t) {
 
 function teamWorkflow(t) {
   const wf = t.trigger.n8n_workflow;
+  const trig = triggerNode(t);
   const guard = http(
     `${wf}-guard`,
     'Fetch guardrails',
@@ -230,14 +231,21 @@ function teamWorkflow(t) {
     'POST',
     '/work/dispatch',
     [720, 100],
-    `={{ JSON.stringify({ team: '${t.id}', trigger: '${t.trigger.type}', workflow: '${wf}' }) }}`
+    // ultra.work-dispatch.v1 DispatchRequest; the bridge's hermes executor runs it (daily-capped).
+    `={{ JSON.stringify({ task: { kind: 'custom', sensitivity: 'internal', payload: { team: '${t.id}', trigger: '${t.trigger.type}', workflow: '${wf}', task: ($('${trig.name}').first().json.body?.task ?? null) } }, route: { target: 'hermes', agentId: '${t.id}' } }) }}`
   );
+  live.parameters.options.timeout = 200000; // a model turn can take minutes on a local model
+  // Escalate only when more probes are blocked than the team's policy expects
+  // (read-only teams block their write probes by design). policies.escalate_blocked_over, default 3.
+  const blockedOver = Number(t.policies?.escalate_blocked_over ?? 3);
   const report = {
     parameters: {
       jsCode: [
         'const t = $input.first().json.transcript;',
-        `const summary = t ? { team: t.team, allowed: t.allowed, blocked: t.blocked } : { team: '${t.id}', dispatched: true };`,
-        'return [{ json: { ...summary, escalate: Boolean(t && t.blocked > 3) } }];',
+        'const r = $input.first().json.result;',
+        `const summary = t ? { team: t.team, allowed: t.allowed, blocked: t.blocked } : { team: '${t.id}', dispatched: true, status: r?.status ?? 'unknown', reason: r?.reason ?? null };`,
+        `const escalate = t ? t.blocked > ${blockedOver} : Boolean(r && r.status !== 'completed');`,
+        'return [{ json: { ...summary, escalate } }];',
       ].join('\n'),
     },
     id: `${wf}-report`,
@@ -261,7 +269,6 @@ function teamWorkflow(t) {
     typeVersion: 4.2,
     position: [1200, 0],
   };
-  const trig = triggerNode(t);
   return {
     name: wf,
     id: wf,

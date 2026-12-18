@@ -62,9 +62,11 @@ export class EdgeBridgeClient {
 
   async call<T = unknown>(
     method: string,
-    params: Record<string, unknown> = {}
+    params: Record<string, unknown> = {},
+    opts: { timeoutMs?: number } = {}
   ): Promise<T> {
     const id = this.nextId++;
+    const timeoutMs = opts.timeoutMs ?? this.timeoutMs;
 
     return new Promise<T>((resolve, reject) => {
       let settled = false;
@@ -91,7 +93,7 @@ export class EdgeBridgeClient {
         finish(() =>
           reject(new EdgeBridgeOfflineError('desktop bridge timed out'))
         );
-      }, this.timeoutMs);
+      }, timeoutMs);
 
       ws.on('open', () => {
         ws.send(JSON.stringify({ jsonrpc: '2.0', id, method, params }));

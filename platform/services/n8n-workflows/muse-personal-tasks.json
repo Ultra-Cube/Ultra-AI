@@ -91,9 +91,9 @@
         "url": "http://host.docker.internal:4000/work/dispatch",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ team: 'muse', trigger: 'on-demand', workflow: 'muse-personal-tasks' }) }}",
+        "jsonBody": "={{ JSON.stringify({ task: { kind: 'custom', sensitivity: 'internal', payload: { team: 'muse', trigger: 'on-demand', workflow: 'muse-personal-tasks', task: ($('Webhook').first().json.body?.task ?? null) } }, route: { target: 'hermes', agentId: 'muse' } }) }}",
         "options": {
-          "timeout": 20000
+          "timeout": 200000
         }
       },
       "id": "muse-personal-tasks-live",
@@ -107,7 +107,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const t = $input.first().json.transcript;\nconst summary = t ? { team: t.team, allowed: t.allowed, blocked: t.blocked } : { team: 'muse', dispatched: true };\nreturn [{ json: { ...summary, escalate: Boolean(t && t.blocked > 3) } }];"
+        "jsCode": "const t = $input.first().json.transcript;\nconst r = $input.first().json.result;\nconst summary = t ? { team: t.team, allowed: t.allowed, blocked: t.blocked } : { team: 'muse', dispatched: true, status: r?.status ?? 'unknown', reason: r?.reason ?? null };\nconst escalate = t ? t.blocked > 3 : Boolean(r && r.status !== 'completed');\nreturn [{ json: { ...summary, escalate } }];"
       },
       "id": "muse-personal-tasks-report",
       "name": "Report",

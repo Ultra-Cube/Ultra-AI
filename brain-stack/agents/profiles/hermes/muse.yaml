@@ -27,4 +27,4 @@ memory:
   write_via: brain-stack-memory
 guardrails_endpoint: http://localhost:4000/hermes/teams/muse/guardrails
 n8n_workflow: muse-personal-tasks
-dry_run: true
+dry_run: false

@@ -94,9 +94,9 @@
         "url": "http://host.docker.internal:4000/work/dispatch",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ team: 'skilltree', trigger: 'schedule', workflow: 'skilltree-dept-teams' }) }}",
+        "jsonBody": "={{ JSON.stringify({ task: { kind: 'custom', sensitivity: 'internal', payload: { team: 'skilltree', trigger: 'schedule', workflow: 'skilltree-dept-teams', task: ($('Schedule').first().json.body?.task ?? null) } }, route: { target: 'hermes', agentId: 'skilltree' } }) }}",
         "options": {
-          "timeout": 20000
+          "timeout": 200000
         }
       },
       "id": "skilltree-dept-teams-live",
@@ -110,7 +110,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const t = $input.first().json.transcript;\nconst summary = t ? { team: t.team, allowed: t.allowed, blocked: t.blocked } : { team: 'skilltree', dispatched: true };\nreturn [{ json: { ...summary, escalate: Boolean(t && t.blocked > 3) } }];"
+        "jsCode": "const t = $input.first().json.transcript;\nconst r = $input.first().json.result;\nconst summary = t ? { team: t.team, allowed: t.allowed, blocked: t.blocked } : { team: 'skilltree', dispatched: true, status: r?.status ?? 'unknown', reason: r?.reason ?? null };\nconst escalate = t ? t.blocked > 3 : Boolean(r && r.status !== 'completed');\nreturn [{ json: { ...summary, escalate } }];"
       },
       "id": "skilltree-dept-teams-report",
       "name": "Report",

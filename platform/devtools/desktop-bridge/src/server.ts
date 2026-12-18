@@ -49,6 +49,7 @@ import {
   RegisteredAgent,
   WorkDispatch,
 } from '@ultra-ai/work-dispatch';
+import { createHermesExecutor } from './hermes-executor';
 import {
   OpenHandsWorkspaceClient,
   type WorkspacePort,
@@ -165,6 +166,8 @@ export class DesktopBridgeServer {
                   trailRef: `local://${d.dispatchId}`,
                 }),
               },
+              // Agent teams with status `active` (paid model, daily-capped).
+              hermes: createHermesExecutor(),
               ...(options.dispatch?.executors ?? {}),
             },
           });
