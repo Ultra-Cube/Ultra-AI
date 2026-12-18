@@ -134,3 +134,23 @@ memory limits (12 GB WSL cap vs per-project container limits).
 
 Until X-1 is answered, Mode A is the only active mode and the install attempt is closed as
 **documented failure — by design, not by accident**.
+
+## 6. Second attempt (2026-12-18)
+Constraints: no kernel modules, no Windows system-setting changes, no root-level installs on the shared dev distro.
+
+Re-probe (inside WSL, kernel `6.6.87.2-microsoft-standard-WSL2`, Ubuntu 24.04.4):
+| Requirement | Evidence | Result |
+| --- | --- | --- |
+| systemd PID 1 | `ps -p 1 -o comm=` → `systemd`; `systemctl is-system-running` → `running` | PASS |
+| ZFS | `lsmod \| grep zfs` rc=1; `/dev/zfs` absent; `zfs`/`zpool` not on PATH; `/proc/filesystems` lists only `overlay` (no zfs/btrfs). `zfsutils-linux` is in apt (2.2.2) but needs the kernel module | FAIL (kernel module required, out of bounds) |
+| Incus | not installed; apt candidate 6.0.0-1ubuntu0.3. Not installed: it would add a root daemon plus storage on this shared distro, and its ZFS storage path is blocked anyway | NOT ATTEMPTED |
+| Tailscale | not installed, no `tailscaled` unit; `pkgs.tailscale.com` reachable (HTTP 200) | NOT INSTALLED (root daemon, owner account needed) |
+| Docker | **Changed since 2026-12-09**: `docker info` → server 29.2.1, Docker Desktop, cgroup v2, overlayfs; ~8+ images present. C-016 (WSL integration) is effectively resolved | PASS |
+| User namespaces | `unshare -U -r id` → uid=0 inside userns | PASS |
+| Passwordless sudo | yes | available, not used |
+| RAM | 11959 MB total, ~7 GB used by the dev stack, ~5 GB available | below 16-32 GB sizing |
+
+Dual-mode option attempted without kernel modules: a Docker-based project container (Mode B approximation).
+`docker run --rm --memory 512m -v <repo>/scripts:/s:ro alpine:3.20 ...` ran successfully (image pulled, repo bind-mounted read-only, 24 entries visible, 512 MB limit enforced). This confirms Ultra-AI can run as an isolated, resource-limited project container with a mounted workspace, which is the part of Mode B that does not depend on ZFS, Incus or Tailscale. It is not AgentVerse-OS itself: the Incus system-container layer, ZFS-backed per-project storage and Tailscale access are still absent.
+
+Conclusion: AgentVerse-OS still cannot be installed here. Blockers unchanged: ZFS kernel module (hard), Incus/Tailscale (root daemons, dependent on ZFS and owner account), dedicated-host policy. The dual-mode contract in section 3 holds; Mode A now also has working Docker. Owner actions X-1 and X-2 remain; X-3 is closed.
