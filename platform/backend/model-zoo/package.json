@@ -1,5 +1,6 @@
 {
   "name": "@ultra-ai/model-zoo",
+  "author": "Ultra Cube Tech (https://ucubetech.com)",
   "version": "0.1.0",
   "private": true,
   "description": "Ultra-AI Model Zoo: 8-family model registry, router, and policy engine (v3.1 R10-R11, R21)",

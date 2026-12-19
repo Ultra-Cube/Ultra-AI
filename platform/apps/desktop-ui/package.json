@@ -18,7 +18,7 @@
     "control-center",
     "system-monitoring"
   ],
-  "author": "Ultra AI",
+  "author": "Ultra Cube Tech (https://ucubetech.com)",
   "license": "MIT",
   "dependencies": {
     "@ultra-ai/shared": "*",

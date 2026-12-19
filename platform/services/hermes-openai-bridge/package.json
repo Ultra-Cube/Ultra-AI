@@ -1,5 +1,6 @@
 {
   "name": "@ultra-ai/hermes-openai-bridge",
+  "author": "Ultra Cube Tech (https://ucubetech.com)",
   "version": "0.1.0",
   "description": "OpenAI-compatible HTTP bridge for HermesRuntime — lets Open WebUI (or any OpenAI client) use Hermes Agent as a chat provider.",
   "main": "dist/index.js",

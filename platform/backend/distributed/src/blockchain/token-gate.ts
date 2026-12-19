@@ -1,3 +1,22 @@
+// ╔══════════════════════════════════════════════════════════════════════════╗
+// ║                                                                          ║
+// ║   ██╗   ██╗ ██╗     ███████╗ ██████╗   █████╗            █████╗  ██╗     ║
+// ║   ██║   ██║ ██║    ╚══██╔══╝ ██╔══██╗ ██╔══██╗          ██╔══██╗ ██║     ║
+// ║   ██║   ██║ ██║       ██║    ██████╔╝ ███████║          ███████║ ██║     ║
+// ║  ╚██╗   ██╔╝██║       ██║    ██╔══██║ ██╔══██║          ██╔══██║ ██║     ║
+// ║    ╚████╔╝  ███████╗  ██║    ██║  ██║ ██║  ██║          ██║  ██║ ██║     ║
+// ║     ╚═══╝   ╚══════╝  ╚═╝    ╚═╝  ╚═╝ ╚═╝  ╚═╝          ╚═╝  ╚═╝ ╚═╝     ║
+// ║                                                                          ║
+// ║ Project   : Ultra AI — Proprietary AI Platform                           ║
+// ║ Developer : Ultra Cube Tech — ucubetech.com                              ║
+// ║ Team      : Ultra Zone Team — ultra-zone.ucubetech.com                   ║
+// ║ GitHub Org: github.com/Ultra-Cube                                        ║
+// ║ Repository: github.com/Ultra-Cube/Ultra-AI                               ║
+// ║ Copyright : (c) Ultra Cube Tech — All rights reserved                    ║
+// ║ [UCUBETECH-COPYRIGHT]                                                    ║
+// ║                                                                          ║
+// ╚══════════════════════════════════════════════════════════════════════════╝
+
 /**
  * Token/crypto feature gate (G-4.2 / PA-05, LP-13 "crypto freeze").
  *
@@ -16,7 +35,8 @@ import { dirname, join, resolve } from 'node:path';
 
 export const TOKEN_GATE_ENV = 'ULTRA_ENABLE_TOKEN_FEATURES';
 export const TOKEN_GATE_APPROVAL_ENV = 'ULTRA_TOKEN_APPROVAL_FILE';
-export const TOKEN_GATE_APPROVAL_REL = 'docs/legal/approvals/token-features.approved';
+export const TOKEN_GATE_APPROVAL_REL =
+  'docs/legal/approvals/token-features.approved';
 export const TOKEN_GATE_STATUS = 451;
 
 const APPROVER_LINE =
@@ -35,7 +55,8 @@ export interface TokenGateState {
 }
 
 function findApprovalFile(env: NodeJS.ProcessEnv, cwd: string): string {
-  if (env[TOKEN_GATE_APPROVAL_ENV]) return resolve(env[TOKEN_GATE_APPROVAL_ENV]!);
+  if (env[TOKEN_GATE_APPROVAL_ENV])
+    return resolve(env[TOKEN_GATE_APPROVAL_ENV]!);
   let dir = resolve(cwd);
   for (let i = 0; i < 8; i++) {
     const candidate = join(dir, TOKEN_GATE_APPROVAL_REL);
@@ -79,7 +100,11 @@ export function getTokenGateState(
       message: `Token/crypto features are disabled: ${TOKEN_GATE_APPROVAL_REL} has no valid signed approver line (G-4.2).`,
     };
   }
-  return { enabled: true, reason: 'enabled', message: 'Token features enabled.' };
+  return {
+    enabled: true,
+    reason: 'enabled',
+    message: 'Token features enabled.',
+  };
 }
 
 export function isTokenFeaturesEnabled(

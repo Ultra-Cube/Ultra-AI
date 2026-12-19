@@ -1,11 +1,11 @@
 // ╔══════════════════════════════════════════════════════════════════════════╗
 // ║                                                                          ║
-// ║ ██╗   ██╗ ██╗      ███████╗ ██████╗   █████╗                             ║
-// ║ ██║   ██║ ██║      ╚══██╔══╝ ██╔══██╗ ██╔══██╗                           ║
-// ║ ██║   ██║ ██║         ██║    ██████╔╝ ███████║                           ║
-// ║ ╚██╗ ██╔╝ ██║         ██║    ██╔══██║ ██╔══██║                           ║
-// ║  ╚████╔╝ ███████╗    ██║    ██║  ██║ ██║  ██║                            ║
-// ║   ╚═══╝  ╚══════╝    ╚═╝    ╚═╝  ╚═╝ ╚═╝  ╚═╝                            ║
+// ║   ██╗   ██╗ ██╗     ███████╗ ██████╗   █████╗            █████╗  ██╗     ║
+// ║   ██║   ██║ ██║    ╚══██╔══╝ ██╔══██╗ ██╔══██╗          ██╔══██╗ ██║     ║
+// ║   ██║   ██║ ██║       ██║    ██████╔╝ ███████║          ███████║ ██║     ║
+// ║  ╚██╗   ██╔╝██║       ██║    ██╔══██║ ██╔══██║          ██╔══██║ ██║     ║
+// ║    ╚████╔╝  ███████╗  ██║    ██║  ██║ ██║  ██║          ██║  ██║ ██║     ║
+// ║     ╚═══╝   ╚══════╝  ╚═╝    ╚═╝  ╚═╝ ╚═╝  ╚═╝          ╚═╝  ╚═╝ ╚═╝     ║
 // ║                                                                          ║
 // ║ Project   : Ultra AI — Proprietary AI Platform                           ║
 // ║ Developer : Ultra Cube Tech — ucubetech.com                              ║
@@ -17,14 +17,14 @@
 // ║                                                                          ║
 // ╚══════════════════════════════════════════════════════════════════════════╝
 
+import { mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
 import {
   BlockchainRewardManager,
   RewardDistributionEngine,
 } from './reward-system';
-
-import { mkdtempSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
 
 // G-4.2 gate: open it with a temp approval file for these functional tests.
 const approvalDir = mkdtempSync(join(tmpdir(), 'tok-gate-'));

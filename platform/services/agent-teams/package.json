@@ -1,5 +1,6 @@
 {
   "name": "@ultra-ai/agent-teams",
+  "author": "Ultra Cube Tech (https://ucubetech.com)",
   "version": "0.1.0",
   "description": "Agent-teams registry: loads declarative team definitions from brain-stack/agents/teams/*.yaml and exposes them to the /api/agents registry (R9, V3-P2.6)",
   "main": "dist/index.js",

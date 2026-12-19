@@ -1,5 +1,6 @@
 {
   "name": "@ultra-ai/api",
+  "author": "Ultra Cube Tech (https://ucubetech.com)",
   "version": "0.1.0",
   "description": "API layer for Ultra AI Platform",
   "main": "dist/index.js",

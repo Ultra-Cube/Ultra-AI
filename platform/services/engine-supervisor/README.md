@@ -1,12 +1,12 @@
 <!--
 ╔══════════════════════════════════════════════════════════════════════════╗
 ║                                                                          ║
-║ ██╗   ██╗ ██╗      ███████╗ ██████╗   █████╗                             ║
-║ ██║   ██║ ██║      ╚══██╔══╝ ██╔══██╗ ██╔══██╗                           ║
-║ ██║   ██║ ██║         ██║    ██████╔╝ ███████║                           ║
-║ ╚██╗ ██╔╝ ██║         ██║    ██╔══██║ ██╔══██║                           ║
-║  ╚████╔╝ ███████╗    ██║    ██║  ██║ ██║  ██║                            ║
-║   ╚═══╝  ╚══════╝    ╚═╝    ╚═╝  ╚═╝ ╚═╝  ╚═╝                            ║
+║   ██╗   ██╗ ██╗     ███████╗ ██████╗   █████╗            █████╗  ██╗     ║
+║   ██║   ██║ ██║    ╚══██╔══╝ ██╔══██╗ ██╔══██╗          ██╔══██╗ ██║     ║
+║   ██║   ██║ ██║       ██║    ██████╔╝ ███████║          ███████║ ██║     ║
+║  ╚██╗   ██╔╝██║       ██║    ██╔══██║ ██╔══██║          ██╔══██║ ██║     ║
+║    ╚████╔╝  ███████╗  ██║    ██║  ██║ ██║  ██║          ██║  ██║ ██║     ║
+║     ╚═══╝   ╚══════╝  ╚═╝    ╚═╝  ╚═╝ ╚═╝  ╚═╝          ╚═╝  ╚═╝ ╚═╝     ║
 ║                                                                          ║
 ║ Project   : Ultra AI — Proprietary AI Platform                           ║
 ║ Developer : Ultra Cube Tech — ucubetech.com                              ║
@@ -77,11 +77,11 @@ The supervisor manages three lifecycle types, declared per engine in
 `src/manifests.ts` and mirrored for the dashboard in
 `platform/backend/core-api/src/services/engines/engine-matrix.ts`:
 
-| Type | Engines | Mechanism | Verified live |
-| --- | --- | --- | --- |
-| `dockerContainer` | ollama, n8n, open-webui, OmniRoute (container `ultra-ai-omniroute`) | `docker start\|stop\|restart <container>` | Yes: start/stop/restart of n8n, ollama and open-webui through core-api, then desktop-bridge RPC (commit `c8200757`, CP-O `99eabcb1`) |
-| `native` | openclaw, openhands, langflow, openvscode-server, airllm, hermes, hermes-dashboard | spawn `command` (optionally via `wsl.exe`), health probe, SIGTERM then SIGKILL | Unit tests only (`src/supervisor.test.ts`). Not exercised against the real processes; Hermes and OpenClaw are started with `scripts/hermes.sh` and `scripts/dev-stack.sh`, not by the supervisor |
-| `dockerCompose` / `detect-only` | dify (opt-in, `managed: false`), obsidian (probe only) | probe only | n/a |
+| Type                            | Engines                                                                            | Mechanism                                                                      | Verified live                                                                                                                                                                                    |
+| ------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `dockerContainer`               | ollama, n8n, open-webui, OmniRoute (container `ultra-ai-omniroute`)                | `docker start\|stop\|restart <container>`                                      | Yes: start/stop/restart of n8n, ollama and open-webui through core-api, then desktop-bridge RPC (commit `c8200757`, CP-O `99eabcb1`)                                                             |
+| `native`                        | openclaw, openhands, langflow, openvscode-server, airllm, hermes, hermes-dashboard | spawn `command` (optionally via `wsl.exe`), health probe, SIGTERM then SIGKILL | Unit tests only (`src/supervisor.test.ts`). Not exercised against the real processes; Hermes and OpenClaw are started with `scripts/hermes.sh` and `scripts/dev-stack.sh`, not by the supervisor |
+| `dockerCompose` / `detect-only` | dify (opt-in, `managed: false`), obsidian (probe only)                             | probe only                                                                     | n/a                                                                                                                                                                                              |
 
 Out of scope: Prometheus, Grafana, Alertmanager and the Postgres containers
 are not supervisor engines (they are probed by `scripts/port-matrix.sh`), and

@@ -1,5 +1,6 @@
 {
   "name": "@ultra-ai/hermes-runtime",
+  "author": "Ultra Cube Tech (https://ucubetech.com)",
   "version": "0.1.0",
   "description": "Hermes Agent runtime for Ultra AI Platform: memory, skills, reasoning, orchestration, and adapter contracts",
   "main": "dist/index.js",

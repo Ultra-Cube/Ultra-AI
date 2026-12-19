@@ -1,3 +1,24 @@
+<!--
+╔══════════════════════════════════════════════════════════════════════════╗
+║                                                                          ║
+║   ██╗   ██╗ ██╗     ███████╗ ██████╗   █████╗            █████╗  ██╗     ║
+║   ██║   ██║ ██║    ╚══██╔══╝ ██╔══██╗ ██╔══██╗          ██╔══██╗ ██║     ║
+║   ██║   ██║ ██║       ██║    ██████╔╝ ███████║          ███████║ ██║     ║
+║  ╚██╗   ██╔╝██║       ██║    ██╔══██║ ██╔══██║          ██╔══██║ ██║     ║
+║    ╚████╔╝  ███████╗  ██║    ██║  ██║ ██║  ██║          ██║  ██║ ██║     ║
+║     ╚═══╝   ╚══════╝  ╚═╝    ╚═╝  ╚═╝ ╚═╝  ╚═╝          ╚═╝  ╚═╝ ╚═╝     ║
+║                                                                          ║
+║ Project   : Ultra AI — Proprietary AI Platform                           ║
+║ Developer : Ultra Cube Tech — ucubetech.com                              ║
+║ Team      : Ultra Zone Team — ultra-zone.ucubetech.com                   ║
+║ GitHub Org: github.com/Ultra-Cube                                        ║
+║ Repository: github.com/Ultra-Cube/Ultra-AI                               ║
+║ Copyright : (c) Ultra Cube Tech — All rights reserved                    ║
+║ [UCUBETECH-COPYRIGHT]                                                    ║
+║                                                                          ║
+╚══════════════════════════════════════════════════════════════════════════╝
+-->
+
 # How to resume work on Ultra AI
 
 Last refreshed: 2026-12-19, branch `Release/Dev`. The older root `RESUME.md`
@@ -23,40 +44,40 @@ bash scripts/port-matrix.sh         # up/down for every port
 bash scripts/verify-all.sh          # full re-verification (see section 5)
 ```
 
-| Service | Port | Started by |
-| --- | --- | --- |
-| Frontend (Next dev) | 3000 | `dev-stack.sh` |
-| core-api | 4000 (gateway 4100) | `dev-stack.sh` |
-| Open WebUI | 8080 | Docker container `ultra-ai-open-webui`; `scripts/openwebui-setup.sh` applies connections, tools and branding (idempotent) |
-| Ollama | 11434 | Docker container `ultra-ai-ollama` |
-| n8n | 5678 | Docker container `ultra-ai-n8n`; `scripts/n8n-import-workflows.sh` imports workflows |
-| OmniRoute | 20128 | `scripts/omniroute.sh up` |
-| Hermes | 9119 / 9120 / 8642 | `scripts/hermes.sh` |
-| OpenClaw | 18789 | native service |
-| Grafana / Prometheus / Alertmanager | 3001 / 9090 / 9093 | Docker |
-| Agent Mirror / Cortex viz | 3008 / 3010 | `dev-stack.sh` / `scripts/cortex-viz.sh` |
+| Service                             | Port                | Started by                                                                                                                |
+| ----------------------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Frontend (Next dev)                 | 3000                | `dev-stack.sh`                                                                                                            |
+| core-api                            | 4000 (gateway 4100) | `dev-stack.sh`                                                                                                            |
+| Open WebUI                          | 8080                | Docker container `ultra-ai-open-webui`; `scripts/openwebui-setup.sh` applies connections, tools and branding (idempotent) |
+| Ollama                              | 11434               | Docker container `ultra-ai-ollama`                                                                                        |
+| n8n                                 | 5678                | Docker container `ultra-ai-n8n`; `scripts/n8n-import-workflows.sh` imports workflows                                      |
+| OmniRoute                           | 20128               | `scripts/omniroute.sh up`                                                                                                 |
+| Hermes                              | 9119 / 9120 / 8642  | `scripts/hermes.sh`                                                                                                       |
+| OpenClaw                            | 18789               | native service                                                                                                            |
+| Grafana / Prometheus / Alertmanager | 3001 / 9090 / 9093  | Docker                                                                                                                    |
+| Agent Mirror / Cortex viz           | 3008 / 3010         | `dev-stack.sh` / `scripts/cortex-viz.sh`                                                                                  |
 
 ## 3. Credentials: where they live (values are never in git)
 
-| Secret | Location |
-| --- | --- |
-| OmniRoute dashboard password and local API key | `control/config/docker/omniroute/.env` (gitignored): `INITIAL_PASSWORD`, `OMNIROUTE_API_KEY` |
-| Open WebUI | `WEBUI_AUTH=false` locally: sign in with `admin@localhost` and an empty password. If auth is enabled, set `OWUI_EMAIL`/`OWUI_PASSWORD` or `OWUI_TOKEN` for `scripts/openwebui-setup.sh` |
-| Hermes api_server key | Hermes home directory (`~/.hermes`), read by the frontend proxy; not stored in the repo |
-| Cloud provider keys (Moonshot/Kimi, others) | Not supplied yet (owner action OA-04). When supplied they go in env vars (`ULTRA_PROVIDER_KEY`, provider-specific names listed in `.env.example` files) |
-| GitHub release/package publishing | CI secrets of `Ultra-Cube/Ultra-AI`; no `gh` CLI or token exists on this host |
+| Secret                                         | Location                                                                                                                                                                                |
+| ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| OmniRoute dashboard password and local API key | `control/config/docker/omniroute/.env` (gitignored): `INITIAL_PASSWORD`, `OMNIROUTE_API_KEY`                                                                                            |
+| Open WebUI                                     | `WEBUI_AUTH=false` locally: sign in with `admin@localhost` and an empty password. If auth is enabled, set `OWUI_EMAIL`/`OWUI_PASSWORD` or `OWUI_TOKEN` for `scripts/openwebui-setup.sh` |
+| Hermes api_server key                          | Hermes home directory (`~/.hermes`), read by the frontend proxy; not stored in the repo                                                                                                 |
+| Cloud provider keys (Moonshot/Kimi, others)    | Not supplied yet (owner action OA-04). When supplied they go in env vars (`ULTRA_PROVIDER_KEY`, provider-specific names listed in `.env.example` files)                                 |
+| GitHub release/package publishing              | CI secrets of `Ultra-Cube/Ultra-AI`; no `gh` CLI or token exists on this host                                                                                                           |
 
 ## 4. Phase status (source of truth: `docs/audit/prompt-phase-status.md`)
 
-| Area | State |
-| --- | --- |
-| P0 Reconciliation, P1 audit, P2 recovery, P3 verification, P4 memory, P5 OSS research | Done |
-| P6 Agent teams | 5 teams `active` with daily cap; direct OpenClaw to Hermes wiring documented, not applied |
-| P7 Integrations | Capability matrix and API catalogue refreshed; upstream watcher and port-registry audit doc open |
-| P8 Agent OS, Model Zoo, skills | Registry, router, `/agent-os` page (now with dispatch trails), 8 skills done; `n8n-nodes-ultra-ai` steps A, C to F unverified |
-| P9 Design | Contrast and structure sweep via `scripts/a11y-check.cjs` (see `docs/audit/a11y-report-2026-12.md`); RTL not implemented |
-| P10/P11 Close-out | `docs/FINAL_REPORT.md`, this file, `docs/audit/verification-report-2026-12.md` |
-| Owner-blocked | Kimi/Moonshot key, Ultra-Core credentials, written legal opinion (PA-05), ArtCraft/web3ui/kiri source identification, AgentVerse-OS (no ZFS/Incus/Tailscale in WSL), Windows installer upload and signing certificate |
+| Area                                                                                  | State                                                                                                                                                                                                                 |
+| ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| P0 Reconciliation, P1 audit, P2 recovery, P3 verification, P4 memory, P5 OSS research | Done                                                                                                                                                                                                                  |
+| P6 Agent teams                                                                        | 5 teams `active` with daily cap; direct OpenClaw to Hermes wiring documented, not applied                                                                                                                             |
+| P7 Integrations                                                                       | Capability matrix and API catalogue refreshed; upstream watcher and port-registry audit doc open                                                                                                                      |
+| P8 Agent OS, Model Zoo, skills                                                        | Registry, router, `/agent-os` page (now with dispatch trails), 8 skills done; `n8n-nodes-ultra-ai` steps A, C to F unverified                                                                                         |
+| P9 Design                                                                             | Contrast and structure sweep via `scripts/a11y-check.cjs` (see `docs/audit/a11y-report-2026-12.md`); RTL not implemented                                                                                              |
+| P10/P11 Close-out                                                                     | `docs/FINAL_REPORT.md`, this file, `docs/audit/verification-report-2026-12.md`                                                                                                                                        |
+| Owner-blocked                                                                         | Kimi/Moonshot key, Ultra-Core credentials, written legal opinion (PA-05), ArtCraft/web3ui/kiri source identification, AgentVerse-OS (no ZFS/Incus/Tailscale in WSL), Windows installer upload and signing certificate |
 
 ## 5. Verification and evidence
 

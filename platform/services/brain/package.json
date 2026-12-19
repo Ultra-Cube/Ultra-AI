@@ -1,5 +1,6 @@
 {
   "name": "@ultra-ai/brain",
+  "author": "Ultra Cube Tech (https://ucubetech.com)",
   "version": "0.1.0",
   "private": true,
   "description": "Brain package (P1A-02): Hermes process manager, health probes, and ~/.hermes/config.yaml merge routing custom providers through the platform gateway",

@@ -1,5 +1,6 @@
 {
   "name": "@ultra-ai/engine-supervisor",
+  "author": "Ultra Cube Tech (https://ucubetech.com)",
   "version": "0.1.0",
   "description": "Runtime supervisor for embedded engine sidecars: lifecycle, ports, health (spec section 5/12)",
   "main": "dist/index.js",

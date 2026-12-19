@@ -1,12 +1,19 @@
+---
+name: third-party-project-integration
+description: Evaluate an external repo and decide adopt, connect-only, or reject. Covers licence gate, source verification, sandbox clone, launcher, port allocation, health probe, adapter, and audit evidence.
+platforms: [hermes, claude-code, generic]
+version: 0.1.0
+---
+
 <!--
 ╔══════════════════════════════════════════════════════════════════════════╗
 ║                                                                          ║
-║ ██╗   ██╗ ██╗      ███████╗ ██████╗   █████╗                             ║
-║ ██║   ██║ ██║      ╚══██╔══╝ ██╔══██╗ ██╔══██╗                           ║
-║ ██║   ██║ ██║         ██║    ██████╔╝ ███████║                           ║
-║ ╚██╗ ██╔╝ ██║         ██║    ██╔══██║ ██╔══██║                           ║
-║  ╚████╔╝ ███████╗    ██║    ██║  ██║ ██║  ██║                            ║
-║   ╚═══╝  ╚══════╝    ╚═╝    ╚═╝  ╚═╝ ╚═╝  ╚═╝                            ║
+║   ██╗   ██╗ ██╗     ███████╗ ██████╗   █████╗            █████╗  ██╗     ║
+║   ██║   ██║ ██║    ╚══██╔══╝ ██╔══██╗ ██╔══██╗          ██╔══██╗ ██║     ║
+║   ██║   ██║ ██║       ██║    ██████╔╝ ███████║          ███████║ ██║     ║
+║  ╚██╗   ██╔╝██║       ██║    ██╔══██║ ██╔══██║          ██╔══██║ ██║     ║
+║    ╚████╔╝  ███████╗  ██║    ██║  ██║ ██║  ██║          ██║  ██║ ██║     ║
+║     ╚═══╝   ╚══════╝  ╚═╝    ╚═╝  ╚═╝ ╚═╝  ╚═╝          ╚═╝  ╚═╝ ╚═╝     ║
 ║                                                                          ║
 ║ Project   : Ultra AI — Proprietary AI Platform                           ║
 ║ Developer : Ultra Cube Tech — ucubetech.com                              ║
@@ -18,24 +25,22 @@
 ║                                                                          ║
 ╚══════════════════════════════════════════════════════════════════════════╝
 -->
----
-name: third-party-project-integration
-description: Evaluate an external repo and decide adopt, connect-only, or reject. Covers licence gate, source verification, sandbox clone, launcher, port allocation, health probe, adapter, and audit evidence.
-platforms: [hermes, claude-code, generic]
-version: 0.1.0
----
+
 ## When to use
+
 A user or doc names an external project (GitHub repo, npm/pip package, SaaS, "tool X") to bring into Ultra-AI. Do not use for plain dependency bumps.
 
 ## Decisions (pick exactly one)
-| Decision | Meaning | Repo precedent |
-|---|---|---|
-| ADOPT | Licence allows it; code is vendored/forked and maintained | skills merged from `external/github-forks/` |
-| CONNECT-ONLY | Runs as a separate process; Ultra-AI talks to it over HTTP/CLI; no code copied | Agent Mirror (`control/config/agent-mirror/ultra-ai-launcher.js`, port 3008, `docs/audit/agent-mirror-integration.md`) |
-| REJECT | Licence incompatible or risk too high | Synaptic (licence, see `docs/audit/oss-candidates.md`) |
-| BUILD NOTHING | Project cannot be identified or verified | Amnis (unidentified, see `docs/audit/brain-stack-viz-projects.md`) |
+
+| Decision      | Meaning                                                                        | Repo precedent                                                                                                         |
+| ------------- | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| ADOPT         | Licence allows it; code is vendored/forked and maintained                      | skills merged from `external/github-forks/`                                                                            |
+| CONNECT-ONLY  | Runs as a separate process; Ultra-AI talks to it over HTTP/CLI; no code copied | Agent Mirror (`control/config/agent-mirror/ultra-ai-launcher.js`, port 3008, `docs/audit/agent-mirror-integration.md`) |
+| REJECT        | Licence incompatible or risk too high                                          | Synaptic (licence, see `docs/audit/oss-candidates.md`)                                                                 |
+| BUILD NOTHING | Project cannot be identified or verified                                       | Amnis (unidentified, see `docs/audit/brain-stack-viz-projects.md`)                                                     |
 
 ## Procedure
+
 1. **Identify the true source.** Resolve the canonical repo (org, URL, default branch, latest tag). Check name collisions, forks, and typosquats. If two or more candidates match or none match, stop: decision is BUILD NOTHING; record the candidates and ask the user.
 2. **Licence gate (blocking).** Read `LICENSE` at the pinned commit, not the README badge. Also read licences of key dependencies.
    - Allowed to ADOPT: MIT, Apache-2.0, BSD-2/3, ISC, MPL-2.0 (file-level copyleft noted).
@@ -52,6 +57,7 @@ A user or doc names an external project (GitHub repo, npm/pip package, SaaS, "to
 10. **Register.** Add a row to `docs/audit/oss-candidates.md` if present and update `docs/audit/idea-traceability.csv` when the request came from a tracked idea.
 
 ## Checklist
+
 - [ ] Canonical source verified, SHA pinned
 - [ ] Licence read from the file at that SHA; decision consistent with the gate
 - [ ] Clone only under `external/github-forks/` (gitignored, never committed)
@@ -63,6 +69,7 @@ A user or doc names an external project (GitHub repo, npm/pip package, SaaS, "to
 - [ ] `docs/audit/<name>-integration.md` written
 
 ## Do not
+
 - Copy GPL/AGPL/unknown-licence code into `platform/`.
 - Trust a README claim for the licence.
 - Invent an integration for an unidentified project.

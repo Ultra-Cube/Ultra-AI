@@ -1,5 +1,6 @@
 {
   "name": "@ultra-ai/web",
+  "author": "Ultra Cube Tech (https://ucubetech.com)",
   "version": "0.1.0",
   "private": true,
   "scripts": {

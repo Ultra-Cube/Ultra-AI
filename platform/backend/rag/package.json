@@ -1,5 +1,6 @@
 {
   "name": "@ultra-ai/rag",
+  "author": "Ultra Cube Tech (https://ucubetech.com)",
   "version": "0.1.0",
   "private": true,
   "description": "Ultra-AI rag MVP module (v3.1 R12/M8)",

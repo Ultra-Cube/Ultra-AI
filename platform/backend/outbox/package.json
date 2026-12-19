@@ -1,5 +1,6 @@
 {
   "name": "@ultra-ai/outbox",
+  "author": "Ultra Cube Tech (https://ucubetech.com)",
   "version": "0.1.0",
   "description": "Signed, hash-chained ultra.event.v1 outbox (WP-1): canonical JSON, ULID, Ed25519, JSONL store with fsync+lockfile, cursor-based export. No chain features.",
   "main": "dist/index.js",

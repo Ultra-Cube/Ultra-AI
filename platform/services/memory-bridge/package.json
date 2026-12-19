@@ -1,5 +1,6 @@
 {
   "name": "@ultra-ai/memory-bridge",
+  "author": "Ultra Cube Tech (https://ucubetech.com)",
   "version": "0.1.0",
   "description": "Memory Bank <-> Hermes memory bridge with pointer records, FTS index, optional pgvector (P1A-03)",
   "main": "dist/index.js",

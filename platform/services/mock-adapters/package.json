@@ -1,5 +1,6 @@
 {
   "name": "@ultra-ai/mock-adapters",
+  "author": "Ultra Cube Tech (https://ucubetech.com)",
   "version": "0.1.0",
   "description": "Lightweight mock adapter microservice that makes imported Ultra-AI sub-projects respond with realistic dynamic health/status data",
   "main": "dist/server.js",

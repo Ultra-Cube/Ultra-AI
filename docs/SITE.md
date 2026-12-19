@@ -1,4 +1,24 @@
-<!-- Ultra AI — Ultra Cube Tech (ucubetech.com) — [UCUBETECH-COPYRIGHT] -->
+<!--
+╔══════════════════════════════════════════════════════════════════════════╗
+║                                                                          ║
+║   ██╗   ██╗ ██╗     ███████╗ ██████╗   █████╗            █████╗  ██╗     ║
+║   ██║   ██║ ██║    ╚══██╔══╝ ██╔══██╗ ██╔══██╗          ██╔══██╗ ██║     ║
+║   ██║   ██║ ██║       ██║    ██████╔╝ ███████║          ███████║ ██║     ║
+║  ╚██╗   ██╔╝██║       ██║    ██╔══██║ ██╔══██║          ██╔══██║ ██║     ║
+║    ╚████╔╝  ███████╗  ██║    ██║  ██║ ██║  ██║          ██║  ██║ ██║     ║
+║     ╚═══╝   ╚══════╝  ╚═╝    ╚═╝  ╚═╝ ╚═╝  ╚═╝          ╚═╝  ╚═╝ ╚═╝     ║
+║                                                                          ║
+║ Project   : Ultra AI — Proprietary AI Platform                           ║
+║ Developer : Ultra Cube Tech — ucubetech.com                              ║
+║ Team      : Ultra Zone Team — ultra-zone.ucubetech.com                   ║
+║ GitHub Org: github.com/Ultra-Cube                                        ║
+║ Repository: github.com/Ultra-Cube/Ultra-AI                               ║
+║ Copyright : (c) Ultra Cube Tech — All rights reserved                    ║
+║ [UCUBETECH-COPYRIGHT]                                                    ║
+║                                                                          ║
+╚══════════════════════════════════════════════════════════════════════════╝
+-->
+
 # Project landing site
 
 Public URL: <https://ultra-cube.github.io/Ultra-AI/>
@@ -7,13 +27,13 @@ The site is plain HTML, CSS and vanilla JavaScript in `site/`. It has no build s
 
 ## Layout
 
-| Path | Purpose |
-| --- | --- |
-| `site/index.html` | Single-page site |
-| `site/404.html` | Not-found page (absolute `/Ultra-AI/` links) |
-| `site/css/style.css`, `site/js/app.js` | Styles, i18n and release fetching |
-| `site/assets/` | Logo, favicons, Open Graph image, `screenshots/` (copied from `docs/assets/screenshots/`) |
-| `site/robots.txt`, `site/sitemap.xml`, `site/.nojekyll` | SEO and Jekyll bypass |
+| Path                                                    | Purpose                                                                                   |
+| ------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `site/index.html`                                       | Single-page site                                                                          |
+| `site/404.html`                                         | Not-found page (absolute `/Ultra-AI/` links)                                              |
+| `site/css/style.css`, `site/js/app.js`                  | Styles, i18n and release fetching                                                         |
+| `site/assets/`                                          | Logo, favicons, Open Graph image, `screenshots/` (copied from `docs/assets/screenshots/`) |
+| `site/robots.txt`, `site/sitemap.xml`, `site/.nojekyll` | SEO and Jekyll bypass                                                                     |
 
 ## Deployment
 

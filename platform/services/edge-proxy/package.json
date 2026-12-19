@@ -1,5 +1,6 @@
 {
   "name": "@ultra-ai/edge-proxy",
+  "author": "Ultra Cube Tech (https://ucubetech.com)",
   "version": "0.1.0",
   "private": true,
   "description": "Single-origin reverse proxy: SSO/JWT verification, per-route auth, CSP + security headers",

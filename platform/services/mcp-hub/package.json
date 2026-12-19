@@ -1,5 +1,6 @@
 {
   "name": "@ultra-ai/mcp-hub",
+  "author": "Ultra Cube Tech (https://ucubetech.com)",
   "version": "0.1.0",
   "description": "MCP hub: register MCP servers (stdio/sse/http), aggregate tool listings, route tool calls with per-server policies",
   "main": "dist/index.js",

@@ -11,7 +11,7 @@
   "bugs": {
     "url": "https://github.com/Ultra-Cube/Ultra-AI/issues"
   },
-  "author": "Ultra Cube Tech <info@ucubetech.com>",
+  "author": "Ultra Cube Tech (https://ucubetech.com)",
   "license": "UNLICENSED",
   "engines": {
     "node": ">=20.0.0",

@@ -1,5 +1,6 @@
 {
   "name": "@ultra-ai/desktop-bridge",
+  "author": "Ultra Cube Tech (https://ucubetech.com)",
   "version": "0.1.0",
   "description": "JSON-RPC bridge between the Ultra desktop shell (Code-OSS based) and the Hermes runtime",
   "main": "dist/index.js",

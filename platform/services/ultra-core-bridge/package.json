@@ -1,5 +1,6 @@
 {
   "name": "@ultra-ai/ultra-core-bridge",
+  "author": "Ultra Cube Tech (https://ucubetech.com)",
   "version": "0.1.0",
   "description": "Ultra Core bridge readiness: signed, hash-chained ultra.event.v1 outbox and idempotent ExportTarget port. No blockchain features — Ultra Core interface pending owner spec (G-4.1).",
   "main": "dist/index.js",

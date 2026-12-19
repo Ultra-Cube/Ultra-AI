@@ -1,5 +1,6 @@
 {
   "name": "@ultra-ai/secrets-vault",
+  "author": "Ultra Cube Tech (https://ucubetech.com)",
   "version": "0.1.0",
   "description": "Secrets vault with pluggable providers (env, file, secret-tool, keychain) (P1A-10)",
   "main": "dist/index.js",

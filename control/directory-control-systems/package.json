@@ -35,7 +35,7 @@
     "environment-control",
     "distribution"
   ],
-  "author": "Ultra Cube Tech",
+  "author": "Ultra Cube Tech (https://ucubetech.com)",
   "license": "UNLICENSED",
   "engines": {
     "node": ">=18.0.0"

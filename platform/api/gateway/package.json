@@ -1,5 +1,6 @@
 {
   "name": "@ultra-ai/api-gateway",
+  "author": "Ultra Cube Tech (https://ucubetech.com)",
   "version": "0.1.0",
   "description": "AI Gateway Service - Multi-provider routing and token management",
   "main": "dist/index.js",

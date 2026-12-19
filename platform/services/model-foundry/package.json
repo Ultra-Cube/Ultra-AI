@@ -1,5 +1,6 @@
 {
   "name": "@ultra-ai/model-foundry",
+  "author": "Ultra Cube Tech (https://ucubetech.com)",
   "version": "0.1.0",
   "description": "Model Foundry v0 — dataset licence tracking, recipe manifests, model cards with licence inheritance, GGUF→Ollama bridge",
   "main": "dist/index.js",

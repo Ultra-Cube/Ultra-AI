@@ -1,5 +1,6 @@
 {
   "name": "n8n-nodes-ultra-ai",
+  "author": "Ultra Cube Tech (https://ucubetech.com)",
   "version": "0.1.0",
   "private": true,
   "description": "Custom n8n nodes for Ultra-AI (model-zoo routing, agent-teams dispatch) — v3.1 M6",

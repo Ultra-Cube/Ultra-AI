@@ -1,5 +1,6 @@
 {
   "name": "@ultra-ai/core",
+  "author": "Ultra Cube Tech (https://ucubetech.com)",
   "version": "0.1.0",
   "description": "Ultra-AI brain-stack router: deterministic request classification, complexity scoring, and RouteDecision resolution (CP-W)",
   "main": "dist/index.js",

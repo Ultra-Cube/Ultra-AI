@@ -1,3 +1,24 @@
+<!--
+╔══════════════════════════════════════════════════════════════════════════╗
+║                                                                          ║
+║   ██╗   ██╗ ██╗     ███████╗ ██████╗   █████╗            █████╗  ██╗     ║
+║   ██║   ██║ ██║    ╚══██╔══╝ ██╔══██╗ ██╔══██╗          ██╔══██╗ ██║     ║
+║   ██║   ██║ ██║       ██║    ██████╔╝ ███████║          ███████║ ██║     ║
+║  ╚██╗   ██╔╝██║       ██║    ██╔══██║ ██╔══██║          ██╔══██║ ██║     ║
+║    ╚████╔╝  ███████╗  ██║    ██║  ██║ ██║  ██║          ██║  ██║ ██║     ║
+║     ╚═══╝   ╚══════╝  ╚═╝    ╚═╝  ╚═╝ ╚═╝  ╚═╝          ╚═╝  ╚═╝ ╚═╝     ║
+║                                                                          ║
+║ Project   : Ultra AI — Proprietary AI Platform                           ║
+║ Developer : Ultra Cube Tech — ucubetech.com                              ║
+║ Team      : Ultra Zone Team — ultra-zone.ucubetech.com                   ║
+║ GitHub Org: github.com/Ultra-Cube                                        ║
+║ Repository: github.com/Ultra-Cube/Ultra-AI                               ║
+║ Copyright : (c) Ultra Cube Tech — All rights reserved                    ║
+║ [UCUBETECH-COPYRIGHT]                                                    ║
+║                                                                          ║
+╚══════════════════════════════════════════════════════════════════════════╝
+-->
+
 # Provider key intake
 
 Script: `scripts/secrets/set-provider-key.sh <provider> [--from-stdin]`. The secret is read from stdin (or a silent TTY prompt). It is never accepted as an argument, never echoed, never printed. Files are written with mode 600 and are gitignored (`.gitignore`: `control/config/ultra-core/.env`, `control/config/docker/omniroute/.env`).
@@ -29,11 +50,11 @@ How OmniRoute 3.8.55 expects keys (read from `external/github-forks/OmniRoute/do
 
 `ULTRA_CORE_URL`, `ULTRA_CORE_USER`, `ULTRA_CORE_TOKEN` go to `control/config/ultra-core/.env`. The bridge (`platform/services/ultra-core-bridge/src/service.ts`) now calls `loadUltraCoreEnv()` at start (`src/ultra-core-env.ts`):
 
-| File key | Bridge variable |
-| --- | --- |
-| `ULTRA_CORE_URL` | `ULTRA_CORE_INGEST_URL` |
-| `ULTRA_CORE_TOKEN` | `UCI_INGEST_TOKEN` |
-| `ULTRA_CORE_USER` | `ULTRA_CORE_USER` (label only) |
+| File key           | Bridge variable                |
+| ------------------ | ------------------------------ |
+| `ULTRA_CORE_URL`   | `ULTRA_CORE_INGEST_URL`        |
+| `ULTRA_CORE_TOKEN` | `UCI_INGEST_TOKEN`             |
+| `ULTRA_CORE_USER`  | `ULTRA_CORE_USER` (label only) |
 
 Real environment variables win over the file. Override the file path with `ULTRA_CORE_ENV_FILE`. Restart the bridge after changing it. Tests: `src/ultra-core-env.test.ts` (4 passing).
 

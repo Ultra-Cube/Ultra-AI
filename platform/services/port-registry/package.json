@@ -1,5 +1,6 @@
 {
   "name": "@ultra-ai/port-registry",
+  "author": "Ultra Cube Tech (https://ucubetech.com)",
   "version": "0.1.0",
   "description": "Platform port registry and conflict resolver (P1A-09)",
   "main": "dist/index.js",

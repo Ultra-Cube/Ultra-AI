@@ -1,5 +1,6 @@
 {
   "name": "@ultra-ai/workflow-engine",
+  "author": "Ultra Cube Tech (https://ucubetech.com)",
   "version": "0.1.0",
   "description": "Unified WorkflowEngine port + automation adapters across Langflow/Dify/n8n with conformance suite",
   "main": "dist/index.js",

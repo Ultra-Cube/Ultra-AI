@@ -1,0 +1,43 @@
+╔══════════════════════════════════════════════════════════════════════════╗
+║                                                                          ║
+║   ██╗   ██╗ ██╗     ███████╗ ██████╗   █████╗            █████╗  ██╗     ║
+║   ██║   ██║ ██║    ╚══██╔══╝ ██╔══██╗ ██╔══██╗          ██╔══██╗ ██║     ║
+║   ██║   ██║ ██║       ██║    ██████╔╝ ███████║          ███████║ ██║     ║
+║  ╚██╗   ██╔╝██║       ██║    ██╔══██║ ██╔══██║          ██╔══██║ ██║     ║
+║    ╚████╔╝  ███████╗  ██║    ██║  ██║ ██║  ██║          ██║  ██║ ██║     ║
+║     ╚═══╝   ╚══════╝  ╚═╝    ╚═╝  ╚═╝ ╚═╝  ╚═╝          ╚═╝  ╚═╝ ╚═╝     ║
+║                                                                          ║
+║ Project   : Ultra AI — Proprietary AI Platform                           ║
+║ Developer : Ultra Cube Tech — ucubetech.com                              ║
+║ Team      : Ultra Zone Team — ultra-zone.ucubetech.com                   ║
+║ GitHub Org: github.com/Ultra-Cube                                        ║
+║ Repository: github.com/Ultra-Cube/Ultra-AI                               ║
+║ Copyright : (c) Ultra Cube Tech — All rights reserved                    ║
+║ [UCUBETECH-COPYRIGHT]                                                    ║
+║                                                                          ║
+╚══════════════════════════════════════════════════════════════════════════╝
+
+Ultra AI is proprietary software of Ultra Cube Tech.
+Copyright (c) Ultra Cube Tech. All rights reserved.
+
+Every source file in this repository carries the copyright banner shown
+above, written in the comment syntax of the file type. Files that cannot
+contain comments (JSON, JSON Lines, CSV/TSV, checksum files, lockfiles) and
+binary files (images, icons, archives, office documents, fonts) cannot carry
+the banner. They are covered by this NOTICE and belong to the same project
+and owner as the files around them.
+
+Third-party content is NOT covered by this notice and keeps its own license
+and copyright. The following trees are vendored or imported and are never
+stamped with the Ultra Cube Tech banner:
+
+  - external/                  vendored upstream repositories
+  - external-integrations/     vendored third-party integrations
+  - .devin/skills/             imported third-party agent skill packs; each pack
+                               remains under the license of its original author
+
+Stamping a proprietary notice onto third-party licensed material would
+misstate its ownership, so these trees are left exactly as received.
+
+The banner text is maintained in copy.txt and applied with
+scripts/apply-copyright.mjs. See docs/legal/copyright-policy.md.

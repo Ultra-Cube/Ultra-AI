@@ -1,5 +1,6 @@
 {
   "name": "@ultra-ai/workspace",
+  "author": "Ultra Cube Tech (https://ucubetech.com)",
   "version": "0.1.0",
   "description": "Embedded agentic workspace contract: OpenHands session management for the Devin-like dev surface (G-2.2 Option 1)",
   "main": "dist/index.js",

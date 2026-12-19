@@ -1,3 +1,24 @@
+<!--
+╔══════════════════════════════════════════════════════════════════════════╗
+║                                                                          ║
+║   ██╗   ██╗ ██╗     ███████╗ ██████╗   █████╗            █████╗  ██╗     ║
+║   ██║   ██║ ██║    ╚══██╔══╝ ██╔══██╗ ██╔══██╗          ██╔══██╗ ██║     ║
+║   ██║   ██║ ██║       ██║    ██████╔╝ ███████║          ███████║ ██║     ║
+║  ╚██╗   ██╔╝██║       ██║    ██╔══██║ ██╔══██║          ██╔══██║ ██║     ║
+║    ╚████╔╝  ███████╗  ██║    ██║  ██║ ██║  ██║          ██║  ██║ ██║     ║
+║     ╚═══╝   ╚══════╝  ╚═╝    ╚═╝  ╚═╝ ╚═╝  ╚═╝          ╚═╝  ╚═╝ ╚═╝     ║
+║                                                                          ║
+║ Project   : Ultra AI — Proprietary AI Platform                           ║
+║ Developer : Ultra Cube Tech — ucubetech.com                              ║
+║ Team      : Ultra Zone Team — ultra-zone.ucubetech.com                   ║
+║ GitHub Org: github.com/Ultra-Cube                                        ║
+║ Repository: github.com/Ultra-Cube/Ultra-AI                               ║
+║ Copyright : (c) Ultra Cube Tech — All rights reserved                    ║
+║ [UCUBETECH-COPYRIGHT]                                                    ║
+║                                                                          ║
+╚══════════════════════════════════════════════════════════════════════════╝
+-->
+
 # AgentVerse-OS host: solution
 
 Supersedes the open items in `docs/audit/agentverse-os-install-attempt.md`. Date: 2026-12.
@@ -6,12 +27,12 @@ Supersedes the open items in `docs/audit/agentverse-os-install-attempt.md`. Date
 
 AgentVerse-OS v0.2.0 (alpha) requires ZFS: its installer takes `DISKS=<disk for ZFS>` and its backups are ZFS snapshots. It also runs its own Docker, Incus, Coder, Komodo and Tailscale setup and wants a clean Ubuntu 22.04+ with 8 GB RAM or more (README, "Quick start"). So a `dir`/`btrfs` Incus backend does not make AgentVerse-OS itself work. **Chosen path: (c) a dedicated Ubuntu VM.**
 
-| Option | Verdict | Evidence |
-| --- | --- | --- |
-| (a) WSL custom kernel with ZFS | Prepared, not applied. No prebuilt, reputable ZFS WSL kernel exists. Community projects (alexhaydock/zfs-on-wsl, multiheaded/zfs_on_wsl2, qawsed90/mod_zfs_on_wsl) are build recipes; `qawsed90` has zero releases (GitHub API `[]`). Building a kernel is forbidden here (wedges WSL). | `scripts/agentverse/wsl-zfs-kernel.ps1` requires an owner-reviewed `-KernelUrl` + `-Sha256`; `-Apply` backs up `.wslconfig`; `-Rollback` restores. Parse OK; refuses to run without a pin. |
-| (b) Incus with dir/btrfs in WSL | Feasible for Incus alone, not installed. Useless for AgentVerse (needs ZFS) and adds root daemons to the shared dev distro. | `apt-get install -s incus`: 18 new packages (incus 6.0.0, lxcfs, dnsmasq-base, nftables), no kernel change. Kernel: `USER_NS=y`, `VETH=y`, `NF_TABLES=y`, `BRIDGE=m`, `BTRFS_FS=m`; `modprobe -n` OK for veth, bridge, nf_tables, btrfs, squashfs; `zfs` not available. |
-| (c) Dedicated VM (Multipass) | **Selected.** Ready to launch; needs owner consent to install Multipass. | `scripts/agentverse/create-vm.ps1` (dry-run default) and `cloud-init.yaml` (YAML valid). |
-| (d) Tailscale | Installed inside the VM by cloud-init; auth is owner-supplied. | Not installed in WSL. `pkgs.tailscale.com` reachable (audit doc). |
+| Option                          | Verdict                                                                                                                                                                                                                                                                                 | Evidence                                                                                                                                                                                                                                                                |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| (a) WSL custom kernel with ZFS  | Prepared, not applied. No prebuilt, reputable ZFS WSL kernel exists. Community projects (alexhaydock/zfs-on-wsl, multiheaded/zfs_on_wsl2, qawsed90/mod_zfs_on_wsl) are build recipes; `qawsed90` has zero releases (GitHub API `[]`). Building a kernel is forbidden here (wedges WSL). | `scripts/agentverse/wsl-zfs-kernel.ps1` requires an owner-reviewed `-KernelUrl` + `-Sha256`; `-Apply` backs up `.wslconfig`; `-Rollback` restores. Parse OK; refuses to run without a pin.                                                                              |
+| (b) Incus with dir/btrfs in WSL | Feasible for Incus alone, not installed. Useless for AgentVerse (needs ZFS) and adds root daemons to the shared dev distro.                                                                                                                                                             | `apt-get install -s incus`: 18 new packages (incus 6.0.0, lxcfs, dnsmasq-base, nftables), no kernel change. Kernel: `USER_NS=y`, `VETH=y`, `NF_TABLES=y`, `BRIDGE=m`, `BTRFS_FS=m`; `modprobe -n` OK for veth, bridge, nf_tables, btrfs, squashfs; `zfs` not available. |
+| (c) Dedicated VM (Multipass)    | **Selected.** Ready to launch; needs owner consent to install Multipass.                                                                                                                                                                                                                | `scripts/agentverse/create-vm.ps1` (dry-run default) and `cloud-init.yaml` (YAML valid).                                                                                                                                                                                |
+| (d) Tailscale                   | Installed inside the VM by cloud-init; auth is owner-supplied.                                                                                                                                                                                                                          | Not installed in WSL. `pkgs.tailscale.com` reachable (audit doc).                                                                                                                                                                                                       |
 
 ## Host probe (Windows)
 

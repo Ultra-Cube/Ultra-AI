@@ -1,5 +1,6 @@
 {
   "name": "@ultra-ai/skill-registry",
+  "author": "Ultra Cube Tech (https://ucubetech.com)",
   "version": "0.1.0",
   "description": "Skill registry: scan, register, scope, version, sign, and export SKILL.md skill packs",
   "main": "dist/index.js",

@@ -1,11 +1,11 @@
 // ╔══════════════════════════════════════════════════════════════════════════╗
 // ║                                                                          ║
-// ║ ██╗   ██╗ ██╗      ███████╗ ██████╗   █████╗                             ║
-// ║ ██║   ██║ ██║      ╚══██╔══╝ ██╔══██╗ ██╔══██╗                           ║
-// ║ ██║   ██║ ██║         ██║    ██████╔╝ ███████║                           ║
-// ║ ╚██╗ ██╔╝ ██║         ██║    ██╔══██║ ██╔══██║                           ║
-// ║  ╚████╔╝ ███████╗    ██║    ██║  ██║ ██║  ██║                            ║
-// ║   ╚═══╝  ╚══════╝    ╚═╝    ╚═╝  ╚═╝ ╚═╝  ╚═╝                            ║
+// ║   ██╗   ██╗ ██╗     ███████╗ ██████╗   █████╗            █████╗  ██╗     ║
+// ║   ██║   ██║ ██║    ╚══██╔══╝ ██╔══██╗ ██╔══██╗          ██╔══██╗ ██║     ║
+// ║   ██║   ██║ ██║       ██║    ██████╔╝ ███████║          ███████║ ██║     ║
+// ║  ╚██╗   ██╔╝██║       ██║    ██╔══██║ ██╔══██║          ██╔══██║ ██║     ║
+// ║    ╚████╔╝  ███████╗  ██║    ██║  ██║ ██║  ██║          ██║  ██║ ██║     ║
+// ║     ╚═══╝   ╚══════╝  ╚═╝    ╚═╝  ╚═╝ ╚═╝  ╚═╝          ╚═╝  ╚═╝ ╚═╝     ║
 // ║                                                                          ║
 // ║ Project   : Ultra AI — Proprietary AI Platform                           ║
 // ║ Developer : Ultra Cube Tech — ucubetech.com                              ║
@@ -16,6 +16,7 @@
 // ║ [UCUBETECH-COPYRIGHT]                                                    ║
 // ║                                                                          ║
 // ╚══════════════════════════════════════════════════════════════════════════╝
+
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -140,7 +141,9 @@ describe('project routes', () => {
     expect(body.commits[0].message).toBe('feat: first line');
     expect(body.workflows).toHaveLength(1);
     expect(body.workflows[0].conclusion).toBe('success');
-    expect(body.packages.container).toBe('ghcr.io/ultra-cube/ultra-ai-openwebui');
+    expect(body.packages.container).toBe(
+      'ghcr.io/ultra-cube/ultra-ai-openwebui'
+    );
     expect(body.local).toMatchObject({
       branch: 'Release/Dev',
       dirty: true,
@@ -217,6 +220,8 @@ describe('project routes', () => {
 
 describe('parsePhaseCounts', () => {
   it('ignores non-table lines', () => {
-    expect(parsePhaseCounts('✅ legend\n| a | ✅ |')).toMatchObject({ done: 1 });
+    expect(parsePhaseCounts('✅ legend\n| a | ✅ |')).toMatchObject({
+      done: 1,
+    });
   });
 });

@@ -1,5 +1,6 @@
 {
   "name": "@ultra-ai/model-gateway",
+  "author": "Ultra Cube Tech (https://ucubetech.com)",
   "version": "0.1.0",
   "description": "Model gateway: provider adapters (DeepSeek/GLM/Kimi/Manus + OpenAI-compatible/Ollama), routing, circuit breaker, metering, catalog, data-classification policy",
   "main": "dist/index.js",

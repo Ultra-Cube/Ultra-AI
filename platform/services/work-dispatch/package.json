@@ -1,5 +1,6 @@
 {
   "name": "@ultra-ai/work-dispatch",
+  "author": "Ultra Cube Tech (https://ucubetech.com)",
   "version": "0.1.0",
   "description": "Work-dispatch contract: distribute tasks across local/hermes/openhands/ultra-studio/customer/specialist-agent targets with confirmation gate and locality reporting",
   "main": "dist/index.js",

@@ -1,5 +1,6 @@
 {
   "name": "ultra-ai-vscode",
+  "author": "Ultra Cube Tech (https://ucubetech.com)",
   "displayName": "Ultra AI",
   "description": "Ultra AI control panel, dashboards, brain-stack routing and platform health inside VS Code, Kiro and Code-OSS.",
   "version": "0.4.0",

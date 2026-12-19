@@ -1,5 +1,6 @@
 {
   "name": "@ultra-ai/gate-os-bridge",
+  "author": "Ultra Cube Tech (https://ucubetech.com)",
   "version": "0.1.0",
   "description": "Reference implementation of the Gate-OS /v1 integration contract (capabilities, environment profiles, adaptive UI spec, intents, events). Gate-OS itself is never modified.",
   "main": "dist/index.js",

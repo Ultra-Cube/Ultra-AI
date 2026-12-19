@@ -1,5 +1,6 @@
 {
   "name": "@ultra-ai/zeroai-edge",
+  "author": "Ultra Cube Tech (https://ucubetech.com)",
   "version": "0.1.0",
   "description": "ZeroAI local-first execution contract: memory -> policy -> local model/tool/workflow -> escalation",
   "main": "dist/index.js",

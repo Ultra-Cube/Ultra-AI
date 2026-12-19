@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // ╔══════════════════════════════════════════════════════════════════════════╗
 // ║                                                                          ║
-// ║ ██╗   ██╗ ██╗     ███████╗ ██████╗   █████╗            █████╗  ██╗       ║
-// ║ ██║   ██║ ██║    ╚══██╔══╝ ██╔══██╗ ██╔══██╗          ██╔══██╗ ██║       ║
-// ║ ██║   ██║ ██║       ██║    ██████╔╝ ███████║          ███████║ ██║       ║
-// ║ ╚██╗   ██╔╝██║       ██║    ██╔══██║ ██╔══██║          ██╔══██║ ██║      ║
-// ║  ╚████╔╝  ███████╗  ██║    ██║  ██║ ██║  ██║          ██║  ██║ ██║       ║
-// ║   ╚═══╝   ╚══════╝  ╚═╝    ╚═╝  ╚═╝ ╚═╝  ╚═╝          ╚═╝  ╚═╝ ╚═╝       ║
+// ║   ██╗   ██╗ ██╗     ███████╗ ██████╗   █████╗            █████╗  ██╗     ║
+// ║   ██║   ██║ ██║    ╚══██╔══╝ ██╔══██╗ ██╔══██╗          ██╔══██╗ ██║     ║
+// ║   ██║   ██║ ██║       ██║    ██████╔╝ ███████║          ███████║ ██║     ║
+// ║  ╚██╗   ██╔╝██║       ██║    ██╔══██║ ██╔══██║          ██╔══██║ ██║     ║
+// ║    ╚████╔╝  ███████╗  ██║    ██║  ██║ ██║  ██║          ██║  ██║ ██║     ║
+// ║     ╚═══╝   ╚══════╝  ╚═╝    ╚═╝  ╚═╝ ╚═╝  ╚═╝          ╚═╝  ╚═╝ ╚═╝     ║
 // ║                                                                          ║
 // ║ Project   : Ultra AI — Proprietary AI Platform                           ║
 // ║ Developer : Ultra Cube Tech — ucubetech.com                              ║
@@ -41,6 +41,8 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { parse, stringify } from 'yaml';
+
+import { renderBanner } from './lib/copyright.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const TEAMS_DIR = join(ROOT, 'brain-stack/agents/teams');
@@ -102,7 +104,9 @@ function hermesProfile(t) {
     n8n_workflow: t.trigger.n8n_workflow,
     dry_run: t.status !== 'active',
   };
-  return `# ${HEADER}\n${stringify(doc)}`;
+  // Banner comes from copy.txt (same text apply-copyright.mjs stamps). The
+  // OpenClaw / n8n outputs are JSON and cannot carry comments (see NOTICE).
+  return `${renderBanner({ kind: 'line', prefix: '#' })}# ${HEADER}\n${stringify(doc)}`;
 }
 
 function openclawConfig(t) {
