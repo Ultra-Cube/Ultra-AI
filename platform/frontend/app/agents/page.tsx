@@ -232,12 +232,14 @@ export default function AgentsPage() {
               {/* Dispatch a task */}
               <div className="dispatch">
                 <input
+                  aria-label={`Task title for ${selected.name}`}
                   value={taskTitle}
                   onChange={(e) => setTaskTitle(e.target.value)}
                   placeholder={`Give ${selected.name} a task…`}
                   onKeyDown={(e) => e.key === 'Enter' && assignTask()}
                 />
                 <select
+                  aria-label="Task priority"
                   value={taskPriority}
                   onChange={(e) => setTaskPriority(e.target.value)}
                 >

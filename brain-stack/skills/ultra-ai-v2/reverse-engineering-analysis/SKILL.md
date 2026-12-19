@@ -17,6 +17,7 @@
 ║ [UCUBETECH-COPYRIGHT]                                                    ║
 ║                                                                          ║
 ╚══════════════════════════════════════════════════════════════════════════╝
+-->
 ---
 name: reverse-engineering-analysis
 description: Legally scoped, static-first analysis of unknown binaries, APIs, protocols, and web apps for interoperability and understanding. Produces a findings document. Refuses malware, DRM/licence circumvention, and unauthorized targets.

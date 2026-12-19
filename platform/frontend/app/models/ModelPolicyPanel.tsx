@@ -227,11 +227,13 @@ export default function ModelPolicyPanel() {
         style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 16 }}
       >
         <input
+          aria-label="Rule id"
           placeholder="rule id"
           value={newRule.id}
           onChange={(e) => setNewRule({ ...newRule, id: e.target.value })}
         />
         <select
+          aria-label="Rule model family"
           value={newRule.family}
           onChange={(e) => setNewRule({ ...newRule, family: e.target.value })}
         >
@@ -240,11 +242,13 @@ export default function ModelPolicyPanel() {
           ))}
         </select>
         <input
+          aria-label="Preferred model ids"
           placeholder="prefer: id, id"
           value={newRule.prefer}
           onChange={(e) => setNewRule({ ...newRule, prefer: e.target.value })}
         />
         <input
+          aria-label="Fallback model ids"
           placeholder="fallback: id, id"
           value={newRule.fallback}
           onChange={(e) => setNewRule({ ...newRule, fallback: e.target.value })}

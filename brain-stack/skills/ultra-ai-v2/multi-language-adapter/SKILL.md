@@ -17,6 +17,7 @@
 ║ [UCUBETECH-COPYRIGHT]                                                    ║
 ║                                                                          ║
 ╚══════════════════════════════════════════════════════════════════════════╝
+-->
 ---
 name: multi-language-adapter
 description: Choose one language per component boundary and connect components through explicit contracts (JSON-RPC, OpenAPI, CLI-JSON) with no cross-language leakage and per-language tests.

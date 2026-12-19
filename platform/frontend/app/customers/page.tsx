@@ -318,7 +318,7 @@ export default function CustomersPage() {
 
       <div className="split">
         <aside className="panel list">
-          <h3>Clients</h3>
+          <h3 aria-level={2}>Clients</h3>
           {clients.map((c) => (
             <div key={c.id} className="list-item">
               <strong>{c.name}</strong>
@@ -339,7 +339,7 @@ export default function CustomersPage() {
               </button>
             </div>
           ))}
-          <h3>Teams</h3>
+          <h3 aria-level={2}>Teams</h3>
           {teams.map((t) => (
             <button
               key={t.id}

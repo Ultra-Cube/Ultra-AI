@@ -54,7 +54,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" dir="ltr">
       <body className={`${sora.variable} ${plexMono.variable}`}>
         <EmbedMode />
         <div className="ultra-shell">

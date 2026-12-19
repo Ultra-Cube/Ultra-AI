@@ -222,6 +222,7 @@ export default function ModelsPage() {
       <div className="toolbar">
         <input
           className="search"
+          aria-label="Search models"
           placeholder="Search models…"
           value={q}
           onChange={(e) => setQ(e.target.value)}

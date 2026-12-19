@@ -39,7 +39,7 @@
   --ds-border-strong: rgba(255, 255, 255, 0.16);
 
   --ds-ink: #e8eaf0;
-  --ds-muted: #9aa3b2;
+  --ds-muted: #aeb6c4;
   --ds-faint: #6b7386;
 
   --ds-accent: #f97316; /* ultra orange */
@@ -49,7 +49,7 @@
   --ds-bad: #fb6a6a;
   --ds-ok: #35d98a;
 
-  --ds-glow: 0 0 40px rgba(249, 115, 22, 0.30);
+  --ds-glow: 0 0 40px rgba(249, 115, 22, 0.3);
   --ds-radius: 16px;
   --ds-radius-sm: 12px;
 }
@@ -110,14 +110,14 @@ h4 {
 }
 
 /* ---- Buttons ---- */
-button,
+button:not([class]),
 .ds-btn {
   background: linear-gradient(
     135deg,
     var(--ds-accent),
     var(--ds-accent-3)
   ) !important;
-  color: #fff !important;
+  color: #0b0d12 !important; /* G5: white on orange was 1.7-2.8:1 */
   border: 0;
   border-radius: 999px;
   box-shadow: 0 8px 24px -8px rgba(249, 115, 22, 0.7);
@@ -284,7 +284,7 @@ textarea:focus {
 
 /* Links */
 a {
-  color: var(--ds-accent);
+  color: var(--ds-accent-3);
 }
 
 /* =============================================================================

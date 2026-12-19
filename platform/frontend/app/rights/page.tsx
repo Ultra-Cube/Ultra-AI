@@ -50,7 +50,7 @@ export default function RightsPage() {
 
       <section className="grid-cards">
         <div className="panel">
-          <h3>Development Team</h3>
+          <h3 aria-level={2}>Development Team</h3>
           <p className="muted small">
             Built and maintained by the Ultra Zone development team.
           </p>
@@ -66,7 +66,7 @@ export default function RightsPage() {
         </div>
 
         <div className="panel">
-          <h3>Owner & Sponsor</h3>
+          <h3 aria-level={2}>Owner & Sponsor</h3>
           <p className="muted small">
             <strong>Ultra Cube Technology</strong> — the company that owns,
             funds, and supports Ultra AI.
@@ -79,7 +79,7 @@ export default function RightsPage() {
         </div>
 
         <div className="panel">
-          <h3>Copyright</h3>
+          <h3 aria-level={2}>Copyright</h3>
           <p className="muted small">
             © {new Date().getFullYear()} Ultra Cube Tech (ucubetech.com). All
             rights reserved. Ultra AI, the Ultra AI logo, and the Ultra Zone
@@ -92,7 +92,7 @@ export default function RightsPage() {
         </div>
 
         <div className="panel">
-          <h3>Integrated Components</h3>
+          <h3 aria-level={2}>Integrated Components</h3>
           <ul className="uz-links">
             {STACK.map((s) => (
               <li key={s}>{s}</li>

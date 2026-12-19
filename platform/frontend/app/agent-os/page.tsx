@@ -32,6 +32,12 @@ interface Overview {
   engines: { total: number; running: number | null; controllable: number };
 }
 
+interface TrailEntry {
+  dispatchId: string;
+  at: string;
+  event: string;
+  detail?: string;
+}
 interface RouteResult {
   family: string;
   task: string;
@@ -58,6 +64,8 @@ export default function AgentOsPage() {
   const [preferOffline, setPreferOffline] = useState(false);
   const [routing, setRouting] = useState(false);
   const [route, setRoute] = useState<RouteResult | null>(null);
+  const [trails, setTrails] = useState<TrailEntry[]>([]);
+  const [trailsConnected, setTrailsConnected] = useState(true);
   const [routeError, setRouteError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
@@ -70,6 +78,20 @@ export default function AgentOsPage() {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const body = (await res.json()) as Overview;
       setData(body);
+      try {
+        const tr = await fetch('/api/core/work/trails', { cache: 'no-store' });
+        const tb = (await tr.json()) as {
+          connected?: boolean;
+          trails?: TrailEntry[];
+        };
+        setTrailsConnected(tb.connected !== false);
+        setTrails(
+          Array.isArray(tb.trails) ? tb.trails.slice(-50).reverse() : []
+        );
+      } catch {
+        setTrailsConnected(false);
+        setTrails([]);
+      }
       const families = Object.keys(body.models?.byFamily ?? {});
       setFamily((cur) =>
         cur && families.includes(cur) ? cur : (families[0] ?? '')
@@ -267,6 +289,58 @@ export default function AgentOsPage() {
             )}
           </section>
 
+          <section className="card" aria-labelledby="trails-h">
+            <h2 id="trails-h">Dispatch trails</h2>
+            <p className="muted">
+              Per-dispatch audit trail from the work dispatcher (last 50 events,
+              newest first).
+            </p>
+            {!trailsConnected ? (
+              <p className="muted">
+                <span className="badge warn">offline</span> Desktop bridge not
+                connected; no trails available.
+              </p>
+            ) : trails.length === 0 ? (
+              <p className="muted">No dispatches recorded yet.</p>
+            ) : (
+              <div style={{ overflowX: 'auto' }}>
+                <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+                  <thead>
+                    <tr>
+                      <th scope="col" style={{ textAlign: 'left' }}>
+                        Time
+                      </th>
+                      <th scope="col" style={{ textAlign: 'left' }}>
+                        Dispatch
+                      </th>
+                      <th scope="col" style={{ textAlign: 'left' }}>
+                        Event
+                      </th>
+                      <th scope="col" style={{ textAlign: 'left' }}>
+                        Detail
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {trails.map((e, i) => (
+                      <tr key={`${e.dispatchId}-${e.at}-${i}`}>
+                        <td>{new Date(e.at).toLocaleString()}</td>
+                        <td>{e.dispatchId}</td>
+                        <td>
+                          <span
+                            className={`badge ${e.event === 'failed' || e.event === 'denied' ? 'err' : e.event === 'completed' ? 'ok' : 'warn'}`}
+                          >
+                            {e.event}
+                          </span>
+                        </td>
+                        <td>{e.detail ?? '—'}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </section>
           <section className="card" aria-labelledby="route-h">
             <h2 id="route-h">Route a task</h2>
             <form className="form" onSubmit={(e) => void submit(e)}>

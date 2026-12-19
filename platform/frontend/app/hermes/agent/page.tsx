@@ -161,6 +161,7 @@ export default function HermesAgentPage() {
         }}
       >
         <select
+          aria-label="Model"
           value={model}
           onChange={(e) => setModel(e.target.value)}
           style={{ maxWidth: 220 }}
@@ -173,6 +174,7 @@ export default function HermesAgentPage() {
         </select>
         <div className="chat-composer" style={{ flex: 1 }}>
           <textarea
+            aria-label="Message to Hermes"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => {

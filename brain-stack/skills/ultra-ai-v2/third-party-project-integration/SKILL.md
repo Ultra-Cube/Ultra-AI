@@ -17,6 +17,7 @@
 ║ [UCUBETECH-COPYRIGHT]                                                    ║
 ║                                                                          ║
 ╚══════════════════════════════════════════════════════════════════════════╝
+-->
 ---
 name: third-party-project-integration
 description: Evaluate an external repo and decide adopt, connect-only, or reject. Covers licence gate, source verification, sandbox clone, launcher, port allocation, health probe, adapter, and audit evidence.

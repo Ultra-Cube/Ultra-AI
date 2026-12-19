@@ -17,6 +17,7 @@
 ║ [UCUBETECH-COPYRIGHT]                                                    ║
 ║                                                                          ║
 ╚══════════════════════════════════════════════════════════════════════════╝
+-->
 ---
 name: feature-recovery-audit
 description: Find forgotten or lost features by diffing PROMPT.md and docs/audit/idea-traceability.csv against the repo, classify each as LOST or PARTIAL, and create recovery tasks with evidence.
