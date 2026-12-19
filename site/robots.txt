@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ultra-cube.github.io/Ultra-AI/sitemap.xml

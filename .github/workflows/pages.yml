@@ -1,0 +1,62 @@
+# Ultra AI — Ultra Cube Tech (ucubetech.com) — [UCUBETECH-COPYRIGHT]
+# Publishes the static landing site in site/ .
+#  1. publish-branch: force-pushes site/ to the gh-pages branch (works while Pages is not enabled by API).
+#  2. deploy-pages (optional): official Pages artifact deployment; may fail if the token cannot enable Pages.
+name: pages
+on:
+  push:
+    branches: [Release/Dev]
+    paths:
+      - "site/**"
+      - ".github/workflows/pages.yml"
+  release:
+    types: [published]
+  workflow_dispatch:
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  publish-branch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check site contents
+        run: |
+          test -f site/index.html
+          test -f site/.nojekyll
+          du -sh site
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./site
+          publish_branch: gh-pages
+          force_orphan: true
+          enable_jekyll: false
+          user_name: "github-actions[bot]"
+          user_email: "41898282+github-actions[bot]@users.noreply.github.com"
+          commit_message: "deploy site from ${{ github.sha }}"
+
+  deploy-pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
