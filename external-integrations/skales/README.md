@@ -421,4 +421,4 @@ The easiest way to start is **Skales IQ**, the free built-in trial that needs no
 
 You do not need a paid plan or a local GPU to start. Several providers offer a real free tier you can paste straight into **Settings → AI Providers** and use right away, like Google AI (Gemini), Groq, OpenRouter free models, Cerebras, and Mistral.
 
-For a current, community-maintained list of what is free and how much you get, see **[Free LLM API Resources](https://github.com/cheahjs/free-llm-api-resources)**. Pick one, drop the key into Skales, and you are running.
+For a current, community-maintained list of what is free and how much you get, see **[Free LLM API Resources](https://github.com/mnfst/awesome-free-llm-apis)**. Pick one, drop the key into Skales, and you are running.
