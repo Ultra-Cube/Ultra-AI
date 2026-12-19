@@ -19,48 +19,61 @@
 ╚══════════════════════════════════════════════════════════════════════════╝
 -->
 
-# Project landing site
+# Project site
 
 Public URL: <https://ultra-cube.github.io/Ultra-AI/>
 
-The site is plain HTML, CSS and vanilla JavaScript in `site/`. It has no build step and no external CDNs. English and Arabic (RTL) strings live in `site/js/app.js`. The Downloads and Changelog sections load live data from the GitHub Releases API and fall back to static text if the API is unreachable.
+`site/` is a static, multi-page site in plain HTML, CSS and vanilla JavaScript. There is no build step, no external CDN, no web font and no tracker. All links are relative, so it works from the `/Ultra-AI/` subpath. English and Arabic (full RTL) are built in, with a dark and a light theme.
 
-## Layout
+## Pages
 
-| Path                                                    | Purpose                                                                                   |
-| ------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| `site/index.html`                                       | Single-page site                                                                          |
-| `site/404.html`                                         | Not-found page (absolute `/Ultra-AI/` links)                                              |
-| `site/css/style.css`, `site/js/app.js`                  | Styles, i18n and release fetching                                                         |
-| `site/assets/`                                          | Logo, favicons, Open Graph image, `screenshots/` (copied from `docs/assets/screenshots/`) |
-| `site/robots.txt`, `site/sitemap.xml`, `site/.nojekyll` | SEO and Jekyll bypass                                                                     |
+| Page                     | Purpose                                                                                                                                                                                                                           |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `site/index.html`        | Hero with an animated brain-graph canvas, live stats strip, value proposition, 8-feature bento, 14-screen product tour carousel, architecture teaser, trust cards with live CI badge, download CTA, JSON-LD `SoftwareApplication` |
+| `site/features.html`     | Deep dive per capability (control panel, Brain-Stack, agent teams, routing, n8n, policy, Cortex memory, desktop and VS Code), each with a screenshot, bullets and "how it works"                                                  |
+| `site/architecture.html` | Interactive SVG diagram (hover, focus and click detail panel, request-trace animation), port table and tech stack                                                                                                                 |
+| `site/download.html`     | Live latest release grouped by type, platform detection (Windows installer first on Windows), SHA-256 digests with copy buttons, SBOM note, install snippets, requirements, all releases                                          |
+| `site/docs.html`         | Copyable quick start, command table, guide index (GitHub links), API overview, FAQ accordion                                                                                                                                      |
+| `site/changelog.html`    | Timeline from the GitHub Releases API with markdown-style notes; static fallback history                                                                                                                                          |
+| `site/roadmap.html`      | Gate rail and a done / in progress / blocked-on-owner board, taken from `docs/audit/prompt-phase-status.md` (static)                                                                                                              |
+| `site/about.html`        | Ultra Cube Tech, Ultra Zone Team, mission, principles, contact links, copyright and licence notice                                                                                                                                |
+| `site/404.html`          | Not-found page (absolute `/Ultra-AI/` links so it works at any depth)                                                                                                                                                             |
 
-## Deployment
+## Files
 
-Workflow: `.github/workflows/pages.yml`. It runs on pushes to `Release/Dev` that touch `site/**` or the workflow, when a release is published, and on manual dispatch.
+| Path                                               | Purpose                                                                  |
+| -------------------------------------------------- | ------------------------------------------------------------------------ |
+| `site/css/style.css`                               | Design tokens, base, layout and components                               |
+| `site/js/i18n.js`                                  | All strings in EN and AR (`window.UA_I18N`)                              |
+| `site/js/app.js`                                   | Theme, language, menu, reveal, copy, tabs, accordion, counters, carousel |
+| `site/js/neural.js`                                | Hero canvas (pauses off-screen, still frame with reduced motion)         |
+| `site/js/releases.js`                              | GitHub releases, CI badge, download page, changelog (cached 10 min)      |
+| `site/js/arch.js`                                  | Architecture diagram                                                     |
+| `site/assets/`                                     | Logo, favicons, Open Graph image, `screenshots/` (14 PNGs)               |
+| `site/robots.txt`, `site/sitemap.xml`, `.nojekyll` | SEO and Jekyll bypass                                                    |
 
-1. `publish-branch` force-pushes `site/` to the `gh-pages` branch as an orphan commit, using `GITHUB_TOKEN` with `contents: write`.
-2. `deploy-pages` is optional (`continue-on-error: true`). It tries the official `configure-pages` / `upload-pages-artifact` / `deploy-pages` route and may fail if the token cannot enable Pages.
+## Design system
 
-### Enable GitHub Pages
+- Direction: "Ember Grid". Charcoal glass, one orange signal, mono labels. Floating glass-pill navigation, double-bezel cards, button-in-button CTAs, outlined numerals.
+- Tokens in `:root` (`--bg`, `--surface`, `--or` #f97316, `--am` #fbbf24, `--tx`, `--mu`, spacing `--s1`..`--s12` on an 8px scale). The light theme overrides the same tokens under `[data-theme='light']`.
+- Type: system stacks only (display, body, mono) with a fluid scale. Letter-spacing is reset in RTL.
+- Logical properties throughout, so Arabic mirrors without extra CSS. Directional icons use `.ic-dir`.
+- Motion uses transform and opacity only. `prefers-reduced-motion` disables reveals, tilt, the canvas animation and the diagram packets.
+- Accessibility: skip link, landmarks, focus-visible rings, `aria-current`, `aria-expanded`, tab and carousel keyboard support, focusable diagram nodes.
 
-If Pages is not enabled, the URL stays unavailable even though `gh-pages` is updated. One-time setup:
+## Editing
 
-1. Run the `pages` workflow once (Actions → pages → Run workflow) so the `gh-pages` branch exists.
-2. Open the repository **Settings → Pages**.
-3. Under **Build and deployment**, set **Source** to **Deploy from a branch**, branch `gh-pages`, folder `/ (root)`, then save.
+Text lives in the HTML and in `site/js/i18n.js`. Elements carry `data-i18n` (text), `data-i18n-html` (trusted inline HTML), `data-i18n-alt`, `data-i18n-aria-label`. Every key must exist in both `en` and `ar`. The page title comes from the key `title_<page>`. Header and footer are duplicated static markup in each page so the site reads without JavaScript; change them in every page.
 
-If you prefer the official Actions route, set **Source** to **GitHub Actions** instead. Then `deploy-pages` takes over and the `gh-pages` branch is unused. Do not mix both sources.
+Screenshots: replace the PNGs in `site/assets/screenshots/` and keep the 1600×1000 size. Keep the total size of `site/` below 10 MB.
 
-## Update the site
+## Publishing
 
-1. Edit files under `site/`. Screenshot changes: replace the PNGs in `site/assets/screenshots/` and the matching entries in `index.html` and `site/js/app.js`.
-2. Keep the total size of `site/` below 8 MB.
-3. Commit and push to `Release/Dev`. The workflow publishes automatically. Publishing a release also redeploys, which refreshes the release links in the fallback.
+The workflow `.github/workflows/pages.yml` publishes `site/` to the `gh-pages` branch on pushes to `Release/Dev` that touch `site/**`, and on every published release. The owner step is Settings → Pages → source `gh-pages` / root.
 
-Local preview:
+## Local preview
 
 ```bash
-cd site && python3 -m http.server 8099
-# open http://localhost:8099
+cd site && python3 -m http.server 8080
+# http://localhost:8080/
 ```

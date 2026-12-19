@@ -22,4 +22,11 @@
 
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://ultra-cube.github.io/Ultra-AI/</loc></url>
+  <url><loc>https://ultra-cube.github.io/Ultra-AI/features.html</loc></url>
+  <url><loc>https://ultra-cube.github.io/Ultra-AI/architecture.html</loc></url>
+  <url><loc>https://ultra-cube.github.io/Ultra-AI/download.html</loc></url>
+  <url><loc>https://ultra-cube.github.io/Ultra-AI/docs.html</loc></url>
+  <url><loc>https://ultra-cube.github.io/Ultra-AI/changelog.html</loc></url>
+  <url><loc>https://ultra-cube.github.io/Ultra-AI/roadmap.html</loc></url>
+  <url><loc>https://ultra-cube.github.io/Ultra-AI/about.html</loc></url>
 </urlset>
