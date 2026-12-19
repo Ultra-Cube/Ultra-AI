@@ -97,13 +97,13 @@ Keep `origin/backup/pre-attribution-20261204` untouched.
 
 ## Applied 2026-12-19 (owner-approved)
 
-| Step | Result |
-|---|---|
-| Archive tags pushed | `archive/planning-study-20261128` (2a1b7a06), `archive/main-20261127` (ffc4e5b8), `archive/master-20261108` (c8b56e5f), `archive/https-master-20261108` (1aa16b62, pre-rewrite history) |
-| `master` | fast-forwarded `c8b56e5f..a364c379` (no history lost) |
-| `main` | aligned to `Release/Dev` with `--force-with-lease` after archiving (its only extra commit was a merge already contained in `Release/Dev`) |
-| `release/planning-study` | deleted on origin (fully merged, archived) |
-| `https-master` | stale local ref removed (archived as tag) |
-| Kept | `Release/Dev` (trunk), `master`, `main`, `backup/pre-attribution-20261204`, `gh-pages` (site) |
+| Step                     | Result                                                                                                                                                                                  |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Archive tags pushed      | `archive/planning-study-20261128` (2a1b7a06), `archive/main-20261127` (ffc4e5b8), `archive/master-20261108` (c8b56e5f), `archive/https-master-20261108` (1aa16b62, pre-rewrite history) |
+| `master`                 | fast-forwarded `c8b56e5f..a364c379` (no history lost)                                                                                                                                   |
+| `main`                   | aligned to `Release/Dev` with `--force-with-lease` after archiving (its only extra commit was a merge already contained in `Release/Dev`)                                               |
+| `release/planning-study` | deleted on origin (fully merged, archived)                                                                                                                                              |
+| `https-master`           | stale local ref removed (archived as tag)                                                                                                                                               |
+| Kept                     | `Release/Dev` (trunk), `master`, `main`, `backup/pre-attribution-20261204`, `gh-pages` (site)                                                                                           |
 
 Remaining owner step: GitHub **Settings → General → Default branch** is `master`; it now has the same content as `Release/Dev`. Keep `master` as default (CI, releases and Pages run on it as well), or switch the default to `Release/Dev`. Branch protection for `master`/`Release/Dev` is recommended (Settings → Branches).
