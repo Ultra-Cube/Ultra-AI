@@ -393,6 +393,9 @@ export default function DashboardPage() {
               <Link className="list-item" href="/customers">
                 <Icon d={ICONS.mem} size={15} /> Customers & teams
               </Link>
+              <Link className="list-item" href="/project">
+                <Icon d={ICONS.chart} size={15} /> Project & Updates
+              </Link>
             </div>
           </div>
 

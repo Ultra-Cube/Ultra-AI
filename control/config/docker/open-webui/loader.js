@@ -31,6 +31,13 @@
       title: 'Control',
       items: [
         [
+          'project',
+          'Project & Updates',
+          'dash',
+          DASH + '/project',
+          'Repository, releases, commits, CI, packages',
+        ],
+        [
           'dashboard',
           'Dashboard',
           'dash',
@@ -219,6 +226,13 @@
     {
       title: 'System',
       items: [
+        [
+          'github-repo',
+          'GitHub Repository',
+          'tab',
+          'https://github.com/Ultra-Cube/Ultra-AI',
+          'Source, issues and releases (opens in a new tab)',
+        ],
         [
           'settings',
           'Settings',

@@ -34,9 +34,11 @@ const ALLOW: Array<{ re: RegExp; methods: string[] }> = [
   { re: /^skills(\/.*)?$/, methods: ['GET', 'PUT', 'POST'] },
   { re: /^brain-stack\/(graph|memory-file)$/, methods: ['GET'] },
   { re: /^agent-os\/(overview|agents|route)$/, methods: ['GET', 'POST'] },
+  { re: /^work\/trails$/, methods: ['GET'] },
   { re: /^customers$/, methods: ['GET', 'PUT'] },
   { re: /^models\/(policy|entries(\/.*)?)$/, methods: ['GET', 'PUT'] },
   { re: /^policy\/rules$/, methods: ['GET'] },
+  { re: /^project\/overview$/, methods: ['GET'] },
   { re: /^policy\/evaluate$/, methods: ['POST'] },
   {
     re: /^hermes\/teams(\/[a-z0-9-]+(\/(guardrails|dry-run))?)?$/,

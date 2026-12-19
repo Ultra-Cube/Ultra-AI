@@ -17,6 +17,8 @@
 // ║                                                                          ║
 // ╚══════════════════════════════════════════════════════════════════════════╝
 
+import Link from 'next/link';
+
 import { CREDITS, copyrightLine } from '../credits';
 
 export default function AboutPage() {
@@ -139,6 +141,10 @@ export default function AboutPage() {
             <a href={CREDITS.repository.url} target="_blank" rel="noreferrer">
               {CREDITS.repository.name}
             </a>
+          </dd>
+          <dt>Releases &amp; updates</dt>
+          <dd>
+            <Link href="/project">Project &amp; Updates</Link>
           </dd>
         </dl>
       </section>

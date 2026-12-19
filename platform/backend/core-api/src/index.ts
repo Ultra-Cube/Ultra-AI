@@ -40,6 +40,7 @@ import { hermesRoutes } from './routes/hermes.routes';
 import { omniRouteRoutes } from './routes/omniroute.routes';
 import { openAiCompatRoutes } from './routes/openai-compat.routes';
 import { policyRoutes } from './routes/policy.routes';
+import { projectRoutes } from './routes/project.routes';
 import { routeRoutes } from './routes/route.routes';
 import workflowRoutes from './routes/workflows.routes';
 import { AgentStaffStore } from './services/agents/agent-staff-store';
@@ -257,6 +258,9 @@ export async function buildApp(context?: AppContext): Promise<FastifyInstance> {
     dataDir: path.join(process.cwd(), 'data'),
   });
   await app.register(omniRouteRoutes, {
+    repoRoot: path.resolve(process.cwd(), '../../..'),
+  });
+  await app.register(projectRoutes, {
     repoRoot: path.resolve(process.cwd(), '../../..'),
   });
 
