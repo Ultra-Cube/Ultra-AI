@@ -1,9 +1,18 @@
 {
   "marker": "UCUBETECH-COPYRIGHT",
-  "count": 3,
+  "count": 12,
   "files": [
-    ".github/copilot-instructions.md",
-    "docs/MASTER_AGENT_PROMPT.md",
-    "docs/planning/PLAN_RECONCILIATION_2026-11.md"
+    "docs/SITE.md",
+    "site/404.html",
+    "site/about.html",
+    "site/architecture.html",
+    "site/changelog.html",
+    "site/docs.html",
+    "site/download.html",
+    "site/features.html",
+    "site/index.html",
+    "site/js/i18n.js",
+    "site/roadmap.html",
+    "site/sitemap.xml"
   ]
 }

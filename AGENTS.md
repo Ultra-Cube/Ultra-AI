@@ -52,3 +52,5 @@ TypeScript monorepo (Turborepo, npm workspaces): `platform/` (frontend, backend,
 - **Attribution:** commit hooks in `.githooks/` (via `.husky/` shims) auto-append Co-authored-by/Organization/Team trailers for the primary author — do not strip them; `commit-msg` validates them.
 - **Line endings:** `.gitattributes` enforces LF for web sources; keep scripts LF.
 - **History:** pre-attribution backup at `backup/pre-attribution-20261204`; Phase H rewrite executed 2026-12-05 (see `docs/attribution/HISTORY-REWRITE-DRYRUN.md`).
+
+- **Windows-side noise (2026-12):** Windows Git and Windows tools over `\\wsl.localhost` can rewrite files with CRLF and cannot see exec bits or symlinks, so the editor may show thousands of "modified" files with no content change. Repo-local config is `core.autocrlf=false`, `core.eol=lf`, `core.filemode=false` (exec bits stay recorded in the index; add new ones with `git update-index --chmod=+x`), and the `control/*` symlinks are `skip-worktree`. Check and repair with `bash scripts/git-eol-health.sh [--fix]`.
