@@ -37,7 +37,6 @@
         ['gateway', 'Model Gateway', 'dash', DASH + '/gateway', 'Providers and routing'],
         ['control-center', 'Control Center', 'dash', DASH + '/control-center', 'Operations console'],
         ['skills', 'Skills', 'dash', DASH + '/skills', 'Skill catalogue'],
-        ['chat', 'Ultra Chat', 'dash', DASH + '/chat', 'Ultra AI native chat page'],
         ['zeroai', 'Zero AI', 'dash', DASH + '/zeroai', 'Zero AI edge panel'],
         ['agents', 'Agents', 'dash', DASH + '/agents', 'Agent orb scene']
       ]
@@ -65,7 +64,7 @@
     {
       title: 'Automation',
       items: [
-        ['n8n', 'n8n Workflows', 'frame', 'http://' + HOST + ':5678/', 'Workflow editor'],
+        ['n8n', 'n8n Workflows', 'tab', 'http://' + HOST + ':5678/', 'Workflow editor (sends X-Frame-Options: sameorigin, opens in a new tab)'],
         ['automation', 'Automation', 'dash', DASH + '/automation', 'Automation page']
       ]
     },

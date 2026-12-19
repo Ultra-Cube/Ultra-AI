@@ -94,7 +94,7 @@ export const APP_CATALOG: AppConnector[] = [
   {
     id: 'omniroute', name: 'OmniRoute', description: 'Model router — multi-provider LLM gateway',
     category: 'router', port: 20128, baseUrl: 'http://localhost:20128',
-    healthPath: '/health', readOnlyPaths: ['/health', '/api/providers', '/api/models'],
+    healthPath: '/api/health', readOnlyPaths: ['/api/health', '/api/providers', '/api/models'],
     writePaths: ['/api/providers', '/api/routing'], sensitive: true,
   },
   {

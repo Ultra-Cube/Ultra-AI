@@ -34,6 +34,10 @@ const ORIGINS = new Set([
   `http://127.0.0.1:${PORT}`,
   'http://localhost:3000',
   'http://127.0.0.1:3000',
+  // Open WebUI control panel (:8080) frames Agent Mirror directly (loader sections
+  // "Live" and "Agent Mirror"); without these its requests got 403 "origin not allowed".
+  'http://localhost:8080',
+  'http://127.0.0.1:8080',
   ...(process.env.EXTRA_ORIGINS ? process.env.EXTRA_ORIGINS.split(',') : []),
 ]);
 const HOSTS = new Set([`localhost:${PORT}`, `127.0.0.1:${PORT}`]);

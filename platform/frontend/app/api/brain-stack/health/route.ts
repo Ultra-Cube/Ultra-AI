@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server';
 export const dynamic = 'force-dynamic';
 
 const API_URL = process.env.API_URL || 'http://127.0.0.1:4000';
-const GATEWAY_URL = process.env.GATEWAY_URL || 'http://127.0.0.1:20129';
+const GATEWAY_URL = process.env.GATEWAY_URL || 'http://127.0.0.1:4100';
 const HERMES_URL = process.env.HERMES_URL || 'http://127.0.0.1:9119';
 
 type Status = 'up' | 'down' | 'library';
@@ -61,10 +61,10 @@ export async function GET() {
         ? { status: 'up', detail: `${skillTotal} skills registered` }
         : { status: 'down', detail: 'skills registry unavailable' },
     gateway: gateway.ok
-      ? { status: 'up', detail: 'gateway :20129 healthy' }
+      ? { status: 'up', detail: 'gateway :4100 healthy' }
       : {
           status: 'down',
-          detail: 'gateway :20129 not running (OmniRoute blocked, C-002)',
+          detail: 'gateway :4100 not running (start: scripts/dev-stack.sh up)',
         },
     hermes: hermes.ok
       ? {

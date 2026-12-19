@@ -17,10 +17,27 @@
 // ║                                                                          ║
 // ╚══════════════════════════════════════════════════════════════════════════╝
 
+import { readFileSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { join } from 'node:path';
+
 import { NextRequest, NextResponse } from 'next/server';
 
 const HERMES_API = process.env.HERMES_API_URL || 'http://127.0.0.1:8642';
-const HERMES_KEY = process.env.HERMES_API_KEY || 'ultra-spike-local-key';
+// Key resolution (server-side only): env, then the api_server key file written by
+// scripts/hermes.sh (~/.config/ultra-ai/hermes-api.env), then the old spike default.
+function hermesKey(): string {
+  if (process.env.HERMES_API_KEY) return process.env.HERMES_API_KEY;
+  try {
+    const raw = readFileSync(join(homedir(), '.config/ultra-ai/hermes-api.env'), 'utf8');
+    const m = raw.match(/^\s*(?:HERMES_API_KEY|API_SERVER_KEY)\s*=\s*"?([^"\r\n]+)"?\s*$/m);
+    if (m) return m[1].trim();
+  } catch {
+    /* no key file */
+  }
+  return 'ultra-spike-local-key';
+}
+const HERMES_KEY = hermesKey();
 
 async function proxy(req: NextRequest, path: string[]) {
   const target = `${HERMES_API}/${path.join('/')}${req.nextUrl.search}`;

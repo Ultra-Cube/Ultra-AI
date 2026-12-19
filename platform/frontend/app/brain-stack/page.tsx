@@ -78,7 +78,7 @@ const SECTIONS: Section[] = [
     name: 'Model Gateway',
     desc: 'Provider routing, fallbacks, OpenAI-compatible API',
     icon: '🌐',
-    port: 20129,
+    port: 4100,
     status: 'unknown',
     detail: 'platform gateway',
   },

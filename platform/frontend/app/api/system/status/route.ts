@@ -33,7 +33,7 @@ export const dynamic = 'force-dynamic';
  */
 
 const API_URL = process.env.API_URL || 'http://127.0.0.1:4000';
-const GATEWAY_URL = process.env.GATEWAY_URL || 'http://127.0.0.1:20129';
+const GATEWAY_URL = process.env.GATEWAY_URL || 'http://127.0.0.1:4100';
 const WEB_URL = process.env.WEB_URL || 'http://127.0.0.1:3000';
 const GRAFANA_URL = process.env.GRAFANA_URL || 'http://127.0.0.1:3001';
 const N8N_URL = process.env.N8N_URL || 'http://127.0.0.1:5678';
@@ -115,12 +115,12 @@ function hostStats() {
 export async function GET() {
   const services = await Promise.all([
     probe('api', 'API', API_URL, 4000, '/health'),
-    probe('gateway', 'Gateway', GATEWAY_URL, 20129, '/health'),
+    probe('gateway', 'Gateway', GATEWAY_URL, 4100, '/health'),
     probe('web', 'Web', WEB_URL, 3000, '/'),
     probe('grafana', 'Grafana (Hermes)', GRAFANA_URL, 3001, '/api/health'),
     probe('prometheus', 'Prometheus', PROMETHEUS_URL, 9090, '/-/healthy'),
     probe('n8n', 'n8n Automation', N8N_URL, 5678, '/healthz'),
-    probe('omniroute', 'OmniRoute', OMNIROUTE_URL, 20128, '/health'),
+    probe('omniroute', 'OmniRoute', OMNIROUTE_URL, 20128, '/api/health'),
     probe('hermes-dash', 'Hermes Dashboard', HERMES_DASH_URL, 9119, '/'),
     probe('hermes-api', 'Hermes API', HERMES_API_URL, 8642, '/health'),
   ]);

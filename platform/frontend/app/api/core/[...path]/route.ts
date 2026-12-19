@@ -36,6 +36,8 @@ const ALLOW: Array<{ re: RegExp; methods: string[] }> = [
   { re: /^agent-os\/(overview|agents|route)$/, methods: ['GET', 'POST'] },
   { re: /^customers$/, methods: ['GET', 'PUT'] },
   { re: /^models\/(policy|entries(\/.*)?)$/, methods: ['GET', 'PUT'] },
+  { re: /^policy\/rules$/, methods: ['GET'] },
+  { re: /^policy\/evaluate$/, methods: ['POST'] },
   {
     re: /^hermes\/teams(\/[a-z0-9-]+(\/(guardrails|dry-run))?)?$/,
     methods: ['GET', 'POST'],

@@ -19,7 +19,7 @@
 
 import { NextResponse } from 'next/server';
 
-const GATEWAY_URL = process.env.GATEWAY_URL || 'http://localhost:20129';
+const GATEWAY_URL = process.env.GATEWAY_URL || 'http://127.0.0.1:4100';
 
 export async function GET() {
   try {
