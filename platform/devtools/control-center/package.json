@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Comprehensive control center for Ultra AI Platform - Directory Control Systems",
   "main": "dist/index.js",
-  "types": "dist/index.d.ts",
+  "types": "src/index.ts",
   "scripts": {
     "build": "tsup src/index.ts --format esm,cjs --dts --sourcemap",
     "dev": "tsup src/index.ts --format esm,cjs --dts --watch",
