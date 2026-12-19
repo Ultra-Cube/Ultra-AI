@@ -186,3 +186,21 @@ that OpenClaw does not read. Verified-correct values the generator can keep: gat
 - `tools.allow/deny`, `readOnly`, `dryRun`, `bindings` are Ultra-AI-only fields; OpenClaw's real config keys are
   `agents.defaults`, `models.providers`, `gateway.auth`, `gateway.http.endpoints`, `plugins.entries`. Treat the
   generated file as an Ultra-AI manifest, not an OpenClaw config, unless a translator is written.
+
+## Update 2026-12-19 (CP-Z15): OpenClaw to Hermes wiring applied and proven
+
+Hermes `api_server` now runs on :8642 (`bash scripts/hermes.sh up`, key in `~/.config/ultra-ai/hermes-api.env`).
+Applied to `~/.openclaw/openclaw.json` (backup `openclaw.json.pre-hermes`; `openclaw config validate` passes):
+
+- `models.providers.hermes = { baseUrl: "http://127.0.0.1:8642/v1", api: "openai-completions", apiKey: <API_SERVER_KEY>, models: [{ id: "hermes-agent", contextWindow: 32768, maxTokens: 2048 }], timeoutSeconds: 300 }`
+- `agents.defaults.models["hermes/hermes-agent"] = { alias: "hermes" }` (the default primary model stays `ollama/gemma4:latest`).
+
+Round trip through the live OpenClaw gateway (:18789, Node 24):
+
+```text
+openclaw infer model run --gateway --json --model hermes/hermes-agent --prompt "Reply with the single word: pong"
+-> { "ok": true, "transport": "gateway", "provider": "hermes", "model": "hermes-agent", "outputs": [{ "text": "pong" }] }
+```
+
+Hermes answers through OmniRoute to `ollama-local/llama3.2:1b`, so the call costs nothing. The reverse direction
+(Hermes using OpenClaw as an endpoint) stays documented and not applied.

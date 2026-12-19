@@ -22,6 +22,8 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 
+import { useT } from '../i18n/LanguageProvider';
+
 interface Service {
   id: string;
   name: string;
@@ -107,6 +109,7 @@ function formatUptime(seconds: number): string {
 }
 
 export default function DashboardPage() {
+  const t = useT();
   const [services, setServices] = useState<Service[]>([]);
   const [engines, setEngines] = useState<Engine[]>([]);
   const [host, setHost] = useState<HostStats>({
@@ -155,25 +158,30 @@ export default function DashboardPage() {
     <div className="page">
       <header className="page-head">
         <div>
-          <h1>Dashboard</h1>
+          <h1>{t('dash.title')}</h1>
           <p className="muted">
-            Live view of the Ultra AI platform — services, engines, host health.
-            {lastCheck && <> Last check: {lastCheck.toLocaleTimeString()}</>}
+            {t('dash.subtitle')}
+            {lastCheck && (
+              <>
+                {' '}
+                {t('dash.lastCheck', { time: lastCheck.toLocaleTimeString() })}
+              </>
+            )}
           </p>
         </div>
         <div className="detail-actions">
           <Link className="btn-link" href="/services">
-            All services
+            {t('dash.allServices')}
           </Link>
           <Link className="btn-link" href="/chat">
-            Open chat
+            {t('dash.openChat')}
           </Link>
           <button
             className="secondary"
             onClick={() => void refresh()}
             disabled={loading}
           >
-            {loading ? 'Refreshing…' : 'Refresh'}
+            {loading ? t('common.refreshing') : t('common.refresh')}
           </button>
         </div>
       </header>
@@ -195,7 +203,8 @@ export default function DashboardPage() {
         </span>
         <input
           readOnly
-          placeholder="Ask Ultra AI anything…"
+          aria-label={t('dash.askLabel')}
+          placeholder={t('dash.askPlaceholder')}
           onClick={() => {
             window.location.href = '/chat';
           }}
@@ -211,12 +220,12 @@ export default function DashboardPage() {
         />
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           {[
-            ['Platform status', '/chat'],
-            ['Engine health', '/services'],
-            ['Documentation', '/about'],
+            [t('dash.chip.status'), '/chat'],
+            [t('dash.chip.engines'), '/services'],
+            [t('dash.chip.docs'), '/about'],
           ].map(([label, href]) => (
             <Link
-              key={label}
+              key={href}
               href={href}
               className="btn-link"
               style={{ fontSize: 12, padding: '4px 10px' }}
@@ -237,25 +246,25 @@ export default function DashboardPage() {
       >
         {[
           {
-            label: 'CPU',
+            label: t('dash.cpu'),
             value: pct(host.cpu),
             icon: ICONS.cpu,
             warn: (host.cpu ?? 0) > 80,
           },
           {
-            label: 'Memory',
+            label: t('dash.memory'),
             value: pct(host.memory),
             icon: ICONS.mem,
             warn: (host.memory ?? 0) > 85,
           },
           {
-            label: 'Disk',
+            label: t('dash.disk'),
             value: pct(host.disk),
             icon: ICONS.svc,
             warn: (host.disk ?? 0) > 90,
           },
           {
-            label: 'Uptime',
+            label: t('dash.uptime'),
             value:
               typeof host.uptime === 'number' && Number.isFinite(host.uptime)
                 ? formatUptime(host.uptime)
@@ -264,13 +273,13 @@ export default function DashboardPage() {
             warn: false,
           },
           {
-            label: 'Core services',
+            label: t('dash.coreServices'),
             value: `${upCount}/${services.length}`,
             icon: ICONS.svc,
             warn: upCount < services.length,
           },
           {
-            label: 'Engines online',
+            label: t('dash.enginesOnline'),
             value: `${engineUp}/${engines.length}`,
             icon: ICONS.bolt,
             warn: engineUp < engines.length,
@@ -306,15 +315,16 @@ export default function DashboardPage() {
       {offline.length > 0 && (
         <div
           className="card"
-          style={{ borderLeft: '3px solid var(--bad)', marginBottom: 20 }}
+          style={{
+            borderInlineStart: '3px solid var(--bad)',
+            marginBottom: 20,
+          }}
         >
-          <strong>
-            Attention — {offline.length} service{offline.length > 1 ? 's' : ''}{' '}
-            offline:
-          </strong>{' '}
+          <strong>{t('dash.attention', { n: offline.length })}</strong>{' '}
           <span className="muted">
-            {offline.map((s) => s.name).join(', ')}. See{' '}
-            <Link href="/services">Services</Link> for details.
+            {offline.map((s) => s.name).join(', ')}. {t('dash.attentionSee')}{' '}
+            <Link href="/services">{t('dash.services')}</Link>{' '}
+            {t('dash.attentionDetails')}
           </span>
         </div>
       )}
@@ -326,9 +336,9 @@ export default function DashboardPage() {
             className="svc-group-title"
             style={{ display: 'flex', alignItems: 'center', gap: 8 }}
           >
-            <Icon d={ICONS.svc} size={16} /> Core Services
+            <Icon d={ICONS.svc} size={16} /> {t('dash.coreServicesTitle')}
             <span className="svc-count">
-              {upCount}/{services.length} up
+              {t('dash.up', { up: upCount, total: services.length })}
             </span>
           </h2>
           <div className="stack-list">
@@ -353,7 +363,7 @@ export default function DashboardPage() {
                     target="_blank"
                     rel="noreferrer"
                   >
-                    Open ↗
+                    {t('common.open')}
                   </a>
                 )}
               </div>
@@ -372,29 +382,29 @@ export default function DashboardPage() {
                 gap: 8,
               }}
             >
-              <Icon d={ICONS.bolt} size={16} /> Quick actions
+              <Icon d={ICONS.bolt} size={16} /> {t('dash.quick')}
             </h3>
             <div className="stack-list">
               <Link className="list-item" href="/chat">
-                <Icon d={ICONS.chat} size={15} /> Chat with Ultra AI
+                <Icon d={ICONS.chat} size={15} /> {t('dash.quick.chat')}
               </Link>
               <Link className="list-item" href="/brain-stack">
-                <Icon d={ICONS.brain} size={15} /> Brain Stack
+                <Icon d={ICONS.brain} size={15} /> {t('dash.quick.brain')}
               </Link>
               <Link className="list-item" href="/models">
-                <Icon d={ICONS.cpu} size={15} /> Model gateway
+                <Icon d={ICONS.cpu} size={15} /> {t('dash.quick.models')}
               </Link>
               <Link className="list-item" href="/hermes/agent">
-                <Icon d={ICONS.chart} size={15} /> Hermes agent
+                <Icon d={ICONS.chart} size={15} /> {t('dash.quick.hermes')}
               </Link>
               <Link className="list-item" href="/services">
-                <Icon d={ICONS.svc} size={15} /> Services & engines
+                <Icon d={ICONS.svc} size={15} /> {t('dash.quick.services')}
               </Link>
               <Link className="list-item" href="/customers">
-                <Icon d={ICONS.mem} size={15} /> Customers & teams
+                <Icon d={ICONS.mem} size={15} /> {t('dash.quick.customers')}
               </Link>
               <Link className="list-item" href="/project">
-                <Icon d={ICONS.chart} size={15} /> Project & Updates
+                <Icon d={ICONS.chart} size={15} /> {t('dash.quick.project')}
               </Link>
             </div>
           </div>
@@ -408,7 +418,7 @@ export default function DashboardPage() {
                 gap: 8,
               }}
             >
-              <Icon d={ICONS.chart} size={16} /> Observability
+              <Icon d={ICONS.chart} size={16} /> {t('dash.observability')}
             </h3>
             <div className="kv">
               <span>Prometheus</span>
@@ -449,10 +459,12 @@ export default function DashboardPage() {
                 gap: 8,
               }}
             >
-              <Icon d={ICONS.bolt} size={16} /> External apps
+              <Icon d={ICONS.bolt} size={16} /> {t('dash.externalApps')}
               <span className="svc-count">
-                {apps.filter((a) => a.status === 'online').length}/{apps.length}{' '}
-                up
+                {t('dash.up', {
+                  up: apps.filter((a) => a.status === 'online').length,
+                  total: apps.length,
+                })}
               </span>
             </h3>
             <div className="stack-list">
@@ -475,7 +487,7 @@ export default function DashboardPage() {
                 </Link>
               ))}
               {apps.length === 0 && (
-                <div className="small muted">No apps registered</div>
+                <div className="small muted">{t('dash.noApps')}</div>
               )}
             </div>
           </div>

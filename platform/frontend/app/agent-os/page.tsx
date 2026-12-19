@@ -236,19 +236,19 @@ export default function AgentOsPage() {
                 <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                   <thead>
                     <tr>
-                      <th scope="col" style={{ textAlign: 'left' }}>
+                      <th scope="col" style={{ textAlign: 'start' }}>
                         Team
                       </th>
-                      <th scope="col" style={{ textAlign: 'left' }}>
+                      <th scope="col" style={{ textAlign: 'start' }}>
                         Status
                       </th>
-                      <th scope="col" style={{ textAlign: 'left' }}>
+                      <th scope="col" style={{ textAlign: 'start' }}>
                         Members
                       </th>
-                      <th scope="col" style={{ textAlign: 'left' }}>
+                      <th scope="col" style={{ textAlign: 'start' }}>
                         Capabilities
                       </th>
-                      <th scope="col" style={{ textAlign: 'left' }}>
+                      <th scope="col" style={{ textAlign: 'start' }}>
                         Dry-run
                       </th>
                     </tr>
@@ -326,16 +326,16 @@ export default function AgentOsPage() {
                 <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                   <thead>
                     <tr>
-                      <th scope="col" style={{ textAlign: 'left' }}>
+                      <th scope="col" style={{ textAlign: 'start' }}>
                         Time
                       </th>
-                      <th scope="col" style={{ textAlign: 'left' }}>
+                      <th scope="col" style={{ textAlign: 'start' }}>
                         Dispatch
                       </th>
-                      <th scope="col" style={{ textAlign: 'left' }}>
+                      <th scope="col" style={{ textAlign: 'start' }}>
                         Event
                       </th>
-                      <th scope="col" style={{ textAlign: 'left' }}>
+                      <th scope="col" style={{ textAlign: 'start' }}>
                         Detail
                       </th>
                     </tr>

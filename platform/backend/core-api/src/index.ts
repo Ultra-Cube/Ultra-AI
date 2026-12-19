@@ -26,7 +26,11 @@ import fastifySwagger from '@fastify/swagger';
 import fastifySwaggerUi from '@fastify/swagger-ui';
 import { PrismaClient } from '@prisma/client';
 import { AICore, DEFAULT_MODEL, ANTHROPIC_MODELS } from '@ultra-ai/ai-core';
-import Fastify, { FastifyInstance } from 'fastify';
+import Fastify, {
+  FastifyInstance,
+  FastifyReply,
+  FastifyRequest,
+} from 'fastify';
 
 import { swaggerOptions, swaggerUiOptions } from './config/swagger.config';
 import { agentOsRoutes } from './routes/agent-os.routes';
@@ -59,6 +63,7 @@ import { MultiLayerCache } from './services/caching/cache';
 import { registerHttpCachingMiddleware } from './services/caching/invalidation';
 import { ENGINE_CATALOG } from './services/engines/engine-catalog';
 import { FileStorageService } from './services/file-storage';
+import { dispatchDuration, dispatchTotal } from './services/monitoring/metrics';
 import {
   registerMonitoringMiddleware,
   registerMetricsEndpoint,
@@ -1420,6 +1425,50 @@ export async function buildApp(context?: AppContext): Promise<FastifyInstance> {
   // bridge JSON-RPC. Falls back to 503 when the bridge is offline.
   // ---------------------------------------------------------------------------
   app.post('/work/dispatch', async (request, reply) => {
+    // Per-dispatch span: counter + histogram by team/target/status.
+    const spanStart = process.hrtime.bigint();
+    const spanBody = request.body as {
+      route?: { target?: string; agentId?: string };
+      task?: { payload?: { team?: unknown } };
+    } | null;
+    const spanTeam = String(
+      spanBody?.task?.payload?.team ?? spanBody?.route?.agentId ?? 'unknown'
+    );
+    const spanTarget = String(spanBody?.route?.target ?? 'unknown');
+    try {
+      const out = await runWorkDispatch(request, reply);
+      const code = reply.statusCode;
+      const status =
+        code === 403
+          ? 'denied'
+          : code === 503
+            ? 'offline'
+            : code >= 400
+              ? 'error'
+              : 'ok';
+      recordDispatchSpan(spanTeam, spanTarget, status, spanStart);
+      return out;
+    } catch (error) {
+      recordDispatchSpan(spanTeam, spanTarget, 'error', spanStart);
+      throw error;
+    }
+  });
+
+  const recordDispatchSpan = (
+    team: string,
+    target: string,
+    status: string,
+    startedAt: bigint
+  ): void => {
+    const seconds = Number(process.hrtime.bigint() - startedAt) / 1e9;
+    dispatchTotal.labels(team, target, status).inc();
+    dispatchDuration.labels(team, target, status).observe(seconds);
+  };
+
+  const runWorkDispatch = async (
+    request: FastifyRequest,
+    reply: FastifyReply
+  ): Promise<unknown> => {
     // Policy gate: live Hermes team dispatches must pass the unified evaluator.
     const dispatchBody = request.body as {
       route?: { target?: string; agentId?: string };
@@ -1464,7 +1513,7 @@ export async function buildApp(context?: AppContext): Promise<FastifyInstance> {
         error: error instanceof Error ? error.message : 'dispatch failed',
       };
     }
-  });
+  };
 
   app.get('/work/pending', async () => {
     try {

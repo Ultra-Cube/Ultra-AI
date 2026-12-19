@@ -218,7 +218,7 @@ export default function TeamsPanel() {
                       style={{ width: '100%', borderCollapse: 'collapse' }}
                     >
                       <thead>
-                        <tr style={{ textAlign: 'left' }}>
+                        <tr style={{ textAlign: 'start' }}>
                           <th>#</th>
                           <th>Actor</th>
                           <th>Action</th>

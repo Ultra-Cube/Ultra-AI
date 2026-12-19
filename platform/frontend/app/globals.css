@@ -161,7 +161,7 @@ button:disabled {
 
 .output ul {
   margin: 0.25rem 0 0.8rem;
-  padding-left: 1.1rem;
+  padding-inline-start: 1.1rem;
 }
 
 .muted {
@@ -655,7 +655,7 @@ button:disabled {
 }
 
 .hermes-offline {
-  border-left: 4px solid var(--accent);
+  border-inline-start: 4px solid var(--accent);
 }
 
 .hermes-offline code {
@@ -774,7 +774,7 @@ button:disabled {
 }
 
 .alert-row.sev-critical {
-  border-left: 4px solid #ef4444;
+  border-inline-start: 4px solid #ef4444;
 }
 
 .alert-row.sev-critical .alert-sev {
@@ -783,7 +783,7 @@ button:disabled {
 }
 
 .alert-row.sev-warning {
-  border-left: 4px solid #f59e0b;
+  border-inline-start: 4px solid #f59e0b;
 }
 
 .alert-row.sev-warning .alert-sev {
@@ -793,7 +793,7 @@ button:disabled {
 
 .hermes-ts {
   font-size: 0.8rem;
-  text-align: right;
+  text-align: end;
 }
 
 .hermes-source {
@@ -980,7 +980,7 @@ button:disabled {
   align-items: center;
   gap: 0.7rem;
   width: 100%;
-  text-align: left;
+  text-align: start;
   padding: 0.6rem 0.7rem;
   border-radius: 14px;
   border: 1px solid rgba(31, 29, 26, 0.08);
@@ -1248,7 +1248,7 @@ button:disabled {
 .mind-ts {
   margin: 0;
   font-size: 0.78rem;
-  text-align: right;
+  text-align: end;
 }
 
 @media (min-width: 880px) {

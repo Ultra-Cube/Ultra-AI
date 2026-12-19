@@ -21,6 +21,8 @@
 
 import { useEffect, useState } from 'react';
 
+import { useT } from '../i18n/LanguageProvider';
+
 interface Team {
   id: string;
   name: string;
@@ -94,6 +96,7 @@ const MODELS = ['hermes-agent', 'omniroute', 'ollama', 'openrouter', 'auto'];
 const TASKS = ['chat', 'automation', 'research', 'code', 'vision', 'scheduled'];
 
 export default function CustomersPage() {
+  const tr = useT();
   const [clients, setClients] = useState<Client[]>([
     normalizeClient({
       id: 'c1',
@@ -214,7 +217,7 @@ export default function CustomersPage() {
   };
 
   const deleteTeam = (id: string) => {
-    if (!window.confirm('Delete this team?')) return;
+    if (!window.confirm(tr('customers.confirmTeam'))) return;
     const rest = teams.filter((t) => t.id !== id);
     setTeams(rest);
     setSel(rest[0]?.id ?? null);
@@ -235,8 +238,7 @@ export default function CustomersPage() {
   };
 
   const deleteClient = (id: string) => {
-    if (!window.confirm('Delete this client? Its teams will be unassigned.'))
-      return;
+    if (!window.confirm(tr('customers.confirmClient'))) return;
     setClients((prev) => prev.filter((c) => c.id !== id));
     setTeams((prev) =>
       prev.map((t) => (t.client === id ? { ...t, client: '' } : t))
@@ -264,10 +266,12 @@ export default function CustomersPage() {
     <div className="page">
       <header className="page-head">
         <div>
-          <h1>Customers & Teams</h1>
+          <h1>{tr('customers.title')}</h1>
           <p className="muted">
-            {clients.length} clients · {teams.length} teams — per-team model,
-            tasks & schedules
+            {tr('customers.summary', {
+              clients: clients.length,
+              teams: teams.length,
+            })}
           </p>
         </div>
         <button
@@ -285,7 +289,7 @@ export default function CustomersPage() {
             setEditing(true);
           }}
         >
-          + New Team
+          {tr('customers.newTeam')}
         </button>
         <button
           className="btn"
@@ -295,30 +299,30 @@ export default function CustomersPage() {
             )
           }
         >
-          + New Client
+          {tr('customers.newClient')}
         </button>
         <button className="btn" onClick={exportJson}>
-          Export JSON
+          {tr('customers.export')}
         </button>
         <span
           className="muted"
           title={
             storage === 'server'
-              ? 'Saved in core-api (/customers)'
-              : 'core-api unreachable: changes are kept in this browser only'
+              ? tr('customers.savedTitle')
+              : tr('customers.localTitle')
           }
         >
           {storage === 'server'
-            ? 'Saved on server'
+            ? tr('customers.savedOnServer')
             : storage === 'local'
-              ? 'Browser only (offline)'
-              : 'Loading…'}
+              ? tr('customers.browserOnly')
+              : tr('common.loading')}
         </span>
       </header>
 
       <div className="split">
         <aside className="panel list">
-          <h3 aria-level={2}>Clients</h3>
+          <h3 aria-level={2}>{tr('customers.clients')}</h3>
           {clients.map((c) => (
             <div key={c.id} className="list-item">
               <strong>{c.name}</strong>
@@ -339,7 +343,7 @@ export default function CustomersPage() {
               </button>
             </div>
           ))}
-          <h3 aria-level={2}>Teams</h3>
+          <h3 aria-level={2}>{tr('customers.teams')}</h3>
           {teams.map((t) => (
             <button
               key={t.id}
@@ -360,7 +364,7 @@ export default function CustomersPage() {
         </aside>
 
         <section className="panel detail">
-          {!current && <p className="muted">Select a team.</p>}
+          {!current && <p className="muted">{tr('customers.selectTeam')}</p>}
           {current && !editing && (
             <>
               <div className="detail-head">
@@ -372,50 +376,54 @@ export default function CustomersPage() {
                     setEditing(true);
                   }}
                 >
-                  Edit
+                  {tr('common.edit')}
                 </button>
                 <button
                   className="btn"
                   style={{ color: 'var(--bad)' }}
                   onClick={() => deleteTeam(current.id)}
                 >
-                  Delete
+                  {tr('common.delete')}
                 </button>
               </div>
               <dl className="kv">
-                <dt>Client</dt>
+                <dt>{tr('customers.client')}</dt>
                 <dd>
                   {clients.find((c) => c.id === current.client)?.name ||
                     current.client}
                 </dd>
-                <dt>Model</dt>
+                <dt>{tr('customers.model')}</dt>
                 <dd>
                   <code>{current.model}</code>
                 </dd>
-                <dt>Tasks</dt>
+                <dt>{tr('customers.tasks')}</dt>
                 <dd>{current.tasks.join(', ') || '—'}</dd>
-                <dt>Schedule</dt>
+                <dt>{tr('customers.schedule')}</dt>
                 <dd>
                   <code>{current.schedule}</code>
                 </dd>
-                <dt>Status</dt>
-                <dd>{current.enabled ? 'enabled' : 'disabled'}</dd>
-                <dt>Data class</dt>
+                <dt>{tr('customers.status')}</dt>
+                <dd>
+                  {current.enabled
+                    ? tr('customers.enabled')
+                    : tr('customers.disabled')}
+                </dd>
+                <dt>{tr('customers.dataClass')}</dt>
                 <dd>{current.dataClass}</dd>
-                <dt>Monthly token budget</dt>
+                <dt>{tr('customers.budget')}</dt>
                 <dd>
                   {current.monthlyTokenBudget > 0
                     ? current.monthlyTokenBudget.toLocaleString()
-                    : 'unlimited'}
+                    : tr('customers.unlimited')}
                 </dd>
-                <dt>Notes</dt>
+                <dt>{tr('customers.notes')}</dt>
                 <dd>{current.notes || '—'}</dd>
               </dl>
             </>
           )}
           {current && editing && draft && (
             <>
-              <h2>Edit Team</h2>
+              <h2>{tr('customers.editTeam')}</h2>
               <label>
                 Name
                 <input

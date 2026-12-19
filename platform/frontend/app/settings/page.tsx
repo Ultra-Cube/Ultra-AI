@@ -22,6 +22,8 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { CREDITS, copyrightLine } from '../credits';
+import LanguageToggle from '../i18n/LanguageToggle';
+import { useT } from '../i18n/LanguageProvider';
 
 interface Settings {
   theme: string;
@@ -42,6 +44,7 @@ const DEFAULTS: Settings = {
 };
 
 export default function SettingsPage() {
+  const t = useT();
   const [s, setS] = useState<Settings>(DEFAULTS);
   const [saved, setSaved] = useState(false);
 
@@ -71,25 +74,25 @@ export default function SettingsPage() {
     <div className="page narrow">
       <header className="page-head">
         <div>
-          <h1>Settings</h1>
-          <p className="muted">Platform preferences — stored locally</p>
+          <h1>{t('settings.title')}</h1>
+          <p className="muted">{t('settings.subtitle')}</p>
         </div>
         <button className="btn primary" onClick={save}>
-          {saved ? 'Saved ✓' : 'Save'}
+          {saved ? t('common.saved') : t('common.save')}
         </button>
       </header>
 
       <section className="card">
-        <h2>Appearance</h2>
+        <h2>{t('settings.appearance')}</h2>
         <label>
-          Theme
+          {t('settings.theme')}
           <select
             value={s.theme}
             onChange={(e) => set('theme', e.target.value)}
           >
-            <option value="dark">Dark</option>
-            <option value="light">Light</option>
-            <option value="auto">Auto</option>
+            <option value="dark">{t('settings.theme.dark')}</option>
+            <option value="light">{t('settings.theme.light')}</option>
+            <option value="auto">{t('settings.theme.auto')}</option>
           </select>
         </label>
         <label className="check">
@@ -98,22 +101,23 @@ export default function SettingsPage() {
             checked={s.sidebarCollapsed}
             onChange={(e) => set('sidebarCollapsed', e.target.checked)}
           />
-          Start with sidebar collapsed
+          {t('settings.sidebarCollapsed')}
         </label>
+        <LanguageToggle variant="select" />
       </section>
 
       <section className="card">
-        <h2>AI & Models</h2>
+        <h2>{t('settings.aiModels')}</h2>
         <label>
-          Default model
+          {t('settings.defaultModel')}
           <select
             value={s.defaultModel}
             onChange={(e) => set('defaultModel', e.target.value)}
           >
-            <option value="auto">Auto (router)</option>
+            <option value="auto">{t('settings.model.auto')}</option>
             <option value="hermes-agent">Hermes Agent</option>
             <option value="omniroute">OmniRoute</option>
-            <option value="ollama">Ollama Local</option>
+            <option value="ollama">{t('settings.model.ollama')}</option>
             <option value="openrouter">OpenRouter</option>
           </select>
         </label>
@@ -123,7 +127,7 @@ export default function SettingsPage() {
             checked={s.zeroaiLocal}
             onChange={(e) => set('zeroaiLocal', e.target.checked)}
           />
-          Prefer local ZeroAI execution before gateway escalation
+          {t('settings.zeroaiLocal')}
         </label>
         <label className="check">
           <input
@@ -131,14 +135,14 @@ export default function SettingsPage() {
             checked={s.confirmSensitive}
             onChange={(e) => set('confirmSensitive', e.target.checked)}
           />
-          Require confirmation for sensitive actions
+          {t('settings.confirmSensitive')}
         </label>
       </section>
 
       <section className="card">
-        <h2>Monitoring</h2>
+        <h2>{t('settings.monitoring')}</h2>
         <label>
-          Status refresh interval
+          {t('settings.refreshInterval')}
           <select
             value={s.refreshMs}
             onChange={(e) => set('refreshMs', Number(e.target.value))}
@@ -151,18 +155,18 @@ export default function SettingsPage() {
         </label>
       </section>
       <section className="card">
-        <h2>About</h2>
+        <h2>{t('settings.about')}</h2>
         <p className="muted small">
-          {CREDITS.product} — {CREDITS.tagline}. Built by{' '}
+          {CREDITS.product} — {CREDITS.tagline}. {t('settings.builtBy')}{' '}
           <a href={CREDITS.team.url} target="_blank" rel="noreferrer">
             {CREDITS.team.name}
           </a>
-          , owned by{' '}
+          , {t('settings.ownedBy')}{' '}
           <a href={CREDITS.developer.url} target="_blank" rel="noreferrer">
             {CREDITS.developer.name}
           </a>
-          . <Link href="/about">About</Link> ·{' '}
-          <Link href="/rights">Rights &amp; Credits</Link>
+          . <Link href="/about">{t('common.about')}</Link> ·{' '}
+          <Link href="/rights">{t('common.rightsCredits')}</Link>
         </p>
         <p className="muted small">{copyrightLine()}</p>
       </section>

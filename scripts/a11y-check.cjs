@@ -29,6 +29,7 @@
  * Usage (Windows node, playwright-core installed in PW_DIR):
  *   PW_DIR=%LOCALAPPDATA%\ua-pw node scripts/a11y-check.cjs [--base=http://localhost:3000]
  *       [--pages=/a,/b] [--json=out.json] [--no-contrast] [--no-embed]
+ *       [--lang=en|ar]   (ar = RTL pass; also asserts <html lang dir>)
  * Exit 1 when any violation (not warning) is found.
  */
 const path = require('path');
@@ -75,6 +76,8 @@ const DEFAULT_PAGES = [
 ];
 const PAGES = arg('pages', '') ? arg('pages', '').split(',') : DEFAULT_PAGES;
 const CONTRAST = !process.argv.includes('--no-contrast');
+// --lang=ar runs the sweep in Arabic/RTL (sets localStorage ultra-lang=ar).
+const LANG_CODE = arg('lang', 'en');
 // embed=1 makes backgrounds transparent (host shell paints them), so contrast is
 // only meaningful with --no-embed; structural checks work in both modes.
 const EMBED = !process.argv.includes('--no-embed');
@@ -335,6 +338,16 @@ function inPage(withContrast) {
   const ctx = await browser.newContext({
     viewport: { width: 1440, height: 900 },
   });
+  if (LANG_CODE !== 'en') {
+    // Persist the dashboard language the same way the LanguageProvider does.
+    await ctx.addInitScript((code) => {
+      try {
+        localStorage.setItem('ultra-lang', code);
+      } catch {
+        // storage unavailable
+      }
+    }, LANG_CODE);
+  }
   const page = await ctx.newPage();
   const report = [];
   for (const p of PAGES) {
@@ -347,6 +360,17 @@ function inPage(withContrast) {
       await page.waitForTimeout(2500);
       res = await page.evaluate(inPage, CONTRAST);
       res.status = r ? r.status() : 0;
+      const wantDir = LANG_CODE === 'ar' ? 'rtl' : 'ltr';
+      const got = await page.evaluate(() => ({
+        lang: document.documentElement.lang,
+        dir: document.documentElement.dir,
+      }));
+      if (got.lang !== LANG_CODE || got.dir !== wantDir)
+        res.violations.push({
+          rule: 'lang-dir',
+          sel: 'html',
+          msg: `expected lang=${LANG_CODE} dir=${wantDir}, got lang=${got.lang} dir=${got.dir}`,
+        });
     } catch (e) {
       res = {
         status: 0,

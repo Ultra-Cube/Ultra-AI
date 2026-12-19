@@ -23,13 +23,18 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
+import type { DictKey } from '../i18n/dictionary';
+import LanguageToggle from '../i18n/LanguageToggle';
+import { useLanguage, useT } from '../i18n/LanguageProvider';
+
 type NavItem = {
   href: string;
-  label: string;
+  labelKey?: DictKey;
+  label?: string;
   icon: string;
   external?: boolean;
 };
-type NavSection = { title: string; items: NavItem[] };
+type NavSection = { titleKey: DictKey; items: NavItem[] };
 
 const ICONS: Record<string, string> = {
   chat: 'M21 12a8 8 0 01-8 8H5l-2 2V12a8 8 0 018-8h2a8 8 0 018 8z',
@@ -77,43 +82,43 @@ export function Icon({
 
 const SECTIONS: NavSection[] = [
   {
-    title: 'Chat',
+    titleKey: 'nav.group.chat',
     items: [
-      { href: '/chat', label: 'New Chat', icon: 'chat' },
-      { href: '/hermes/agent', label: 'Hermes Agent', icon: 'agents' },
-      { href: '/zeroai', label: 'ZeroAI', icon: 'brain' },
+      { href: '/chat', labelKey: 'nav.newChat', icon: 'chat' },
+      { href: '/hermes/agent', labelKey: 'nav.hermesAgent', icon: 'agents' },
+      { href: '/zeroai', labelKey: 'nav.zeroai', icon: 'brain' },
     ],
   },
   {
-    title: 'Build',
+    titleKey: 'nav.group.build',
     items: [
-      { href: '/automation', label: 'Automation', icon: 'bolt' },
-      { href: '/studio', label: 'Studio', icon: 'wrench' },
-      { href: '/workspace', label: 'Workspace', icon: 'blocks' },
+      { href: '/automation', labelKey: 'nav.automation', icon: 'bolt' },
+      { href: '/studio', labelKey: 'nav.studio', icon: 'wrench' },
+      { href: '/workspace', labelKey: 'nav.workspace', icon: 'blocks' },
     ],
   },
   {
-    title: 'Platform',
+    titleKey: 'nav.group.platform',
     items: [
-      { href: '/ultra-zone', label: 'Ultra Zone', icon: 'cube' },
-      { href: '/dashboard', label: 'Dashboard', icon: 'gauge' },
-      { href: '/brain-stack', label: 'Brain Stack', icon: 'brain' },
-      { href: '/models', label: 'Models', icon: 'route' },
-      { href: '/skills', label: 'Skills', icon: 'brain' },
-      { href: '/agent-os', label: 'Agent OS', icon: 'agents' },
-      { href: '/customers', label: 'Customers & Teams', icon: 'agents' },
-      { href: '/services', label: 'Services & Engines', icon: 'grid' },
-      { href: '/integrations', label: 'Integrations', icon: 'external' },
-      { href: '/gateway', label: 'Model Gateway', icon: 'route' },
-      { href: '/control-center', label: 'Control Center', icon: 'cube' },
+      { href: '/ultra-zone', labelKey: 'nav.ultraZone', icon: 'cube' },
+      { href: '/dashboard', labelKey: 'nav.dashboard', icon: 'gauge' },
+      { href: '/brain-stack', labelKey: 'nav.brainStack', icon: 'brain' },
+      { href: '/models', labelKey: 'nav.models', icon: 'route' },
+      { href: '/skills', labelKey: 'nav.skills', icon: 'brain' },
+      { href: '/agent-os', labelKey: 'nav.agentOs', icon: 'agents' },
+      { href: '/customers', labelKey: 'nav.customers', icon: 'agents' },
+      { href: '/services', labelKey: 'nav.services', icon: 'grid' },
+      { href: '/integrations', labelKey: 'nav.integrations', icon: 'external' },
+      { href: '/gateway', labelKey: 'nav.gateway', icon: 'route' },
+      { href: '/control-center', labelKey: 'nav.controlCenter', icon: 'cube' },
     ],
   },
   {
-    title: 'System',
+    titleKey: 'nav.group.system',
     items: [
-      { href: '/settings', label: 'Settings', icon: 'wrench' },
-      { href: '/about', label: 'About & Credits', icon: 'chart' },
-      { href: '/rights', label: 'Rights & Owner', icon: 'chart' },
+      { href: '/settings', labelKey: 'nav.settings', icon: 'wrench' },
+      { href: '/about', labelKey: 'nav.about', icon: 'chart' },
+      { href: '/rights', labelKey: 'nav.rights', icon: 'chart' },
     ],
   },
 ];
@@ -121,7 +126,7 @@ const SECTIONS: NavSection[] = [
 const EXTERNAL: NavItem[] = [
   {
     href: 'http://localhost:9119/',
-    label: 'Hermes Dashboard',
+    labelKey: 'nav.hermesDashboard',
     icon: 'chart',
     external: true,
   },
@@ -199,6 +204,8 @@ export function Logo() {
 
 export default function Sidebar() {
   const pathname = usePathname();
+  const t = useT();
+  const { dir } = useLanguage();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -220,6 +227,7 @@ export default function Sidebar() {
   const cls = `ultra-sidebar${collapsed ? ' collapsed' : ''}${mobileOpen ? ' mobile-open' : ''}`;
 
   const renderItem = (item: NavItem) => {
+    const label = item.labelKey ? t(item.labelKey) : (item.label ?? '');
     const active =
       !item.external &&
       (pathname === item.href || pathname.startsWith(item.href + '/'));
@@ -231,10 +239,10 @@ export default function Sidebar() {
           href={item.href}
           target="_blank"
           rel="noreferrer"
-          title={item.label}
+          title={label}
         >
           <Icon name={item.icon} />
-          <span className="side-label">{item.label}</span>
+          <span className="side-label">{label}</span>
           <Icon name="external" size={12} />
         </a>
       );
@@ -244,11 +252,11 @@ export default function Sidebar() {
         key={item.href}
         href={item.href}
         className={`side-link${active ? ' active' : ''}`}
-        title={item.label}
+        title={label}
         aria-current={active ? 'page' : undefined}
       >
         <Icon name={item.icon} />
-        <span className="side-label">{item.label}</span>
+        <span className="side-label">{label}</span>
       </Link>
     );
   };
@@ -257,7 +265,7 @@ export default function Sidebar() {
     <>
       <button
         className="side-burger"
-        aria-label="Toggle navigation"
+        aria-label={t('nav.toggle')}
         aria-expanded={mobileOpen}
         onClick={() => setMobileOpen((o) => !o)}
       >
@@ -275,8 +283,8 @@ export default function Sidebar() {
           <button
             className="side-toggle"
             onClick={toggle}
-            aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-            title={collapsed ? 'Expand' : 'Collapse'}
+            aria-label={collapsed ? t('nav.expand') : t('nav.collapse')}
+            title={collapsed ? t('nav.expandShort') : t('nav.collapseShort')}
           >
             <svg
               width="14"
@@ -287,7 +295,11 @@ export default function Sidebar() {
               strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
-              style={{ transform: collapsed ? 'rotate(180deg)' : 'none' }}
+              className="side-toggle-chevron"
+              style={{
+                transform:
+                  collapsed !== (dir === 'rtl') ? 'rotate(180deg)' : 'none',
+              }}
             >
               <path d="M15 18l-6-6 6-6" />
             </svg>
@@ -296,18 +308,21 @@ export default function Sidebar() {
 
         <nav className="side-nav">
           {SECTIONS.map((s) => (
-            <div key={s.title} className="side-group">
+            <div key={s.titleKey} className="side-group">
               <div className="side-group-title">
-                <span className="side-label">{s.title}</span>
+                <span className="side-label">{t(s.titleKey)}</span>
               </div>
               {s.items.map(renderItem)}
             </div>
           ))}
           <div className="side-group">
             <div className="side-group-title">
-              <span className="side-label">External</span>
+              <span className="side-label">{t('nav.group.external')}</span>
             </div>
             {EXTERNAL.map(renderItem)}
+          </div>
+          <div className="side-group">
+            <LanguageToggle />
           </div>
         </nav>
       </aside>

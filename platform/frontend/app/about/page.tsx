@@ -17,19 +17,21 @@
 // ║                                                                          ║
 // ╚══════════════════════════════════════════════════════════════════════════╝
 
+'use client';
+
 import Link from 'next/link';
 
 import { CREDITS, copyrightLine } from '../credits';
+import { useT } from '../i18n/LanguageProvider';
 
 export default function AboutPage() {
+  const t = useT();
   return (
     <div className="page narrow">
       <header className="page-head">
         <div>
-          <h1>About Ultra AI</h1>
-          <p className="muted">
-            Multi-agent cognitive platform — local-first, gateway-escalating
-          </p>
+          <h1>{t('about.title')}</h1>
+          <p className="muted">{t('about.subtitle')}</p>
         </div>
       </header>
 
@@ -112,55 +114,48 @@ export default function AboutPage() {
         </div>
         <div>
           <h2>Ultra AI</h2>
-          <p>
-            A local-first multi-agent AI platform. Hermes Agent is the cognitive
-            core; Ultra AI provides the Memory Bank, skill registry, MCP hub,
-            orchestration layer, and central control plane — with escalation to
-            the Ultra gateway only when needed.
-          </p>
+          <p>{t('about.body')}</p>
         </div>
       </section>
 
       <section className="card">
-        <h2>Credits</h2>
+        <h2>{t('about.credits')}</h2>
         <dl className="kv">
-          <dt>Development team</dt>
+          <dt>{t('about.team')}</dt>
           <dd>
             <a href={CREDITS.team.url} target="_blank" rel="noreferrer">
               {CREDITS.team.name} — ultra-zone.ucubetech.com
             </a>
           </dd>
-          <dt>Owning &amp; supporting company</dt>
+          <dt>{t('about.owner')}</dt>
           <dd>
             <a href={CREDITS.developer.url} target="_blank" rel="noreferrer">
               {CREDITS.developer.name} — ucubetech.com
             </a>
           </dd>
-          <dt>Source</dt>
+          <dt>{t('about.source')}</dt>
           <dd>
             <a href={CREDITS.repository.url} target="_blank" rel="noreferrer">
               {CREDITS.repository.name}
             </a>
           </dd>
-          <dt>Releases &amp; updates</dt>
+          <dt>{t('about.releases')}</dt>
           <dd>
-            <Link href="/project">Project &amp; Updates</Link>
+            <Link href="/project">{t('about.projectLink')}</Link>
           </dd>
         </dl>
       </section>
 
       <section className="card">
-        <h2>Stack</h2>
+        <h2>{t('about.stack')}</h2>
         <ul className="stack-list">
+          <li>{t('about.stack.hermes')}</li>
+          <li>{t('about.stack.omniroute')}</li>
+          <li>{t('about.stack.n8n')}</li>
+          <li>{t('about.stack.grafana')}</li>
+          <li>{t('about.stack.zeroai')}</li>
           <li>
-            Hermes Agent — cognitive runtime (api_server :8642, dashboard :9119)
-          </li>
-          <li>OmniRoute — model routing (:20128)</li>
-          <li>n8n — workflow automation (:5678)</li>
-          <li>Grafana + Prometheus — observability (:3001 / :9090)</li>
-          <li>ZeroAI — local-first execution engine</li>
-          <li>
-            Directory-Control-Systems — central control (<code>control/</code>)
+            {t('about.stack.dcs')} (<code>control/</code>)
           </li>
         </ul>
         <p className="muted small">{copyrightLine()}</p>

@@ -132,6 +132,20 @@ export const processingDuration = new Histogram({
   buckets: [0.1, 0.5, 1, 2, 5, 10, 30],
 });
 
+// Work-dispatch spans (POST /work/dispatch)
+export const dispatchTotal = new Counter({
+  name: 'work_dispatch_total',
+  help: 'Total /work/dispatch requests by team, target and outcome',
+  labelNames: ['team', 'target', 'status'], // status: ok, denied, offline, error
+});
+
+export const dispatchDuration = new Histogram({
+  name: 'work_dispatch_duration_seconds',
+  help: 'Duration of /work/dispatch requests in seconds',
+  labelNames: ['team', 'target', 'status'],
+  buckets: [0.01, 0.1, 0.5, 1, 5, 15, 60, 180],
+});
+
 // System Metrics
 export const uptimeSeconds = new Gauge({
   name: 'process_uptime_seconds',

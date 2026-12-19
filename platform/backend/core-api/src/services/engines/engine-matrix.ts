@@ -62,7 +62,8 @@ export const ENGINE_CAPABILITIES: Record<string, EngineCapability> = {
     category: 'llm',
     operations: ALL_OPS,
     managed: true,
-    notes: 'OmniRoute build blocked by C-002 (OOM)',
+    notes:
+      'C-002 resolved: OmniRoute runs from the prebuilt Docker image (container ultra-ai-omniroute, scripts/omniroute.sh); the native preset is kept for non-Docker hosts',
   },
   openclaw: {
     type: 'native',

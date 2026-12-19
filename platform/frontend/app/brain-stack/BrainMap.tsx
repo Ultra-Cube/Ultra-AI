@@ -840,7 +840,7 @@ export default function BrainMap() {
         <div
           role="group"
           aria-label="View mode"
-          style={{ display: 'flex', gap: 6, marginLeft: 'auto' }}
+          style={{ display: 'flex', gap: 6, marginInlineStart: 'auto' }}
         >
           {(['map', 'list'] as const).map((v) => (
             <button

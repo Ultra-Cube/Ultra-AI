@@ -21,6 +21,8 @@
 
 import { useCallback, useEffect, useState } from 'react';
 
+import { useT } from '../i18n/LanguageProvider';
+
 interface Asset {
   name: string | null;
   size: number | null;
@@ -114,6 +116,7 @@ function Ext({ href, children }: { href: string | null; children: string }) {
 }
 
 export default function ProjectPage() {
+  const t = useT();
   const [data, setData] = useState<Overview | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -136,8 +139,8 @@ export default function ProjectPage() {
 
   useEffect(() => {
     void refresh();
-    const t = setInterval(() => void refresh(), REFRESH_MS);
-    return () => clearInterval(t);
+    const timer = setInterval(() => void refresh(), REFRESH_MS);
+    return () => clearInterval(timer);
   }, [refresh]);
 
   const repoUrl = data?.repo?.url ?? REPO_URL;
@@ -149,7 +152,7 @@ export default function ProjectPage() {
     <div className="page">
       <header className="page-head">
         <div>
-          <h1>Project &amp; Updates</h1>
+          <h1>{t('project.title')}</h1>
           <p className="muted">
             <a href={repoUrl} target="_blank" rel="noreferrer">
               {data?.repo?.name ?? 'Ultra-Cube/Ultra-AI'}
@@ -191,14 +194,14 @@ export default function ProjectPage() {
             target="_blank"
             rel="noreferrer"
           >
-            Repository ↗
+            {t('project.repository')}
           </a>
           <button
             className="secondary"
             onClick={() => void refresh()}
             disabled={loading}
           >
-            {loading ? 'Refreshing…' : 'Refresh'}
+            {loading ? t('common.refreshing') : t('common.refresh')}
           </button>
         </div>
       </header>
@@ -206,17 +209,23 @@ export default function ProjectPage() {
       {error && (
         <div
           className="card"
-          style={{ borderLeft: '3px solid var(--bad)', marginBottom: 16 }}
+          style={{
+            borderInlineStart: '3px solid var(--bad)',
+            marginBottom: 16,
+          }}
         >
-          Could not load project overview: {error}
+          {t('project.loadError')}: {error}
         </div>
       )}
       {data?.sources.github === 'offline' && (
         <div
           className="card"
-          style={{ borderLeft: '3px solid var(--accent-2)', marginBottom: 16 }}
+          style={{
+            borderInlineStart: '3px solid var(--accent-2)',
+            marginBottom: 16,
+          }}
         >
-          GitHub is unreachable. Showing local data only.
+          {t('project.githubOffline')}
         </div>
       )}
 
@@ -228,7 +237,9 @@ export default function ProjectPage() {
         }}
       >
         <section className="card">
-          <h3 style={{ marginTop: 0 }}>Latest release</h3>
+          <h2 style={{ marginTop: 0, fontSize: '1.05rem' }}>
+            {t('project.latestRelease')}
+          </h2>
           {data?.latestRelease ? (
             <>
               <div>
@@ -252,17 +263,19 @@ export default function ProjectPage() {
                   </a>
                 ))}
                 {data.latestRelease.assets.length === 0 && (
-                  <span className="small muted">No downloadable assets</span>
+                  <span className="small muted">{t('project.noAssets')}</span>
                 )}
               </div>
             </>
           ) : (
-            <div className="small muted">No release data</div>
+            <div className="small muted">{t('project.noRelease')}</div>
           )}
         </section>
 
         <section className="card">
-          <h3 style={{ marginTop: 0 }}>Phase progress</h3>
+          <h2 style={{ marginTop: 0, fontSize: '1.05rem' }}>
+            {t('project.phaseProgress')}
+          </h2>
           {ph && ph.total > 0 ? (
             <>
               <div
@@ -274,7 +287,7 @@ export default function ProjectPage() {
                   background: 'var(--border, #2a3140)',
                 }}
                 role="img"
-                aria-label="Phase status distribution"
+                aria-label={t('project.phaseDistribution')}
               >
                 {[
                   [ph.done, 'var(--accent)'],
@@ -296,16 +309,18 @@ export default function ProjectPage() {
                 {ph.blocked} of {ph.total} items
               </p>
               <a href={STATUS_DOC} target="_blank" rel="noreferrer">
-                Phase status document ↗
+                {t('project.statusDoc')}
               </a>
             </>
           ) : (
-            <div className="small muted">Phase status not available</div>
+            <div className="small muted">{t('project.noPhases')}</div>
           )}
         </section>
 
         <section className="card">
-          <h3 style={{ marginTop: 0 }}>CI workflows</h3>
+          <h2 style={{ marginTop: 0, fontSize: '1.05rem' }}>
+            {t('project.ci')}
+          </h2>
           <div className="stack-list">
             {data?.workflows.map((w) => (
               <a
@@ -327,13 +342,15 @@ export default function ProjectPage() {
               </a>
             ))}
             {data && data.workflows.length === 0 && (
-              <div className="small muted">No workflow runs</div>
+              <div className="small muted">{t('project.noRuns')}</div>
             )}
           </div>
         </section>
 
         <section className="card">
-          <h3 style={{ marginTop: 0 }}>Recent commits</h3>
+          <h2 style={{ marginTop: 0, fontSize: '1.05rem' }}>
+            {t('project.commits')}
+          </h2>
           <div className="stack-list">
             {data?.commits.map((c) => (
               <a
@@ -351,13 +368,15 @@ export default function ProjectPage() {
               </a>
             ))}
             {data && data.commits.length === 0 && (
-              <div className="small muted">No commit data</div>
+              <div className="small muted">{t('project.noCommits')}</div>
             )}
           </div>
         </section>
 
         <section className="card">
-          <h3 style={{ marginTop: 0 }}>Release history</h3>
+          <h2 style={{ marginTop: 0, fontSize: '1.05rem' }}>
+            {t('project.history')}
+          </h2>
           <div className="stack-list">
             {data?.releases.map((r) => (
               <a
@@ -375,16 +394,16 @@ export default function ProjectPage() {
               </a>
             ))}
             {data && data.releases.length === 0 && (
-              <div className="small muted">No releases</div>
+              <div className="small muted">{t('project.noReleases')}</div>
             )}
           </div>
         </section>
 
         <section className="card">
-          <h3 style={{ marginTop: 0 }}>Packages</h3>
-          <p className="small muted">
-            GitHub Packages (needs a token with read:packages)
-          </p>
+          <h2 style={{ marginTop: 0, fontSize: '1.05rem' }}>
+            {t('project.packages')}
+          </h2>
+          <p className="small muted">{t('project.packagesHint')}</p>
           <pre className="mono small" style={{ whiteSpace: 'pre-wrap' }}>
             {`# .npmrc\n@ultra-cube:registry=https://npm.pkg.github.com\n`}
           </pre>
@@ -403,7 +422,9 @@ export default function ProjectPage() {
         </section>
 
         <section className="card">
-          <h3 style={{ marginTop: 0 }}>Links</h3>
+          <h2 style={{ marginTop: 0, fontSize: '1.05rem' }}>
+            {t('project.links')}
+          </h2>
           <div className="stack-list">
             <a
               className="list-item"
@@ -419,7 +440,7 @@ export default function ProjectPage() {
               target="_blank"
               rel="noreferrer"
             >
-              Project site ↗
+              {t('project.site')}
             </a>
             <a
               className="list-item"

@@ -310,7 +310,7 @@ export default function ModelPolicyPanel() {
       <div style={{ overflowX: 'auto' }}>
         <table style={{ width: '100%', borderCollapse: 'collapse' }}>
           <thead>
-            <tr style={{ textAlign: 'left' }}>
+            <tr style={{ textAlign: 'start' }}>
               <th>Name</th>
               <th>Family</th>
               <th>Tier</th>

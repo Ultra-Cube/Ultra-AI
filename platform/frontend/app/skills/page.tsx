@@ -204,7 +204,7 @@ export default function SkillsPage() {
         <div style={{ overflowX: 'auto' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse' }}>
             <thead>
-              <tr style={{ textAlign: 'left' }}>
+              <tr style={{ textAlign: 'start' }}>
                 <th>Name</th>
                 <th>Source</th>
                 <th>Description</th>
@@ -221,7 +221,7 @@ export default function SkillsPage() {
                       <span
                         key={t}
                         className="badge info"
-                        style={{ marginLeft: 6 }}
+                        style={{ marginInlineStart: 6 }}
                       >
                         {t}
                       </span>
