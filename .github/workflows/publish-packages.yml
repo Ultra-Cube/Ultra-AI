@@ -1,0 +1,128 @@
+# Ultra AI — Ultra Cube Tech (ucubetech.com) — [UCUBETECH-COPYRIGHT]
+# Publishes to the repository's GitHub "Packages" section on every version tag (vX.Y.Z):
+#   - npm packages  -> https://npm.pkg.github.com   (@ultra-cube/*)
+#   - container     -> ghcr.io/ultra-cube/ultra-ai-openwebui:<version> and :latest
+#   - Windows installer + desktop zip -> attached to the GitHub release for the tag
+# Runs with the built-in GITHUB_TOKEN only; no personal token is needed.
+# Optional repository secrets for signing the installer: ULTRA_CODESIGN_PFX_BASE64, ULTRA_CODESIGN_PFX_PASSWORD
+# (without them the Windows artifacts are built UNSIGNED).
+name: publish-packages
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to publish (e.g. 0.4.1 or v0.4.1)"
+        required: true
+        type: string
+permissions:
+  contents: write
+  packages: write
+env:
+  VERSION_RAW: ${{ github.event_name == 'workflow_dispatch' && inputs.version || github.ref_name }}
+jobs:
+  npm:
+    name: npm -> GitHub Packages
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          registry-url: https://npm.pkg.github.com
+          scope: "@ultra-cube"
+      - name: Publish npm packages
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/publish-npm-packages.mjs "$VERSION_RAW" --require-build
+
+  container:
+    name: container -> GHCR
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Resolve version
+        run: echo "VERSION=${VERSION_RAW#v}" >> "$GITHUB_ENV"
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/ultra-cube/ultra-ai-openwebui
+          flavor: latest=false
+          tags: |
+            type=raw,value=${{ env.VERSION }}
+            type=raw,value=latest,enable=${{ !contains(env.VERSION, '-') }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/Ultra-Cube/Ultra-AI
+            org.opencontainers.image.vendor=Ultra Cube Tech
+      - uses: docker/build-push-action@v6
+        with:
+          context: control/config/docker/open-webui
+          file: control/config/docker/open-webui/Dockerfile
+          push: true
+          build-args: |
+            VERSION=${{ env.VERSION }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+
+  windows:
+    name: Windows installer -> release assets
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build desktop launcher package
+        shell: powershell
+        env:
+          PFX_B64: ${{ secrets.ULTRA_CODESIGN_PFX_BASE64 }}
+          PFX_PASSWORD: ${{ secrets.ULTRA_CODESIGN_PFX_PASSWORD }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $version = $env:VERSION_RAW -replace '^v', ''
+          $script = Join-Path $PWD 'distribution\scripts\package-desktop-launcher.ps1'
+          if ($env:PFX_B64 -and $env:PFX_PASSWORD) {
+            $pfxPath = Join-Path $env:RUNNER_TEMP 'codesign.pfx'
+            [IO.File]::WriteAllBytes($pfxPath, [Convert]::FromBase64String($env:PFX_B64))
+            $sec = ConvertTo-SecureString -String $env:PFX_PASSWORD -AsPlainText -Force
+            $cert = Import-PfxCertificate -FilePath $pfxPath -CertStoreLocation Cert:\CurrentUser\My -Password $sec |
+              Where-Object { $_.HasPrivateKey } | Select-Object -First 1
+            Remove-Item -Force $pfxPath
+            if (-not $cert) { throw 'PFX imported but no certificate with a private key found' }
+            Write-Output "Signing with imported certificate $($cert.Subject)"
+            & $script -Version $version -Subject $cert.Subject
+          } else {
+            Write-Warning 'No code-signing secrets; building UNSIGNED artifacts'
+            & $script -Version $version -NoSign
+          }
+      - name: Upload to GitHub release
+        shell: powershell
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $version = $env:VERSION_RAW -replace '^v', ''
+          $tag = "v$version"
+          $dir = Join-Path $PWD "release-assets\$tag"
+          $files = @("UltraAI-Setup-$version.exe", "UltraAI-Desktop-$version.zip") | ForEach-Object { Join-Path $dir $_ }
+          foreach ($f in $files) { if (-not (Test-Path $f)) { throw "missing $f" } }
+          # The release is created by the release-publish workflow on the same tag push; wait for it.
+          $found = $false
+          $ErrorActionPreference = 'Continue'   # Windows PowerShell 5.1 turns native stderr into errors otherwise
+          for ($i = 0; $i -lt 40; $i++) {
+            gh release view $tag --repo $env:GITHUB_REPOSITORY *> $null
+            if ($LASTEXITCODE -eq 0) { $found = $true; break }
+            Start-Sleep -Seconds 15
+          }
+          $ErrorActionPreference = 'Stop'
+          if (-not $found) { throw "GitHub release $tag not found after 10 minutes" }
+          gh release upload $tag @files --clobber --repo $env:GITHUB_REPOSITORY
+          if ($LASTEXITCODE -ne 0) { throw 'gh release upload failed' }

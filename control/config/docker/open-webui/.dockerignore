@@ -1,0 +1,9 @@
+**
+!custom.css
+!loader.js
+!branding/
+!tools/
+**/__pycache__
+**/*.pyc
+**/.env
+**/.env.*

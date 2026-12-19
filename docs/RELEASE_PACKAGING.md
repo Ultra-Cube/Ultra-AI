@@ -44,6 +44,44 @@ Packages contain committed content only. Uncommitted changes are not included; `
 
 CI: the manual workflow `.github/workflows/release.yml` (`workflow_dispatch` with `version` and `types` inputs) runs the same script, verifies the checksums and uploads `release-assets/<tag>/` as a workflow artifact. It does not create tags or GitHub releases.
 
+## GitHub Packages
+
+The workflow `.github/workflows/publish-packages.yml` fills the repository's **Packages** section. It runs on every `vX.Y.Z` tag push and on manual `workflow_dispatch` (input `version`), using only the built-in `GITHUB_TOKEN` (`contents: write`, `packages: write`).
+
+| Package | Registry | Contents |
+|---|---|---|
+| `@ultra-cube/ultra-ai-core` | npm.pkg.github.com | Router: classify, score, resolve (compiled with `tsc` plus `src/`) |
+| `@ultra-cube/ultra-ai-skills` | npm.pkg.github.com | `brain-stack` skills, `CATALOG.md`, capability map, generated `index.json` |
+| `@ultra-cube/ultra-ai-openwebui-bundle` | npm.pkg.github.com | Open WebUI loader, CSS, branding, tools, functions, `openwebui-setup.sh` |
+| `@ultra-cube/ultra-ai-vscode` | npm.pkg.github.com | The VS Code / Kiro / Code-OSS extension sources |
+| `@ultra-cube/ultra-ai-agent-teams-config` | npm.pkg.github.com | Team YAML, Hermes/OpenClaw profiles, n8n workflow JSON |
+| `ghcr.io/ultra-cube/ultra-ai-openwebui` | GHCR | Open WebUI image (`:<version>` and `:latest`) with loader, CSS, branding and tools baked in |
+
+The npm scope must equal the GitHub organisation, so packages are published as `@ultra-cube/*` (the in-repo names such as `@ultra-ai/core` are rewritten). `scripts/publish-npm-packages.mjs` copies tracked files only (never `.env` or `*.local.*`), rewrites `package.json` (name, version = tag without `v`, `publishConfig`, `repository`, no `private`, workspace dependencies mapped to the published names or dropped) and runs `npm publish`. Try it without credentials:
+
+```bash
+node scripts/publish-npm-packages.mjs 0.4.1 --dry-run [--only=ultra-ai-skills]
+```
+
+The image is built from `control/config/docker/open-webui/Dockerfile`, which uses the same base image as `control/config/docker/docker-compose.yml` and copies in the files that compose bind-mounts (loader, CSS, branding, tools). The data volume and `./open-webui/functions` (mounted under `/app/backend/data`) are not baked in.
+
+The `windows` job also runs `distribution/scripts/package-desktop-launcher.ps1` and uploads `UltraAI-Setup-<version>.exe` and `UltraAI-Desktop-<version>.zip` to the release for the tag (it waits for the `release-publish` workflow to create it). With the repository secrets `ULTRA_CODESIGN_PFX_BASE64` and `ULTRA_CODESIGN_PFX_PASSWORD` the artifacts are signed, otherwise they are built unsigned.
+
+### Install
+
+```ini
+# ~/.npmrc  (token needs read:packages)
+@ultra-cube:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=<GITHUB_TOKEN_OR_PAT>
+```
+
+```bash
+npm install @ultra-cube/ultra-ai-core @ultra-cube/ultra-ai-skills
+docker pull ghcr.io/ultra-cube/ultra-ai-openwebui:0.4.1
+```
+
+If the repository is private, the packages are private too; new GHCR packages start private until their visibility is changed in the package settings.
+
 ## Verify
 
 ```bash
