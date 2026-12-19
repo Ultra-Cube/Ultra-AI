@@ -21,9 +21,9 @@ name: CI/CD Pipeline
 
 on:
   push:
-    branches: [master, develop]
+    branches: [master, develop, Release/Dev]
   pull_request:
-    branches: [master, develop]
+    branches: [master, develop, Release/Dev]
 
 jobs:
   # Code Quality Checks

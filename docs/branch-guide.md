@@ -43,6 +43,21 @@ branches **should** exist for the parallel workstreams described in
 **Rule of thumb today:** everything goes to `Release/Dev`. `master`/`main`
 are only touched at formal release or history-rewrite milestones.
 
+### Current branches (2026-12)
+
+Full audit: [`docs/audit/branch-audit-2026-12.md`](audit/branch-audit-2026-12.md).
+
+| Branch | State vs `Release/Dev` | Action |
+|---|---|---|
+| `Release/Dev` | trunk, tip `980004e4` (v0.4.0) | Keep |
+| `master` | fully merged, 297 commits behind | Keep; fast-forward to `Release/Dev` |
+| `main` | 85 behind, diverged from `master` | Keep; align after promoting (see audit) |
+| `release/planning-study` | fully merged, frozen | Archive as tag, then delete |
+| `backup/pre-attribution-20261204` | 345 unique pre-rewrite commits | Keep, read-only |
+| `refs/remotes/https-master` | stale local ref, not under `origin/` | Delete |
+
+No feature branches exist; no branch needs merging into `Release/Dev`.
+
 ---
 
 ## 2. Branches we need (proposed)
