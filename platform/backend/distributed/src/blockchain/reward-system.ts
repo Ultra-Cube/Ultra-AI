@@ -22,6 +22,8 @@
  * Implements CS currency rewards for distributed processing contributions
  */
 
+import { assertTokenFeaturesEnabled } from './token-gate';
+
 export interface RewardConfig {
   baseRewardPerTask: number; // Base reward amount in wei
   successMultiplier: number; // Multiplier for successful completions
@@ -65,6 +67,7 @@ export class BlockchainRewardManager {
   private taskRewards: Map<string, TaskReward> = new Map();
 
   constructor(config: RewardConfig) {
+    assertTokenFeaturesEnabled(); // G-4.2 legal gate
     this.config = config;
   }
 
@@ -231,6 +234,7 @@ export class BlockchainRewardManager {
     userId: string,
     _contractConfig: SmartContractConfig
   ): Promise<string> {
+    assertTokenFeaturesEnabled(); // G-4.2 legal gate
     const user = this.userRewards.get(userId);
     if (!user || user.pendingRewards === 0) {
       throw new Error('No pending rewards to transfer');

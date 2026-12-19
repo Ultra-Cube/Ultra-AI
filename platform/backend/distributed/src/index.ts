@@ -43,6 +43,13 @@ export {
   BlockchainRewardManager,
   RewardDistributionEngine,
 } from './blockchain/reward-system';
+export {
+  getTokenGateState,
+  isTokenFeaturesEnabled,
+  assertTokenFeaturesEnabled,
+  tokenFeatureGate,
+  TokenFeaturesDisabledError,
+} from './blockchain/token-gate';
 export type {
   RewardConfig,
   UserReward,

@@ -1,0 +1,64 @@
+#cloud-config
+# AgentVerse-OS host (Ubuntu 24.04 VM). No secrets in this file.
+# Installs ZFS, Incus, Tailscale and downloads+verifies the AgentVerse-OS package.
+# The AgentVerse installer itself is NOT run here: it needs a ZFS disk choice and a
+# Tailscale login. Run `sudo /usr/local/sbin/agentverse-install` after create-vm.ps1
+# (see docs/agentverse/SOLUTION.md).
+package_update: true
+package_upgrade: false
+packages:
+  - ca-certificates
+  - curl
+  - gnupg
+  - zfsutils-linux
+  - incus
+  - jq
+  - nftables
+
+write_files:
+  - path: /etc/agentverse/release.env
+    permissions: "0644"
+    content: |
+      AV_VERSION=0.2.0
+      AV_URL=https://github.com/agentverse-os/AgentVerse-OS/releases/download/v0.2.0/agentverse-os-0.2.0-x86_64.tar.gz
+      # sha256 computed 2026-12 by the Ultra-AI team from the v0.2.0 asset (the vendor publishes no checksum file).
+      AV_SHA256=6df13391c9aaf2534db27abbb96512b22dd9374d4a6159e7bad72ceebba971f1
+  - path: /usr/local/sbin/agentverse-install
+    permissions: "0755"
+    content: |
+      #!/usr/bin/env bash
+      # Usage: sudo agentverse-install [/dev/disk/by-id/<disk>]
+      # Without an argument, a sparse 60G file on a loop device backs the ZFS pool (testing only).
+      set -euo pipefail
+      . /etc/agentverse/release.env
+      DISK="${1:-}"
+      if [[ -z "$DISK" ]]; then
+        IMG=/var/lib/agentverse-zpool.img
+        [[ -f "$IMG" ]] || truncate -s 60G "$IMG"
+        DISK="$(losetup -j "$IMG" | cut -d: -f1 | head -1)"
+        [[ -n "$DISK" ]] || DISK="$(losetup -f --show "$IMG")"
+        echo "using loop device $DISK (file-backed pool, not for production)"
+      fi
+      work=/opt/agentverse-os; mkdir -p "$work"; cd "$work"
+      if [[ ! -f pkg.tar.gz ]]; then curl -fsSL -o pkg.tar.gz "$AV_URL"; fi
+      echo "$AV_SHA256  pkg.tar.gz" | sha256sum -c -
+      mkdir -p src && tar xzf pkg.tar.gz -C src && cd src
+      if ! tailscale status >/dev/null 2>&1; then
+        echo "Tailscale is not logged in. Run: sudo tailscale up   (or sudo agentverse-tailscale-up with /root/.ts-authkey)"; fi
+      DISKS="$DISK" bash bootstrap/install.sh
+  - path: /usr/local/sbin/agentverse-tailscale-up
+    permissions: "0755"
+    content: |
+      #!/usr/bin/env bash
+      # Joins the tailnet using an owner-supplied auth key stored in /root/.ts-authkey (mode 600). The key is deleted afterwards.
+      set -euo pipefail
+      [[ -s /root/.ts-authkey ]] || { echo "missing /root/.ts-authkey"; exit 1; }
+      tailscale up --auth-key "file:/root/.ts-authkey" --hostname agentverse
+      shred -u /root/.ts-authkey
+runcmd:
+  - [bash, -c, "curl -fsSL https://pkgs.tailscale.com/stable/ubuntu/noble.noarmor.gpg -o /usr/share/keyrings/tailscale-archive-keyring.gpg"]
+  - [bash, -c, "curl -fsSL https://pkgs.tailscale.com/stable/ubuntu/noble.tailscale-keyring.list -o /etc/apt/sources.list.d/tailscale.list"]
+  - [bash, -c, "apt-get update -y && apt-get install -y tailscale"]
+  - [bash, -c, "systemctl enable --now tailscaled"]
+  - [bash, -c, ". /etc/agentverse/release.env && mkdir -p /opt/agentverse-os && curl -fsSL -o /opt/agentverse-os/pkg.tar.gz \"$AV_URL\" && echo \"$AV_SHA256  /opt/agentverse-os/pkg.tar.gz\" | sha256sum -c - > /var/log/agentverse-download.log 2>&1 || echo 'checksum/download FAILED' >> /var/log/agentverse-download.log"]
+  - [bash, -c, "touch /var/lib/agentverse-cloud-init.done"]

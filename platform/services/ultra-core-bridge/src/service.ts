@@ -53,6 +53,7 @@ import { join } from 'node:path';
 
 import type { EventSigner } from './signer';
 import type { UltraEventType } from './types';
+import { loadUltraCoreEnv } from './ultra-core-env';
 
 import {
   createCoreClient,
@@ -137,6 +138,8 @@ function bearerToken(req: IncomingMessage): string | null {
 // ---------------------------------------------------------------------------
 
 async function main(): Promise<void> {
+  // Credentials intake: control/config/ultra-core/.env (gitignored); env wins.
+  loadUltraCoreEnv();
   const dataDir = process.env.BRIDGE_DATA_DIR ?? join(process.cwd(), 'data');
   mkdirSync(dataDir, { recursive: true });
 

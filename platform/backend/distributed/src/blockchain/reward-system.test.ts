@@ -22,6 +22,22 @@ import {
   RewardDistributionEngine,
 } from './reward-system';
 
+import { mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+// G-4.2 gate: open it with a temp approval file for these functional tests.
+const approvalDir = mkdtempSync(join(tmpdir(), 'tok-gate-'));
+const approvalFile = join(approvalDir, 'token-features.approved');
+writeFileSync(
+  approvalFile,
+  'Approved-By: Test Approver <test@example.com>; Date: 2026-01-01; Opinion-Ref: TEST-1; Signature: sha256:' +
+    'a'.repeat(64) +
+    '\n'
+);
+process.env.ULTRA_ENABLE_TOKEN_FEATURES = 'true';
+process.env.ULTRA_TOKEN_APPROVAL_FILE = approvalFile;
+
 describe('Blockchain Rewards System', () => {
   const config = {
     baseRewardPerTask: 100,

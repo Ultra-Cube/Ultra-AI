@@ -180,3 +180,11 @@ distribution/assets/releases/
 
 # Stray home-dir scratch inside repo
 /home/
+
+# provider/credential intake (scripts/secrets/set-provider-key.sh)
+control/config/ultra-core/.env
+control/config/docker/omniroute/.env
+.secrets/
+# tooling/docs for secret intake contain no secrets (the values live in the ignored .env files above)
+!scripts/secrets/
+!docs/secrets/
