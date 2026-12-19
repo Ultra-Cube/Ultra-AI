@@ -52,6 +52,7 @@ The dashboard reaches it through the `platform/frontend/app/api/core/[...path]` 
 | `control-surface.routes.ts` | `GET /engines/matrix`, `POST /engines/:id/restart` | Capability matrix and restart (stop then start) |
 | | `GET /skills`, `POST /skills/reload`, `GET`/`PUT /skills/*` | Skill registry, overrides |
 | | `GET`/`PUT /models/policy`, `GET /models/entries`, `PUT /models/entries/*` | Model policy and Model Zoo entries |
+| `policy.routes.ts` | `POST /policy/evaluate`, `GET /policy/rules` | Unified policy check (model policy + team guardrails + team status) and effective rules; `POST /work/dispatch` to Hermes teams returns 403 when denied |
 | `route.routes.ts` | `POST /route`, `GET /route/:id`, `GET /capabilities` | Task classification and routing (`@ultra-ai/core`), capability map |
 | `openai-compat.routes.ts` | `GET /v1/models`, `POST /v1/chat/completions` | OpenAI-compatible endpoint (Open WebUI connection, model `ultra-ai/auto`) |
 | `hermes.routes.ts` | `GET /hermes/teams`, `GET /hermes/teams/:id`, `GET /hermes/teams/:id/guardrails`, `POST /hermes/teams/:id/dry-run` | Agent teams (dry run has no side effects) |

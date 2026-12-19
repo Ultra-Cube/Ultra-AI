@@ -34,6 +34,7 @@ import { appsRoutes } from './routes/apps.routes';
 import { brainGraphRoutes } from './routes/brain-graph.routes';
 import { brainStackRoutes } from './routes/brain-stack.routes';
 import { controlSurfaceRoutes } from './routes/control-surface.routes';
+import { policyRoutes } from './routes/policy.routes';
 import { dcsRoutes } from './routes/dcs.routes';
 import { customersRoutes } from './routes/customers.routes';
 import { omniRouteRoutes } from './routes/omniroute.routes';
@@ -242,6 +243,10 @@ export async function buildApp(context?: AppContext): Promise<FastifyInstance> {
     dataDir: path.join(process.cwd(), 'data'),
   });
   await app.register(controlSurfaceRoutes, {
+    repoRoot: path.resolve(process.cwd(), '../../..'),
+    dataDir: path.join(process.cwd(), 'data'),
+  });
+  await app.register(policyRoutes, {
     repoRoot: path.resolve(process.cwd(), '../../..'),
     dataDir: path.join(process.cwd(), 'data'),
   });
@@ -1411,6 +1416,36 @@ export async function buildApp(context?: AppContext): Promise<FastifyInstance> {
   // bridge JSON-RPC. Falls back to 503 when the bridge is offline.
   // ---------------------------------------------------------------------------
   app.post('/work/dispatch', async (request, reply) => {
+    // Policy gate: live Hermes team dispatches must pass the unified evaluator.
+    const dispatchBody = request.body as {
+      route?: { target?: string; agentId?: string };
+      task?: { payload?: { team?: unknown } };
+    } | null;
+    if (dispatchBody?.route?.target === 'hermes') {
+      const payloadTeam = dispatchBody.task?.payload?.team;
+      const teamId = String(payloadTeam ?? dispatchBody.route.agentId ?? '');
+      const verdict = await app.inject({
+        method: 'POST',
+        url: '/policy/evaluate',
+        payload: {
+          subject: { type: 'team', id: teamId || 'unknown' },
+          action: 'dispatch',
+        },
+      });
+      const decision = verdict.json() as {
+        allow?: boolean;
+        reasons?: string[];
+        matchedRules?: string[];
+      };
+      if (decision.allow !== true) {
+        return reply.code(403).send({
+          error: 'policy denied dispatch',
+          allow: false,
+          reasons: decision.reasons ?? [],
+          matchedRules: decision.matchedRules ?? [],
+        });
+      }
+    }
     try {
       // Hermes-routed team dispatches run a model turn; allow up to 180 s.
       const result = await edgeBridge.call<unknown>(

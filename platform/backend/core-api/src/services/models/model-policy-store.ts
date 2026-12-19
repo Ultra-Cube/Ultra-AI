@@ -67,11 +67,72 @@ export interface ZooCandidate {
   overridden: boolean;
 }
 
+/**
+ * Seed rules, one per routable family in brain-stack/models/model-zoo.yaml.
+ * - mlm (embeddings), sam and slm process raw/sensitive inputs: localOnly.
+ * - llm has no `prefer` so selectModel keeps its specialty/priority routing
+ *   (a prefer list would override specialty matches such as security-audit).
+ *   Confidential `code` or other sensitive work is kept local per request via
+ *   `dataClass` (see selectModel and the policy evaluator).
+ * - lcm has only a research-only candidate; blockResearchOnly denies it.
+ */
+export const DEFAULT_RULES: RoutingRule[] = [
+  {
+    id: 'llm-default',
+    family: 'llm',
+    prefer: [],
+    fallback: ['deepseek-v3.2', 'claude-api'],
+    localOnly: false,
+  },
+  {
+    id: 'mlm-embedding-local',
+    family: 'mlm',
+    prefer: ['bge-m3', 'e5-large-v2'],
+    fallback: [],
+    localOnly: true,
+  },
+  {
+    id: 'slm-edge-local',
+    family: 'slm',
+    prefer: ['phi-4-mini'],
+    fallback: [],
+    localOnly: true,
+  },
+  {
+    id: 'sam-segmentation-local',
+    family: 'sam',
+    prefer: ['sam2'],
+    fallback: [],
+    localOnly: true,
+  },
+  {
+    id: 'vlm-default',
+    family: 'vlm',
+    prefer: ['qwen2-vl-72b', 'llava-1.6-34b'],
+    fallback: [],
+    localOnly: false,
+  },
+  {
+    id: 'lam-default',
+    family: 'lam',
+    prefer: ['qwen2-audio'],
+    fallback: [],
+    localOnly: false,
+  },
+  {
+    id: 'moe-default',
+    family: 'moe',
+    prefer: ['mixtral-8x22b', 'deepseek-v3.2-moe'],
+    fallback: [],
+    localOnly: false,
+  },
+];
+
 const DEFAULT_POLICY: ModelPolicy = {
   defaultFamily: 'llm',
   localFirst: true,
   blockResearchOnly: true,
-  rules: [],
+  rules: DEFAULT_RULES,
 };
 
 const FAMILY_RE = /^[a-z0-9-]{2,24}$/;
@@ -250,8 +311,13 @@ export class ModelPolicyStore {
         fs.readFileSync(this.storeFile, 'utf8')
       ) as Partial<StoreFile>;
       const v = raw.policy ? validatePolicy(raw.policy) : {};
+      // A stored policy with no rules predates the seeded defaults: adopt them.
+      const stored = v.policy;
       this.data = {
-        policy: v.policy ?? DEFAULT_POLICY,
+        policy:
+          stored && stored.rules.length > 0
+            ? stored
+            : { ...(stored ?? DEFAULT_POLICY), rules: DEFAULT_RULES },
         entries: raw.entries ?? {},
       };
     } catch {
