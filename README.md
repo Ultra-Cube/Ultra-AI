@@ -35,6 +35,22 @@
 
 > **v2 planning status:** the current authoritative build specification is [`ULTRA_AI_BUILD_PROMPT.md`](ULTRA_AI_BUILD_PROMPT.md) (adopted 2026-11-11). The repo has been physically reorganized into the seven-tree layout (`brain-stack/`, `platform/`, `control/`, `environments/`, `distribution/`, `infrastructure/`, `docs/`) under `layout-map.yaml`. Latest planning release: `v0.3.0-planning` (2026-11-12, post-migration); prior `v0.2.0-planning` covered the planning corpus + skills. Baseline tag `baseline/pre-planning-20261111` preserves the pre-planning tree. Agent-facing tracking: [`ULTRA_AI_TODO.md`](ULTRA_AI_TODO.md).
 
+## 📸 Screenshots
+A tour of the running stack: Open WebUI is the shell, and the Ultra control panel embeds the dashboard, engines, agents and Brain-Stack views. All images were captured from a live local install at 1600×1000.
+
+| | |
+|---|---|
+| ![Chat home](docs/assets/screenshots/01-chat-home.png)<br>**Chat home** — Open WebUI with `ultra-ai/auto`<br>الصفحة الرئيسية للمحادثة | ![Launchpad](docs/assets/screenshots/02-launchpad.png)<br>**Control panel Launchpad** — every section in one place<br>لوحة التحكم: منصة الإطلاق |
+| ![Dashboard](docs/assets/screenshots/03-dashboard.png)<br>**Dashboard** — live host and service health<br>لوحة المعلومات | ![Services and engines](docs/assets/screenshots/04-services-engines.png)<br>**Services & Engines** — start, stop and embed engines<br>الخدمات والمحركات |
+| ![Agent OS](docs/assets/screenshots/05-agent-os.png)<br>**Agent OS** — agents, teams and routing policy<br>نظام الوكلاء | ![Models](docs/assets/screenshots/06-models.png)<br>**Models** — engine status and probes<br>إدارة النماذج |
+| ![Skills](docs/assets/screenshots/07-skills.png)<br>**Skills** — searchable skill catalogue<br>كتالوج المهارات | ![Brain-Stack map](docs/assets/screenshots/08-brain-map.png)<br>**Brain-Stack map** — memory, skills, agents and engines<br>خريطة العقل | 
+| ![Brain-Stack 3D](docs/assets/screenshots/09-brain-3d.png)<br>**Brain-Stack 3D** — interactive 3D graph<br>العقل ثلاثي الأبعاد | ![Hermes overview](docs/assets/screenshots/10-hermes-teams.png)<br>**Hermes overview** — runtime and observability entry points<br>نظرة عامة على Hermes |
+| ![Hermes dashboard](docs/assets/screenshots/11-hermes-dashboard.png)<br>**Hermes dashboard** — sessions, skills, cron and MCP<br>لوحة Hermes | ![Customers and teams](docs/assets/screenshots/12-customers.png)<br>**Customers & Teams** — per-team model, tasks, schedules<br>العملاء والفرق |
+| ![Settings](docs/assets/screenshots/13-settings.png)<br>**Settings** — theme, default model, monitoring<br>الإعدادات | ![Cortex viz](docs/assets/screenshots/14-cortex-viz.png)<br>**Cortex viz** — memory neural graph<br>عرض الذاكرة العصبية |
+
+### Architecture at a glance
+Requests start in the Open WebUI control panel (chat plus the embedded Ultra sections), pass to the **core-api** (:4000), which routes work to **Hermes** (agent runtime and teams), **OmniRoute** (OpenAI-compatible router across model providers) and **n8n** (workflow automation). Grafana and Prometheus observe the stack, and Cortex/Brain-Stack show its memory. Packaging details: [docs/RELEASE_PACKAGING.md](docs/RELEASE_PACKAGING.md). Latest release: [v0.4.0](https://github.com/Ultra-Cube/Ultra-AI/releases/tag/v0.4.0).
+
 ## 🌟 Overview
 
 Ultra AI Platform is a revolutionary artificial intelligence platform that redefines how users interact with AI technologies. The platform combines existing AI engines with self-learning technologies, an innovative smart user interface, and a distributed operating system.
