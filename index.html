@@ -1,0 +1,1429 @@
+<!doctype html>
+<!--
+╔══════════════════════════════════════════════════════════════════════════╗
+║                                                                          ║
+║   ██╗   ██╗ ██╗     ███████╗ ██████╗   █████╗            █████╗  ██╗     ║
+║   ██║   ██║ ██║    ╚══██╔══╝ ██╔══██╗ ██╔══██╗          ██╔══██╗ ██║     ║
+║   ██║   ██║ ██║       ██║    ██████╔╝ ███████║          ███████║ ██║     ║
+║  ╚██╗   ██╔╝██║       ██║    ██╔══██║ ██╔══██║          ██╔══██║ ██║     ║
+║    ╚████╔╝  ███████╗  ██║    ██║  ██║ ██║  ██║          ██║  ██║ ██║     ║
+║     ╚═══╝   ╚══════╝  ╚═╝    ╚═╝  ╚═╝ ╚═╝  ╚═╝          ╚═╝  ╚═╝ ╚═╝     ║
+║                                                                          ║
+║ Project   : Ultra AI — Proprietary AI Platform                           ║
+║ Developer : Ultra Cube Tech — ucubetech.com                              ║
+║ Team      : Ultra Zone Team — ultra-zone.ucubetech.com                   ║
+║ GitHub Org: github.com/Ultra-Cube                                        ║
+║ Repository: github.com/Ultra-Cube/Ultra-AI                               ║
+║ Copyright : (c) Ultra Cube Tech — All rights reserved                    ║
+║ [UCUBETECH-COPYRIGHT]                                                    ║
+║                                                                          ║
+╚══════════════════════════════════════════════════════════════════════════╝
+-->
+
+<html lang="en" dir="ltr" data-page="home">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>
+      Ultra AI — one control plane for agents, models and automation
+    </title>
+    <meta
+      name="description"
+      content="Ultra AI by Ultra Cube Tech: one control plane for Open WebUI, Hermes agent teams, OmniRoute model routing, n8n automation, a policy engine and Cortex memory. Desktop app and VS Code extension included."
+    />
+    <meta name="theme-color" content="#0f1115" />
+    <link rel="canonical" href="https://ultra-cube.github.io/Ultra-AI/" />
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="assets/favicon-32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="assets/favicon-16.png"
+    />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ultra AI" />
+    <meta
+      property="og:title"
+      content="Ultra AI — one control plane for agents, models and automation"
+    />
+    <meta
+      property="og:description"
+      content="Ultra AI by Ultra Cube Tech: one control plane for Open WebUI, Hermes agent teams, OmniRoute model routing, n8n automation, a policy engine and Cortex memory. Desktop app and VS Code extension included."
+    />
+    <meta property="og:url" content="https://ultra-cube.github.io/Ultra-AI/" />
+    <meta
+      property="og:image"
+      content="https://ultra-cube.github.io/Ultra-AI/assets/og-image.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:image"
+      content="https://ultra-cube.github.io/Ultra-AI/assets/og-image.png"
+    />
+    <script>
+      (function () {
+        var d = document.documentElement;
+        d.className = 'js';
+        try {
+          var t = localStorage.getItem('ua-theme');
+          if (
+            !t &&
+            window.matchMedia &&
+            matchMedia('(prefers-color-scheme: light)').matches
+          )
+            t = 'light';
+          if (t) d.setAttribute('data-theme', t);
+          var l =
+            localStorage.getItem('ua-lang') ||
+            ((navigator.language || '').slice(0, 2) === 'ar' ? 'ar' : 'en');
+          if (l === 'ar') {
+            d.lang = 'ar';
+            d.dir = 'rtl';
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="css/style.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Ultra AI",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Windows, Linux (WSL)",
+        "description": "One control plane for agents, models and automation: Open WebUI control panel, Hermes agent teams, OmniRoute model routing, n8n automation, policy engine and Cortex memory.",
+        "url": "https://ultra-cube.github.io/Ultra-AI/",
+        "downloadUrl": "https://ultra-cube.github.io/Ultra-AI/download.html",
+        "image": "https://ultra-cube.github.io/Ultra-AI/assets/og-image.png",
+        "author": {
+          "@type": "Organization",
+          "name": "Ultra Cube Tech",
+          "url": "https://ucubetech.com"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Ultra Cube Tech",
+          "url": "https://ucubetech.com"
+        },
+        "codeRepository": "https://github.com/Ultra-Cube/Ultra-AI",
+        "inLanguage": ["en", "ar"]
+      }
+    </script>
+  </head>
+  <body>
+    <svg
+      width="0"
+      height="0"
+      style="position: absolute"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <defs>
+        <symbol id="i-arrow" viewBox="0 0 24 24">
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </symbol>
+        <symbol id="i-arrow-ne" viewBox="0 0 24 24">
+          <path d="M7 17L17 7M8 7h9v9" />
+        </symbol>
+        <symbol id="i-download" viewBox="0 0 24 24">
+          <path d="M12 4v11M7 11l5 5 5-5M5 20h14" />
+        </symbol>
+        <symbol id="i-github" viewBox="0 0 24 24">
+          <path
+            fill="currentColor"
+            stroke="none"
+            d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+          />
+        </symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4" />
+          <path
+            d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+          />
+        </symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24">
+          <path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z" />
+        </symbol>
+        <symbol id="i-globe" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24">
+          <path d="M5 12.5l4.5 4.5L19 7" />
+        </symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24">
+          <rect x="9" y="9" width="11" height="11" rx="2" />
+          <path d="M5 15V6a2 2 0 012-2h9" />
+        </symbol>
+        <symbol id="i-chev" viewBox="0 0 24 24">
+          <path d="M6 9l6 6 6-6" />
+        </symbol>
+        <symbol id="i-panel" viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="16" rx="3" />
+          <path d="M3 9h18M9 9v11" />
+        </symbol>
+        <symbol id="i-brain" viewBox="0 0 24 24">
+          <circle cx="6" cy="7" r="2" />
+          <circle cx="18" cy="6" r="2" />
+          <circle cx="12" cy="13" r="2.2" />
+          <circle cx="6" cy="18" r="2" />
+          <circle cx="18" cy="18" r="2" />
+          <path
+            d="M7.7 8.2l2.8 3.3M16.5 7.4l-3.3 4.4M10.3 14.6l-2.6 2.4M13.8 14.4l2.8 2.5"
+          />
+        </symbol>
+        <symbol id="i-bot" viewBox="0 0 24 24">
+          <rect x="4" y="8" width="16" height="11" rx="3" />
+          <path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5" />
+        </symbol>
+        <symbol id="i-route" viewBox="0 0 24 24">
+          <circle cx="6" cy="6" r="2" />
+          <circle cx="18" cy="18" r="2" />
+          <path d="M8 6h6a3 3 0 010 6h-4a3 3 0 000 6h6" />
+        </symbol>
+        <symbol id="i-workflow" viewBox="0 0 24 24">
+          <rect x="3" y="4" width="6" height="5" rx="1.5" />
+          <rect x="15" y="4" width="6" height="5" rx="1.5" />
+          <rect x="9" y="15" width="6" height="5" rx="1.5" />
+          <path d="M9 6.5h6M6 9v3h12V9M12 12v3" />
+        </symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24">
+          <path
+            d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6zM9 12l2.2 2.2L15.5 10"
+          />
+        </symbol>
+        <symbol id="i-db" viewBox="0 0 24 24">
+          <ellipse cx="12" cy="6" rx="7" ry="3" />
+          <path
+            d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"
+          />
+        </symbol>
+        <symbol id="i-monitor" viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="12" rx="2" />
+          <path d="M8 20h8M12 16v4" />
+        </symbol>
+        <symbol id="i-terminal" viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="16" rx="3" />
+          <path d="M7 9l3 3-3 3M13 15h4" />
+        </symbol>
+        <symbol id="i-book" viewBox="0 0 24 24">
+          <path
+            d="M5 4h10a4 4 0 014 4v12H9a4 4 0 01-4-4zM5 16a4 4 0 014-4h10"
+          />
+        </symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7v5l3 2" />
+        </symbol>
+        <symbol id="i-flag" viewBox="0 0 24 24">
+          <path d="M6 21V4M6 5h11l-2 4 2 4H6" />
+        </symbol>
+        <symbol id="i-external" viewBox="0 0 24 24">
+          <path
+            d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"
+          />
+        </symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24">
+          <rect x="5" y="11" width="14" height="9" rx="2" />
+          <path d="M8 11V8a4 4 0 018 0v3" />
+        </symbol>
+        <symbol id="i-layers" viewBox="0 0 24 24">
+          <path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5" />
+        </symbol>
+        <symbol id="i-code" viewBox="0 0 24 24">
+          <path d="M9 8l-4 4 4 4M15 8l4 4-4 4" />
+        </symbol>
+        <symbol id="i-pulse" viewBox="0 0 24 24">
+          <path d="M3 12h4l2-6 4 12 2-6h6" />
+        </symbol>
+        <symbol id="i-play" viewBox="0 0 24 24">
+          <path d="M8 5l11 7-11 7z" />
+        </symbol>
+      </defs>
+    </svg>
+    <a class="skip" href="#main"
+      ><span data-i18n="skip">Skip to content</span></a
+    >
+    <header class="nav" id="top">
+      <div class="nav__pill">
+        <a
+          class="brand"
+          href="index.html"
+          aria-label="Ultra AI home"
+          data-i18n-aria-label="brand_home"
+        >
+          <span class="brand__logo"
+            ><img src="assets/logo-512.png" width="32" height="32" alt=""
+          /></span>
+          <span class="brand__name">Ultra<b>AI</b></span>
+        </a>
+        <nav
+          class="nav__links"
+          id="navLinks"
+          aria-label="Main"
+          data-i18n-aria-label="nav_main"
+        >
+          <a class="nav__link" href="features.html" style="--i: 0"
+            ><span data-i18n="nav_features">Features</span></a
+          >
+          <a class="nav__link" href="architecture.html" style="--i: 1"
+            ><span data-i18n="nav_arch">Architecture</span></a
+          >
+          <a class="nav__link" href="docs.html" style="--i: 2"
+            ><span data-i18n="nav_docs">Docs</span></a
+          >
+          <a class="nav__link" href="changelog.html" style="--i: 3"
+            ><span data-i18n="nav_log">Changelog</span></a
+          >
+          <a class="nav__link" href="roadmap.html" style="--i: 4"
+            ><span data-i18n="nav_road">Roadmap</span></a
+          >
+          <a class="nav__link" href="about.html" style="--i: 5"
+            ><span data-i18n="nav_about">About</span></a
+          >
+          <a class="nav__link is-cta" href="download.html" style="--i: 6"
+            ><span data-i18n="nav_dl">Download</span></a
+          >
+        </nav>
+        <div class="nav__tools">
+          <button
+            class="tool"
+            id="langBtn"
+            type="button"
+            aria-label="Switch language to Arabic"
+            data-i18n-aria-label="lang_switch"
+          >
+            <svg class="ic" aria-hidden="true" focusable="false">
+              <use href="#i-globe" /></svg
+            ><span id="langLabel">العربية</span>
+          </button>
+          <button
+            class="tool tool--icon"
+            id="themeBtn"
+            type="button"
+            aria-pressed="false"
+            aria-label="Toggle light and dark theme"
+            data-i18n-aria-label="theme_switch"
+          >
+            <svg class="ic ic-sun" aria-hidden="true" focusable="false">
+              <use href="#i-sun" /></svg
+            ><svg class="ic ic-moon" aria-hidden="true" focusable="false">
+              <use href="#i-moon" />
+            </svg>
+          </button>
+          <button
+            class="burger"
+            id="burger"
+            type="button"
+            aria-expanded="false"
+            aria-controls="navLinks"
+            aria-label="Menu"
+            data-i18n-aria-label="menu_toggle"
+          >
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero" aria-labelledby="heroH">
+        <div class="mesh"></div>
+        <canvas id="neural" aria-hidden="true"></canvas>
+        <div class="wrap hero__grid">
+          <div>
+            <div class="rv">
+              <p class="eyebrow">
+                <span class="eyebrow__dot"></span
+                ><span data-i18n="hero_eyebrow"
+                  >Self-hosted · Policy-governed · Open tools</span
+                >
+              </p>
+            </div>
+            <h1 id="heroH" class="rv" style="--d: 1" data-i18n-html="hero_h1">
+              One control plane for
+              <span class="grad">every agent, model and automation.</span>
+            </h1>
+            <p class="lead rv" style="--d: 2" data-i18n="hero_lead">
+              Ultra AI wraps Open WebUI with a control panel that runs your
+              whole AI stack: agent teams, model routing, workflow automation,
+              policy and memory. Local first, and yours.
+            </p>
+            <div class="btn-row rv" style="--d: 3">
+              <a class="btn btn--primary" href="download.html"
+                ><span data-i18n="cta_dl">Download</span
+                ><span class="btn__ico"
+                  ><svg class="ic" aria-hidden="true" focusable="false">
+                    <use href="#i-download" /></svg></span
+              ></a>
+              <a class="btn btn--ghost" href="features.html"
+                ><span data-i18n="cta_explore">Explore features</span
+                ><span class="btn__ico"
+                  ><svg class="ic ic-dir" aria-hidden="true" focusable="false">
+                    <use href="#i-arrow" /></svg></span
+              ></a>
+            </div>
+            <div class="hero__meta rv" style="--d: 4">
+              <span
+                ><svg class="ic" aria-hidden="true" focusable="false">
+                  <use href="#i-panel" /></svg
+                ><span data-i18n="hm1">35 control-panel sections</span></span
+              >
+              <span
+                ><svg class="ic" aria-hidden="true" focusable="false">
+                  <use href="#i-bot" /></svg
+                ><span data-i18n="hm2">5 agent teams</span></span
+              >
+              <span
+                ><svg class="ic" aria-hidden="true" focusable="false">
+                  <use href="#i-lock" /></svg
+                ><span data-i18n="hm3">Runs on your hardware</span></span
+              >
+            </div>
+          </div>
+          <div class="stage rv" style="--d: 2">
+            <div class="stage__tilt">
+              <figure class="shot">
+                <div class="shot__in">
+                  <img
+                    src="assets/screenshots/03-dashboard.png"
+                    width="1600"
+                    height="1000"
+                    fetchpriority="high"
+                    alt="Dashboard"
+                    data-i18n-alt="s03"
+                  />
+                </div>
+              </figure>
+            </div>
+            <div class="chip-float chip-float--a">
+              <i></i><span>ultra-ai/auto → llama3.2:1b</span>
+            </div>
+            <div class="chip-float chip-float--b">
+              <i></i><span data-i18n="chip_teams">5 teams · active</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec--tight" aria-label="Key numbers">
+        <div class="wrap">
+          <div class="stats">
+            <div class="stat rv">
+              <span class="stat__n" data-count="35">35</span
+              ><span class="stat__l" data-i18n="st_sections"
+                >control-panel sections</span
+              >
+            </div>
+            <div class="stat rv">
+              <span class="stat__n" data-count="5">5</span
+              ><span class="stat__l" data-i18n="st_teams"
+                >active agent teams</span
+              >
+            </div>
+            <div class="stat rv">
+              <span class="stat__n" data-count="59">59</span
+              ><span class="stat__l" data-i18n="st_skills"
+                >Brain-Stack skills, all validated</span
+              >
+            </div>
+            <div class="stat rv">
+              <span class="stat__n" data-count="459">459</span
+              ><span class="stat__l" data-i18n="st_tests"
+                >core-api tests passing</span
+              >
+            </div>
+            <div class="stat rv">
+              <span class="stat__n" data-count="270" data-pre="~" data-suf="+"
+                >~270+</span
+              ><span class="stat__l" data-i18n="st_models"
+                >models routable via OmniRoute</span
+              >
+            </div>
+            <div class="stat rv stat--live">
+              <span class="stat__n" data-live="version">v0.4.x</span
+              ><span class="stat__l" data-i18n="st_live"
+                >latest release (live from GitHub)</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec">
+        <div class="wrap pillars">
+          <div class="rv">
+            <p class="eyebrow">
+              <span class="eyebrow__idx">01</span
+              ><span data-i18n="val_eyebrow">What it is</span>
+            </p>
+            <h2 data-i18n="val_h">Run the whole AI stack from one place.</h2>
+            <p class="lead" data-i18n="val_p">
+              Open WebUI stays the front door. Ultra AI adds the control layer
+              behind it: a core API that routes work, a runtime for agent teams,
+              an automation engine and a policy gate. You see and steer all of
+              it from a single panel.
+            </p>
+            <a class="btn btn--ghost" href="architecture.html"
+              ><span data-i18n="val_cta">See how it fits together</span
+              ><span class="btn__ico"
+                ><svg class="ic ic-dir" aria-hidden="true" focusable="false">
+                  <use href="#i-arrow" /></svg></span
+            ></a>
+          </div>
+          <div class="pillar-list">
+            <div class="pillar rv">
+              <span class="pillar__n">01</span>
+              <div>
+                <h3 data-i18n="pl1_t">Control</h3>
+                <p data-i18n="pl1_d">
+                  A launchpad, dashboard, services and engines, models, skills
+                  and settings. Start and stop engines through the engine
+                  supervisor.
+                </p>
+              </div>
+            </div>
+            <div class="pillar rv" style="--d: 1">
+              <span class="pillar__n">02</span>
+              <div>
+                <h3 data-i18n="pl2_t">Route</h3>
+                <p data-i18n="pl2_d">
+                  The Agent OS router classifies each task and picks a model by
+                  policy, local first. OmniRoute extends reach to roughly 270+
+                  models.
+                </p>
+              </div>
+            </div>
+            <div class="pillar rv" style="--d: 2">
+              <span class="pillar__n">03</span>
+              <div>
+                <h3 data-i18n="pl3_t">Automate</h3>
+                <p data-i18n="pl3_d">
+                  Hermes agent teams, OpenClaw and n8n workflows do the work
+                  behind guardrails, escalation thresholds and a daily cap.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec sec--alt">
+        <div class="wrap">
+          <div class="sec-head sec-head--row rv">
+            <div>
+              <p class="eyebrow">
+                <span class="eyebrow__idx">02</span
+                ><span data-i18n="ft_eyebrow">Capabilities</span>
+              </p>
+              <h2 data-i18n="ft_h">Eight capabilities, one shell.</h2>
+            </div>
+            <a class="btn btn--ghost btn--sm" href="features.html"
+              ><span data-i18n="ft_all">All features</span
+              ><span class="btn__ico"
+                ><svg class="ic ic-dir" aria-hidden="true" focusable="false">
+                  <use href="#i-arrow" /></svg></span
+            ></a>
+          </div>
+          <div class="bento">
+            <a
+              class="card rv c7 card--media"
+              style="--d: 0"
+              href="features.html#panel"
+              ><div class="card__in">
+                <span class="card__ico"
+                  ><svg class="ic" aria-hidden="true" focusable="false">
+                    <use href="#i-panel" /></svg
+                ></span>
+                <h3 data-i18n="f_panel">Open WebUI control panel</h3>
+                <p data-i18n="fd_panel">
+                  A launchpad, dashboard, services, models, skills and settings
+                  injected into Open WebUI. 35 sections in one shell.
+                </p>
+                <span class="card__more"
+                  ><span data-i18n="learn_more">Learn more</span
+                  ><svg class="ic ic-dir" aria-hidden="true" focusable="false">
+                    <use href="#i-arrow" /></svg
+                ></span>
+                <div class="card__img">
+                  <img
+                    src="assets/screenshots/03-dashboard.png"
+                    width="1600"
+                    height="1000"
+                    loading="lazy"
+                    alt="Dashboard"
+                    data-i18n-alt="s03"
+                  />
+                </div></div
+            ></a>
+            <a
+              class="card rv c5 card--media"
+              style="--d: 1"
+              href="features.html#brain"
+              ><div class="card__in">
+                <span class="card__ico"
+                  ><svg class="ic" aria-hidden="true" focusable="false">
+                    <use href="#i-brain" /></svg
+                ></span>
+                <h3 data-i18n="f_brain">Brain-Stack map and 3D</h3>
+                <p data-i18n="fd_brain">
+                  Explore services, engines, agents and 59 skills as an
+                  interactive map or a 3D graph.
+                </p>
+                <span class="card__more"
+                  ><span data-i18n="learn_more">Learn more</span
+                  ><svg class="ic ic-dir" aria-hidden="true" focusable="false">
+                    <use href="#i-arrow" /></svg
+                ></span>
+                <div class="card__img">
+                  <img
+                    src="assets/screenshots/09-brain-3d.png"
+                    width="1600"
+                    height="1000"
+                    loading="lazy"
+                    style="object-position: 50% 62%"
+                    alt="Brain-Stack 3D"
+                    data-i18n-alt="s09"
+                  />
+                </div></div
+            ></a>
+            <a class="card rv" style="--d: 2" href="features.html#teams"
+              ><div class="card__in">
+                <span class="card__ico"
+                  ><svg class="ic" aria-hidden="true" focusable="false">
+                    <use href="#i-bot" /></svg
+                ></span>
+                <h3 data-i18n="f_teams">Agent teams on Hermes</h3>
+                <p data-i18n="fd_teams">
+                  Five declared teams with roles, guardrails and a daily cap,
+                  run on the Hermes runtime.
+                </p>
+                <span class="card__more"
+                  ><span data-i18n="learn_more">Learn more</span
+                  ><svg class="ic ic-dir" aria-hidden="true" focusable="false">
+                    <use href="#i-arrow" /></svg
+                ></span></div
+            ></a>
+            <a class="card rv" style="--d: 0" href="features.html#routing"
+              ><div class="card__in">
+                <span class="card__ico"
+                  ><svg class="ic" aria-hidden="true" focusable="false">
+                    <use href="#i-route" /></svg
+                ></span>
+                <h3 data-i18n="f_routing">Model routing and OmniRoute</h3>
+                <p data-i18n="fd_routing">
+                  Local-first routing by policy through one OpenAI-compatible
+                  endpoint, with OmniRoute for the long tail.
+                </p>
+                <span class="card__more"
+                  ><span data-i18n="learn_more">Learn more</span
+                  ><svg class="ic ic-dir" aria-hidden="true" focusable="false">
+                    <use href="#i-arrow" /></svg
+                ></span></div
+            ></a>
+            <a class="card rv" style="--d: 1" href="features.html#automation"
+              ><div class="card__in">
+                <span class="card__ico"
+                  ><svg class="ic" aria-hidden="true" focusable="false">
+                    <use href="#i-workflow" /></svg
+                ></span>
+                <h3 data-i18n="f_automation">n8n automation</h3>
+                <p data-i18n="fd_automation">
+                  Seven generated workflows import into n8n and connect agent
+                  teams with your tools.
+                </p>
+                <span class="card__more"
+                  ><span data-i18n="learn_more">Learn more</span
+                  ><svg class="ic ic-dir" aria-hidden="true" focusable="false">
+                    <use href="#i-arrow" /></svg
+                ></span></div
+            ></a>
+            <a class="card rv c5" style="--d: 2" href="features.html#policy"
+              ><div class="card__in">
+                <span class="card__ico"
+                  ><svg class="ic" aria-hidden="true" focusable="false">
+                    <use href="#i-shield" /></svg
+                ></span>
+                <h3 data-i18n="f_policy">Policy and governance</h3>
+                <p data-i18n="fd_policy">
+                  A rule-based policy engine gates model use and live agent
+                  dispatch, with consent and audit endpoints.
+                </p>
+                <span class="card__more"
+                  ><span data-i18n="learn_more">Learn more</span
+                  ><svg class="ic ic-dir" aria-hidden="true" focusable="false">
+                    <use href="#i-arrow" /></svg
+                ></span></div
+            ></a>
+            <a class="card rv c3" style="--d: 0" href="features.html#memory"
+              ><div class="card__in">
+                <span class="card__ico"
+                  ><svg class="ic" aria-hidden="true" focusable="false">
+                    <use href="#i-db" /></svg
+                ></span>
+                <h3 data-i18n="f_memory">Cortex memory</h3>
+                <p data-i18n="fd_memory">
+                  See what the system remembers as a navigable memory graph
+                  backed by pgvector.
+                </p>
+                <span class="card__more"
+                  ><span data-i18n="learn_more">Learn more</span
+                  ><svg class="ic ic-dir" aria-hidden="true" focusable="false">
+                    <use href="#i-arrow" /></svg
+                ></span></div
+            ></a>
+            <a class="card rv" style="--d: 1" href="features.html#desktop"
+              ><div class="card__in">
+                <span class="card__ico"
+                  ><svg class="ic" aria-hidden="true" focusable="false">
+                    <use href="#i-monitor" /></svg
+                ></span>
+                <h3 data-i18n="f_desktop">Desktop app and VS Code</h3>
+                <p data-i18n="fd_desktop">
+                  A Windows installer and a VS Code extension bring Ultra AI to
+                  your workstation.
+                </p>
+                <span class="card__more"
+                  ><span data-i18n="learn_more">Learn more</span
+                  ><svg class="ic ic-dir" aria-hidden="true" focusable="false">
+                    <use href="#i-arrow" /></svg
+                ></span></div
+            ></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="tour">
+        <div class="wrap">
+          <div class="sec-head rv">
+            <p class="eyebrow">
+              <span class="eyebrow__idx">03</span
+              ><span data-i18n="tour_eyebrow">Product tour</span>
+            </p>
+            <h2 data-i18n="tour_h">Real screens from a live install.</h2>
+            <p class="lead" data-i18n="tour_p">
+              Captured at 1600×1000 from the running stack. Use the arrow keys,
+              swipe, or pick a screen.
+            </p>
+          </div>
+          <div
+            class="tour rv"
+            data-carousel
+            role="group"
+            aria-roledescription="carousel"
+            aria-label="Product screenshots"
+            data-i18n-aria-label="tour_aria"
+          >
+            <div class="tour__stage">
+              <div class="tour__view">
+                <figure class="tour__slide is-on" aria-hidden="false">
+                  <div class="shot">
+                    <div class="shot__in">
+                      <img
+                        src="assets/screenshots/01-chat-home.png"
+                        width="1600"
+                        height="1000"
+                        alt="Chat home"
+                        data-i18n-alt="s01"
+                      />
+                    </div>
+                    <figcaption>
+                      01 / 14 · <span data-i18n="s01">Chat home</span>
+                    </figcaption>
+                  </div>
+                </figure>
+                <figure class="tour__slide" aria-hidden="true">
+                  <div class="shot">
+                    <div class="shot__in">
+                      <img
+                        data-src="assets/screenshots/02-launchpad.png"
+                        src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                        width="1600"
+                        height="1000"
+                        loading="lazy"
+                        alt="Launchpad"
+                        data-i18n-alt="s02"
+                      />
+                    </div>
+                    <figcaption>
+                      02 / 14 · <span data-i18n="s02">Launchpad</span>
+                    </figcaption>
+                  </div>
+                </figure>
+                <figure class="tour__slide" aria-hidden="true">
+                  <div class="shot">
+                    <div class="shot__in">
+                      <img
+                        data-src="assets/screenshots/03-dashboard.png"
+                        src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                        width="1600"
+                        height="1000"
+                        loading="lazy"
+                        alt="Dashboard"
+                        data-i18n-alt="s03"
+                      />
+                    </div>
+                    <figcaption>
+                      03 / 14 · <span data-i18n="s03">Dashboard</span>
+                    </figcaption>
+                  </div>
+                </figure>
+                <figure class="tour__slide" aria-hidden="true">
+                  <div class="shot">
+                    <div class="shot__in">
+                      <img
+                        data-src="assets/screenshots/04-services-engines.png"
+                        src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                        width="1600"
+                        height="1000"
+                        loading="lazy"
+                        alt="Services and engines"
+                        data-i18n-alt="s04"
+                      />
+                    </div>
+                    <figcaption>
+                      04 / 14 ·
+                      <span data-i18n="s04">Services and engines</span>
+                    </figcaption>
+                  </div>
+                </figure>
+                <figure class="tour__slide" aria-hidden="true">
+                  <div class="shot">
+                    <div class="shot__in">
+                      <img
+                        data-src="assets/screenshots/05-agent-os.png"
+                        src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                        width="1600"
+                        height="1000"
+                        loading="lazy"
+                        alt="Agent OS"
+                        data-i18n-alt="s05"
+                      />
+                    </div>
+                    <figcaption>
+                      05 / 14 · <span data-i18n="s05">Agent OS</span>
+                    </figcaption>
+                  </div>
+                </figure>
+                <figure class="tour__slide" aria-hidden="true">
+                  <div class="shot">
+                    <div class="shot__in">
+                      <img
+                        data-src="assets/screenshots/06-models.png"
+                        src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                        width="1600"
+                        height="1000"
+                        loading="lazy"
+                        alt="Models"
+                        data-i18n-alt="s06"
+                      />
+                    </div>
+                    <figcaption>
+                      06 / 14 · <span data-i18n="s06">Models</span>
+                    </figcaption>
+                  </div>
+                </figure>
+                <figure class="tour__slide" aria-hidden="true">
+                  <div class="shot">
+                    <div class="shot__in">
+                      <img
+                        data-src="assets/screenshots/07-skills.png"
+                        src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                        width="1600"
+                        height="1000"
+                        loading="lazy"
+                        alt="Skills"
+                        data-i18n-alt="s07"
+                      />
+                    </div>
+                    <figcaption>
+                      07 / 14 · <span data-i18n="s07">Skills</span>
+                    </figcaption>
+                  </div>
+                </figure>
+                <figure class="tour__slide" aria-hidden="true">
+                  <div class="shot">
+                    <div class="shot__in">
+                      <img
+                        data-src="assets/screenshots/08-brain-map.png"
+                        src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                        width="1600"
+                        height="1000"
+                        loading="lazy"
+                        alt="Brain-Stack map"
+                        data-i18n-alt="s08"
+                      />
+                    </div>
+                    <figcaption>
+                      08 / 14 · <span data-i18n="s08">Brain-Stack map</span>
+                    </figcaption>
+                  </div>
+                </figure>
+                <figure class="tour__slide" aria-hidden="true">
+                  <div class="shot">
+                    <div class="shot__in">
+                      <img
+                        data-src="assets/screenshots/09-brain-3d.png"
+                        src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                        width="1600"
+                        height="1000"
+                        loading="lazy"
+                        alt="Brain-Stack 3D"
+                        data-i18n-alt="s09"
+                      />
+                    </div>
+                    <figcaption>
+                      09 / 14 · <span data-i18n="s09">Brain-Stack 3D</span>
+                    </figcaption>
+                  </div>
+                </figure>
+                <figure class="tour__slide" aria-hidden="true">
+                  <div class="shot">
+                    <div class="shot__in">
+                      <img
+                        data-src="assets/screenshots/10-hermes-teams.png"
+                        src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                        width="1600"
+                        height="1000"
+                        loading="lazy"
+                        alt="Hermes agent teams"
+                        data-i18n-alt="s10"
+                      />
+                    </div>
+                    <figcaption>
+                      10 / 14 · <span data-i18n="s10">Hermes agent teams</span>
+                    </figcaption>
+                  </div>
+                </figure>
+                <figure class="tour__slide" aria-hidden="true">
+                  <div class="shot">
+                    <div class="shot__in">
+                      <img
+                        data-src="assets/screenshots/11-hermes-dashboard.png"
+                        src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                        width="1600"
+                        height="1000"
+                        loading="lazy"
+                        alt="Hermes dashboard"
+                        data-i18n-alt="s11"
+                      />
+                    </div>
+                    <figcaption>
+                      11 / 14 · <span data-i18n="s11">Hermes dashboard</span>
+                    </figcaption>
+                  </div>
+                </figure>
+                <figure class="tour__slide" aria-hidden="true">
+                  <div class="shot">
+                    <div class="shot__in">
+                      <img
+                        data-src="assets/screenshots/12-customers.png"
+                        src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                        width="1600"
+                        height="1000"
+                        loading="lazy"
+                        alt="Customers and teams"
+                        data-i18n-alt="s12"
+                      />
+                    </div>
+                    <figcaption>
+                      12 / 14 · <span data-i18n="s12">Customers and teams</span>
+                    </figcaption>
+                  </div>
+                </figure>
+                <figure class="tour__slide" aria-hidden="true">
+                  <div class="shot">
+                    <div class="shot__in">
+                      <img
+                        data-src="assets/screenshots/13-settings.png"
+                        src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                        width="1600"
+                        height="1000"
+                        loading="lazy"
+                        alt="Settings"
+                        data-i18n-alt="s13"
+                      />
+                    </div>
+                    <figcaption>
+                      13 / 14 · <span data-i18n="s13">Settings</span>
+                    </figcaption>
+                  </div>
+                </figure>
+                <figure class="tour__slide" aria-hidden="true">
+                  <div class="shot">
+                    <div class="shot__in">
+                      <img
+                        data-src="assets/screenshots/14-cortex-viz.png"
+                        src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                        width="1600"
+                        height="1000"
+                        loading="lazy"
+                        alt="Cortex memory visualisation"
+                        data-i18n-alt="s14"
+                      />
+                    </div>
+                    <figcaption>
+                      14 / 14 ·
+                      <span data-i18n="s14">Cortex memory visualisation</span>
+                    </figcaption>
+                  </div>
+                </figure>
+              </div>
+            </div>
+            <div class="tour__ctl">
+              <div
+                class="tour__tabs"
+                role="tablist"
+                aria-label="Choose a screenshot"
+                data-i18n-aria-label="tour_tabs"
+              >
+                <button
+                  class="pill-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                  tabindex="0"
+                >
+                  <span data-i18n="s01">Chat home</span></button
+                ><button
+                  class="pill-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  tabindex="-1"
+                >
+                  <span data-i18n="s02">Launchpad</span></button
+                ><button
+                  class="pill-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  tabindex="-1"
+                >
+                  <span data-i18n="s03">Dashboard</span></button
+                ><button
+                  class="pill-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  tabindex="-1"
+                >
+                  <span data-i18n="s04">Services and engines</span></button
+                ><button
+                  class="pill-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  tabindex="-1"
+                >
+                  <span data-i18n="s05">Agent OS</span></button
+                ><button
+                  class="pill-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  tabindex="-1"
+                >
+                  <span data-i18n="s06">Models</span></button
+                ><button
+                  class="pill-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  tabindex="-1"
+                >
+                  <span data-i18n="s07">Skills</span></button
+                ><button
+                  class="pill-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  tabindex="-1"
+                >
+                  <span data-i18n="s08">Brain-Stack map</span></button
+                ><button
+                  class="pill-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  tabindex="-1"
+                >
+                  <span data-i18n="s09">Brain-Stack 3D</span></button
+                ><button
+                  class="pill-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  tabindex="-1"
+                >
+                  <span data-i18n="s10">Hermes agent teams</span></button
+                ><button
+                  class="pill-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  tabindex="-1"
+                >
+                  <span data-i18n="s11">Hermes dashboard</span></button
+                ><button
+                  class="pill-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  tabindex="-1"
+                >
+                  <span data-i18n="s12">Customers and teams</span></button
+                ><button
+                  class="pill-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  tabindex="-1"
+                >
+                  <span data-i18n="s13">Settings</span></button
+                ><button
+                  class="pill-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  tabindex="-1"
+                >
+                  <span data-i18n="s14">Cortex memory visualisation</span>
+                </button>
+              </div>
+              <div class="round-btns">
+                <button
+                  class="round round--prev"
+                  type="button"
+                  aria-label="Previous screenshot"
+                  data-i18n-aria-label="prev"
+                >
+                  <svg class="ic" aria-hidden="true" focusable="false">
+                    <use href="#i-arrow" />
+                  </svg>
+                </button>
+                <button
+                  class="round round--next"
+                  type="button"
+                  aria-label="Next screenshot"
+                  data-i18n-aria-label="next"
+                >
+                  <svg class="ic" aria-hidden="true" focusable="false">
+                    <use href="#i-arrow" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec sec--alt">
+        <div class="wrap">
+          <div class="sec-head rv">
+            <p class="eyebrow">
+              <span class="eyebrow__idx">04</span
+              ><span data-i18n="ar_eyebrow">Architecture</span>
+            </p>
+            <h2 data-i18n="ar_h">One front door, one API, many engines.</h2>
+            <p class="lead" data-i18n="ar_p">
+              Open WebUI receives the request. core-api brokers it to the agent
+              runtime, the model router, the automation engine and local models.
+            </p>
+          </div>
+          <div
+            class="flow rv"
+            role="img"
+            aria-label="Open WebUI connects to core-api, which connects to Hermes, OmniRoute, n8n and Ollama."
+            data-i18n-aria-label="ar_flow"
+          >
+            <div class="flow__node">Open WebUI<small>:8080</small></div>
+            <span class="flow__wire"></span>
+            <div class="flow__node flow__node--hub">
+              core-api<small>:4000 · Agent OS · policy</small>
+            </div>
+            <span class="flow__wire"></span>
+            <div class="flow__fan">
+              <div class="flow__node">Hermes<small>:9119</small></div>
+              <div class="flow__node">OmniRoute<small>:20128</small></div>
+              <div class="flow__node">n8n<small>:5678</small></div>
+              <div class="flow__node">Ollama<small>:11434</small></div>
+            </div>
+          </div>
+          <p class="rv" style="margin-top: 32px">
+            <a class="btn btn--primary btn--sm" href="architecture.html"
+              ><span data-i18n="ar_cta">Open the interactive diagram</span
+              ><span class="btn__ico"
+                ><svg class="ic ic-dir" aria-hidden="true" focusable="false">
+                  <use href="#i-arrow" /></svg></span
+            ></a>
+          </p>
+        </div>
+      </section>
+
+      <section class="sec">
+        <div class="wrap">
+          <div class="sec-head rv">
+            <p class="eyebrow">
+              <span class="eyebrow__idx">05</span
+              ><span data-i18n="tr_eyebrow">Trust</span>
+            </p>
+            <h2 data-i18n="tr_h">
+              Verified, shipped, and open about what is left.
+            </h2>
+          </div>
+          <div class="trust">
+            <div class="card rv">
+              <div class="card__in">
+                <div class="trust__n grad" data-count="459">459</div>
+                <p data-i18n="tr1">
+                  core-api tests passing in the last full verification run.
+                </p>
+              </div>
+            </div>
+            <div class="card rv" style="--d: 1">
+              <div class="card__in">
+                <div class="trust__n grad">9/9</div>
+                <p data-i18n="tr2">
+                  steps pass in scripts/verify-all.sh: ports, generators,
+                  skills, tests, type checks.
+                </p>
+              </div>
+            </div>
+            <div class="card rv" style="--d: 2">
+              <div class="card__in">
+                <div class="trust__n">
+                  <a
+                    id="ciBadge"
+                    class="badge"
+                    href="https://github.com/Ultra-Cube/Ultra-AI/actions"
+                    rel="noopener"
+                    ><i></i
+                    ><span data-i18n="ci_unknown">CI status on GitHub</span></a
+                  >
+                </div>
+                <p data-i18n="tr3">
+                  Live status of the CI workflow on the Release/Dev branch:
+                  lint, type-check, tests, build, audit.
+                </p>
+              </div>
+            </div>
+            <div class="card rv" style="--d: 3">
+              <div class="card__in">
+                <div class="trust__n grad">SBOM</div>
+                <p data-i18n="tr4">
+                  Every release ships SHA256SUMS, a CycloneDX SBOM and a
+                  manifest. Open items are listed on the roadmap.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" style="padding-top: 0">
+        <div class="wrap">
+          <div class="cta rv">
+            <div class="mesh"></div>
+            <div style="position: relative">
+              <p class="eyebrow">
+                <span class="eyebrow__dot"></span
+                ><span data-i18n="cta_eyebrow">Ready when you are</span>
+              </p>
+              <h2 data-i18n-html="cta_h">
+                Get Ultra AI
+                <span class="grad" data-live="version">v0.4.x</span>
+              </h2>
+              <p class="lead" data-i18n="cta_p">
+                Windows installer, VS Code extension, packages, checksums and an
+                SBOM, straight from GitHub Releases.
+              </p>
+              <div class="btn-row">
+                <a class="btn btn--primary" href="download.html"
+                  ><span data-i18n="cta_dl">Download</span
+                  ><span class="btn__ico"
+                    ><svg class="ic" aria-hidden="true" focusable="false">
+                      <use href="#i-download" /></svg></span
+                ></a>
+                <a class="btn btn--ghost" href="docs.html#quickstart"
+                  ><span data-i18n="cta_qs">Quick start</span
+                  ><span class="btn__ico"
+                    ><svg
+                      class="ic ic-dir"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <use href="#i-arrow" /></svg></span
+                ></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="foot">
+      <div class="foot__word" aria-hidden="true">ULTRA</div>
+      <div class="wrap">
+        <div class="foot__grid">
+          <div class="foot__brand">
+            <a class="brand" href="index.html"
+              ><span class="brand__logo"
+                ><img
+                  src="assets/logo-512.png"
+                  width="32"
+                  height="32"
+                  alt=""
+                  loading="lazy" /></span
+              ><span class="brand__name">Ultra<b>AI</b></span></a
+            >
+            <p class="muted" data-i18n="foot_blurb">
+              One control plane for your agents, models and automation.
+              Self-hosted, policy-governed, built on open tools.
+            </p>
+            <p class="foot__badge" id="footRelease">
+              <span class="dot"></span
+              ><span data-i18n="foot_release_idle"
+                >Latest release: loading…</span
+              >
+            </p>
+          </div>
+          <div>
+            <h2 class="foot__h" data-i18n="foot_product">Product</h2>
+            <ul class="foot__list">
+              <li>
+                <a href="features.html"
+                  ><span data-i18n="nav_features">Features</span></a
+                >
+              </li>
+              <li>
+                <a href="architecture.html"
+                  ><span data-i18n="nav_arch">Architecture</span></a
+                >
+              </li>
+              <li>
+                <a href="download.html"
+                  ><span data-i18n="nav_dl">Download</span></a
+                >
+              </li>
+              <li>
+                <a href="changelog.html"
+                  ><span data-i18n="nav_log">Changelog</span></a
+                >
+              </li>
+              <li>
+                <a href="roadmap.html"
+                  ><span data-i18n="nav_road">Roadmap</span></a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="foot__h" data-i18n="foot_resources">Resources</h2>
+            <ul class="foot__list">
+              <li>
+                <a href="docs.html"><span data-i18n="nav_docs">Docs</span></a>
+              </li>
+              <li>
+                <a href="docs.html#quickstart"
+                  ><span data-i18n="foot_qs">Quick start</span></a
+                >
+              </li>
+              <li>
+                <a href="docs.html#api"
+                  ><span data-i18n="foot_api">API overview</span></a
+                >
+              </li>
+              <li>
+                <a href="docs.html#faq"
+                  ><span data-i18n="foot_faq">FAQ</span></a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com/Ultra-Cube/Ultra-AI/issues"
+                  rel="noopener"
+                  ><span data-i18n="foot_issues">Report an issue</span></a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="foot__h" data-i18n="foot_company">Company</h2>
+            <ul class="foot__list">
+              <li>
+                <a href="about.html"
+                  ><span data-i18n="nav_about">About</span></a
+                >
+              </li>
+              <li>
+                <a href="https://ucubetech.com" rel="noopener"
+                  ><span data-i18n="foot_ucube">Ultra Cube Tech</span></a
+                >
+              </li>
+              <li>
+                <a href="https://ultra-zone.ucubetech.com" rel="noopener"
+                  ><span data-i18n="foot_zone">Ultra Zone Team</span></a
+                >
+              </li>
+              <li>
+                <a href="https://github.com/Ultra-Cube" rel="noopener"
+                  ><span data-i18n="foot_org">GitHub organisation</span></a
+                >
+              </li>
+              <li>
+                <a href="https://github.com/Ultra-Cube/Ultra-AI" rel="noopener"
+                  ><span data-i18n="foot_repo">Source repository</span></a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="foot__legal">
+          <p>
+            © <span id="year">2026</span> <strong>Ultra Cube Tech</strong> —
+            <span data-i18n="rights">All rights reserved.</span>
+          </p>
+          <p>
+            <span data-i18n="f_proj">Project</span>: Ultra AI —
+            <span data-i18n="f_prop">Proprietary AI Platform</span> ·
+            <span data-i18n="f_dev">Developer</span>:
+            <a href="https://ucubetech.com" rel="noopener">ucubetech.com</a> ·
+            <span data-i18n="f_team">Team</span>:
+            <a href="https://ultra-zone.ucubetech.com" rel="noopener"
+              >ultra-zone.ucubetech.com</a
+            >
+          </p>
+          <p>
+            <span data-i18n="f_org">GitHub organisation</span>:
+            <a href="https://github.com/Ultra-Cube" rel="noopener"
+              >github.com/Ultra-Cube</a
+            >
+            ·
+            <a href="https://github.com/Ultra-Cube/Ultra-AI" rel="noopener"
+              >github.com/Ultra-Cube/Ultra-AI</a
+            >
+          </p>
+          <p class="muted">
+            <span data-i18n="foot_lic"
+              >Proprietary licence. Third-party components keep their own
+              licences.</span
+            >
+          </p>
+        </div>
+      </div>
+    </footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="js/i18n.js" defer></script>
+    <script src="js/app.js" defer></script>
+    <script src="js/neural.js" defer></script>
+    <script src="js/releases.js" defer></script>
+  </body>
+</html>

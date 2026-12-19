@@ -1,0 +1,1388 @@
+<!doctype html>
+<!--
+╔══════════════════════════════════════════════════════════════════════════╗
+║                                                                          ║
+║   ██╗   ██╗ ██╗     ███████╗ ██████╗   █████╗            █████╗  ██╗     ║
+║   ██║   ██║ ██║    ╚══██╔══╝ ██╔══██╗ ██╔══██╗          ██╔══██╗ ██║     ║
+║   ██║   ██║ ██║       ██║    ██████╔╝ ███████║          ███████║ ██║     ║
+║  ╚██╗   ██╔╝██║       ██║    ██╔══██║ ██╔══██║          ██╔══██║ ██║     ║
+║    ╚████╔╝  ███████╗  ██║    ██║  ██║ ██║  ██║          ██║  ██║ ██║     ║
+║     ╚═══╝   ╚══════╝  ╚═╝    ╚═╝  ╚═╝ ╚═╝  ╚═╝          ╚═╝  ╚═╝ ╚═╝     ║
+║                                                                          ║
+║ Project   : Ultra AI — Proprietary AI Platform                           ║
+║ Developer : Ultra Cube Tech — ucubetech.com                              ║
+║ Team      : Ultra Zone Team — ultra-zone.ucubetech.com                   ║
+║ GitHub Org: github.com/Ultra-Cube                                        ║
+║ Repository: github.com/Ultra-Cube/Ultra-AI                               ║
+║ Copyright : (c) Ultra Cube Tech — All rights reserved                    ║
+║ [UCUBETECH-COPYRIGHT]                                                    ║
+║                                                                          ║
+╚══════════════════════════════════════════════════════════════════════════╝
+-->
+
+<html lang="en" dir="ltr" data-page="docs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Docs — Ultra AI</title>
+    <meta
+      name="description"
+      content="Ultra AI documentation: copyable quick start, command reference, guide index, API overview and FAQ."
+    />
+    <meta name="theme-color" content="#0f1115" />
+    <link
+      rel="canonical"
+      href="https://ultra-cube.github.io/Ultra-AI/docs.html"
+    />
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="assets/favicon-32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="assets/favicon-16.png"
+    />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ultra AI" />
+    <meta property="og:title" content="Docs — Ultra AI" />
+    <meta
+      property="og:description"
+      content="Ultra AI documentation: copyable quick start, command reference, guide index, API overview and FAQ."
+    />
+    <meta
+      property="og:url"
+      content="https://ultra-cube.github.io/Ultra-AI/docs.html"
+    />
+    <meta
+      property="og:image"
+      content="https://ultra-cube.github.io/Ultra-AI/assets/og-image.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:image"
+      content="https://ultra-cube.github.io/Ultra-AI/assets/og-image.png"
+    />
+    <script>
+      (function () {
+        var d = document.documentElement;
+        d.className = 'js';
+        try {
+          var t = localStorage.getItem('ua-theme');
+          if (
+            !t &&
+            window.matchMedia &&
+            matchMedia('(prefers-color-scheme: light)').matches
+          )
+            t = 'light';
+          if (t) d.setAttribute('data-theme', t);
+          var l =
+            localStorage.getItem('ua-lang') ||
+            ((navigator.language || '').slice(0, 2) === 'ar' ? 'ar' : 'en');
+          if (l === 'ar') {
+            d.lang = 'ar';
+            d.dir = 'rtl';
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <svg
+      width="0"
+      height="0"
+      style="position: absolute"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <defs>
+        <symbol id="i-arrow" viewBox="0 0 24 24">
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </symbol>
+        <symbol id="i-arrow-ne" viewBox="0 0 24 24">
+          <path d="M7 17L17 7M8 7h9v9" />
+        </symbol>
+        <symbol id="i-download" viewBox="0 0 24 24">
+          <path d="M12 4v11M7 11l5 5 5-5M5 20h14" />
+        </symbol>
+        <symbol id="i-github" viewBox="0 0 24 24">
+          <path
+            fill="currentColor"
+            stroke="none"
+            d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+          />
+        </symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4" />
+          <path
+            d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+          />
+        </symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24">
+          <path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z" />
+        </symbol>
+        <symbol id="i-globe" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24">
+          <path d="M5 12.5l4.5 4.5L19 7" />
+        </symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24">
+          <rect x="9" y="9" width="11" height="11" rx="2" />
+          <path d="M5 15V6a2 2 0 012-2h9" />
+        </symbol>
+        <symbol id="i-chev" viewBox="0 0 24 24">
+          <path d="M6 9l6 6 6-6" />
+        </symbol>
+        <symbol id="i-panel" viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="16" rx="3" />
+          <path d="M3 9h18M9 9v11" />
+        </symbol>
+        <symbol id="i-brain" viewBox="0 0 24 24">
+          <circle cx="6" cy="7" r="2" />
+          <circle cx="18" cy="6" r="2" />
+          <circle cx="12" cy="13" r="2.2" />
+          <circle cx="6" cy="18" r="2" />
+          <circle cx="18" cy="18" r="2" />
+          <path
+            d="M7.7 8.2l2.8 3.3M16.5 7.4l-3.3 4.4M10.3 14.6l-2.6 2.4M13.8 14.4l2.8 2.5"
+          />
+        </symbol>
+        <symbol id="i-bot" viewBox="0 0 24 24">
+          <rect x="4" y="8" width="16" height="11" rx="3" />
+          <path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5" />
+        </symbol>
+        <symbol id="i-route" viewBox="0 0 24 24">
+          <circle cx="6" cy="6" r="2" />
+          <circle cx="18" cy="18" r="2" />
+          <path d="M8 6h6a3 3 0 010 6h-4a3 3 0 000 6h6" />
+        </symbol>
+        <symbol id="i-workflow" viewBox="0 0 24 24">
+          <rect x="3" y="4" width="6" height="5" rx="1.5" />
+          <rect x="15" y="4" width="6" height="5" rx="1.5" />
+          <rect x="9" y="15" width="6" height="5" rx="1.5" />
+          <path d="M9 6.5h6M6 9v3h12V9M12 12v3" />
+        </symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24">
+          <path
+            d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6zM9 12l2.2 2.2L15.5 10"
+          />
+        </symbol>
+        <symbol id="i-db" viewBox="0 0 24 24">
+          <ellipse cx="12" cy="6" rx="7" ry="3" />
+          <path
+            d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"
+          />
+        </symbol>
+        <symbol id="i-monitor" viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="12" rx="2" />
+          <path d="M8 20h8M12 16v4" />
+        </symbol>
+        <symbol id="i-terminal" viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="16" rx="3" />
+          <path d="M7 9l3 3-3 3M13 15h4" />
+        </symbol>
+        <symbol id="i-book" viewBox="0 0 24 24">
+          <path
+            d="M5 4h10a4 4 0 014 4v12H9a4 4 0 01-4-4zM5 16a4 4 0 014-4h10"
+          />
+        </symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7v5l3 2" />
+        </symbol>
+        <symbol id="i-flag" viewBox="0 0 24 24">
+          <path d="M6 21V4M6 5h11l-2 4 2 4H6" />
+        </symbol>
+        <symbol id="i-external" viewBox="0 0 24 24">
+          <path
+            d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"
+          />
+        </symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24">
+          <rect x="5" y="11" width="14" height="9" rx="2" />
+          <path d="M8 11V8a4 4 0 018 0v3" />
+        </symbol>
+        <symbol id="i-layers" viewBox="0 0 24 24">
+          <path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5" />
+        </symbol>
+        <symbol id="i-code" viewBox="0 0 24 24">
+          <path d="M9 8l-4 4 4 4M15 8l4 4-4 4" />
+        </symbol>
+        <symbol id="i-pulse" viewBox="0 0 24 24">
+          <path d="M3 12h4l2-6 4 12 2-6h6" />
+        </symbol>
+        <symbol id="i-play" viewBox="0 0 24 24">
+          <path d="M8 5l11 7-11 7z" />
+        </symbol>
+      </defs>
+    </svg>
+    <a class="skip" href="#main"
+      ><span data-i18n="skip">Skip to content</span></a
+    >
+    <header class="nav" id="top">
+      <div class="nav__pill">
+        <a
+          class="brand"
+          href="index.html"
+          aria-label="Ultra AI home"
+          data-i18n-aria-label="brand_home"
+        >
+          <span class="brand__logo"
+            ><img src="assets/logo-512.png" width="32" height="32" alt=""
+          /></span>
+          <span class="brand__name">Ultra<b>AI</b></span>
+        </a>
+        <nav
+          class="nav__links"
+          id="navLinks"
+          aria-label="Main"
+          data-i18n-aria-label="nav_main"
+        >
+          <a class="nav__link" href="features.html" style="--i: 0"
+            ><span data-i18n="nav_features">Features</span></a
+          >
+          <a class="nav__link" href="architecture.html" style="--i: 1"
+            ><span data-i18n="nav_arch">Architecture</span></a
+          >
+          <a
+            class="nav__link"
+            href="docs.html"
+            aria-current="page"
+            style="--i: 2"
+            ><span data-i18n="nav_docs">Docs</span></a
+          >
+          <a class="nav__link" href="changelog.html" style="--i: 3"
+            ><span data-i18n="nav_log">Changelog</span></a
+          >
+          <a class="nav__link" href="roadmap.html" style="--i: 4"
+            ><span data-i18n="nav_road">Roadmap</span></a
+          >
+          <a class="nav__link" href="about.html" style="--i: 5"
+            ><span data-i18n="nav_about">About</span></a
+          >
+          <a class="nav__link is-cta" href="download.html" style="--i: 6"
+            ><span data-i18n="nav_dl">Download</span></a
+          >
+        </nav>
+        <div class="nav__tools">
+          <button
+            class="tool"
+            id="langBtn"
+            type="button"
+            aria-label="Switch language to Arabic"
+            data-i18n-aria-label="lang_switch"
+          >
+            <svg class="ic" aria-hidden="true" focusable="false">
+              <use href="#i-globe" /></svg
+            ><span id="langLabel">العربية</span>
+          </button>
+          <button
+            class="tool tool--icon"
+            id="themeBtn"
+            type="button"
+            aria-pressed="false"
+            aria-label="Toggle light and dark theme"
+            data-i18n-aria-label="theme_switch"
+          >
+            <svg class="ic ic-sun" aria-hidden="true" focusable="false">
+              <use href="#i-sun" /></svg
+            ><svg class="ic ic-moon" aria-hidden="true" focusable="false">
+              <use href="#i-moon" />
+            </svg>
+          </button>
+          <button
+            class="burger"
+            id="burger"
+            type="button"
+            aria-expanded="false"
+            aria-controls="navLinks"
+            aria-label="Menu"
+            data-i18n-aria-label="menu_toggle"
+          >
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <section class="phero">
+        <div class="mesh"></div>
+        <div class="phero__num" aria-hidden="true">?</div>
+        <div class="wrap">
+          <p class="eyebrow rv">
+            <span class="eyebrow__dot"></span
+            ><span data-i18n="dc_eyebrow">Documentation</span>
+          </p>
+          <div class="rv" style="--d: 1">
+            <h1 data-i18n="dc_h1">
+              Start in minutes, dig as deep as you like.
+            </h1>
+          </div>
+          <div class="rv" style="--d: 2">
+            <p class="lead" data-i18n="dc_lead">
+              A quick start you can copy, an index of the guides in the
+              repository, an API overview and the questions people ask first.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="sec" style="padding-top: var(--s4)">
+        <div class="wrap split">
+          <nav
+            class="sidenav"
+            data-spy
+            aria-label="On this page"
+            data-i18n-aria-label="fp_nav"
+          >
+            <a href="#quickstart"
+              ><span data-i18n="nav_qs">Quick start</span></a
+            >
+            <a href="#commands"><span data-i18n="nav_cmd">Commands</span></a>
+            <a href="#guides"><span data-i18n="nav_guides">Guides</span></a>
+            <a href="#api"><span data-i18n="nav_api">API overview</span></a>
+            <a href="#faq"><span data-i18n="nav_faq">FAQ</span></a>
+          </nav>
+          <div>
+            <section class="docs-block" id="quickstart">
+              <div class="rv">
+                <p class="eyebrow">
+                  <span class="eyebrow__idx">01</span
+                  ><span data-i18n="qs_eyebrow">Quick start</span>
+                </p>
+                <h2 data-i18n="qs_h">From clone to a running stack.</h2>
+                <p class="lead" data-i18n="qs_p">
+                  On Windows, run everything inside WSL. These steps start
+                  Hermes, core-api and the frontend, with Open WebUI as the
+                  shell.
+                </p>
+              </div>
+              <ol class="steps steps--big">
+                <li>
+                  <div>
+                    <p data-i18n-html="qs1">
+                      <strong>Prepare.</strong> Install WSL2 with Ubuntu, Docker
+                      Desktop with WSL integration, and Node 24 through nvm.
+                    </p>
+                  </div>
+                </li>
+                <li>
+                  <div>
+                    <p data-i18n-html="qs2">
+                      <strong>Clone</strong> the repository.
+                    </p>
+                    <div class="code rv">
+                      <div class="code__bar">
+                        <span class="code__label">bash</span
+                        ><button
+                          class="copy"
+                          type="button"
+                          data-copy="#c-qs2"
+                          aria-label="Copy to clipboard"
+                          data-i18n-aria-label="copy_aria"
+                        >
+                          <svg
+                            class="ic ic-copy"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <use href="#i-copy" /></svg
+                          ><svg
+                            class="ic ic-ok"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <use href="#i-check" /></svg
+                          ><span data-i18n="copy">Copy</span>
+                        </button>
+                      </div>
+                      <pre
+                        dir="ltr"
+                      ><code id="c-qs2">git clone https://github.com/Ultra-Cube/Ultra-AI.git
+cd Ultra-AI</code></pre>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <div>
+                    <p data-i18n-html="qs3">
+                      <strong>Install.</strong> The Prisma client is generated
+                      by the root postinstall.
+                    </p>
+                    <div class="code rv">
+                      <div class="code__bar">
+                        <span class="code__label">bash</span
+                        ><button
+                          class="copy"
+                          type="button"
+                          data-copy="#c-qs3"
+                          aria-label="Copy to clipboard"
+                          data-i18n-aria-label="copy_aria"
+                        >
+                          <svg
+                            class="ic ic-copy"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <use href="#i-copy" /></svg
+                          ><svg
+                            class="ic ic-ok"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <use href="#i-check" /></svg
+                          ><span data-i18n="copy">Copy</span>
+                        </button>
+                      </div>
+                      <pre
+                        dir="ltr"
+                      ><code id="c-qs3">source ~/.nvm/nvm.sh &amp;&amp; nvm use 24
+npm ci</code></pre>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <div>
+                    <p data-i18n-html="qs4">
+                      <strong>Start the stack.</strong> Hermes on :9119,
+                      core-api on :4000 and the frontend on :3000 run detached.
+                    </p>
+                    <div class="code rv">
+                      <div class="code__bar">
+                        <span class="code__label">bash</span
+                        ><button
+                          class="copy"
+                          type="button"
+                          data-copy="#c-qs4"
+                          aria-label="Copy to clipboard"
+                          data-i18n-aria-label="copy_aria"
+                        >
+                          <svg
+                            class="ic ic-copy"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <use href="#i-copy" /></svg
+                          ><svg
+                            class="ic ic-ok"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <use href="#i-check" /></svg
+                          ><span data-i18n="copy">Copy</span>
+                        </button>
+                      </div>
+                      <pre
+                        dir="ltr"
+                      ><code id="c-qs4">bash scripts/dev-stack.sh up</code></pre>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <div>
+                    <p data-i18n-html="qs5">
+                      <strong>Wire Open WebUI</strong> (safe to repeat) and open
+                      it at <code>http://localhost:8080</code>.
+                    </p>
+                    <div class="code rv">
+                      <div class="code__bar">
+                        <span class="code__label">bash</span
+                        ><button
+                          class="copy"
+                          type="button"
+                          data-copy="#c-qs5"
+                          aria-label="Copy to clipboard"
+                          data-i18n-aria-label="copy_aria"
+                        >
+                          <svg
+                            class="ic ic-copy"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <use href="#i-copy" /></svg
+                          ><svg
+                            class="ic ic-ok"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <use href="#i-check" /></svg
+                          ><span data-i18n="copy">Copy</span>
+                        </button>
+                      </div>
+                      <pre
+                        dir="ltr"
+                      ><code id="c-qs5">bash scripts/openwebui-setup.sh</code></pre>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <div>
+                    <p data-i18n-html="qs6">
+                      <strong>Check status</strong> and probe the port matrix.
+                    </p>
+                    <div class="code rv">
+                      <div class="code__bar">
+                        <span class="code__label">bash</span
+                        ><button
+                          class="copy"
+                          type="button"
+                          data-copy="#c-qs6"
+                          aria-label="Copy to clipboard"
+                          data-i18n-aria-label="copy_aria"
+                        >
+                          <svg
+                            class="ic ic-copy"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <use href="#i-copy" /></svg
+                          ><svg
+                            class="ic ic-ok"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <use href="#i-check" /></svg
+                          ><span data-i18n="copy">Copy</span>
+                        </button>
+                      </div>
+                      <pre
+                        dir="ltr"
+                      ><code id="c-qs6">bash scripts/dev-stack.sh status
+bash scripts/port-matrix.sh</code></pre>
+                    </div>
+                  </div>
+                </li>
+              </ol>
+            </section>
+
+            <section class="docs-block" id="commands">
+              <div class="rv">
+                <p class="eyebrow">
+                  <span class="eyebrow__idx">02</span
+                  ><span data-i18n="cm_eyebrow">Commands</span>
+                </p>
+                <h2 data-i18n="cm_h">Commands you will use most.</h2>
+              </div>
+              <div class="table-wrap rv">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">
+                        <span data-i18n="cm_c1">Command</span>
+                      </th>
+                      <th scope="col">
+                        <span data-i18n="cm_c2">What it does</span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <code>bash scripts/dev-stack.sh up|down|status</code>
+                      </td>
+                      <td>
+                        <span data-i18n="cm_0"
+                          >Start, stop or inspect Hermes, core-api and the
+                          frontend</span
+                        >
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><code>bash scripts/port-matrix.sh</code></td>
+                      <td>
+                        <span data-i18n="cm_1"
+                          >Probe every port in the matrix</span
+                        >
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><code>bash scripts/hermes.sh status</code></td>
+                      <td>
+                        <span data-i18n="cm_2"
+                          >Check the Hermes runtime, dashboard and bridge</span
+                        >
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><code>bash scripts/openwebui-setup.sh</code></td>
+                      <td>
+                        <span data-i18n="cm_3"
+                          >Wire Open WebUI to core-api, tools and providers
+                          (idempotent)</span
+                        >
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>node scripts/gen-team-artifacts.mjs --check</code>
+                      </td>
+                      <td>
+                        <span data-i18n="cm_4"
+                          >Regenerate or verify team profiles, OpenClaw configs
+                          and n8n workflows</span
+                        >
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><code>bash scripts/n8n-import-workflows.sh</code></td>
+                      <td>
+                        <span data-i18n="cm_5"
+                          >Import the generated workflows into n8n</span
+                        >
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><code>bash scripts/verify-all.sh</code></td>
+                      <td>
+                        <span data-i18n="cm_6"
+                          >Run the 9-step verification (ports, generators,
+                          skills, tests, type checks)</span
+                        >
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="docs-block" id="guides">
+              <div class="rv">
+                <p class="eyebrow">
+                  <span class="eyebrow__idx">03</span
+                  ><span data-i18n="gd_eyebrow">Guides</span>
+                </p>
+                <h2 data-i18n="gd_h">Guides in the repository.</h2>
+                <p class="lead" data-i18n="gd_p">
+                  These open on GitHub, on the Release/Dev branch.
+                </p>
+              </div>
+              <div class="guides">
+                <a
+                  class="guide rv"
+                  style="--d: 0"
+                  href="https://github.com/Ultra-Cube/Ultra-AI#readme"
+                  rel="noopener"
+                  ><strong
+                    ><span data-i18n="gd_readme">README</span
+                    ><svg class="ic" aria-hidden="true" focusable="false">
+                      <use href="#i-arrow-ne" /></svg></strong
+                  ><span data-i18n="gdd_readme"
+                    >Overview, screenshots and the integration layer.</span
+                  ><code>README.md</code></a
+                >
+                <a
+                  class="guide rv"
+                  style="--d: 1"
+                  href="https://github.com/Ultra-Cube/Ultra-AI/blob/Release/Dev/docs/MASTER_ARCHITECTURE.md"
+                  rel="noopener"
+                  ><strong
+                    ><span data-i18n="gd_master">Master architecture</span
+                    ><svg class="ic" aria-hidden="true" focusable="false">
+                      <use href="#i-arrow-ne" /></svg></strong
+                  ><span data-i18n="gdd_master"
+                    >The platform architecture in full.</span
+                  ><code>docs/MASTER_ARCHITECTURE.md</code></a
+                >
+                <a
+                  class="guide rv"
+                  style="--d: 2"
+                  href="https://github.com/Ultra-Cube/Ultra-AI/blob/Release/Dev/docs/OPEN_WEBUI_INTEGRATION.md"
+                  rel="noopener"
+                  ><strong
+                    ><span data-i18n="gd_owui">Open WebUI integration</span
+                    ><svg class="ic" aria-hidden="true" focusable="false">
+                      <use href="#i-arrow-ne" /></svg></strong
+                  ><span data-i18n="gdd_owui"
+                    >How the control panel plugs into the shell.</span
+                  ><code>docs/OPEN_WEBUI_INTEGRATION.md</code></a
+                >
+                <a
+                  class="guide rv"
+                  style="--d: 0"
+                  href="https://github.com/Ultra-Cube/Ultra-AI/blob/Release/Dev/docs/DOCKER_SETUP.md"
+                  rel="noopener"
+                  ><strong
+                    ><span data-i18n="gd_docker">Docker setup</span
+                    ><svg class="ic" aria-hidden="true" focusable="false">
+                      <use href="#i-arrow-ne" /></svg></strong
+                  ><span data-i18n="gdd_docker"
+                    >Containers, compose files and env templates.</span
+                  ><code>docs/DOCKER_SETUP.md</code></a
+                >
+                <a
+                  class="guide rv"
+                  style="--d: 1"
+                  href="https://github.com/Ultra-Cube/Ultra-AI/blob/Release/Dev/docs/RELEASE_PACKAGING.md"
+                  rel="noopener"
+                  ><strong
+                    ><span data-i18n="gd_rel">Release packaging</span
+                    ><svg class="ic" aria-hidden="true" focusable="false">
+                      <use href="#i-arrow-ne" /></svg></strong
+                  ><span data-i18n="gdd_rel"
+                    >13 package types, SBOM, checksums and GitHub
+                    Packages.</span
+                  ><code>docs/RELEASE_PACKAGING.md</code></a
+                >
+                <a
+                  class="guide rv"
+                  style="--d: 2"
+                  href="https://github.com/Ultra-Cube/Ultra-AI/blob/Release/Dev/docs/api-catalogue.md"
+                  rel="noopener"
+                  ><strong
+                    ><span data-i18n="gd_api">API catalogue</span
+                    ><svg class="ic" aria-hidden="true" focusable="false">
+                      <use href="#i-arrow-ne" /></svg></strong
+                  ><span data-i18n="gdd_api"
+                    >Every route registered by core-api and the gateway.</span
+                  ><code>docs/api-catalogue.md</code></a
+                >
+                <a
+                  class="guide rv"
+                  style="--d: 0"
+                  href="https://github.com/Ultra-Cube/Ultra-AI/blob/Release/Dev/docs/audit/capability-matrix.md"
+                  rel="noopener"
+                  ><strong
+                    ><span data-i18n="gd_cap">Capability matrix</span
+                    ><svg class="ic" aria-hidden="true" focusable="false">
+                      <use href="#i-arrow-ne" /></svg></strong
+                  ><span data-i18n="gdd_cap"
+                    >Which engines Ultra AI can observe and control, and
+                    how.</span
+                  ><code>docs/audit/capability-matrix.md</code></a
+                >
+                <a
+                  class="guide rv"
+                  style="--d: 1"
+                  href="https://github.com/Ultra-Cube/Ultra-AI/blob/Release/Dev/brain-stack/capabilities/CAPABILITIES.md"
+                  rel="noopener"
+                  ><strong
+                    ><span data-i18n="gd_brain">Brain-Stack capabilities</span
+                    ><svg class="ic" aria-hidden="true" focusable="false">
+                      <use href="#i-arrow-ne" /></svg></strong
+                  ><span data-i18n="gdd_brain"
+                    >The capability map used by the router.</span
+                  ><code>brain-stack/capabilities/CAPABILITIES.md</code></a
+                >
+                <a
+                  class="guide rv"
+                  style="--d: 2"
+                  href="https://github.com/Ultra-Cube/Ultra-AI/blob/Release/Dev/docs/PRODUCTION_DEPLOYMENT.md"
+                  rel="noopener"
+                  ><strong
+                    ><span data-i18n="gd_prod">Production deployment</span
+                    ><svg class="ic" aria-hidden="true" focusable="false">
+                      <use href="#i-arrow-ne" /></svg></strong
+                  ><span data-i18n="gdd_prod"
+                    >Running the platform beyond a dev machine.</span
+                  ><code>docs/PRODUCTION_DEPLOYMENT.md</code></a
+                >
+                <a
+                  class="guide rv"
+                  style="--d: 0"
+                  href="https://github.com/Ultra-Cube/Ultra-AI/blob/Release/Dev/docs/FINAL_REPORT.md"
+                  rel="noopener"
+                  ><strong
+                    ><span data-i18n="gd_final">Final report</span
+                    ><svg class="ic" aria-hidden="true" focusable="false">
+                      <use href="#i-arrow-ne" /></svg></strong
+                  ><span data-i18n="gdd_final"
+                    >What was delivered per phase and what is still
+                    blocked.</span
+                  ><code>docs/FINAL_REPORT.md</code></a
+                >
+                <a
+                  class="guide rv"
+                  style="--d: 1"
+                  href="https://github.com/Ultra-Cube/Ultra-AI/blob/Release/Dev/docs/RESUME.md"
+                  rel="noopener"
+                  ><strong
+                    ><span data-i18n="gd_resume">Resume guide</span
+                    ><svg class="ic" aria-hidden="true" focusable="false">
+                      <use href="#i-arrow-ne" /></svg></strong
+                  ><span data-i18n="gdd_resume"
+                    >How to pick the project up where it stopped.</span
+                  ><code>docs/RESUME.md</code></a
+                >
+                <a
+                  class="guide rv"
+                  style="--d: 2"
+                  href="https://github.com/Ultra-Cube/Ultra-AI/blob/Release/Dev/docs/legal/THIRD_PARTY_NOTICES.md"
+                  rel="noopener"
+                  ><strong
+                    ><span data-i18n="gd_legal">Third-party notices</span
+                    ><svg class="ic" aria-hidden="true" focusable="false">
+                      <use href="#i-arrow-ne" /></svg></strong
+                  ><span data-i18n="gdd_legal"
+                    >Licences of the open-source parts.</span
+                  ><code>docs/legal/THIRD_PARTY_NOTICES.md</code></a
+                >
+              </div>
+            </section>
+
+            <section class="docs-block" id="api">
+              <div class="rv">
+                <p class="eyebrow">
+                  <span class="eyebrow__idx">04</span
+                  ><span data-i18n="api_eyebrow">API overview</span>
+                </p>
+                <h2 data-i18n="api_h">One API for the whole stack.</h2>
+                <p class="lead" data-i18n-html="api_p">
+                  In development, core-api listens on
+                  <code>http://localhost:4000</code>. The catalogue is derived
+                  from the route registrations in the code; the hand-written
+                  OpenAPI subset is
+                  <code>docs/api/openapi-control-surface.yaml</code>.
+                </p>
+              </div>
+              <div class="code rv">
+                <div class="code__bar">
+                  <span class="code__label">bash</span
+                  ><button
+                    class="copy"
+                    type="button"
+                    data-copy="#c-api1"
+                    aria-label="Copy to clipboard"
+                    data-i18n-aria-label="copy_aria"
+                  >
+                    <svg
+                      class="ic ic-copy"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <use href="#i-copy" /></svg
+                    ><svg class="ic ic-ok" aria-hidden="true" focusable="false">
+                      <use href="#i-check" /></svg
+                    ><span data-i18n="copy">Copy</span>
+                  </button>
+                </div>
+                <pre
+                  dir="ltr"
+                ><code id="c-api1">curl http://localhost:4000/health
+
+curl http://localhost:4000/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{"model":"ultra-ai/auto","messages":[{"role":"user","content":"Hello"}]}'</code></pre>
+              </div>
+              <div class="table-wrap rv">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col"><span data-i18n="api_c1">Area</span></th>
+                      <th scope="col">
+                        <span data-i18n="api_c2">Routes</span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><span data-i18n="api_a1">Health</span></td>
+                      <td class="mono" dir="ltr" style="font-size: 0.85rem">
+                        GET /health · GET /health/detailed · GET /metrics
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><span data-i18n="api_a2">OpenAI-compatible</span></td>
+                      <td class="mono" dir="ltr" style="font-size: 0.85rem">
+                        POST /v1/chat/completions (model ultra-ai/auto)
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span data-i18n="api_a3">Agent OS and routing</span>
+                      </td>
+                      <td class="mono" dir="ltr" style="font-size: 0.85rem">
+                        GET /agent-os/overview · GET /agent-os/agents · POST
+                        /agent-os/route · POST /route
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><span data-i18n="api_a4">Models and policy</span></td>
+                      <td class="mono" dir="ltr" style="font-size: 0.85rem">
+                        GET /models/families · GET /models/entries · GET|PUT
+                        /models/policy · POST /policy/evaluate · GET
+                        /policy/rules
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><span data-i18n="api_a5">Engines</span></td>
+                      <td class="mono" dir="ltr" style="font-size: 0.85rem">
+                        GET /engines · GET /engines/probe-all · POST
+                        /engines/:id/start | stop | probe
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><span data-i18n="api_a6">Agent teams</span></td>
+                      <td class="mono" dir="ltr" style="font-size: 0.85rem">
+                        GET /hermes/teams · GET /hermes/teams/:id/guardrails
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><span data-i18n="api_a7">Work dispatch</span></td>
+                      <td class="mono" dir="ltr" style="font-size: 0.85rem">
+                        POST /work/dispatch · GET /work/trails · GET
+                        /work/trails/:id
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><span data-i18n="api_a8">Compliance</span></td>
+                      <td class="mono" dir="ltr" style="font-size: 0.85rem">
+                        POST /compliance/consent · POST /compliance/data-export
+                        · POST /compliance/data-delete · GET
+                        /compliance/access-log
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><span data-i18n="api_a9">Skills</span></td>
+                      <td class="mono" dir="ltr" style="font-size: 0.85rem">
+                        GET /skills
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p style="margin-top: 24px">
+                <a
+                  class="btn btn--ghost btn--sm"
+                  href="https://github.com/Ultra-Cube/Ultra-AI/blob/Release/Dev/docs/api-catalogue.md"
+                  rel="noopener"
+                  ><span data-i18n="api_full">Full API catalogue</span
+                  ><span class="btn__ico"
+                    ><svg
+                      class="ic ic-dir"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <use href="#i-arrow-ne" /></svg></span
+                ></a>
+              </p>
+            </section>
+
+            <section class="docs-block" id="faq">
+              <div class="rv">
+                <p class="eyebrow">
+                  <span class="eyebrow__idx">05</span
+                  ><span data-i18n="fq_eyebrow">FAQ</span>
+                </p>
+                <h2 data-i18n="fq_h">Questions people ask first.</h2>
+              </div>
+              <div class="acc">
+                <div class="acc__item rv" id="faq-what">
+                  <h3 style="margin: 0">
+                    <button
+                      class="acc__q"
+                      type="button"
+                      aria-expanded="false"
+                      aria-controls="faq-a-0"
+                      id="faq-q-0"
+                    >
+                      <span data-i18n="fq_what">What is Ultra AI?</span
+                      ><svg class="ic" aria-hidden="true" focusable="false">
+                        <use href="#i-chev" />
+                      </svg>
+                    </button>
+                  </h3>
+                  <div
+                    class="acc__a"
+                    id="faq-a-0"
+                    role="region"
+                    aria-labelledby="faq-q-0"
+                  >
+                    <div>
+                      <p data-i18n="fa_what">
+                        Ultra AI is a control layer around Open WebUI. It adds a
+                        control panel, a core API that routes work, Hermes agent
+                        teams, OmniRoute model routing, n8n automation, a policy
+                        engine and Cortex memory.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div class="acc__item rv" id="faq-cloud">
+                  <h3 style="margin: 0">
+                    <button
+                      class="acc__q"
+                      type="button"
+                      aria-expanded="false"
+                      aria-controls="faq-a-1"
+                      id="faq-q-1"
+                    >
+                      <span data-i18n="fq_cloud"
+                        >Does it send my data to the cloud?</span
+                      ><svg class="ic" aria-hidden="true" focusable="false">
+                        <use href="#i-chev" />
+                      </svg>
+                    </button>
+                  </h3>
+                  <div
+                    class="acc__a"
+                    id="faq-a-1"
+                    role="region"
+                    aria-labelledby="faq-q-1"
+                  >
+                    <div>
+                      <p data-i18n="fa_cloud">
+                        Routing is local first: the default policy prefers
+                        models on Ollama. Cloud providers are used only if you
+                        add API keys and the policy allows them.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div class="acc__item rv" id="faq-models">
+                  <h3 style="margin: 0">
+                    <button
+                      class="acc__q"
+                      type="button"
+                      aria-expanded="false"
+                      aria-controls="faq-a-2"
+                      id="faq-q-2"
+                    >
+                      <span data-i18n="fq_models"
+                        >Which models run locally?</span
+                      ><svg class="ic" aria-hidden="true" focusable="false">
+                        <use href="#i-chev" />
+                      </svg>
+                    </button>
+                  </h3>
+                  <div
+                    class="acc__a"
+                    id="faq-a-2"
+                    role="region"
+                    aria-labelledby="faq-q-2"
+                  >
+                    <div>
+                      <p data-i18n="fa_models">
+                        Ollama currently holds llama3.2:1b, deepseek-r1:1.5b and
+                        qwen3.8:27b. The catalogue lists 18 entries across 8
+                        families; the rest need a pull or an API key.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div class="acc__item rv" id="faq-os">
+                  <h3 style="margin: 0">
+                    <button
+                      class="acc__q"
+                      type="button"
+                      aria-expanded="false"
+                      aria-controls="faq-a-3"
+                      id="faq-q-3"
+                    >
+                      <span data-i18n="fq_os"
+                        >Which operating systems are supported?</span
+                      ><svg class="ic" aria-hidden="true" focusable="false">
+                        <use href="#i-chev" />
+                      </svg>
+                    </button>
+                  </h3>
+                  <div
+                    class="acc__a"
+                    id="faq-a-3"
+                    role="region"
+                    aria-labelledby="faq-q-3"
+                  >
+                    <div>
+                      <p data-i18n="fa_os">
+                        The stack is developed and verified inside WSL (Ubuntu)
+                        on Windows. The installer is Windows only. The packages
+                        are plain tar.gz archives.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div class="acc__item rv" id="faq-oss">
+                  <h3 style="margin: 0">
+                    <button
+                      class="acc__q"
+                      type="button"
+                      aria-expanded="false"
+                      aria-controls="faq-a-4"
+                      id="faq-q-4"
+                    >
+                      <span data-i18n="fq_oss">Is Ultra AI open source?</span
+                      ><svg class="ic" aria-hidden="true" focusable="false">
+                        <use href="#i-chev" />
+                      </svg>
+                    </button>
+                  </h3>
+                  <div
+                    class="acc__a"
+                    id="faq-a-4"
+                    role="region"
+                    aria-labelledby="faq-q-4"
+                  >
+                    <div>
+                      <p data-i18n="fa_oss">
+                        No. Ultra AI is proprietary software of Ultra Cube Tech.
+                        It integrates open-source components, which keep their
+                        own licences listed in the third-party notices.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div class="acc__item rv" id="faq-smart">
+                  <h3 style="margin: 0">
+                    <button
+                      class="acc__q"
+                      type="button"
+                      aria-expanded="false"
+                      aria-controls="faq-a-5"
+                      id="faq-q-5"
+                    >
+                      <span data-i18n="fq_smart"
+                        >Why does Windows warn me about the installer?</span
+                      ><svg class="ic" aria-hidden="true" focusable="false">
+                        <use href="#i-chev" />
+                      </svg>
+                    </button>
+                  </h3>
+                  <div
+                    class="acc__a"
+                    id="faq-a-5"
+                    role="region"
+                    aria-labelledby="faq-q-5"
+                  >
+                    <div>
+                      <p data-i18n="fa_smart">
+                        The installer is signed with a self-signed certificate
+                        until a trusted code-signing certificate is available.
+                        Check its SHA-256 against SHA256SUMS before you run it.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div class="acc__item rv" id="faq-arabic">
+                  <h3 style="margin: 0">
+                    <button
+                      class="acc__q"
+                      type="button"
+                      aria-expanded="false"
+                      aria-controls="faq-a-6"
+                      id="faq-q-6"
+                    >
+                      <span data-i18n="fq_arabic"
+                        >Is there an Arabic interface?</span
+                      ><svg class="ic" aria-hidden="true" focusable="false">
+                        <use href="#i-chev" />
+                      </svg>
+                    </button>
+                  </h3>
+                  <div
+                    class="acc__a"
+                    id="faq-a-6"
+                    role="region"
+                    aria-labelledby="faq-q-6"
+                  >
+                    <div>
+                      <p data-i18n="fa_arabic">
+                        This site is bilingual with full right-to-left layout.
+                        In Open WebUI you can set the default locale to Arabic
+                        with OWUI_DEFAULT_LOCALE=ar. The Next.js dashboard has
+                        no translation layer yet.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div class="acc__item rv" id="faq-left">
+                  <h3 style="margin: 0">
+                    <button
+                      class="acc__q"
+                      type="button"
+                      aria-expanded="false"
+                      aria-controls="faq-a-7"
+                      id="faq-q-7"
+                    >
+                      <span data-i18n="fq_left">What is not finished?</span
+                      ><svg class="ic" aria-hidden="true" focusable="false">
+                        <use href="#i-chev" />
+                      </svg>
+                    </button>
+                  </h3>
+                  <div
+                    class="acc__a"
+                    id="faq-a-7"
+                    role="region"
+                    aria-labelledby="faq-q-7"
+                  >
+                    <div>
+                      <p data-i18n="fa_left">
+                        The roadmap lists it openly: items waiting on owner
+                        decisions, such as a Moonshot key for Kimi, legal
+                        sign-off and a trusted signing certificate, and work
+                        still in progress.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="foot">
+      <div class="foot__word" aria-hidden="true">ULTRA</div>
+      <div class="wrap">
+        <div class="foot__grid">
+          <div class="foot__brand">
+            <a class="brand" href="index.html"
+              ><span class="brand__logo"
+                ><img
+                  src="assets/logo-512.png"
+                  width="32"
+                  height="32"
+                  alt=""
+                  loading="lazy" /></span
+              ><span class="brand__name">Ultra<b>AI</b></span></a
+            >
+            <p class="muted" data-i18n="foot_blurb">
+              One control plane for your agents, models and automation.
+              Self-hosted, policy-governed, built on open tools.
+            </p>
+            <p class="foot__badge" id="footRelease">
+              <span class="dot"></span
+              ><span data-i18n="foot_release_idle"
+                >Latest release: loading…</span
+              >
+            </p>
+          </div>
+          <div>
+            <h2 class="foot__h" data-i18n="foot_product">Product</h2>
+            <ul class="foot__list">
+              <li>
+                <a href="features.html"
+                  ><span data-i18n="nav_features">Features</span></a
+                >
+              </li>
+              <li>
+                <a href="architecture.html"
+                  ><span data-i18n="nav_arch">Architecture</span></a
+                >
+              </li>
+              <li>
+                <a href="download.html"
+                  ><span data-i18n="nav_dl">Download</span></a
+                >
+              </li>
+              <li>
+                <a href="changelog.html"
+                  ><span data-i18n="nav_log">Changelog</span></a
+                >
+              </li>
+              <li>
+                <a href="roadmap.html"
+                  ><span data-i18n="nav_road">Roadmap</span></a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="foot__h" data-i18n="foot_resources">Resources</h2>
+            <ul class="foot__list">
+              <li>
+                <a href="docs.html"><span data-i18n="nav_docs">Docs</span></a>
+              </li>
+              <li>
+                <a href="docs.html#quickstart"
+                  ><span data-i18n="foot_qs">Quick start</span></a
+                >
+              </li>
+              <li>
+                <a href="docs.html#api"
+                  ><span data-i18n="foot_api">API overview</span></a
+                >
+              </li>
+              <li>
+                <a href="docs.html#faq"
+                  ><span data-i18n="foot_faq">FAQ</span></a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com/Ultra-Cube/Ultra-AI/issues"
+                  rel="noopener"
+                  ><span data-i18n="foot_issues">Report an issue</span></a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="foot__h" data-i18n="foot_company">Company</h2>
+            <ul class="foot__list">
+              <li>
+                <a href="about.html"
+                  ><span data-i18n="nav_about">About</span></a
+                >
+              </li>
+              <li>
+                <a href="https://ucubetech.com" rel="noopener"
+                  ><span data-i18n="foot_ucube">Ultra Cube Tech</span></a
+                >
+              </li>
+              <li>
+                <a href="https://ultra-zone.ucubetech.com" rel="noopener"
+                  ><span data-i18n="foot_zone">Ultra Zone Team</span></a
+                >
+              </li>
+              <li>
+                <a href="https://github.com/Ultra-Cube" rel="noopener"
+                  ><span data-i18n="foot_org">GitHub organisation</span></a
+                >
+              </li>
+              <li>
+                <a href="https://github.com/Ultra-Cube/Ultra-AI" rel="noopener"
+                  ><span data-i18n="foot_repo">Source repository</span></a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="foot__legal">
+          <p>
+            © <span id="year">2026</span> <strong>Ultra Cube Tech</strong> —
+            <span data-i18n="rights">All rights reserved.</span>
+          </p>
+          <p>
+            <span data-i18n="f_proj">Project</span>: Ultra AI —
+            <span data-i18n="f_prop">Proprietary AI Platform</span> ·
+            <span data-i18n="f_dev">Developer</span>:
+            <a href="https://ucubetech.com" rel="noopener">ucubetech.com</a> ·
+            <span data-i18n="f_team">Team</span>:
+            <a href="https://ultra-zone.ucubetech.com" rel="noopener"
+              >ultra-zone.ucubetech.com</a
+            >
+          </p>
+          <p>
+            <span data-i18n="f_org">GitHub organisation</span>:
+            <a href="https://github.com/Ultra-Cube" rel="noopener"
+              >github.com/Ultra-Cube</a
+            >
+            ·
+            <a href="https://github.com/Ultra-Cube/Ultra-AI" rel="noopener"
+              >github.com/Ultra-Cube/Ultra-AI</a
+            >
+          </p>
+          <p class="muted">
+            <span data-i18n="foot_lic"
+              >Proprietary licence. Third-party components keep their own
+              licences.</span
+            >
+          </p>
+        </div>
+      </div>
+    </footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="js/i18n.js" defer></script>
+    <script src="js/app.js" defer></script>
+    <script src="js/releases.js" defer></script>
+  </body>
+</html>
