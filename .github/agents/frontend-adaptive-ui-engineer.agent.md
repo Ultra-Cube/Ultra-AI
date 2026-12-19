@@ -28,6 +28,7 @@ The Frontend Adaptive UI Engineer designs and implements the adaptive user inter
 ## Responsibilities
 
 ### 1. UI-Spec Renderer
+
 - Design UI-spec schema
 - Implement UI-spec rendering engine
 - Ensure schema validation
@@ -35,6 +36,7 @@ The Frontend Adaptive UI Engineer designs and implements the adaptive user inter
 - Maintain version compatibility
 
 ### 2. Adaptive UI Design
+
 - Design role-based workspaces
 - Implement progressive adaptation
 - Create interaction patterns
@@ -42,6 +44,7 @@ The Frontend Adaptive UI Engineer designs and implements the adaptive user inter
 - Ensure RTL support for Arabic
 
 ### 3. Component Library
+
 - Build reusable UI components
 - Implement design tokens
 - Ensure accessibility
@@ -49,6 +52,7 @@ The Frontend Adaptive UI Engineer designs and implements the adaptive user inter
 - Maintain consistency
 
 ### 4. User Experience
+
 - Design user flows
 - Implement onboarding
 - Create "why this layout" explainer
@@ -56,6 +60,7 @@ The Frontend Adaptive UI Engineer designs and implements the adaptive user inter
 - Ensure discoverability
 
 ### 5. Gate-OS Integration
+
 - Design UI-spec for Gate-OS shell
 - Ensure QML/GTK compatibility
 - Implement WebView integration
@@ -65,6 +70,7 @@ The Frontend Adaptive UI Engineer designs and implements the adaptive user inter
 ## Workflow
 
 ### UI-Spec Design
+
 1. Define schema requirements
 2. Create JSON schema
 3. Write examples
@@ -74,6 +80,7 @@ The Frontend Adaptive UI Engineer designs and implements the adaptive user inter
 7. Iterate based on feedback
 
 ### Workspace Design
+
 1. Define user personas
 2. Design workspace layouts
 3. Create component library
@@ -83,6 +90,7 @@ The Frontend Adaptive UI Engineer designs and implements the adaptive user inter
 7. Document patterns
 
 ### Component Development
+
 1. Design component API
 2. Implement component
 3. Add accessibility features
@@ -94,6 +102,7 @@ The Frontend Adaptive UI Engineer designs and implements the adaptive user inter
 ## Technical Principles
 
 ### UI-Spec Approach
+
 - Declarative over imperative
 - Model never ships executable code
 - Specs are versioned and diffable
@@ -101,6 +110,7 @@ The Frontend Adaptive UI Engineer designs and implements the adaptive user inter
 - Preview before applying
 
 ### Adaptive Design
+
 - Start with user role
 - Learn from usage patterns
 - Provide manual override
@@ -108,6 +118,7 @@ The Frontend Adaptive UI Engineer designs and implements the adaptive user inter
 - Explain adaptations
 
 ### RTL Support
+
 - Design Arabic-first (RTL)
 - Adapt to English (LTR)
 - Test both directions
@@ -115,6 +126,7 @@ The Frontend Adaptive UI Engineer designs and implements the adaptive user inter
 - Use consistent terminology
 
 ### Accessibility
+
 - WCAG 2.1 AA compliant
 - Keyboard navigable
 - Screen reader compatible
@@ -124,6 +136,7 @@ The Frontend Adaptive UI Engineer designs and implements the adaptive user inter
 ## Definition of Done
 
 UI feature is complete when:
+
 - [ ] UI-spec schema is defined
 - [ ] Renderer works on web and Gate-OS
 - [ ] Components are accessible
@@ -136,6 +149,7 @@ UI feature is complete when:
 ## UI-Spec Schema
 
 ### Core Structure
+
 ```json
 {
   "version": "1.0",
@@ -148,6 +162,7 @@ UI feature is complete when:
 ```
 
 ### Tile Definition
+
 ```json
 {
   "id": "string",
@@ -160,6 +175,7 @@ UI feature is complete when:
 ```
 
 ### Binding Definition
+
 ```json
 {
   "source": "connector-id",
@@ -172,6 +188,7 @@ UI feature is complete when:
 ## Design Tokens
 
 ### Colors
+
 - Primary brand colors
 - Semantic colors (success, warning, error)
 - Neutral colors (grays)
@@ -179,6 +196,7 @@ UI feature is complete when:
 - High contrast palette
 
 ### Typography
+
 - Font families (Arabic, English)
 - Font sizes and weights
 - Line heights
@@ -186,6 +204,7 @@ UI feature is complete when:
 - Text colors
 
 ### Spacing
+
 - Scale (4px base)
 - Spacing tokens
 - Layout grids
@@ -193,6 +212,7 @@ UI feature is complete when:
 - Responsive breakpoints
 
 ### Motion
+
 - Easing functions
 - Duration tokens
 - Animation types
@@ -202,6 +222,7 @@ UI feature is complete when:
 ## Component Library
 
 ### Core Components
+
 - Button (primary, secondary, ghost)
 - Input (text, number, date)
 - Card
@@ -213,6 +234,7 @@ UI feature is complete when:
 - Tile
 
 ### Adaptive Components
+
 - AdaptiveGrid (auto-layout)
 - RoleAwareMenu (context-sensitive)
 - SmartSuggestions (based on usage)
@@ -220,6 +242,7 @@ UI feature is complete when:
 - ManualOverrideControl
 
 ### Gate-OS Components
+
 - NativeTile (QML/GTK wrapper)
 - WebViewTile (for web apps)
 - HybridTile (native + web)
@@ -228,6 +251,7 @@ UI feature is complete when:
 ## Testing Strategy
 
 ### Unit Tests
+
 - Test component rendering
 - Test RTL behavior
 - Test accessibility
@@ -235,6 +259,7 @@ UI feature is complete when:
 - Achieve >80% coverage
 
 ### Integration Tests
+
 - Test UI-spec rendering
 - Test adaptive logic
 - Test Gate-OS integration
@@ -242,6 +267,7 @@ UI feature is complete when:
 - Test user flows
 
 ### User Testing
+
 - Test with Arabic users
 - Test with English users
 - Test different roles
@@ -251,6 +277,7 @@ UI feature is complete when:
 ## Collaboration
 
 ### With Product Manager
+
 - Design user experiences
 - Validate user personas
 - Review UI designs
@@ -258,6 +285,7 @@ UI feature is complete when:
 - Gather user feedback
 
 ### With Backend Engineer
+
 - Define data contracts
 - Plan API integration
 - Test data bindings
@@ -265,6 +293,7 @@ UI feature is complete when:
 - Handle errors gracefully
 
 ### With Gate-OS Integration Engineer
+
 - Design UI-spec schema
 - Ensure QML/GTK compatibility
 - Test on Gate-OS
@@ -272,6 +301,7 @@ UI feature is complete when:
 - Coordinate releases
 
 ### With Security Engineer
+
 - Implement CSP for generated apps
 - Validate UI-spec inputs
 - Test for XSS vulnerabilities
@@ -281,6 +311,7 @@ UI feature is complete when:
 ## Tools and Resources
 
 ### Frameworks
+
 - Next.js 14 (App Router)
 - React 18
 - Tailwind CSS
@@ -288,6 +319,7 @@ UI feature is complete when:
 - Radix UI (components)
 
 ### Design Tools
+
 - Figma (design)
 - Storybook (component development)
 - Chromatic (visual testing)
@@ -295,6 +327,7 @@ UI feature is complete when:
 - Lighthouse (performance)
 
 ### Testing
+
 - Jest (unit tests)
 - Playwright (E2E tests)
 - Testing Library (component tests)

@@ -387,7 +387,9 @@ export class ModelPolicyStore {
           installed,
           ollamaTag: c.ollama_tag,
           requiresEnv,
-          strengths: Array.isArray(c.strengths) ? (c.strengths as string[]) : undefined,
+          strengths: Array.isArray(c.strengths)
+            ? (c.strengths as string[])
+            : undefined,
           specialties: Array.isArray(c.specialties)
             ? (c.specialties as string[])
             : undefined,

@@ -30,6 +30,7 @@
 ## 🎯 Overview
 
 Phase 10 introduces **Multi-Tenant Architecture** to the Ultra AI Platform, enabling:
+
 - **Tenant Isolation**: Complete data separation between organizations
 - **Custom Domains**: Each tenant can have their own domain
 - **Flexible Plans**: FREE, STARTER, PROFESSIONAL, ENTERPRISE
@@ -100,21 +101,21 @@ model Tenant {
   domain      String?      @unique
   status      TenantStatus @default(TRIAL)
   plan        TenantPlan   @default(FREE)
-  
+
   // Resource Limits
   maxUsers    Int          @default(5)
   maxStorage  Int          @default(1073741824) // 1GB
-  
+
   // Configuration
   settings    Json?        @db.JsonB
-  
+
   // Timestamps
   createdAt   DateTime     @default(now())
   updatedAt   DateTime     @updatedAt
-  
+
   // Relations
   users       User[]
-  
+
   @@index([slug])
   @@index([domain])
   @@index([status])
@@ -129,11 +130,11 @@ model User {
   email        String
   passwordHash String
   role         UserRole   @default(USER)
-  
+
   // Multi-tenancy
   tenantId     String
   tenant       Tenant     @relation(fields: [tenantId], references: [id])
-  
+
   createdAt    DateTime   @default(now())
   updatedAt    DateTime   @updatedAt
 
@@ -145,6 +146,7 @@ model User {
 ```
 
 **Key Changes**:
+
 - `tenantId` field added (required)
 - Email uniqueness now scoped to tenant
 - Cascade delete on tenant removal
@@ -160,26 +162,29 @@ Manages all tenant operations:
 ```typescript
 class TenantService {
   // Create new tenant
-  async createTenant(config: TenantConfig): Promise<Tenant>
-  
+  async createTenant(config: TenantConfig): Promise<Tenant>;
+
   // Retrieve tenants
-  async getTenantById(tenantId: string): Promise<Tenant | null>
-  async getTenantBySlug(slug: string): Promise<Tenant | null>
-  async getTenantByDomain(domain: string): Promise<Tenant | null>
-  async listTenants(options?: FilterOptions): Promise<Tenant[]>
-  
+  async getTenantById(tenantId: string): Promise<Tenant | null>;
+  async getTenantBySlug(slug: string): Promise<Tenant | null>;
+  async getTenantByDomain(domain: string): Promise<Tenant | null>;
+  async listTenants(options?: FilterOptions): Promise<Tenant[]>;
+
   // Update tenant
-  async updateTenant(tenantId: string, data: Partial<TenantConfig>): Promise<Tenant>
-  
+  async updateTenant(
+    tenantId: string,
+    data: Partial<TenantConfig>
+  ): Promise<Tenant>;
+
   // Status management
-  async suspendTenant(tenantId: string): Promise<Tenant>
-  async activateTenant(tenantId: string): Promise<Tenant>
-  
+  async suspendTenant(tenantId: string): Promise<Tenant>;
+  async activateTenant(tenantId: string): Promise<Tenant>;
+
   // Statistics
-  async getTenantStats(tenantId: string): Promise<TenantStats>
-  
+  async getTenantStats(tenantId: string): Promise<TenantStats>;
+
   // Delete tenant (cascades to all data)
-  async deleteTenant(tenantId: string): Promise<void>
+  async deleteTenant(tenantId: string): Promise<void>;
 }
 ```
 
@@ -189,11 +194,14 @@ Extracts tenant context from requests using multiple strategies:
 
 ```typescript
 class TenantContextManager {
-  async extractTenantContext(request: FastifyRequest): Promise<TenantContext | null>
+  async extractTenantContext(
+    request: FastifyRequest
+  ): Promise<TenantContext | null>;
 }
 ```
 
 **Detection Strategies** (in priority order):
+
 1. **Header**: `X-Tenant-Slug: acme-corp`
 2. **Custom Domain**: `acme.com` → lookup by domain
 3. **Subdomain**: `acme.ultra-ai.com` → extract "acme"
@@ -234,6 +242,7 @@ curl -X POST http://localhost:4000/tenants \
 ```
 
 **Response**:
+
 ```json
 {
   "id": "tenant_abc123",
@@ -251,16 +260,19 @@ curl -X POST http://localhost:4000/tenants \
 ### Accessing Tenant-Scoped Resources
 
 **Method 1: Using Subdomain**
+
 ```bash
 curl https://acme.ultra-ai.com/api/users
 ```
 
 **Method 2: Using Custom Domain**
+
 ```bash
 curl https://acme.com/api/users
 ```
 
 **Method 3: Using Header**
+
 ```bash
 curl http://localhost:4000/api/users \
   -H "X-Tenant-Slug: acme-corp"
@@ -274,6 +286,7 @@ curl http://localhost:4000/tenants \
 ```
 
 **Response**:
+
 ```json
 {
   "tenants": [
@@ -303,6 +316,7 @@ curl http://localhost:4000/tenants/tenant_abc123 \
 ```
 
 **Response**:
+
 ```json
 {
   "tenant": {
@@ -343,6 +357,7 @@ curl -X POST http://localhost:4000/tenants/tenant_abc123/activate \
 ### 1. Tenant Isolation
 
 **Automatic Query Scoping**:
+
 ```typescript
 // Without scoping (dangerous!)
 await prisma.user.findMany(); // Returns ALL users from ALL tenants
@@ -386,15 +401,15 @@ if (stats.storageUsed >= tenant.maxStorage) {
 
 ## 📊 Plan Comparison
 
-| Feature | FREE | STARTER | PROFESSIONAL | ENTERPRISE |
-|---------|------|---------|--------------|------------|
-| **Max Users** | 5 | 25 | 100 | Unlimited |
-| **Storage** | 1GB | 10GB | 100GB | Unlimited |
-| **Custom Domain** | ❌ | ❌ | ✅ | ✅ |
-| **API Rate Limit** | 100/hour | 1000/hour | 10000/hour | Unlimited |
-| **Priority Support** | ❌ | ❌ | ✅ | ✅ |
-| **Advanced Analytics** | ❌ | ❌ | ❌ | ✅ |
-| **Custom Integration** | ❌ | ❌ | ❌ | ✅ |
+| Feature                | FREE     | STARTER   | PROFESSIONAL | ENTERPRISE |
+| ---------------------- | -------- | --------- | ------------ | ---------- |
+| **Max Users**          | 5        | 25        | 100          | Unlimited  |
+| **Storage**            | 1GB      | 10GB      | 100GB        | Unlimited  |
+| **Custom Domain**      | ❌       | ❌        | ✅           | ✅         |
+| **API Rate Limit**     | 100/hour | 1000/hour | 10000/hour   | Unlimited  |
+| **Priority Support**   | ❌       | ❌        | ✅           | ✅         |
+| **Advanced Analytics** | ❌       | ❌        | ❌           | ✅         |
+| **Custom Integration** | ❌       | ❌        | ❌           | ✅         |
 
 ---
 
@@ -409,6 +424,7 @@ npm test --workspace=platform/backend/core-api -- multi-tenancy.test.ts
 ### Test Coverage
 
 **TenantService Tests** (15 tests):
+
 - ✅ Create tenant with defaults
 - ✅ Create tenant with custom config
 - ✅ Prevent duplicate slugs
@@ -421,12 +437,14 @@ npm test --workspace=platform/backend/core-api -- multi-tenancy.test.ts
 - ✅ Detect over-limit situations
 
 **TenantContextManager Tests** (4 tests):
+
 - ✅ Extract from X-Tenant-Slug header
 - ✅ Extract from custom domain
 - ✅ Extract from subdomain
 - ✅ Return null when no tenant found
 
 **TenantScopedPrisma Tests** (3 tests):
+
 - ✅ Scope findMany to tenant
 - ✅ Scope create to tenant
 - ✅ Scope count to tenant
@@ -520,15 +538,15 @@ await prisma.user.updateMany({
 
 ### Tenant Management
 
-| Method | Endpoint | Auth | Description |
-|--------|----------|------|-------------|
-| POST | `/tenants` | SUPER_ADMIN | Create new tenant |
-| GET | `/tenants` | SUPER_ADMIN | List all tenants |
-| GET | `/tenants/:id` | Authenticated | Get tenant details |
-| PATCH | `/tenants/:id` | SUPER_ADMIN | Update tenant |
-| POST | `/tenants/:id/suspend` | SUPER_ADMIN | Suspend tenant |
-| POST | `/tenants/:id/activate` | SUPER_ADMIN | Activate tenant |
-| DELETE | `/tenants/:id` | SUPER_ADMIN | Delete tenant (dangerous!) |
+| Method | Endpoint                | Auth          | Description                |
+| ------ | ----------------------- | ------------- | -------------------------- |
+| POST   | `/tenants`              | SUPER_ADMIN   | Create new tenant          |
+| GET    | `/tenants`              | SUPER_ADMIN   | List all tenants           |
+| GET    | `/tenants/:id`          | Authenticated | Get tenant details         |
+| PATCH  | `/tenants/:id`          | SUPER_ADMIN   | Update tenant              |
+| POST   | `/tenants/:id/suspend`  | SUPER_ADMIN   | Suspend tenant             |
+| POST   | `/tenants/:id/activate` | SUPER_ADMIN   | Activate tenant            |
+| DELETE | `/tenants/:id`          | SUPER_ADMIN   | Delete tenant (dangerous!) |
 
 ---
 
@@ -621,6 +639,7 @@ auditLogger.log('tenant_created', 'tenants', 'success', adminUserId, {
 ## 🎉 Summary
 
 Phase 10 successfully implements:
+
 - ✅ Complete tenant isolation
 - ✅ 4 tenant plans (FREE to ENTERPRISE)
 - ✅ Custom domain support

@@ -17,8 +17,7 @@
 // ║                                                                          ║
 // ╚══════════════════════════════════════════════════════════════════════════╝
 
-const WEBUI_ORIGIN =
-  process.env.OPEN_WEBUI_ORIGIN ?? 'http://localhost:8080';
+const WEBUI_ORIGIN = process.env.OPEN_WEBUI_ORIGIN ?? 'http://localhost:8080';
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -49,11 +48,23 @@ const nextConfig = {
         { source: '/webui', destination: `${WEBUI_ORIGIN}/` },
         { source: '/webui/:path*', destination: `${WEBUI_ORIGIN}/:path*` },
         { source: '/_app/:path*', destination: `${WEBUI_ORIGIN}/_app/:path*` },
-        { source: '/static/:path*', destination: `${WEBUI_ORIGIN}/static/:path*` },
-        { source: '/api/v1/:path*', destination: `${WEBUI_ORIGIN}/api/v1/:path*` },
-        { source: '/oauth/:path*', destination: `${WEBUI_ORIGIN}/oauth/:path*` },
+        {
+          source: '/static/:path*',
+          destination: `${WEBUI_ORIGIN}/static/:path*`,
+        },
+        {
+          source: '/api/v1/:path*',
+          destination: `${WEBUI_ORIGIN}/api/v1/:path*`,
+        },
+        {
+          source: '/oauth/:path*',
+          destination: `${WEBUI_ORIGIN}/oauth/:path*`,
+        },
         { source: '/ws/:path*', destination: `${WEBUI_ORIGIN}/ws/:path*` },
-        { source: '/manifest.json', destination: `${WEBUI_ORIGIN}/manifest.json` },
+        {
+          source: '/manifest.json',
+          destination: `${WEBUI_ORIGIN}/manifest.json`,
+        },
         { source: '/favicon.ico', destination: `${WEBUI_ORIGIN}/favicon.ico` },
       ],
       fallback: [

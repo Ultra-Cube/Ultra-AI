@@ -190,7 +190,9 @@ export default function DashboardPage() {
           flexWrap: 'wrap',
         }}
       >
-        <span style={{ fontSize: 18 }} aria-hidden>💬</span>
+        <span style={{ fontSize: 18 }} aria-hidden>
+          💬
+        </span>
         <input
           readOnly
           placeholder="Ask Ultra AI anything…"

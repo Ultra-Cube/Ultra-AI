@@ -18,6 +18,7 @@
 ║                                                                          ║
 ╚══════════════════════════════════════════════════════════════════════════╝
 -->
+
 # Directory Control Systems (DCS)
 
 A small Node.js CLI that reports on and controls four top-level areas of Ultra-AI:
@@ -58,14 +59,14 @@ The controllers use only Node built-ins (`fs`, `path`, `child_process`, `util`).
 node main.js <domain> <command> [args]
 ```
 
-| Domain | Commands |
-|---|---|
-| `distribution` | `status`, `build [component]`, `package <component> [version]`, `health` |
-| `environment` | `status`, `switch <name>`, `validate [name]`, `sync`, `backup`, `health` |
+| Domain           | Commands                                                                                                                               |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `distribution`   | `status`, `build [component]`, `package <component> [version]`, `health`                                                               |
+| `environment`    | `status`, `switch <name>`, `validate [name]`, `sync`, `backup`, `health`                                                               |
 | `infrastructure` | `status`, `automation [action] [script]`, `kubernetes [action]`, `terraform [action] [workspace]`, `testing [action] [type]`, `health` |
-| `platform` | `status`, `start [component]`, `stop [component]`, `build [component]`, `health` |
-| `system` | `check`: health of all four controllers |
-| `directory` | `status`: status of all four controllers |
+| `platform`       | `status`, `start [component]`, `stop [component]`, `build [component]`, `health`                                                       |
+| `system`         | `check`: health of all four controllers                                                                                                |
+| `directory`      | `status`: status of all four controllers                                                                                               |
 
 `platform start|stop|build` without a component acts on all components.
 `platform start <component>` runs `npm start` in the component directory with a 10 s timeout
@@ -87,36 +88,36 @@ The service runs `node control/directory-control-systems/main.js <domain> <comma
 with `execFile` (no shell) and `cwd` set to this directory. It cuts stdout at the first `{`
 and parses the rest as JSON.
 
-| Method and path | Behaviour |
-|---|---|
-| `GET /dcs` | Runs `directory status`. Returns `{ ok, system, status }`. |
-| `GET /dcs/check` | Runs `system check`. Returns `{ ok, check }`. |
-| `GET /dcs/:domain/status` | Runs `<domain> status`. Unknown domain returns 404. |
+| Method and path              | Behaviour                                                                   |
+| ---------------------------- | --------------------------------------------------------------------------- |
+| `GET /dcs`                   | Runs `directory status`. Returns `{ ok, system, status }`.                  |
+| `GET /dcs/check`             | Runs `system check`. Returns `{ ok, check }`.                               |
+| `GET /dcs/:domain/status`    | Runs `<domain> status`. Unknown domain returns 404.                         |
 | `POST /dcs/:domain/:command` | Runs an allow-listed command. Body: `{ "args": string[], "confirm": "1" }`. |
 
 The three GET routes return HTTP 200 with `ok: false` and an `error` string when the CLI fails.
 
 ### Command allow-list
 
-| Domain | Read-only (run directly) | Mutating (need `confirm: "1"`) |
-|---|---|---|
-| `distribution` | `status`, `health` | `build`, `package` |
-| `environment` | `status`, `validate`, `health` | `switch`, `sync`, `backup` |
-| `infrastructure` | `status`, `health` | `automation`, `kubernetes`, `terraform`, `testing` |
-| `platform` | `status`, `health` | `start`, `stop`, `build` |
+| Domain           | Read-only (run directly)       | Mutating (need `confirm: "1"`)                     |
+| ---------------- | ------------------------------ | -------------------------------------------------- |
+| `distribution`   | `status`, `health`             | `build`, `package`                                 |
+| `environment`    | `status`, `validate`, `health` | `switch`, `sync`, `backup`                         |
+| `infrastructure` | `status`, `health`             | `automation`, `kubernetes`, `terraform`, `testing` |
+| `platform`       | `status`, `health`             | `start`, `stop`, `build`                           |
 
 `infrastructure automation|kubernetes|terraform|testing` are classed as mutating even when called
 with the default `status` action.
 
 ### Responses and limits
 
-| Case | Result |
-|---|---|
-| Unknown domain | 404 `{ error: "unknown DCS domain", domain, allowed }` |
-| Command not in the allow-list | 400 `{ error: "command not allowed", domain, command }` |
-| Mutating command without `confirm` equal to the string `"1"` | 403 |
-| CLI failed or timed out | 502 with `{ ok: false, error, durationMs }` |
-| Success | 200 `{ ok: true, domain, command, args, output, durationMs }` |
+| Case                                                         | Result                                                        |
+| ------------------------------------------------------------ | ------------------------------------------------------------- |
+| Unknown domain                                               | 404 `{ error: "unknown DCS domain", domain, allowed }`        |
+| Command not in the allow-list                                | 400 `{ error: "command not allowed", domain, command }`       |
+| Mutating command without `confirm` equal to the string `"1"` | 403                                                           |
+| CLI failed or timed out                                      | 502 with `{ ok: false, error, durationMs }`                   |
+| Success                                                      | 200 `{ ok: true, domain, command, args, output, durationMs }` |
 
 - `args`: only string items are kept, at most 20.
 - Status calls (GET routes): timeout 60 s, stdout buffer 4 MiB.

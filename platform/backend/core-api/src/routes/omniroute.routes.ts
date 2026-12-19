@@ -52,14 +52,14 @@ export function readOmniRouteKey(repoRoot: string): string | null {
   }
 }
 
-export const omniRouteRoutes: FastifyPluginAsync<OmniRouteRoutesOptions> = async (
-  app,
-  opts
-) => {
-  const base = (opts.baseUrl || process.env.OMNIROUTE_URL || 'http://127.0.0.1:20128').replace(
-    /\/+$/,
-    ''
-  );
+export const omniRouteRoutes: FastifyPluginAsync<
+  OmniRouteRoutesOptions
+> = async (app, opts) => {
+  const base = (
+    opts.baseUrl ||
+    process.env.OMNIROUTE_URL ||
+    'http://127.0.0.1:20128'
+  ).replace(/\/+$/, '');
   const doFetch = opts.fetchImpl || fetch;
   const timeoutMs = opts.timeoutMs ?? 5000;
 
@@ -87,11 +87,16 @@ export const omniRouteRoutes: FastifyPluginAsync<OmniRouteRoutesOptions> = async
 
   app.get('/omniroute/models', async (_req, reply) => {
     const key = readOmniRouteKey(opts.repoRoot);
-    if (!key) return reply.code(503).send({ up: false, error: 'OMNIROUTE_API_KEY not configured' });
+    if (!key)
+      return reply
+        .code(503)
+        .send({ up: false, error: 'OMNIROUTE_API_KEY not configured' });
     try {
       const r = await get('/v1/models', key);
       if (!r.ok) return reply.code(502).send({ up: false, status: r.status });
-      const body = (await r.json()) as { data?: Array<{ id?: string; owned_by?: string }> };
+      const body = (await r.json()) as {
+        data?: Array<{ id?: string; owned_by?: string }>;
+      };
       const models = (body.data ?? [])
         .filter((m) => typeof m.id === 'string')
         .map((m) => ({ id: m.id as string, owned_by: m.owned_by ?? null }));

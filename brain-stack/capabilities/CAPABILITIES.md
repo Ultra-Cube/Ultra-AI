@@ -41,6 +41,7 @@ request → complexity-evaluator (score 0-100)
 ```
 
 ## Capability groups
+
 <!-- BEGIN GENERATED:groups -->
 | Group | Ids | Environments |
 | --- | --- | --- |
@@ -54,7 +55,9 @@ request → complexity-evaluator (score 0-100)
 | Models | `models.zoo` | all |
 | Tools | `tools.mcp` | all |
 <!-- END GENERATED:groups -->
+
 ## Agent roster
+
 <!-- BEGIN GENERATED:roster -->
 `brain-stack/agents/` defines 16 agents (a00–a15). Capability ids come from the `agents:` lists in `capability-map.yaml`.
 
@@ -79,12 +82,14 @@ request → complexity-evaluator (score 0-100)
 <!-- END GENERATED:roster -->
 
 ## Teams
+
 <!-- BEGIN GENERATED:teams -->
 `brain-stack/agents/teams/`: anymodelbot, dot, grok-bot, muse, skilltree
 (YAML definitions; runtime profiles under `agents/profiles/{hermes,openclaw}`).
 <!-- END GENERATED:teams -->
 
 ## Model families (model-zoo.yaml)
+
 <!-- BEGIN GENERATED:zoo -->
 8 families: `llm, lcm, lam, moe, vlm, slm, mlm, sam` (source: `brain-stack/models/model-zoo.yaml`).
 Policy: permissive licenses only; `mlm`+`sam` research-only; gated models disabled.
@@ -93,20 +98,21 @@ Cloud candidates: `deepseek-v3.2` (needs-key), `kimi-k2` (needs-key), `kimi-k3` 
 <!-- END GENERATED:zoo -->
 
 ## Inventory
+
 <!-- BEGIN GENERATED:inventory -->
 | Source | Count |
 | --- | --- |
 | Skills, `skills/ultra-ai-v2` | 48 |
 | Skills, `skills/ai-engineering` | 8 |
 | Skills, `skills/legacy` | 3 |
-| `CATALOG.md` entries | 48 |
+| `CATALOG.md` entries | 3 |
 | Agents | 16 |
 | Teams | 5 |
 | Environments | 9 (business, design, development, devops, editing, general, qa, research, security) |
 | Model families / candidates | 8 / 18 |
 | Capabilities | 21 |
 
-Skills in `ultra-ai-v2` missing from `CATALOG.md`: none.
+Skills in `ultra-ai-v2` missing from `CATALOG.md`: `adaptive-ui-spec`, `adr-writing`, `agentic-ai`, `agents`, `agentskills-standard`, `ai-agent`, `artcraft`, `ask-with-options`, `complexity-evaluator`, `contract-first-api`, `deb-packaging`, `desktop-packaging`, `diagram-registry`, `doc-ingestion`, `docs-en-ar`, `engine-adapter`, `eval-harness`, `evals`, `evidence-report`, `feature-recovery-audit`, `gate-os-contract`, `guardrails`, `hermes-integration`, `i18n-rtl`, `kanban-orchestration`, `license-audit`, `llmops`, `memory-bank`, `model-foundry`, `model-policy`, `multi-language-adapter`, `plugin-packaging`, `preservation-guard`, `provider-adapters`, `rag`, `reverse-engineering-analysis`, `reverse-proxy-sso`, `sbom`, `sidecar-lifecycle`, `signed-event-outbox`, `skill-authoring`, `skill-classifier`, `test-strategy`, `threat-model`, `tos-review`.
 `CATALOG.md` entries without a skill directory: none.
 <!-- END GENERATED:inventory -->
 

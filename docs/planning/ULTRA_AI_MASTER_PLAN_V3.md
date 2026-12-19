@@ -30,44 +30,44 @@
 
 ## 0. Requirements Inventory (R1–R36 — nothing dropped)
 
-| ID | Requirement | Phase |
-|----|-------------|-------|
-| R1 | Review ALL changes on `release/planning-study`; verify files updated & correct | P1 |
-| R2 | Review path tree; comment on issues | P1 |
-| R3 | Verify all original Brain-Stack skills exist | P1 |
-| R4 | Verify prior plans/diagrams applied or reconciled | P0 |
-| R5 | Hermes = primary agent engine (NousResearch/hermes-agent, open source, customized) | P2 |
-| R6 | Open WebUI = primary UI shell; ALL features ported via API | P2 |
-| R7 | External apps separate, upstream-updated, controlled via dashboard API only | P2 |
-| R8 | OpenClaw = background backend assistant (private `fadhel-sh/OpenClaw`), powered by Hermes | P2 |
-| R9 | Agent teams via Hermes+OpenClaw+n8n: Dot (ongoing), Muse (personal), Grok Bot (AI teams), SkillTree (per-dept), AnyModelBot (background review) | P2 |
-| R10 | Agent OS = full model control (install/select/route/version/govern) | P3 |
-| R11 | Model families: LLM, LCM, LAM, MoE, VLM, SLM, MLM, SAM — dashboard-editable, n8n-wired | P3 |
-| R12 | 8 platform skills: RAG, Agents, LLMOps, Evals, Fine-tuning, Guardrails, AI Agent, Agentic AI | P4 |
-| R13 | ArtCraft / Craft-Anything reverse-engineering skill merged for self-extension | P4 |
-| R14 | New models: DeepSeek harness (offline open-source), Kimi K2/K3 open-weight | P3 |
-| R15 | Brand: dark-gray cube + orange circuit lines, Ultra-Zone-inspired, Kombai skill | P5 |
-| R16 | Dark gray + orange across ALL pages; redesign incomplete pages; `/settings` | P5 |
-| R17 | `copy.txt` → apply-copyright.mjs generates Kombai-style ASCII banner w/ Ultra Cube data | P5 |
-| R18 | `/about`: dev team (ultra-zone.ucubetech.com) + owner/supporter (ucubetech.com) + rights | P5 |
-| R19 | `/brain-stack`: visual map + CRUD of every brain section | P5 |
-| R20 | `/customers` gate: per-client/team customization, model+task selection, scheduled tasks, notes, detailed settings | P5 |
-| R21 | `/models` gate + Agent OS routing/policy | P3+P5 |
-| R22 | Directory-Control-Systems: complete + backend integration + fix possibly-corrupt README | P2 |
-| R23 | Engine supervisor: add hermes/openclaw/n8n/omniroute/obsidian as real engines | P2 |
-| R24 | Docker: Grafana + Prometheus (Docker confirmed working) | P2 |
-| R25 | OmniRoute :20128 fix (`MODULE_NOT_FOUND ./db/omp` → build or upstream clone) | P2 |
-| R26 | System installs: Obsidian (detect-only, proprietary), Ollama, AirLLM | P2 |
-| R27 | Multi-agent prompt: auditor, git historian, researcher, UI designer, integration owner | P0 |
-| R28 | Work distribution: research, plan, review, build, design, check, reports, dev-phase selection | all |
-| R29 | 8-hour continuous run; upfront questions only; heartbeat every 30 min | all |
-| R30 | Evaluate `kiri` (container building) — adopt if useful | P1 |
-| R31 | LICENSE file → GitHub; third-party licence inventory | P6 |
-| R32 | U1–U11 phases + all review/audit phases preserved & tracked | P0 |
-| R33 | Complete project memory in brain-stack; all APIs ready for diagram review | P1 |
-| R34 | Everything internal; OSS components allowed in advanced phases | P2+ |
-| R35 | Branch review & selection; documented decision | P0.4 |
-| R36 | English plan doc in docs/ + phase registration in AI memory | done |
+| ID  | Requirement                                                                                                                                     | Phase |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ----- |
+| R1  | Review ALL changes on `release/planning-study`; verify files updated & correct                                                                  | P1    |
+| R2  | Review path tree; comment on issues                                                                                                             | P1    |
+| R3  | Verify all original Brain-Stack skills exist                                                                                                    | P1    |
+| R4  | Verify prior plans/diagrams applied or reconciled                                                                                               | P0    |
+| R5  | Hermes = primary agent engine (NousResearch/hermes-agent, open source, customized)                                                              | P2    |
+| R6  | Open WebUI = primary UI shell; ALL features ported via API                                                                                      | P2    |
+| R7  | External apps separate, upstream-updated, controlled via dashboard API only                                                                     | P2    |
+| R8  | OpenClaw = background backend assistant (private `fadhel-sh/OpenClaw`), powered by Hermes                                                       | P2    |
+| R9  | Agent teams via Hermes+OpenClaw+n8n: Dot (ongoing), Muse (personal), Grok Bot (AI teams), SkillTree (per-dept), AnyModelBot (background review) | P2    |
+| R10 | Agent OS = full model control (install/select/route/version/govern)                                                                             | P3    |
+| R11 | Model families: LLM, LCM, LAM, MoE, VLM, SLM, MLM, SAM — dashboard-editable, n8n-wired                                                          | P3    |
+| R12 | 8 platform skills: RAG, Agents, LLMOps, Evals, Fine-tuning, Guardrails, AI Agent, Agentic AI                                                    | P4    |
+| R13 | ArtCraft / Craft-Anything reverse-engineering skill merged for self-extension                                                                   | P4    |
+| R14 | New models: DeepSeek harness (offline open-source), Kimi K2/K3 open-weight                                                                      | P3    |
+| R15 | Brand: dark-gray cube + orange circuit lines, Ultra-Zone-inspired, Kombai skill                                                                 | P5    |
+| R16 | Dark gray + orange across ALL pages; redesign incomplete pages; `/settings`                                                                     | P5    |
+| R17 | `copy.txt` → apply-copyright.mjs generates Kombai-style ASCII banner w/ Ultra Cube data                                                         | P5    |
+| R18 | `/about`: dev team (ultra-zone.ucubetech.com) + owner/supporter (ucubetech.com) + rights                                                        | P5    |
+| R19 | `/brain-stack`: visual map + CRUD of every brain section                                                                                        | P5    |
+| R20 | `/customers` gate: per-client/team customization, model+task selection, scheduled tasks, notes, detailed settings                               | P5    |
+| R21 | `/models` gate + Agent OS routing/policy                                                                                                        | P3+P5 |
+| R22 | Directory-Control-Systems: complete + backend integration + fix possibly-corrupt README                                                         | P2    |
+| R23 | Engine supervisor: add hermes/openclaw/n8n/omniroute/obsidian as real engines                                                                   | P2    |
+| R24 | Docker: Grafana + Prometheus (Docker confirmed working)                                                                                         | P2    |
+| R25 | OmniRoute :20128 fix (`MODULE_NOT_FOUND ./db/omp` → build or upstream clone)                                                                    | P2    |
+| R26 | System installs: Obsidian (detect-only, proprietary), Ollama, AirLLM                                                                            | P2    |
+| R27 | Multi-agent prompt: auditor, git historian, researcher, UI designer, integration owner                                                          | P0    |
+| R28 | Work distribution: research, plan, review, build, design, check, reports, dev-phase selection                                                   | all   |
+| R29 | 8-hour continuous run; upfront questions only; heartbeat every 30 min                                                                           | all   |
+| R30 | Evaluate `kiri` (container building) — adopt if useful                                                                                          | P1    |
+| R31 | LICENSE file → GitHub; third-party licence inventory                                                                                            | P6    |
+| R32 | U1–U11 phases + all review/audit phases preserved & tracked                                                                                     | P0    |
+| R33 | Complete project memory in brain-stack; all APIs ready for diagram review                                                                       | P1    |
+| R34 | Everything internal; OSS components allowed in advanced phases                                                                                  | P2+   |
+| R35 | Branch review & selection; documented decision                                                                                                  | P0.4  |
+| R36 | English plan doc in docs/ + phase registration in AI memory                                                                                     | done  |
 
 ---
 
@@ -185,12 +185,12 @@ flowchart TB
 
 ## Risks (pre-resolved)
 
-| Risk | Mitigation |
-|------|-----------|
+| Risk                         | Mitigation                                                     |
+| ---------------------------- | -------------------------------------------------------------- |
 | OpenClaw private repo access | `gh auth` check P0.4; deploy-key fallback; document if blocked |
-| OmniRoute clone/build fail | `df -h` guard; `build:backend` first; upstream clone fallback |
-| Open WebUI branding clause | No rebrand of Open WebUI; Ultra AI chrome on our pages only |
-| n8n SUL licence | Connect-only sidecar; no bundling/hosting |
-| Obsidian proprietary | Detect-only; never auto-install |
-| Prior-plan drift/loss | P0 inventory is mandatory gate before code |
-| Disk space | `df -h` before every large install/clone |
+| OmniRoute clone/build fail   | `df -h` guard; `build:backend` first; upstream clone fallback  |
+| Open WebUI branding clause   | No rebrand of Open WebUI; Ultra AI chrome on our pages only    |
+| n8n SUL licence              | Connect-only sidecar; no bundling/hosting                      |
+| Obsidian proprietary         | Detect-only; never auto-install                                |
+| Prior-plan drift/loss        | P0 inventory is mandatory gate before code                     |
+| Disk space                   | `df -h` before every large install/clone                       |

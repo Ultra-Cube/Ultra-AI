@@ -49,14 +49,14 @@ hermes gateway run   # foreground; binds 127.0.0.1:8642 by default
 
 Verified live on this host:
 
-| Probe | Result |
-|---|---|
-| `GET /health` (Bearer) | 200 `{"status":"ok","platform":"hermes-agent","version":"0.23.1"}` |
-| `GET /v1/models` (Bearer) | 200 — OpenAI `{"object":"list","data":[{"id":"hermes-agent",...}]}` |
-| `GET /v1/capabilities` (Bearer) | 200 — full feature/endpoint table (below) |
-| `POST /v1/chat/completions` (Bearer) | 200 OpenAI `chat.completion` envelope; body carries agent error because **no LLM provider credentials are configured** on this host (`agent_error`: run `hermes model` / `hermes auth add <provider>`) |
-| `GET /api/sessions` (Bearer) | 200 `{"object":"list","data":[]}` |
-| Same endpoints without/with wrong key | 401 `gateway_auth_failed` — auth enforced |
+| Probe                                 | Result                                                                                                                                                                                                 |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `GET /health` (Bearer)                | 200 `{"status":"ok","platform":"hermes-agent","version":"0.23.1"}`                                                                                                                                     |
+| `GET /v1/models` (Bearer)             | 200 — OpenAI `{"object":"list","data":[{"id":"hermes-agent",...}]}`                                                                                                                                    |
+| `GET /v1/capabilities` (Bearer)       | 200 — full feature/endpoint table (below)                                                                                                                                                              |
+| `POST /v1/chat/completions` (Bearer)  | 200 OpenAI `chat.completion` envelope; body carries agent error because **no LLM provider credentials are configured** on this host (`agent_error`: run `hermes model` / `hermes auth add <provider>`) |
+| `GET /api/sessions` (Bearer)          | 200 `{"object":"list","data":[]}`                                                                                                                                                                      |
+| Same endpoints without/with wrong key | 401 `gateway_auth_failed` — auth enforced                                                                                                                                                              |
 
 `/v1/capabilities` confirms the surface (abridged):
 

@@ -20,9 +20,10 @@
 -->
 
 ---
+
 name: general
 domain: general
-skills_whitelist: []            # empty = all skills allowed
+skills_whitelist: [] # empty = all skills allowed
 skills_blacklist: []
 token_budget: { prompt: 32000, completion: 4096 }
 model_prefs: { tier: auto, fallbacks: [ultra-ai/auto] }
@@ -30,6 +31,7 @@ workflow: [classify, resolve, execute, report]
 device_budget: { cpu: medium, ram_mb: 2048, gpu: false }
 apps: [filesystem, github-readonly]
 gates: []
+
 ---
 
 # Environment: general
@@ -48,13 +50,13 @@ the platform itself, routing explanations, status checks).
 
 ## Routing hints
 
-| Signal | Likely real environment |
-| --- | --- |
-| code/bug/build keywords | `development` |
-| UI/brand/3D keywords | `design` |
-| test/e2e/QA keywords | `qa` |
-| deploy/infra keywords | `devops` |
-| security/audit keywords | `security` |
-| *.md authoring | `research` (docs) |
-| contracts/finance keywords | `business` |
-| video/audio/ffmpeg keywords | `editing` |
+| Signal                      | Likely real environment |
+| --------------------------- | ----------------------- |
+| code/bug/build keywords     | `development`           |
+| UI/brand/3D keywords        | `design`                |
+| test/e2e/QA keywords        | `qa`                    |
+| deploy/infra keywords       | `devops`                |
+| security/audit keywords     | `security`              |
+| \*.md authoring             | `research` (docs)       |
+| contracts/finance keywords  | `business`              |
+| video/audio/ffmpeg keywords | `editing`               |

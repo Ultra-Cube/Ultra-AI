@@ -34,11 +34,11 @@
 
 The repository grew from four different ideas written at different times. They were never reconciled, which is why the documents contradict each other:
 
-| Era | Idea | Where it lives |
-|---|---|---|
-| Mar 2026 | Volunteer distributed network, chunked encrypted processing, CS token on blockchain | `README.md`, `docs/architecture/distributed-processing.md`, `docs/business/*`, `platform/backend/distributed` |
-| Jun–Aug 2026 | Gateway to 40+ providers (9router), imported tools, control center, desktop shell | `platform/api/gateway`, `external-integrations/`, `PROJECT-CATALOG.md` |
-| Jul 2026 | ZeroAI: local-first assistant (voice → memory → OpenClaw → Ollama/n8n/tools → escalate) | `wsl-ai-stack/`, `docs/architecture/zero-ai-integration.md`, `platform/frontend/app/zeroai` |
+| Era          | Idea                                                                                                           | Where it lives                                                                                                            |
+| ------------ | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Mar 2026     | Volunteer distributed network, chunked encrypted processing, CS token on blockchain                            | `README.md`, `docs/architecture/distributed-processing.md`, `docs/business/*`, `platform/backend/distributed`             |
+| Jun–Aug 2026 | Gateway to 40+ providers (9router), imported tools, control center, desktop shell                              | `platform/api/gateway`, `external-integrations/`, `PROJECT-CATALOG.md`                                                    |
+| Jul 2026     | ZeroAI: local-first assistant (voice → memory → OpenClaw → Ollama/n8n/tools → escalate)                        | `wsl-ai-stack/`, `docs/architecture/zero-ai-integration.md`, `platform/frontend/app/zeroai`                               |
 | Oct–Nov 2026 | Real stack, Hermes monitoring, 32-agent studio, and the Gate-OS direction (adaptive UI, one adaptable edition) | `infrastructure/monitoring/legacy-hermes`, `platform/backend/core-api/src/services/agents`, `docs/MASTER_ARCHITECTURE.md` |
 
 The corrected plan keeps the ideas that are real or that serve Gate-OS, reshapes the ones that are technically unsound, and defers or drops the rest.
@@ -47,37 +47,37 @@ The corrected plan keeps the ideas that are real or that serve Gate-OS, reshapes
 
 ## 2. Verified baseline (what was actually checked)
 
-| Item | Result |
-|---|---|
-| `npm install` (workspaces) | Works (1374 packages). **No `package-lock.json` is committed**, although `BUILD_PLAN.md` says one was created. |
-| CI (`.github/workflows/ci.yml`) | Uses `npm ci` → **fails without a lockfile**. |
-| Type-check | 9 of 10 workspaces pass. `@ultra-ai/api` could not be verified in the review sandbox because Prisma engine download was blocked (network), not because of a known code error. |
-| Tests run | `ai-core` 3, `api-gateway` 45, `distributed` 55 → **103 pass**. |
-| Tests not run | `api` (documented as 306) — needs Prisma engine. Must be re-verified on a normal machine. |
-| `LICENSE` file | **Missing**, while `package.json` declares MIT. |
-| Code comments | Only 11 `TODO`s: notifications delivery (email/push/SMS/webhook), file-storage download/delete/virus scan, tenant storage tracking, multipart upload, gateway `loadProviders` and internal routing. |
-| Size | `external-integrations/` is 529 MB; `.git` is ~493 MB. |
+| Item                            | Result                                                                                                                                                                                              |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm install` (workspaces)      | Works (1374 packages). **No `package-lock.json` is committed**, although `BUILD_PLAN.md` says one was created.                                                                                      |
+| CI (`.github/workflows/ci.yml`) | Uses `npm ci` → **fails without a lockfile**.                                                                                                                                                       |
+| Type-check                      | 9 of 10 workspaces pass. `@ultra-ai/api` could not be verified in the review sandbox because Prisma engine download was blocked (network), not because of a known code error.                       |
+| Tests run                       | `ai-core` 3, `api-gateway` 45, `distributed` 55 → **103 pass**.                                                                                                                                     |
+| Tests not run                   | `api` (documented as 306) — needs Prisma engine. Must be re-verified on a normal machine.                                                                                                           |
+| `LICENSE` file                  | **Missing**, while `package.json` declares MIT.                                                                                                                                                     |
+| Code comments                   | Only 11 `TODO`s: notifications delivery (email/push/SMS/webhook), file-storage download/delete/virus scan, tenant storage tracking, multipart upload, gateway `loadProviders` and internal routing. |
+| Size                            | `external-integrations/` is 529 MB; `.git` is ~493 MB.                                                                                                                                              |
 
 ---
 
 ## 3. Idea inventory and verdict
 
-| Idea (from docs and diagrams) | Reality in code | Verdict |
-|---|---|---|
-| Multi-provider model gateway with failover | Real: `ai-core` (OpenAI, Anthropic, Mock), `api-gateway` HTTP server | **Keep — this is the core product** |
-| Task-aware routing, routing modes (quality/cost/latency/hybrid) | Task affinity exists; modes are type-only | **Keep — finish** |
-| ZeroAI local-first control surface (simple + operator views, traces) | Demo-grade, JSON state file, no auth | **Keep — productionize** |
-| Adaptive workspace per role (Omar the video designer, businessman dashboard) | `workspace-recommender` + profile endpoints; no renderer | **Keep — rebuild as declarative UI spec** |
-| Gate-OS integration | Docs call it "hypothetical", mock only; spelled "Gata-OS" | **Keep — Gate-OS now exists; define a real contract** |
-| Hermes monitoring (Prometheus, Grafana, Alertmanager) | Real | **Keep** |
-| Auth, RBAC, GDPR endpoints, multi-tenancy, analytics, caching, webhooks | Real service modules in `platform/backend/core-api` | **Keep, but trim to what the gateway needs first** |
-| Agent studio (32 agents, quality gates) | Real registry and tests | **Keep as developer tooling, isolate from product API** |
-| Volunteer distributed network with "private chunked" inference | Code exists (`platform/backend/distributed`), unwired | **Reshape and defer** — see D5 |
-| CS token, blockchain rewards, IPFS | Off-chain math only, no contract | **Drop from roadmap** — see D6 |
-| Desktop Electron shell, voice-recognition, memory-optimizer, control-center package | Stubs | **Merge or delete** |
-| MongoDB, IPFS, Elasticsearch, Kafka, multi-cloud Terraform | Docs only | **Drop until a measured need exists** |
-| Business plan ($1.25M–1.9M budget, investor decks, 5-year forecasts, hypothetical survey) | Documents only | **Archive** — not engineering input |
-| 9router, OpenClaw (AionUi), JARVIS, quant-mind, biome, godmode, Kimi-K2.5 | Fork clones, 8 upstreams | **Adapters behind the gateway, optional** |
+| Idea (from docs and diagrams)                                                             | Reality in code                                                      | Verdict                                                 |
+| ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------- |
+| Multi-provider model gateway with failover                                                | Real: `ai-core` (OpenAI, Anthropic, Mock), `api-gateway` HTTP server | **Keep — this is the core product**                     |
+| Task-aware routing, routing modes (quality/cost/latency/hybrid)                           | Task affinity exists; modes are type-only                            | **Keep — finish**                                       |
+| ZeroAI local-first control surface (simple + operator views, traces)                      | Demo-grade, JSON state file, no auth                                 | **Keep — productionize**                                |
+| Adaptive workspace per role (Omar the video designer, businessman dashboard)              | `workspace-recommender` + profile endpoints; no renderer             | **Keep — rebuild as declarative UI spec**               |
+| Gate-OS integration                                                                       | Docs call it "hypothetical", mock only; spelled "Gata-OS"            | **Keep — Gate-OS now exists; define a real contract**   |
+| Hermes monitoring (Prometheus, Grafana, Alertmanager)                                     | Real                                                                 | **Keep**                                                |
+| Auth, RBAC, GDPR endpoints, multi-tenancy, analytics, caching, webhooks                   | Real service modules in `platform/backend/core-api`                  | **Keep, but trim to what the gateway needs first**      |
+| Agent studio (32 agents, quality gates)                                                   | Real registry and tests                                              | **Keep as developer tooling, isolate from product API** |
+| Volunteer distributed network with "private chunked" inference                            | Code exists (`platform/backend/distributed`), unwired                | **Reshape and defer** — see D5                          |
+| CS token, blockchain rewards, IPFS                                                        | Off-chain math only, no contract                                     | **Drop from roadmap** — see D6                          |
+| Desktop Electron shell, voice-recognition, memory-optimizer, control-center package       | Stubs                                                                | **Merge or delete**                                     |
+| MongoDB, IPFS, Elasticsearch, Kafka, multi-cloud Terraform                                | Docs only                                                            | **Drop until a measured need exists**                   |
+| Business plan ($1.25M–1.9M budget, investor decks, 5-year forecasts, hypothetical survey) | Documents only                                                       | **Archive** — not engineering input                     |
+| 9router, OpenClaw (AionUi), JARVIS, quant-mind, biome, godmode, Kimi-K2.5                 | Fork clones, 8 upstreams                                             | **Adapters behind the gateway, optional**               |
 
 ---
 
@@ -92,6 +92,7 @@ The corrected plan keeps the ideas that are real or that serve Gate-OS, reshapes
 **D4 — Adaptive UI is declarative.** The planner (LLM) outputs a JSON UI spec that references only catalog items. A renderer validates it against JSON Schema and renders from a fixed component registry. No generated executable code runs on the host. Generated web apps are sandboxed (iframe sandbox, strict CSP, least-privilege OAuth scopes). Manual override and pinning always win; every adaptation is reversible.
 
 **D5 — Distributed network: the privacy claim is unsound as written and must be reshaped.** The documents say nodes process "encrypted chunks" so no node sees the data. But a node must decrypt a chunk to compute on it, and an LLM prompt cannot be meaningfully split across nodes without leaking content (the docs themselves list this as Critical Issue #1 and propose noise/padding, which does not fix it). Proposed reshaping:
+
 - Phase 6 (optional): a **personal device mesh** — the user's own devices (ZeroAI nodes) share load. No trust problem.
 - Public volunteer compute only for **non-sensitive, embarrassingly parallel batch jobs** (for example embeddings of public data, transcription of public media), with redundant execution and result voting.
 - Remove "private by chunking" from all marketing text until a real mechanism (trusted execution, or cryptographic proof) exists.
@@ -202,6 +203,7 @@ Merge or delete: `desktop-ui`, `voice-recognition`, `memory-optimizer`, `control
 Each phase ends with something runnable and a measured claim. Order is fixed by dependencies; sizes are rough for one senior developer.
 
 ### Phase 0 — Honest baseline (≈ 3–5 days)
+
 - Commit `package-lock.json`; make `npm ci` pass in CI; CI green on lint, type-check, test, build.
 - Add `LICENSE` (MIT as declared, or change `package.json`); fix README clone URL (`Ultra-AI`).
 - Rewrite `README.md` from this plan; delete the stale `.github/copilot-instructions.md` ("no code yet").
@@ -210,6 +212,7 @@ Each phase ends with something runnable and a measured claim. Order is fixed by 
 - **Done when:** fresh clone → `npm ci && npm run build && npm test` is green on a machine with network access.
 
 ### Phase 1 — Gateway v1 (≈ 1–2 weeks)
+
 - Adapter interface (`generate`, `stream`, `embed`, `toolCall`) with OpenAI, Anthropic, Ollama and Mock adapters.
 - Routing modes (quality / cost / latency / hybrid), timeouts, retry with backoff, circuit breaker, ordered fallback, 429 handling.
 - Trace schema in `shared`: route decision, provider, latency, tokens, fallbacks. Resolve gateway TODOs (`loadProviders`, internal routing).
@@ -217,25 +220,30 @@ Each phase ends with something runnable and a measured claim. Order is fixed by 
 - **Done when:** a request fails over from a failing provider to a healthy one and the trace shows it. State clearly what was not verified against live providers.
 
 ### Phase 2 — ZeroAI productionized (≈ 1–2 weeks)
+
 - Postgres-backed state, authentication, per-user memory (short-term, long-term, task).
 - Local/escalate decision implemented per D3; operator view shows the full trace, simple view shows a summary.
 - Sensitive-action confirmation; offline behavior documented.
 - **Done when:** the same prompt runs locally with Ollama and escalates with the local model stopped, and the UI shows both paths.
 
 ### Phase 3 — Gate-OS integration API (≈ 1–2 weeks)
+
 - Versioned `/v1` endpoints for profile and environment sync, scopes, JSON schemas, JWT; contract tests.
 - **Done when:** contract tests pass against a running Gate-OS orchestrator, not a mock.
 
 ### Phase 4 — Adaptive UI (≈ 2–3 weeks)
+
 - `packages/adaptive-ui`: capability catalog (connector + scopes + rate limits + data shape; component schema), UI spec JSON Schema, validator, renderer, feedback loop with reversible history.
 - Sandboxing and CSP; widgets show data source and freshness; visible failure states; WCAG 2.2 AA; Arabic/English with RTL.
 - First two profiles: businessman dashboard (market, watchlist, news, calendar, mail digest with read-only scopes) and video designer.
 - **Done when:** a profession statement produces a valid spec, an out-of-catalog spec is rejected, and a pinned widget survives adaptation.
 
 ### Phase 5 — Hardening (≈ 2 weeks)
+
 - Security pass (OWASP, MFA, rate limiting at gateway, secret handling), load test against realistic targets (not 1000+ TPS claims), backup/restore, k8s deployment on a real cluster, Hermes alerts verified.
 
 ### Phase 6 — Optional research: device mesh (open-ended)
+
 - Own-device mesh first; public batch compute only under D5 constraints. Starts only if Phases 1–5 are done and there is demand.
 
 ---

@@ -5,29 +5,29 @@
 
 ## Canonical specs
 
-| Spec | Path | Coverage |
-|------|------|----------|
-| Ultra AI ⇄ Ultra-Core contract | `contracts/ultra-core/openapi.yaml` | OpenAPI 3.1.0, v0.1.0-draft, 10 paths — signed `ultra.event.v1` batches, readiness side |
-| Platform API docs | `docs/API_DOCUMENTATION.md` | Human-readable API reference |
-| Endpoint testing guide | `docs/API_ENDPOINT_TESTING_GUIDE.md` | Manual/smoke-test procedures |
-| **Full endpoint enumeration (v3.1)** | `docs/audit/api-catalogue.md` | Every core-api route grouped by domain, incl. dead-router notice |
-| Engine control matrix | `docs/audit/capability-matrix.md` | 13 engine presets × lifecycle/probe/UI/control-depth |
+| Spec                                 | Path                                 | Coverage                                                                                |
+| ------------------------------------ | ------------------------------------ | --------------------------------------------------------------------------------------- |
+| Ultra AI ⇄ Ultra-Core contract       | `contracts/ultra-core/openapi.yaml`  | OpenAPI 3.1.0, v0.1.0-draft, 10 paths — signed `ultra.event.v1` batches, readiness side |
+| Platform API docs                    | `docs/API_DOCUMENTATION.md`          | Human-readable API reference                                                            |
+| Endpoint testing guide               | `docs/API_ENDPOINT_TESTING_GUIDE.md` | Manual/smoke-test procedures                                                            |
+| **Full endpoint enumeration (v3.1)** | `docs/audit/api-catalogue.md`        | Every core-api route grouped by domain, incl. dead-router notice                        |
+| Engine control matrix                | `docs/audit/capability-matrix.md`    | 13 engine presets × lifecycle/probe/UI/control-depth                                    |
 
 ## Primary HTTP surface — `platform/backend/core-api`
 
 Express routes under `platform/backend/core-api/src/routes/`:
 
-| Router | File | Domain |
-|--------|------|--------|
-| health | `health.ts` | Liveness/readiness |
-| brain-stack | `brain-stack.routes.ts` | Brain-stack memory/agent endpoints (see C-025 — Jest ESM parse issue) |
-| control-center | `control-center.routes.ts` | Control plane |
-| admin | `admin.routes.ts` (+ `.test.ts`) | Admin operations |
-| apps | `apps.routes.ts` | App registry |
-| dcs | `dcs.routes.ts` | DCS integration |
-| gateway | `gateway.routes.ts` | Model/provider gateway |
-| hermes | `hermes.routes.ts` | Hermes agent team endpoints |
-| workflows | `workflows.routes.ts` | Workflow orchestration |
+| Router         | File                             | Domain                                                                |
+| -------------- | -------------------------------- | --------------------------------------------------------------------- |
+| health         | `health.ts`                      | Liveness/readiness                                                    |
+| brain-stack    | `brain-stack.routes.ts`          | Brain-stack memory/agent endpoints (see C-025 — Jest ESM parse issue) |
+| control-center | `control-center.routes.ts`       | Control plane                                                         |
+| admin          | `admin.routes.ts` (+ `.test.ts`) | Admin operations                                                      |
+| apps           | `apps.routes.ts`                 | App registry                                                          |
+| dcs            | `dcs.routes.ts`                  | DCS integration                                                       |
+| gateway        | `gateway.routes.ts`              | Model/provider gateway                                                |
+| hermes         | `hermes.routes.ts`               | Hermes agent team endpoints                                           |
+| workflows      | `workflows.routes.ts`            | Workflow orchestration                                                |
 
 ## Other service surfaces
 

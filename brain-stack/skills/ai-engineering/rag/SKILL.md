@@ -10,10 +10,12 @@ color: "#f97316"
 Retrieval-Augmented Generation pipelines: chunking, embeddings, vector stores, hybrid search, reranking, citation.
 
 ## Scope
+
 Platform-internal skill for Ultra-AI Brain-Stack. Follow repo conventions in AGENTS.md.
 Verify changes with `npm run type-check && npm run lint` before commit.
 
 ## Rules
+
 - No secrets in code or docs.
 - Prefer existing packages in platform/ before adding dependencies.
 - Evidence-first: mark unverified work as STUB, never claim VERIFIED without runtime proof.

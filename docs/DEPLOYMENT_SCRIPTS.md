@@ -24,6 +24,7 @@
 ## Quick Start Scripts
 
 ### Development Setup
+
 ```bash
 #!/bin/bash
 # setup-dev.sh - Initialize development environment
@@ -68,6 +69,7 @@ echo "Grafana: http://localhost:3001"
 ```
 
 ### Production Deployment
+
 ```bash
 #!/bin/bash
 # deploy-prod.sh - Deploy to production
@@ -124,6 +126,7 @@ echo "Version $VERSION is now live in $ENVIRONMENT"
 ```
 
 ### Scaling Operations
+
 ```bash
 #!/bin/bash
 # scale-services.sh - Scale services based on load
@@ -151,6 +154,7 @@ kubectl get pods -n ultra-ai
 ```
 
 ### Database Backup
+
 ```bash
 #!/bin/bash
 # backup-database.sh - Backup PostgreSQL database
@@ -180,6 +184,7 @@ echo "Backup uploaded to S3"
 ```
 
 ### Health Check
+
 ```bash
 #!/bin/bash
 # health-check.sh - Check system health
@@ -224,6 +229,7 @@ echo "Health check completed"
 ```
 
 ### Log Streaming
+
 ```bash
 #!/bin/bash
 # stream-logs.sh - Stream logs from all services
@@ -240,6 +246,7 @@ fi
 ```
 
 ### Performance Test
+
 ```bash
 #!/bin/bash
 # performance-test.sh - Run load tests
@@ -271,8 +278,9 @@ echo "Performance tests completed"
 ## Deployment Checklist
 
 ### Pre-Deployment
+
 - [ ] All tests passing: `npm run test`
-- [ ] Build successful: `npm run build`  
+- [ ] Build successful: `npm run build`
 - [ ] Security audit: `npm run audit`
 - [ ] Type checks: `npm run type-check`
 - [ ] Code review approved
@@ -281,6 +289,7 @@ echo "Performance tests completed"
 - [ ] On-call engineer notified
 
 ### During Deployment
+
 - [ ] Backup database
 - [ ] Update DNS records (if needed)
 - [ ] Monitor error rates
@@ -290,6 +299,7 @@ echo "Performance tests completed"
 - [ ] Monitor resource usage
 
 ### Post-Deployment
+
 - [ ] Verify all services healthy
 - [ ] Run smoke tests
 - [ ] Check user reports
@@ -319,6 +329,7 @@ kubectl logs -f -n ultra-ai -l app=api --tail=100
 ## Environment Variables
 
 ### Required for Production
+
 ```
 DATABASE_URL=postgresql://user:password@host:5432/db
 REDIS_URL=redis://host:6379/0
@@ -329,6 +340,7 @@ CORS_ORIGINS=https://ultra-ai.com,https://www.ultra-ai.com
 ```
 
 ### Optional Configuration
+
 ```
 LOG_LEVEL=info
 RATE_LIMIT_WINDOW_MS=900000
@@ -341,11 +353,13 @@ BLOCKCHAIN_ENABLED=true
 ## Support & Escalation
 
 ### Emergency Contacts
+
 - On-Call Engineer: Check PagerDuty
 - Engineering Lead: [slack channel]
 - Infrastructure Team: #infrastructure-support
 
 ### Critical Issues
+
 1. Page on-call engineer immediately
 2. Start incident in Incident.io
 3. Begin rollback assessment

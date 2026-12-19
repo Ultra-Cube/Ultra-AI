@@ -1,6 +1,7 @@
 # Policy Engine
 
 ## What changed
+
 - **Seeded model rules** (`model-policy-store.ts`, `DEFAULT_RULES`), one per family in `brain-stack/models/model-zoo.yaml`:
   - `mlm` (embeddings), `slm`, `sam`: `localOnly: true`, with prefer lists of local models.
   - `vlm`, `lam`, `moe`: prefer lists, cloud allowed.
@@ -13,16 +14,18 @@
 - Proxy allow-list and `docs/api-catalogue.md` updated.
 
 ## Evaluation rules
-| action | checks |
-|---|---|
-| `dispatch` | team must exist and be `active` (`deriveGuardrails().dryRunDefault` false). Non-team subjects pass. |
-| `model.select` | `resource` = model id or family. Denies unknown, research-only/gated (when `blockResearchOnly`), cloud model in a `localOnly` family, model not cleared for `dataClass`. |
-| `write` | team guardrails `checkAction` (readOnly, writePaths). |
-| `external-call` | team guardrails API host allow-list; `dataClass: confidential` is always denied. |
+
+| action          | checks                                                                                                                                                                   |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `dispatch`      | team must exist and be `active` (`deriveGuardrails().dryRunDefault` false). Non-team subjects pass.                                                                      |
+| `model.select`  | `resource` = model id or family. Denies unknown, research-only/gated (when `blockResearchOnly`), cloud model in a `localOnly` family, model not cleared for `dataClass`. |
+| `write`         | team guardrails `checkAction` (readOnly, writePaths).                                                                                                                    |
+| `external-call` | team guardrails API host allow-list; `dataClass: confidential` is always denied.                                                                                         |
 
 Response: `{allow, reasons[], matchedRules[]}`. Invalid input returns 400. Model policy is re-read on every call, so `PUT /models/policy` applies immediately.
 
 ## Evidence
+
 - `npx tsc --noEmit` (core-api): exit 0.
 - `npx jest` (core-api): 28 suites, 453 tests passed (5 new in `routes/policy.routes.test.ts`).
 - Live, after restarting core-api:
@@ -33,5 +36,6 @@ Response: `{allow, reasons[], matchedRules[]}`. Invalid input returns 400. Model
   - `POST /work/dispatch` with `target: local`: still HTTP 200 (existing path).
 
 ## Limits
+
 - Only the Hermes dispatch path is enforced; `write`/`external-call` checks are advisory until callers invoke `/policy/evaluate`.
 - Enforcement lives in core-api. A direct call to the desktop-bridge `dispatch.run` bypasses it.

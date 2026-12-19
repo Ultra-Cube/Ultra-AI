@@ -30,14 +30,14 @@
 All changes are **additions only** — zero existing files were modified, deleted, or renamed
 (verified by `infrastructure/automation/preservation.sh verify-additive`: 236 files added, 0 changed, 0 deleted).
 
-| Area | Path | Contents |
-|------|------|----------|
-| Planning artifacts | `ULTRA_AI_*.md`, `DOC_CONVERSION_MAP.csv`, `PLANNING_BASELINE_*.sha256` | Super prompt, TODO, technical spec, legal/licensing, master plan, doc map, sha256 baselines |
-| Project skills | `brain-stack/skills/ultra-ai-v2/` | 33 domain skills with Ultra-AI project context (Hermes, providers/engines/tool adapters, signed-event outbox, Gate-OS contract, 3D control center, packaging, SBOM, threat model, i18n/RTL, …) |
-| Builder plugin | `brain-stack/plugin/ultra-ai-builder/` | `plugin.json`, 33 mirrored skills, 16 agents (A00–A15), 4 commands, hooks (preservation-guard), `.mcp.json`, `AGENTS.md` |
-| Memory bank | `brain-stack/memory/planning/` | Facts corpus (7 files), decisions ledger (ADR-0001/0002 + G-0.1–G-0.7), glossary, contradictions (C-001…), timeline, `sources.jsonl` (122 entries), `coverage.md`, notes |
-| Diagram registry | `brain-stack/memory/diagrams/` | 116 extracted `.mmd` files + `graphs/registry.json` + `graphs/index.md` |
-| Tooling | `infrastructure/automation/preservation.sh` | Manifest / verify-tag / verify-additive preservation checker |
+| Area               | Path                                                                    | Contents                                                                                                                                                                                       |
+| ------------------ | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Planning artifacts | `ULTRA_AI_*.md`, `DOC_CONVERSION_MAP.csv`, `PLANNING_BASELINE_*.sha256` | Super prompt, TODO, technical spec, legal/licensing, master plan, doc map, sha256 baselines                                                                                                    |
+| Project skills     | `brain-stack/skills/ultra-ai-v2/`                                       | 33 domain skills with Ultra-AI project context (Hermes, providers/engines/tool adapters, signed-event outbox, Gate-OS contract, 3D control center, packaging, SBOM, threat model, i18n/RTL, …) |
+| Builder plugin     | `brain-stack/plugin/ultra-ai-builder/`                                  | `plugin.json`, 33 mirrored skills, 16 agents (A00–A15), 4 commands, hooks (preservation-guard), `.mcp.json`, `AGENTS.md`                                                                       |
+| Memory bank        | `brain-stack/memory/planning/`                                          | Facts corpus (7 files), decisions ledger (ADR-0001/0002 + G-0.1–G-0.7), glossary, contradictions (C-001…), timeline, `sources.jsonl` (122 entries), `coverage.md`, notes                       |
+| Diagram registry   | `brain-stack/memory/diagrams/`                                          | 116 extracted `.mmd` files + `graphs/registry.json` + `graphs/index.md`                                                                                                                        |
+| Tooling            | `infrastructure/automation/preservation.sh`                             | Manifest / verify-tag / verify-additive preservation checker                                                                                                                                   |
 
 ## What is deliberately unchanged
 

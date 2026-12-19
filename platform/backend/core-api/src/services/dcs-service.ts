@@ -29,7 +29,10 @@ import { promisify } from 'node:util';
 
 const execFileAsync = promisify(execFile);
 
-const DCS_DIR = path.resolve(__dirname, '../../../../../control/directory-control-systems');
+const DCS_DIR = path.resolve(
+  __dirname,
+  '../../../../../control/directory-control-systems'
+);
 const DCS_ENTRY = path.join(DCS_DIR, 'main.js');
 
 function parseDcsJson(stdout: string): unknown {
@@ -38,7 +41,12 @@ function parseDcsJson(stdout: string): unknown {
   return JSON.parse(stdout.slice(start));
 }
 
-const ALLOWED_DOMAINS = new Set(['distribution', 'environment', 'infrastructure', 'platform']);
+const ALLOWED_DOMAINS = new Set([
+  'distribution',
+  'environment',
+  'infrastructure',
+  'platform',
+]);
 const READ_ONLY_COMMANDS: Record<string, Set<string>> = {
   distribution: new Set(['status', 'health']),
   environment: new Set(['status', 'validate', 'health']),
@@ -66,14 +74,23 @@ export function isDcsDomain(domain: string): boolean {
   return ALLOWED_DOMAINS.has(domain);
 }
 
-export function dcsActionType(domain: string, command: string): 'read' | 'write' | null {
+export function dcsActionType(
+  domain: string,
+  command: string
+): 'read' | 'write' | null {
   if (READ_ONLY_COMMANDS[domain]?.has(command)) return 'read';
   if (MUTATING_COMMANDS[domain]?.has(command)) return 'write';
   return null;
 }
 
-async function runDcs(domain: string, command?: string, args: string[] = []): Promise<unknown> {
-  const argv = command ? [DCS_ENTRY, domain, command, ...args] : [DCS_ENTRY, domain, 'status'];
+async function runDcs(
+  domain: string,
+  command?: string,
+  args: string[] = []
+): Promise<unknown> {
+  const argv = command
+    ? [DCS_ENTRY, domain, command, ...args]
+    : [DCS_ENTRY, domain, 'status'];
   const { stdout } = await execFileAsync('node', argv, {
     cwd: DCS_DIR,
     timeout: 60_000,
@@ -90,7 +107,9 @@ export async function dcsSystemCheck(): Promise<Record<string, unknown>> {
   return (await runDcs('system', 'check')) as Record<string, unknown>;
 }
 
-export async function dcsDomainStatus(domain: string): Promise<Record<string, unknown>> {
+export async function dcsDomainStatus(
+  domain: string
+): Promise<Record<string, unknown>> {
   return (await runDcs(domain)) as Record<string, unknown>;
 }
 
@@ -100,14 +119,23 @@ export async function dcsExecute(
   args: string[] = []
 ): Promise<DcsRunResult> {
   const started = Date.now();
-  const argv = command ? [DCS_ENTRY, domain, command, ...args] : [DCS_ENTRY, domain, 'status'];
+  const argv = command
+    ? [DCS_ENTRY, domain, command, ...args]
+    : [DCS_ENTRY, domain, 'status'];
   try {
     const { stdout } = await execFileAsync('node', argv, {
       cwd: DCS_DIR,
       timeout: 120_000,
       maxBuffer: 8 * 1024 * 1024,
     });
-    return { ok: true, domain, command, args, output: parseDcsJson(stdout), durationMs: Date.now() - started };
+    return {
+      ok: true,
+      domain,
+      command,
+      args,
+      output: parseDcsJson(stdout),
+      durationMs: Date.now() - started,
+    };
   } catch (err) {
     return {
       ok: false,

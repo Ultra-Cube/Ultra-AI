@@ -6,7 +6,11 @@
  * entries by id or by tag overlap (skill/agent/environment names).
  */
 
-import { loadCapabilityMap, type CapabilityEntry, type CapabilityMap } from './registry';
+import {
+  loadCapabilityMap,
+  type CapabilityEntry,
+  type CapabilityMap,
+} from './registry';
 
 export interface CapabilityLookupResult {
   entry: CapabilityEntry;
@@ -49,5 +53,7 @@ export function lookupCapability(
     if (hit) results.push({ entry, match: 'tag' });
   }
   // id matches first, then tag matches; stable order otherwise
-  return results.sort((a, b) => (a.match === b.match ? 0 : a.match === 'id' ? -1 : 1));
+  return results.sort((a, b) =>
+    a.match === b.match ? 0 : a.match === 'id' ? -1 : 1
+  );
 }

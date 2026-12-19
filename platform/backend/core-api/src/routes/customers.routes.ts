@@ -30,10 +30,9 @@ export interface CustomersRoutesOptions {
 }
 
 /** GET/PUT /customers: clients and agent teams, stored in <dataDir>/customers.json. */
-export const customersRoutes: FastifyPluginAsync<CustomersRoutesOptions> = async (
-  app,
-  opts
-) => {
+export const customersRoutes: FastifyPluginAsync<
+  CustomersRoutesOptions
+> = async (app, opts) => {
   const store = new CustomersStore(path.join(opts.dataDir, 'customers.json'));
 
   app.get('/customers', async () => {

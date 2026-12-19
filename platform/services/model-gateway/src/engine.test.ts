@@ -209,8 +209,10 @@ describe('ModelRouter', () => {
   it('restricts candidates to the requested family', () => {
     const c = router.route({ ...req, family: 'VLM' });
     expect(c.length).toBeGreaterThan(0);
-    const entries = c.map(
-      (x) => MODEL_CATALOG.find((m) => m.provider === x.provider && m.model === x.model)
+    const entries = c.map((x) =>
+      MODEL_CATALOG.find(
+        (m) => m.provider === x.provider && m.model === x.model
+      )
     );
     expect(entries.every((m) => m?.family === 'VLM')).toBe(true);
   });
@@ -218,8 +220,10 @@ describe('ModelRouter', () => {
   it('returns no candidates for a family absent from constraints', () => {
     const c = router.route({ ...req, family: 'SAM', dataClass: 'regulated' });
     expect(c.length).toBeGreaterThan(0);
-    const entries = c.map(
-      (x) => MODEL_CATALOG.find((m) => m.provider === x.provider && m.model === x.model)
+    const entries = c.map((x) =>
+      MODEL_CATALOG.find(
+        (m) => m.provider === x.provider && m.model === x.model
+      )
     );
     expect(entries.every((m) => m?.family === 'SAM')).toBe(true);
   });

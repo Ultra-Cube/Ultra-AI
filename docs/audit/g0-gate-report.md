@@ -26,16 +26,16 @@
 
 ## Gate criteria & evidence
 
-| Criterion | Evidence | Result |
-|-----------|----------|--------|
-| English plan doc exists | `docs/planning/ULTRA_AI_MASTER_PLAN_V3.md` | PASS |
-| Phases registered in brain-stack memory | `brain-stack/memory/planning/phases-v3.md` (P0–P6, G0–G6) | PASS |
-| Master agent prompt v3 | `brain-stack/prompts/ultra-ai-master-v3.md` | PASS |
-| Prior plans inventoried | `docs/audit/prior-plans-inventory.md` — nothing silently dropped; superseded items carry reasons | PASS |
-| Diagrams/Mermaid audited | `docs/audit/diagrams-audit.md` — 23 docs + 10 `.mmd`; fences balanced; render validation deferred | PASS |
-| Conflicts resolved or routed | `docs/audit/conflict-register.md` — 15 conflicts; 9 RESOLVED/CLOSED, 6 OPEN each mapped to a phase or owner | PASS |
-| Branch decision documented | `docs/audit/branch-decision.md` — CONTINUE on `release/planning-study` | PASS |
-| Repo hygiene | type-check/lint verified green earlier today (tsc clean, eslint 0 errors); working tree has pre-existing dirty submodule pointers (C-015) | PASS w/ note |
+| Criterion                               | Evidence                                                                                                                                  | Result       |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
+| English plan doc exists                 | `docs/planning/ULTRA_AI_MASTER_PLAN_V3.md`                                                                                                | PASS         |
+| Phases registered in brain-stack memory | `brain-stack/memory/planning/phases-v3.md` (P0–P6, G0–G6)                                                                                 | PASS         |
+| Master agent prompt v3                  | `brain-stack/prompts/ultra-ai-master-v3.md`                                                                                               | PASS         |
+| Prior plans inventoried                 | `docs/audit/prior-plans-inventory.md` — nothing silently dropped; superseded items carry reasons                                          | PASS         |
+| Diagrams/Mermaid audited                | `docs/audit/diagrams-audit.md` — 23 docs + 10 `.mmd`; fences balanced; render validation deferred                                         | PASS         |
+| Conflicts resolved or routed            | `docs/audit/conflict-register.md` — 15 conflicts; 9 RESOLVED/CLOSED, 6 OPEN each mapped to a phase or owner                               | PASS         |
+| Branch decision documented              | `docs/audit/branch-decision.md` — CONTINUE on `release/planning-study`                                                                    | PASS         |
+| Repo hygiene                            | type-check/lint verified green earlier today (tsc clean, eslint 0 errors); working tree has pre-existing dirty submodule pointers (C-015) | PASS w/ note |
 
 ## Carry-overs into P1+
 

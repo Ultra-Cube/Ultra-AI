@@ -61,7 +61,8 @@ async function runDomain(domain, command, args) {
     case 'distribution':
       if (command === 'status') return c.getStatus();
       if (command === 'build') return c.buildDistribution(args[0] || 'all');
-      if (command === 'package') return c.packageApplication(args[0], args[1] || null);
+      if (command === 'package')
+        return c.packageApplication(args[0], args[1] || null);
       if (command === 'health') return c.healthCheck();
       break;
     case 'environment':
@@ -74,17 +75,24 @@ async function runDomain(domain, command, args) {
       break;
     case 'infrastructure':
       if (command === 'status' || !command) return c.getStatus();
-      if (command === 'automation') return c.manageAutomation(args[0] || 'status', args[1] || null);
-      if (command === 'kubernetes') return c.manageKubernetes(args[0] || 'status', args[1] || null);
-      if (command === 'terraform') return c.manageTerraform(args[0] || 'status', args[1] || null);
-      if (command === 'testing') return c.manageTesting(args[0] || 'status', args[1] || null);
+      if (command === 'automation')
+        return c.manageAutomation(args[0] || 'status', args[1] || null);
+      if (command === 'kubernetes')
+        return c.manageKubernetes(args[0] || 'status', args[1] || null);
+      if (command === 'terraform')
+        return c.manageTerraform(args[0] || 'status', args[1] || null);
+      if (command === 'testing')
+        return c.manageTesting(args[0] || 'status', args[1] || null);
       if (command === 'health') return c.healthCheck();
       break;
     case 'platform':
       if (command === 'status') return c.getStatus();
-      if (command === 'start') return args[0] ? c.startComponent(args[0]) : c.startAllComponents();
-      if (command === 'stop') return args[0] ? c.stopComponent(args[0]) : c.stopAllComponents();
-      if (command === 'build') return args[0] ? c.buildComponent(args[0]) : c.buildAllComponents();
+      if (command === 'start')
+        return args[0] ? c.startComponent(args[0]) : c.startAllComponents();
+      if (command === 'stop')
+        return args[0] ? c.stopComponent(args[0]) : c.stopAllComponents();
+      if (command === 'build')
+        return args[0] ? c.buildComponent(args[0]) : c.buildAllComponents();
       if (command === 'health') return c.healthCheck();
       break;
   }
@@ -100,7 +108,11 @@ async function systemCheck() {
       results[name] = { healthy: false, error: err.message };
     }
   }
-  return { system: 'directory-control-systems', timestamp: new Date().toISOString(), domains: results };
+  return {
+    system: 'directory-control-systems',
+    timestamp: new Date().toISOString(),
+    domains: results,
+  };
 }
 
 async function directoryStatus() {
@@ -112,7 +124,11 @@ async function directoryStatus() {
       results[name] = { error: err.message };
     }
   }
-  return { directory: path.resolve(__dirname, '..'), timestamp: new Date().toISOString(), controllers: results };
+  return {
+    directory: path.resolve(__dirname, '..'),
+    timestamp: new Date().toISOString(),
+    controllers: results,
+  };
 }
 
 async function main() {
@@ -122,8 +138,10 @@ async function main() {
     process.exit(domain ? 0 : 1);
   }
   try {
-    if (domain === 'system' && command === 'check') return out(await systemCheck());
-    if (domain === 'directory' && command === 'status') return out(await directoryStatus());
+    if (domain === 'system' && command === 'check')
+      return out(await systemCheck());
+    if (domain === 'directory' && command === 'status')
+      return out(await directoryStatus());
     out(await runDomain(domain, command, args));
   } catch (err) {
     console.error(`ERROR: ${err.message}`);
@@ -136,4 +154,10 @@ if (require.main === module) {
   main();
 }
 
-module.exports = { controllers, runDomain, systemCheck, directoryStatus, USAGE };
+module.exports = {
+  controllers,
+  runDomain,
+  systemCheck,
+  directoryStatus,
+  USAGE,
+};

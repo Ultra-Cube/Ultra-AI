@@ -81,12 +81,28 @@ export default function UltraZonePage() {
               <path d="M30 65 L110 110 L110 180 L30 135 Z" />
               <path d="M190 65 L110 110 L110 180 L190 135 Z" />
               {/* inner circuit traces — AI signal paths */}
-              <path d="M70 52 L92 64 L92 96 L70 108" strokeWidth="1" opacity="0.9" />
-              <path d="M150 52 L128 64 L128 96 L150 108" strokeWidth="1" opacity="0.9" />
+              <path
+                d="M70 52 L92 64 L92 96 L70 108"
+                strokeWidth="1"
+                opacity="0.9"
+              />
+              <path
+                d="M150 52 L128 64 L128 96 L150 108"
+                strokeWidth="1"
+                opacity="0.9"
+              />
               <path d="M92 96 L110 104 L128 96" strokeWidth="1" opacity="0.9" />
               <path d="M110 40 L110 76" strokeWidth="1" opacity="0.9" />
-              <path d="M70 122 L92 134 L92 158 L110 165" strokeWidth="1" opacity="0.9" />
-              <path d="M150 122 L128 134 L128 158 L110 165" strokeWidth="1" opacity="0.9" />
+              <path
+                d="M70 122 L92 134 L92 158 L110 165"
+                strokeWidth="1"
+                opacity="0.9"
+              />
+              <path
+                d="M150 122 L128 134 L128 158 L110 165"
+                strokeWidth="1"
+                opacity="0.9"
+              />
             </g>
             {/* electronic nodes */}
             <g fill="var(--accent)">
@@ -108,8 +124,8 @@ export default function UltraZonePage() {
             The zone where Ultra AI is <span className="uz-accent">built</span>
           </h2>
           <p>
-            Ultra Zone is the developer and operations hub for the Ultra Cube
-            AI platform — agent orchestration, model routing, and cognitive
+            Ultra Zone is the developer and operations hub for the Ultra Cube AI
+            platform — agent orchestration, model routing, and cognitive
             infrastructure, all behind one dark-gray-and-orange interface.
           </p>
           <div className="uz-actions">
@@ -136,9 +152,13 @@ export default function UltraZonePage() {
       <footer className="uz-footer">
         <p className="muted small">
           Development team:{' '}
-          <a href="https://ultra-zone.ucubetech.com/">ultra-zone.ucubetech.com</a>
+          <a href="https://ultra-zone.ucubetech.com/">
+            ultra-zone.ucubetech.com
+          </a>
           {' · '}Owner & sponsor:{' '}
-          <a href="https://ucubetech.com/">Ultra Cube Technology — ucubetech.com</a>
+          <a href="https://ucubetech.com/">
+            Ultra Cube Technology — ucubetech.com
+          </a>
         </p>
         <p className="muted small">
           © {new Date().getFullYear()} Ultra Cube Tech — All rights reserved

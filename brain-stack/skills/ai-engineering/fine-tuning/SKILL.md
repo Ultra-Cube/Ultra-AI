@@ -10,10 +10,12 @@ color: "#fdba74"
 Fine-tuning: SFT/DPO/QLoRA, dataset prep, eval gates, GGUF export.
 
 ## Scope
+
 Platform-internal skill for Ultra-AI Brain-Stack. Follow repo conventions in AGENTS.md.
 Verify changes with `npm run type-check && npm run lint` before commit.
 
 ## Rules
+
 - No secrets in code or docs.
 - Prefer existing packages in platform/ before adding dependencies.
 - Evidence-first: mark unverified work as STUB, never claim VERIFIED without runtime proof.

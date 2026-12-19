@@ -27,14 +27,14 @@
 `http://localhost:8080`, override with `OPEN_WEBUI_ORIGIN`) onto the Next
 origin:
 
-| Browser path | Proxied to |
-|---|---|
-| `/webui`, `/webui/*` | `OPEN_WEBUI_ORIGIN/*` (SPA shell + deep links) |
-| `/_app/*` | SvelteKit immutable assets |
-| `/static/*` | WebUI static assets incl. `custom.css` (Ultra theme) |
-| `/api/v1/*` | WebUI backend API |
-| `/oauth/*`, `/ws/*` | WebUI OAuth + socket.io |
-| `/manifest.json`, `/favicon.ico` | WebUI PWA assets |
+| Browser path                     | Proxied to                                           |
+| -------------------------------- | ---------------------------------------------------- |
+| `/webui`, `/webui/*`             | `OPEN_WEBUI_ORIGIN/*` (SPA shell + deep links)       |
+| `/_app/*`                        | SvelteKit immutable assets                           |
+| `/static/*`                      | WebUI static assets incl. `custom.css` (Ultra theme) |
+| `/api/v1/*`                      | WebUI backend API                                    |
+| `/oauth/*`, `/ws/*`              | WebUI OAuth + socket.io                              |
+| `/manifest.json`, `/favicon.ico` | WebUI PWA assets                                     |
 
 These `beforeFiles` rewrites run before the existing `/api/*` →
 `127.0.0.1:4000` fallback and before filesystem routes. Verified live:
@@ -74,16 +74,17 @@ The SSO chain is wired and verified live:
    request. Its SPA calls `POST /api/v1/auths/signin`; only on that call do
    the `WEBUI_AUTH_TRUSTED_*` headers matter — WebUI provisions the user
    (email/name/role) and returns its own session JWT (`auth_method:
-   trusted_header`), which the SPA then uses for all `/api/v1/*` calls.
+trusted_header`), which the SPA then uses for all `/api/v1/*` calls.
 
 **Two auth layers — do not conflate them:**
+
 - Platform session (`ultra_session`) = who you are on Ultra-AI.
 - WebUI session (WebUI JWT) = WebUI's own API credential.
-Middleware therefore: injects trusted headers when a platform identity
-resolves; passes `/api/v1/*`, `/oauth/*`, `/ws/*` through untouched when it
-doesn't (WebUI enforces its own auth — its Bearer tokens are not platform
-JWTs); redirects page/asset paths (`/webui`, `/_app`, `/static`, manifest,
-favicon) to `/login` when unauthenticated.
+  Middleware therefore: injects trusted headers when a platform identity
+  resolves; passes `/api/v1/*`, `/oauth/*`, `/ws/*` through untouched when it
+  doesn't (WebUI enforces its own auth — its Bearer tokens are not platform
+  JWTs); redirects page/asset paths (`/webui`, `/_app`, `/static`, manifest,
+  favicon) to `/login` when unauthenticated.
 
 **Verified live (2026-11-21):** register → `/api/auth/login` sets cookie →
 `/api/auth/me` returns identity → `POST /api/v1/auths/signin` through the
@@ -92,6 +93,7 @@ proxy returns a WebUI token for `sso-test@ultra.local` (role `user`) →
 `/webui` → 307 `/login`, signin → WebUI "no trusted header" rejection.
 
 **Deployment envs:**
+
 - Frontend: `ULTRA_WEBUI_SSO=1`, `ULTRA_AI_JWT_SECRET` (must equal
   core-api's secret; `.env.local` carries the dev fallback locally).
 - WebUI container: `WEBUI_AUTH=true` + `WEBUI_AUTH_TRUSTED_EMAIL_HEADER` /
@@ -131,10 +133,10 @@ Two OpenAI-compatible providers are registered in WebUI's `config` table
 (`openai.api_base_urls` + `openai.api_keys`, parallel arrays — DB-managed,
 not env). Both reach the container via `host.docker.internal`:
 
-| Provider | URL | Model ids | Upstream |
-|---|---|---|---|
-| OmniRoute | `http://host.docker.internal:20128/v1` | `auto/*` combos (~100) + `ollama-local/*`, `ollama/*`, `hermes` | gateway `external/github-forks/OmniRoute` (webpack dev mode; better-sqlite3 rebuilt for Node 24 — see note below) |
-| Hermes bridge | `http://host.docker.internal:8642/v1` | `hermes` | `platform/services/hermes-openai-bridge` (`HERMES_UPSTREAM_URL` decides the real backend; MockProvider default) |
+| Provider      | URL                                    | Model ids                                                       | Upstream                                                                                                          |
+| ------------- | -------------------------------------- | --------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| OmniRoute     | `http://host.docker.internal:20128/v1` | `auto/*` combos (~100) + `ollama-local/*`, `ollama/*`, `hermes` | gateway `external/github-forks/OmniRoute` (webpack dev mode; better-sqlite3 rebuilt for Node 24 — see note below) |
+| Hermes bridge | `http://host.docker.internal:8642/v1`  | `hermes`                                                        | `platform/services/hermes-openai-bridge` (`HERMES_UPSTREAM_URL` decides the real backend; MockProvider default)   |
 
 OmniRoute connection `ollama-local` (id `471c57e1-15c1-464b-82dc-1c3fde53e31e`)
 points at Windows Ollama via `http://172.19.144.1:11434/v1` (WSL→Windows host
@@ -152,7 +154,7 @@ WebUI → OmniRoute → Windows Ollama.
 - `hermes serve` runs on `127.0.0.1:9119` (headless JSON-RPC/WebSocket
   backend only — it refuses to also serve a dashboard on the same host).
   Launch detached: `setsid hermes serve --port 9119 --host 127.0.0.1
-  --skip-build` — backgrounded children die with the shell.
+--skip-build` — backgrounded children die with the shell.
 - `hermes dashboard --isolated --port 9120 --skip-build` serves the web
   UI on `127.0.0.1:9120` (v0.23.1, `/api/health` returns `{"ok":true,...}`).
   The `--isolated` flag lets it coexist with the `:9119` backend instead

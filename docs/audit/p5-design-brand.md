@@ -26,13 +26,13 @@ Evidence ladder: `IDEA → SPEC → STUB → WORKING → VERIFIED`. Runtime/visu
 
 ## P5.4 — Target pages — WORKING (routes exist, content present)
 
-| Route | File | Lines | Theme usage | Notes |
-|---|---|---|---|---|
-| `/settings` | `app/settings/page.tsx` | 153 | 0 `uai-/uz-` classes | exists; content depth unverified |
-| `/about` | `app/about/page.tsx` | 139 | hardcoded hex (on-palette) | dev team + owner/supporter + rights content present per spec R18 |
-| `/brain-stack` | `app/brain-stack/page.tsx` | 591 | 0 theme classes | largest page; visual map + CRUD per R19 — CRUD wiring unverified |
-| `/customers` | `app/customers/page.tsx` | 385 | 1 theme class | client/team gate per R20 — unverified |
-| `/models` | `app/models/page.tsx` | 289 | 2 theme classes | Agent OS routing/policy per R21 (P3+P5) — unverified |
+| Route          | File                       | Lines | Theme usage                | Notes                                                            |
+| -------------- | -------------------------- | ----- | -------------------------- | ---------------------------------------------------------------- |
+| `/settings`    | `app/settings/page.tsx`    | 153   | 0 `uai-/uz-` classes       | exists; content depth unverified                                 |
+| `/about`       | `app/about/page.tsx`       | 139   | hardcoded hex (on-palette) | dev team + owner/supporter + rights content present per spec R18 |
+| `/brain-stack` | `app/brain-stack/page.tsx` | 591   | 0 theme classes            | largest page; visual map + CRUD per R19 — CRUD wiring unverified |
+| `/customers`   | `app/customers/page.tsx`   | 385   | 1 theme class              | client/team gate per R20 — unverified                            |
+| `/models`      | `app/models/page.tsx`      | 289   | 2 theme classes            | Agent OS routing/policy per R21 (P3+P5) — unverified             |
 
 ## Conflicts / gates touched
 

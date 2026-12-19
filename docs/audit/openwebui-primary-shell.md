@@ -16,28 +16,28 @@ browser ──► Open WebUI :8080 (shell, WEBUI_AUTH=false, localhost only)
 
 Source files (all under `control/config/docker/open-webui/`):
 
-| File | Role |
-| --- | --- |
-| `tools/ultra_ai_control.py` | Tool `Ultra AI Control` (Valves: `base_url`, `dashboard_url`, `timeout`, `max_rows`) |
-| `functions/ultra_agent_os_pipe.py` | Pipe `Ultra Agent OS` (model id `ultra_agent_os.agent-os`) |
-| `functions/ultra_open_dashboard_action.py` | Action `Open in Ultra dashboard` (global) |
-| `custom.css` | Ultra theme (dark grey + orange), mounted at `/app/backend/open_webui/static/custom.css` |
-| `scripts/openwebui-setup.sh` | Idempotent provisioning through the REST API |
+| File                                       | Role                                                                                     |
+| ------------------------------------------ | ---------------------------------------------------------------------------------------- |
+| `tools/ultra_ai_control.py`                | Tool `Ultra AI Control` (Valves: `base_url`, `dashboard_url`, `timeout`, `max_rows`)     |
+| `functions/ultra_agent_os_pipe.py`         | Pipe `Ultra Agent OS` (model id `ultra_agent_os.agent-os`)                               |
+| `functions/ultra_open_dashboard_action.py` | Action `Open in Ultra dashboard` (global)                                                |
+| `custom.css`                               | Ultra theme (dark grey + orange), mounted at `/app/backend/open_webui/static/custom.css` |
+| `scripts/openwebui-setup.sh`               | Idempotent provisioning through the REST API                                             |
 
 `functions/ultra_ai_tools.py` (legacy, pre-0.13 format) is untouched and unused by the API installer.
 
 ## Feature mapping
 
-| Dashboard feature | In Open WebUI |
-| --- | --- |
+| Dashboard feature                | In Open WebUI                                                                            |
+| -------------------------------- | ---------------------------------------------------------------------------------------- |
 | /services engine matrix, restart | `engine_matrix`, `restart_engine` / `start_engine` / `stop_engine` (need `confirm=True`) |
-| /skills | `list_skills`, `update_skill` (status, tags) |
-| /models policy and entries | `show_model_policy`, `update_model_policy`, `list_model_entries` |
-| /agent-os routing, overview | `route_task`; pipe `Ultra Agent OS` status report |
-| /hermes teams | `list_teams`, `team_guardrails`, `team_dry_run` |
-| /brain-stack graph, memory | `brain_graph_stats`, `read_memory_file`, `show_brain_map` (iframe embed + link) |
-| Chat | Provider `ultra-ai/auto`, `ultra-ai/<family>` |
-| Deep link | Action button `Open in Ultra dashboard` |
+| /skills                          | `list_skills`, `update_skill` (status, tags)                                             |
+| /models policy and entries       | `show_model_policy`, `update_model_policy`, `list_model_entries`                         |
+| /agent-os routing, overview      | `route_task`; pipe `Ultra Agent OS` status report                                        |
+| /hermes teams                    | `list_teams`, `team_guardrails`, `team_dry_run`                                          |
+| /brain-stack graph, memory       | `brain_graph_stats`, `read_memory_file`, `show_brain_map` (iframe embed + link)          |
+| Chat                             | Provider `ultra-ai/auto`, `ultra-ai/<family>`                                            |
+| Deep link                        | Action button `Open in Ultra dashboard`                                                  |
 
 Stays in the Next.js dashboard: the interactive brain map editing, skill and model editors with forms and diffs, Hermes run history, charts, SSO and admin pages. These need multi-pane, stateful UI that chat tool results do not provide. The dashboard already embeds Open WebUI at `/chat`.
 

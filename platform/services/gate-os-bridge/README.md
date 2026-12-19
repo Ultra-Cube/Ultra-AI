@@ -28,15 +28,15 @@ its AI core later.
 
 ## Status: STUB → SPEC (readiness phase S4-P3)
 
-| Endpoint | Impl | Contract |
-|---|---|---|
-| `GET /v1/health` | ✅ | openapi.yaml |
-| `GET /v1/capabilities` | ✅ (HermesRuntime-backed when provided) | openapi.yaml |
-| `GET /v1/environments` | ✅ 7 presets | openapi.yaml |
-| `PUT /v1/environments/{env}/profile` | ✅ in-memory overrides | openapi.yaml |
-| `GET /v1/ui-spec/{env}` | ✅ deterministic per-env spec | openapi.yaml |
-| `POST /v1/intents` | ⚠️ keyword router (LLM routing = TODO) | openapi.yaml |
-| `POST /v1/events` | ✅ idempotent accept into outbox buffer | openapi.yaml |
+| Endpoint                             | Impl                                    | Contract     |
+| ------------------------------------ | --------------------------------------- | ------------ |
+| `GET /v1/health`                     | ✅                                      | openapi.yaml |
+| `GET /v1/capabilities`               | ✅ (HermesRuntime-backed when provided) | openapi.yaml |
+| `GET /v1/environments`               | ✅ 7 presets                            | openapi.yaml |
+| `PUT /v1/environments/{env}/profile` | ✅ in-memory overrides                  | openapi.yaml |
+| `GET /v1/ui-spec/{env}`              | ✅ deterministic per-env spec           | openapi.yaml |
+| `POST /v1/intents`                   | ⚠️ keyword router (LLM routing = TODO)  | openapi.yaml |
+| `POST /v1/events`                    | ✅ idempotent accept into outbox buffer | openapi.yaml |
 
 ## Run
 

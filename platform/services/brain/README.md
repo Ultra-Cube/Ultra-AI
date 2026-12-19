@@ -32,14 +32,25 @@ Brain package (P1A-02): manages the Hermes Agent process inside Ultra-AI — spa
 ## Usage
 
 ```ts
-import { BrainManager, resolveBrainConfig, loadHermesConfig, mergeHermesConfig, saveHermesConfig } from "@ultra-ai/brain";
+import {
+  BrainManager,
+  resolveBrainConfig,
+  loadHermesConfig,
+  mergeHermesConfig,
+  saveHermesConfig,
+} from '@ultra-ai/brain';
 
 const brain = resolveBrainConfig();
-const merged = mergeHermesConfig(loadHermesConfig(brain.hermesConfigPath), brain);
+const merged = mergeHermesConfig(
+  loadHermesConfig(brain.hermesConfigPath),
+  brain
+);
 saveHermesConfig(brain.hermesConfigPath, merged);
 
-const mgr = new BrainManager(brain, { healthUrl: "http://127.0.0.1:8642/healthz" });
-mgr.start();            // picks first preferred mode
+const mgr = new BrainManager(brain, {
+  healthUrl: 'http://127.0.0.1:8642/healthz',
+});
+mgr.start(); // picks first preferred mode
 const health = await mgr.probe();
 ```
 

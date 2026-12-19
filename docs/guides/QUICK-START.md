@@ -30,6 +30,7 @@
 ### Prerequisites Check
 
 Ensure you have:
+
 - ✅ Node.js 18+
 - ✅ Python 3.9+
 - ✅ Git
@@ -57,6 +58,7 @@ cp environments/.env.example .env
 ```
 
 **Minimum .env configuration:**
+
 ```env
 OPENAI_API_KEY=your_openai_key_here
 NODE_ENV=development
@@ -72,6 +74,7 @@ npm run dev
 ### Step 4: Access
 
 Open your browser:
+
 ```
 http://localhost:3000
 ```
@@ -83,6 +86,7 @@ http://localhost:3000
 ### 1. Access the Dashboard
 
 Navigate to `/dashboard` to see:
+
 - System statistics
 - AI systems overview
 - Provider status

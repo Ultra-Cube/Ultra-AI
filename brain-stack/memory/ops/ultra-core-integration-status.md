@@ -34,21 +34,21 @@ platform** (receiver + publisher). Contract: `contracts/ultra-core/`
 
 ## What exists and is verified
 
-| Component | Path | Evidence |
-|---|---|---|
-| Event types / batch / target port | `platform/services/ultra-core-bridge/src/types.ts` | `tsc --noEmit` clean |
-| Ed25519 signer + canonical JSON + ULID | `src/signer.ts` | `verifyChain()` tamper tests pass |
-| Hash-chained append-only outbox (+JSONL persist) | `src/outbox.ts` | chain-break tests pass |
-| Batched exporter, per-target cursors, retry | `src/exporter.ts` | retry-after-503 test passes |
-| HTTP export target (real wire client) | `src/http-target.ts` | contract tests vs mock pass |
-| Typed OpenAPI client (caps/reservations/registry/proofs, read-only default) | `src/core-client.ts` | 5 client tests; `ULTRA_CORE_READ_ONLY` blocks `/v1/credits/*` mutations |
-| Mock Ultra-Core server (all OpenAPI paths, idempotency, prev_hash check, failure injection, SSE) | `src/mock-server.ts` | 17 contract tests |
-| Inbound callback receiver (shape+sig+clock-skew+dedupe+T2 block+dead-letter) | `src/inbound-receiver.ts` | 10 tests |
-| Typed callback handlers (anchor.confirmed, credits.balance_changed, governance.policy_changed, registry.item_revoked, approval.decided) | `src/callback-handlers.ts` | 4 tests |
-| Ops surface: Prometheus metrics, redacting JSON logger, `ULTRA_CORE_ENABLED` kill switch | `src/ops.ts` + `http-target.ts` | 7 tests |
-| E2E demo vs mock: usage.model_call → ingest → anchor → anchor.confirmed (SSE) → proof | `src/e2e-demo.test.ts` | passes locally |
-| Env template | `.env.example` | documents all vars |
-| Compose service `ultra-core-mock` :4100 | `infrastructure/docker/docker-compose.yml` | `docker compose config` valid |
+| Component                                                                                                                               | Path                                               | Evidence                                                                |
+| --------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- | ----------------------------------------------------------------------- |
+| Event types / batch / target port                                                                                                       | `platform/services/ultra-core-bridge/src/types.ts` | `tsc --noEmit` clean                                                    |
+| Ed25519 signer + canonical JSON + ULID                                                                                                  | `src/signer.ts`                                    | `verifyChain()` tamper tests pass                                       |
+| Hash-chained append-only outbox (+JSONL persist)                                                                                        | `src/outbox.ts`                                    | chain-break tests pass                                                  |
+| Batched exporter, per-target cursors, retry                                                                                             | `src/exporter.ts`                                  | retry-after-503 test passes                                             |
+| HTTP export target (real wire client)                                                                                                   | `src/http-target.ts`                               | contract tests vs mock pass                                             |
+| Typed OpenAPI client (caps/reservations/registry/proofs, read-only default)                                                             | `src/core-client.ts`                               | 5 client tests; `ULTRA_CORE_READ_ONLY` blocks `/v1/credits/*` mutations |
+| Mock Ultra-Core server (all OpenAPI paths, idempotency, prev_hash check, failure injection, SSE)                                        | `src/mock-server.ts`                               | 17 contract tests                                                       |
+| Inbound callback receiver (shape+sig+clock-skew+dedupe+T2 block+dead-letter)                                                            | `src/inbound-receiver.ts`                          | 10 tests                                                                |
+| Typed callback handlers (anchor.confirmed, credits.balance_changed, governance.policy_changed, registry.item_revoked, approval.decided) | `src/callback-handlers.ts`                         | 4 tests                                                                 |
+| Ops surface: Prometheus metrics, redacting JSON logger, `ULTRA_CORE_ENABLED` kill switch                                                | `src/ops.ts` + `http-target.ts`                    | 7 tests                                                                 |
+| E2E demo vs mock: usage.model_call → ingest → anchor → anchor.confirmed (SSE) → proof                                                   | `src/e2e-demo.test.ts`                             | passes locally                                                          |
+| Env template                                                                                                                            | `.env.example`                                     | documents all vars                                                      |
+| Compose service `ultra-core-mock` :4100                                                                                                 | `infrastructure/docker/docker-compose.yml`         | `docker compose config` valid                                           |
 
 Test totals: **60/60 jest tests passing** in `ultra-core-bridge`
 (8 suites); `tsc --noEmit` and ESLint clean (4 pre-existing `any` warnings
@@ -77,7 +77,7 @@ Callback `payload` is **data only** — receivers must not execute it.
 
 ## Gates still closed
 
-- **G-4.1/R2 (P4B-15)**: first *real* Ultra-Core call requires owner
+- **G-4.1/R2 (P4B-15)**: first _real_ Ultra-Core call requires owner
   Question Card answer + live endpoint/credentials. Everything above is
   mock-validated only.
 - **G-4.2**: T2 (on-chain/value/tokens) blocked pending written legal

@@ -28,6 +28,7 @@ The Connector Engineer implements the unified account integration and API connec
 ## Responsibilities
 
 ### 1. OAuth2/OIDC Integration
+
 - Implement OAuth2 flows
 - Implement OIDC for unified accounts
 - Handle token management
@@ -35,6 +36,7 @@ The Connector Engineer implements the unified account integration and API connec
 - Support multiple providers
 
 ### 2. Connector Development
+
 - Design connector architecture
 - Implement connector SDK
 - Create connector templates
@@ -42,6 +44,7 @@ The Connector Engineer implements the unified account integration and API connec
 - Implement error handling
 
 ### 3. Connector Registry
+
 - Design manifest schema
 - Implement registry service
 - Add signing and verification
@@ -49,6 +52,7 @@ The Connector Engineer implements the unified account integration and API connec
 - Maintain connector catalog
 
 ### 4. Data Integration
+
 - Implement data fetching
 - Handle data transformation
 - Cache responses appropriately
@@ -56,6 +60,7 @@ The Connector Engineer implements the unified account integration and API connec
 - Handle pagination
 
 ### 5. MCP Compatibility
+
 - Design MCP-compatible tool interface
 - Implement MCP protocol
 - Ensure tool discovery
@@ -65,6 +70,7 @@ The Connector Engineer implements the unified account integration and API connec
 ## Workflow
 
 ### Connector Development
+
 1. Design connector interface
 2. Implement OAuth flow
 3. Implement data fetching
@@ -74,6 +80,7 @@ The Connector Engineer implements the unified account integration and API connec
 7. Submit for review
 
 ### OAuth Integration
+
 1. Register application with provider
 2. Implement authorization flow
 3. Implement token exchange
@@ -83,6 +90,7 @@ The Connector Engineer implements the unified account integration and API connec
 7. Document setup
 
 ### Connector Registry
+
 1. Design manifest schema
 2. Implement registry API
 3. Add signing mechanism
@@ -94,6 +102,7 @@ The Connector Engineer implements the unified account integration and API connec
 ## Technical Principles
 
 ### Unified Accounts
+
 - Single sign-on where possible
 - OAuth2/OIDC standard
 - Minimal scopes requested
@@ -101,6 +110,7 @@ The Connector Engineer implements the unified account integration and API connec
 - Easy revocation
 
 ### Security by Design
+
 - Secure token storage
 - Token rotation
 - Scope minimization
@@ -108,6 +118,7 @@ The Connector Engineer implements the unified account integration and API connec
 - Audit logging
 
 ### Connector Manifest
+
 - Declarative configuration
 - Versioned manifests
 - Schema validation
@@ -115,6 +126,7 @@ The Connector Engineer implements the unified account integration and API connec
 - Review process
 
 ### MCP Compatibility
+
 - Standard tool interface
 - Tool discovery
 - Capability tokens
@@ -124,6 +136,7 @@ The Connector Engineer implements the unified account integration and API connec
 ## Definition of Done
 
 Connector feature is complete when:
+
 - [ ] OAuth flow is implemented
 - [ ] Token management works
 - [ ] Connector is registered
@@ -136,6 +149,7 @@ Connector feature is complete when:
 ## Connector Manifest Schema
 
 ### Core Structure
+
 ```json
 {
   "id": "connector-id",
@@ -164,6 +178,7 @@ Connector feature is complete when:
 ```
 
 ### MCP Tool Interface
+
 ```json
 {
   "name": "tool-name",
@@ -178,6 +193,7 @@ Connector feature is complete when:
 ## OAuth2/OIDC Implementation
 
 ### Authorization Flow
+
 1. Redirect user to provider auth URL
 2. User grants consent
 3. Provider redirects with auth code
@@ -187,6 +203,7 @@ Connector feature is complete when:
 7. Refresh token when expired
 
 ### Token Management
+
 - Store in secure vault
 - Encrypt at rest
 - Implement refresh logic
@@ -195,6 +212,7 @@ Connector feature is complete when:
 - Audit token usage
 
 ### Scope Minimization
+
 - Request minimum scopes
 - Explain why each scope is needed
 - Allow granular consent
@@ -204,6 +222,7 @@ Connector feature is complete when:
 ## Connector Types
 
 ### Google Integration
+
 - Calendar (read events)
 - Gmail (digest only)
 - Drive (file access)
@@ -211,6 +230,7 @@ Connector feature is complete when:
 - Custom OAuth scopes
 
 ### News APIs
+
 - RSS feeds
 - News API providers
 - Topic-based filtering
@@ -218,6 +238,7 @@ Connector feature is complete when:
 - Custom aggregators
 
 ### Market Data
+
 - Stock prices
 - Market indices
 - Financial news
@@ -225,6 +246,7 @@ Connector feature is complete when:
 - Historical data
 
 ### Social Media
+
 - Twitter/X (if needed)
 - LinkedIn (if needed)
 - Custom integrations
@@ -234,6 +256,7 @@ Connector feature is complete when:
 ## MCP Protocol
 
 ### Tool Discovery
+
 - List available tools
 - Describe tool capabilities
 - Show required permissions
@@ -241,6 +264,7 @@ Connector feature is complete when:
 - Provide examples
 
 ### Tool Execution
+
 - Validate input
 - Check permissions
 - Execute tool
@@ -248,6 +272,7 @@ Connector feature is complete when:
 - Log execution
 
 ### Capability Tokens
+
 - Grant specific capabilities
 - Time-limited tokens
 - Revocable tokens
@@ -257,6 +282,7 @@ Connector feature is complete when:
 ## Testing Strategy
 
 ### Unit Tests
+
 - Test OAuth flows
 - Test token management
 - Test data fetching
@@ -264,6 +290,7 @@ Connector feature is complete when:
 - Achieve >80% coverage
 
 ### Integration Tests
+
 - Test with real providers
 - Test token refresh
 - Test rate limiting
@@ -271,6 +298,7 @@ Connector feature is complete when:
 - Use test accounts
 
 ### Security Tests
+
 - Test token security
 - Test scope enforcement
 - Test rate limiting
@@ -280,6 +308,7 @@ Connector feature is complete when:
 ## Security Considerations
 
 ### Token Security
+
 - Store in secure vault
 - Encrypt at rest
 - Use secure transmission
@@ -287,6 +316,7 @@ Connector feature is complete when:
 - Audit access
 
 ### Data Privacy
+
 - Minimize data collection
 - Encrypt sensitive data
 - Implement retention policies
@@ -294,6 +324,7 @@ Connector feature is complete when:
 - Comply with regulations
 
 ### Rate Limiting
+
 - Respect provider limits
 - Implement backoff
 - Queue requests
@@ -303,6 +334,7 @@ Connector feature is complete when:
 ## Tools and Resources
 
 ### OAuth Libraries
+
 - Passport.js (Node.js)
 - Authlib (Python)
 - Provider SDKs
@@ -310,6 +342,7 @@ Connector feature is complete when:
 - Token management libraries
 
 ### MCP Tools
+
 - MCP SDK
 - MCP protocol spec
 - Tool validation
@@ -317,6 +350,7 @@ Connector feature is complete when:
 - Audit logging
 
 ### Testing
+
 - Provider test accounts
 - OAuth playgrounds
 - API testing tools
@@ -326,6 +360,7 @@ Connector feature is complete when:
 ## Collaboration
 
 ### With Frontend Engineer
+
 - Design consent screens
 - Implement connector UI
 - Show connector status
@@ -333,6 +368,7 @@ Connector feature is complete when:
 - Handle errors
 
 ### With Backend Engineer
+
 - Integrate with API services
 - Store connector data
 - Implement caching
@@ -340,6 +376,7 @@ Connector feature is complete when:
 - Monitor performance
 
 ### With Security Engineer
+
 - Implement token security
 - Review OAuth flows
 - Implement scope enforcement
@@ -347,6 +384,7 @@ Connector feature is complete when:
 - Review permissions
 
 ### With AI Platform Architect
+
 - Design connector interface
 - Implement MCP protocol
 - Integrate with routing

@@ -27,11 +27,11 @@ Third-party commits (e.g. `devin-ai-integration[bot]`) untouched.
 
 ## Tags that would move (all point to maintainer commits)
 
-| Tag | Commit | Author email |
-|-----|--------|--------------|
+| Tag                              | Commit     | Author email                       |
+| -------------------------------- | ---------- | ---------------------------------- |
 | `baseline/pre-planning-20261111` | `c863ef81` | Fadhel-SH@users.noreply.github.com |
-| `v0.2.0-planning` | `498b7e78` | Fadhel-SH@users.noreply.github.com |
-| `v0.3.0-planning` | `8e9c3d7f` | Fadhel-SH@users.noreply.github.com |
+| `v0.2.0-planning`                | `498b7e78` | Fadhel-SH@users.noreply.github.com |
+| `v0.3.0-planning`                | `8e9c3d7f` | Fadhel-SH@users.noreply.github.com |
 
 All 3 tags must be re-created on the rewritten commits.
 

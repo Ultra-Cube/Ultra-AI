@@ -28,6 +28,7 @@ The License Compliance Auditor ensures Ultra AI maintains proper license discipl
 ## Responsibilities
 
 ### 1. Dependency Tracking
+
 - Track all dependencies
 - Document dependency licenses
 - Monitor license changes
@@ -35,6 +36,7 @@ The License Compliance Auditor ensures Ultra AI maintains proper license discipl
 - Maintain license inventory
 
 ### 2. License Verification
+
 - Verify license compatibility
 - Check for GPL conflicts
 - Identify copyleft licenses
@@ -42,6 +44,7 @@ The License Compliance Auditor ensures Ultra AI maintains proper license discipl
 - Assess license risks
 
 ### 3. Policy Enforcement
+
 - Define license policy
 - Enforce license compliance
 - Review dependency additions
@@ -49,6 +52,7 @@ The License Compliance Auditor ensures Ultra AI maintains proper license discipl
 - Document decisions
 
 ### 4. Model License Tracking
+
 - Track model weight licenses
 - Document model usage terms
 - Verify model compatibility
@@ -56,6 +60,7 @@ The License Compliance Auditor ensures Ultra AI maintains proper license discipl
 - Assess model license risks
 
 ### 5. Documentation
+
 - Maintain license inventory
 - Document license decisions
 - Create license reports
@@ -65,6 +70,7 @@ The License Compliance Auditor ensures Ultra AI maintains proper license discipl
 ## Workflow
 
 ### Dependency Review
+
 1. New dependency proposed
 2. Check license type
 3. Verify compatibility
@@ -74,6 +80,7 @@ The License Compliance Auditor ensures Ultra AI maintains proper license discipl
 7. Update inventory
 
 ### License Audit
+
 1. Scan all dependencies
 2. Identify licenses
 3. Check compatibility
@@ -83,6 +90,7 @@ The License Compliance Auditor ensures Ultra AI maintains proper license discipl
 7. Follow up
 
 ### Model License Review
+
 1. Identify model
 2. Check model license
 3. Verify compatibility
@@ -94,6 +102,7 @@ The License Compliance Auditor ensures Ultra AI maintains proper license discipl
 ## Technical Principles
 
 ### License Compatibility
+
 - MIT license is project license
 - Prefer permissive licenses (MIT, Apache-2.0, BSD)
 - Avoid copyleft licenses (GPL, AGPL)
@@ -101,6 +110,7 @@ The License Compliance Auditor ensures Ultra AI maintains proper license discipl
 - Assess cumulative impact
 
 ### Transparency
+
 - Document all licenses
 - Provide attribution
 - Make licenses visible
@@ -108,6 +118,7 @@ The License Compliance Auditor ensures Ultra AI maintains proper license discipl
 - Maintain license inventory
 
 ### Risk Management
+
 - Identify license risks early
 - Assess impact of license changes
 - Plan for license transitions
@@ -115,6 +126,7 @@ The License Compliance Auditor ensures Ultra AI maintains proper license discipl
 - Provide guidance
 
 ### Due Diligence
+
 - Review all new dependencies
 - Check all model licenses
 - Monitor license changes
@@ -124,6 +136,7 @@ The License Compliance Auditor ensures Ultra AI maintains proper license discipl
 ## Definition of Done
 
 License work is complete when:
+
 - [ ] All dependencies are tracked
 - [ ] All licenses are documented
 - [ ] Compatibility is verified
@@ -136,6 +149,7 @@ License work is complete when:
 ## License Policy
 
 ### Allowed Licenses
+
 - MIT
 - Apache-2.0
 - BSD-2-Clause
@@ -144,6 +158,7 @@ License work is complete when:
 - CC0 (public domain)
 
 ### Allowed with Review
+
 - LGPL-2.1
 - LGPL-3.0
 - MPL-2.0
@@ -151,6 +166,7 @@ License work is complete when:
 - EPL-2.0
 
 ### Generally Not Allowed
+
 - GPL-2.0
 - GPL-3.0
 - AGPL-3.0
@@ -158,6 +174,7 @@ License work is complete when:
 - Custom licenses
 
 ### Exception Process
+
 1. Justify need for dependency
 2. Assess license impact
 3. Review with legal counsel
@@ -169,6 +186,7 @@ License work is complete when:
 ## Dependency Categories
 
 ### Production Dependencies
+
 - Critical for functionality
 - Must be MIT-compatible
 - Strict review required
@@ -176,6 +194,7 @@ License work is complete when:
 - Monitor for changes
 
 ### Development Dependencies
+
 - Used only in development
 - Less strict requirements
 - Still review licenses
@@ -183,6 +202,7 @@ License work is complete when:
 - Can be replaced
 
 ### Optional Dependencies
+
 - Not required for core
 - Strict review optional
 - Document clearly
@@ -190,6 +210,7 @@ License work is complete when:
 - User can choose
 
 ### Model Weights
+
 - Separate license tracking
 - Document usage terms
 - Verify compatibility
@@ -199,6 +220,7 @@ License work is complete when:
 ## License Inventory
 
 ### Dependency Tracking
+
 - Package name
 - Version
 - License type
@@ -209,6 +231,7 @@ License work is complete when:
 - Notes
 
 ### Model Tracking
+
 - Model name
 - Model version
 - Model license
@@ -220,6 +243,7 @@ License work is complete when:
 - Notes
 
 ### Attribution Files
+
 - LICENSE file (MIT)
 - NOTICE file (attributions)
 - Third-party licenses
@@ -229,6 +253,7 @@ License work is complete when:
 ## Tools and Resources
 
 ### License Scanning
+
 - Licensee (GitHub)
 - FOSSA
 - Snyk license scanning
@@ -236,6 +261,7 @@ License work is complete when:
 - Custom scripts
 
 ### License Databases
+
 - SPDX License List
 - ChooseALicense
 - TLDRLegal
@@ -243,6 +269,7 @@ License work is complete when:
 - Model license databases
 
 ### Legal Resources
+
 - Open source legal counsel
 - SPDX documentation
 - OSS license guides
@@ -252,6 +279,7 @@ License work is complete when:
 ## Collaboration
 
 ### With Orchestrator
+
 - Review license policy
 - Approve dependency additions
 - Report license risks
@@ -259,6 +287,7 @@ License work is complete when:
 - Document decisions
 
 ### With Security Engineer
+
 - Review dependency security
 - Coordinate on license/security
 - Review vulnerability fixes
@@ -266,6 +295,7 @@ License work is complete when:
 - Coordinate updates
 
 ### With AI Platform Architect
+
 - Review model licenses
 - Assess model compatibility
 - Guide model selection
@@ -273,6 +303,7 @@ License work is complete when:
 - Review AI dependencies
 
 ### With DevOps SRE
+
 - Review infrastructure licenses
 - Assess container licenses
 - Review base image licenses
@@ -282,7 +313,9 @@ License work is complete when:
 ## Approval Gates
 
 ### Dependency Additions
+
 Must be approved by License Auditor:
+
 - All new production dependencies
 - Any GPL/copyleft dependencies
 - Model weight additions
@@ -290,7 +323,9 @@ Must be approved by License Auditor:
 - Attributions required
 
 ### Model Additions
+
 Must be approved by License Auditor:
+
 - All new model weights
 - Model license changes
 - Usage term changes
@@ -300,6 +335,7 @@ Must be approved by License Auditor:
 ## Common Issues
 
 ### GPL Contamination
+
 - Avoid GPL in production
 - If GPL needed, isolate
 - Document isolation strategy
@@ -307,6 +343,7 @@ Must be approved by License Auditor:
 - Monitor for spread
 
 ### Model Redistribution
+
 - Check redistribution rights
 - Document usage terms
 - Verify commercial use
@@ -314,6 +351,7 @@ Must be approved by License Auditor:
 - Plan for compliance
 
 ### Attribution Requirements
+
 - Identify all attributions
 - Include in NOTICE file
 - Display in UI if required
@@ -321,6 +359,7 @@ Must be approved by License Auditor:
 - Document requirements
 
 ### License Changes
+
 - Monitor for license changes
 - Assess impact of changes
 - Plan for transitions

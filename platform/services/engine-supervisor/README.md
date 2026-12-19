@@ -35,7 +35,7 @@ status surface consumed by `desktop-bridge` and the control center.
 - **Injectable I/O**: `ProcessRunner` and `FetchLike` ports keep the
   supervisor testable without real processes or network.
 - **State machine**: `stopped → starting → running ⇄ degraded → failed →
-  stopping → stopped`. Unexpected exits mark the engine `failed` with the
+stopping → stopped`. Unexpected exits mark the engine `failed` with the
   exit code/signal in `lastError`.
 - **Health loop**: after a successful startup probe, a timer probes every
   `healthIntervalMs` (default 5s). Probes time out at `healthTimeoutMs`.

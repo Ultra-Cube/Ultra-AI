@@ -20,12 +20,13 @@
 -->
 
 ---
-description: Prepare the planning & study release — additions-only branch, tag, notes, bundle.
----
+
+## description: Prepare the planning & study release — additions-only branch, tag, notes, bundle.
 
 # /ultra-release
 
 Prepare S3 release (requires owner approval — R2):
+
 1. Confirm branch `release/planning-study` from baseline tag; only additions under brain-stack/, brain-stack/memory/planning/, brain-stack/memory/diagrams/, legal/, infrastructure/automation/, manifests, PLANNING_RELEASE_NOTES.md.
 2. Run verify-additive + verify-tag; both must be OK.
 3. Draft PLANNING_RELEASE_NOTES.md: included artifacts, deliberately unchanged files, known gaps (F2 gitlinks, F3 no LICENSE/lockfile, F4 unverifiable tests, F9 Skales BSL), verification instructions.

@@ -26,13 +26,13 @@ n8n (:5678). Each team has a defined roster, trigger, and deliverable.
 Definitions are declarative; activation is via the `/api/agents` registry
 and n8n workflow schedules.
 
-| Team | Role | Trigger | Deliverable |
-|------|------|---------|-------------|
-| **Dot** | Ongoing ops assistant | Continuous / scheduled | Daily status digest, anomaly flags |
-| **Muse** | Personal assistant | On-demand chat | Personal task help, notes, reminders |
-| **Grok Bot** | AI-team coordinator | Event (PR/issue/model event) | Coordination summaries, routing decisions |
-| **SkillTree** | Per-department teams | Scheduled per dept | Department skill audits, capability reports |
-| **AnyModelBot** | Background code review | CI hook / schedule | Review findings, model-quality scores |
+| Team            | Role                   | Trigger                      | Deliverable                                 |
+| --------------- | ---------------------- | ---------------------------- | ------------------------------------------- |
+| **Dot**         | Ongoing ops assistant  | Continuous / scheduled       | Daily status digest, anomaly flags          |
+| **Muse**        | Personal assistant     | On-demand chat               | Personal task help, notes, reminders        |
+| **Grok Bot**    | AI-team coordinator    | Event (PR/issue/model event) | Coordination summaries, routing decisions   |
+| **SkillTree**   | Per-department teams   | Scheduled per dept           | Department skill audits, capability reports |
+| **AnyModelBot** | Background code review | CI hook / schedule           | Review findings, model-quality scores       |
 
 ## Wiring
 

@@ -20,21 +20,24 @@
 -->
 
 ---
+
 name: security
 domain: security
 skills_whitelist:
-  - threat-model
-  - guardrails
-  - license-audit
-  - sbom
-  - evidence-report
-  - preservation-guard
-token_budget: { prompt: 48000, completion: 8192 }
-model_prefs: { tier: reasoning, fallbacks: [ultra-ai/auto] }
-workflow: [classify, scope, analyze, report, remediate-via-dev]
-device_budget: { cpu: medium, ram_mb: 2048, gpu: false }
-apps: [filesystem, github-readonly]
-gates: [read-only-analysis, no-exploits, report-before-fix]
+
+- threat-model
+- guardrails
+- license-audit
+- sbom
+- evidence-report
+- preservation-guard
+  token_budget: { prompt: 48000, completion: 8192 }
+  model_prefs: { tier: reasoning, fallbacks: [ultra-ai/auto] }
+  workflow: [classify, scope, analyze, report, remediate-via-dev]
+  device_budget: { cpu: medium, ram_mb: 2048, gpu: false }
+  apps: [filesystem, github-readonly]
+  gates: [read-only-analysis, no-exploits, report-before-fix]
+
 ---
 
 # Environment: security

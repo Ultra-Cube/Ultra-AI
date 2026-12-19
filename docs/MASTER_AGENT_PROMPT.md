@@ -76,17 +76,18 @@ Before touching code, present these options and record answers in
    run proceeds around them.
 
 ## CREW — agent roles (spawn as subagents where the harness supports it;
+
 otherwise execute sequentially in this order)
 
-| Agent | Role | Owns |
-|---|---|---|
-| A01 | Memory & reconciliation | `brain-stack/memory/**`, `ULTRA_AI_TODO.md`, docs/planning |
-| A03 | Architect / ADRs | `docs/adr/**`, contract surfaces |
-| A04 | Legal & licence | licence matrix, THIRD_PARTY, SBOM |
-| A09 | Experience / frontend | `platform/frontend/**` |
-| A13 | Integrations | `platform/services/**`, bridges, sidecars |
-| A14 | QA / verification | tests, contract suites, HTTP+browser checks |
-| A15 | Docs & releases | README, status.md, release assets |
+| Agent | Role                    | Owns                                                       |
+| ----- | ----------------------- | ---------------------------------------------------------- |
+| A01   | Memory & reconciliation | `brain-stack/memory/**`, `ULTRA_AI_TODO.md`, docs/planning |
+| A03   | Architect / ADRs        | `docs/adr/**`, contract surfaces                           |
+| A04   | Legal & licence         | licence matrix, THIRD_PARTY, SBOM                          |
+| A09   | Experience / frontend   | `platform/frontend/**`                                     |
+| A13   | Integrations            | `platform/services/**`, bridges, sidecars                  |
+| A14   | QA / verification       | tests, contract suites, HTTP+browser checks                |
+| A15   | Docs & releases         | README, status.md, release assets                          |
 
 ## PHASE 1 — Reconciliation & memory (A01+A15, ~45 min)
 
@@ -178,15 +179,15 @@ otherwise execute sequentially in this order)
 
 ## Appendix — what this prompt covers from the owner's notes
 
-| Owner note | Covered by |
-|---|---|
-| 1. Review all edits vs prior plan, merge into updated plan | Phase 1 + `PLAN_RECONCILIATION` |
-| 2. Full project memory, git-commit review, OSS research, internal build | Phases 1–2 |
-| 3. (notes header) | — |
-| 4. Kombai logo (dark gray + orange electron dots, Ultra Zone style) + dashboard redesign with aion-ui/web3ui patterns | Phase 3 |
-| 5. Merge hermes/obsidian/omniroute/n8n as updatable embedded apps | Phases 2 + 4 |
-| 6. Open WebUI as the new dashboard base | Phase 0.3 + Phase 3.4 |
-| 7. Multi-agent prompt with per-phase task lists | This document |
-| 8. 8-hour autonomous run, options asked up front | Phase 0 + HARD RULES |
-| 9. Check modifications to the previous plan | Phase 1.2 |
-| 10. Prior detailed plans lost/ignored → full review prompt | Phase 1 + this doc |
+| Owner note                                                                                                            | Covered by                      |
+| --------------------------------------------------------------------------------------------------------------------- | ------------------------------- |
+| 1. Review all edits vs prior plan, merge into updated plan                                                            | Phase 1 + `PLAN_RECONCILIATION` |
+| 2. Full project memory, git-commit review, OSS research, internal build                                               | Phases 1–2                      |
+| 3. (notes header)                                                                                                     | —                               |
+| 4. Kombai logo (dark gray + orange electron dots, Ultra Zone style) + dashboard redesign with aion-ui/web3ui patterns | Phase 3                         |
+| 5. Merge hermes/obsidian/omniroute/n8n as updatable embedded apps                                                     | Phases 2 + 4                    |
+| 6. Open WebUI as the new dashboard base                                                                               | Phase 0.3 + Phase 3.4           |
+| 7. Multi-agent prompt with per-phase task lists                                                                       | This document                   |
+| 8. 8-hour autonomous run, options asked up front                                                                      | Phase 0 + HARD RULES            |
+| 9. Check modifications to the previous plan                                                                           | Phase 1.2                       |
+| 10. Prior detailed plans lost/ignored → full review prompt                                                            | Phase 1 + this doc              |

@@ -33,8 +33,7 @@ interface Provider {
 const statusBadge = (status: string) => {
   if (status === 'active')
     return 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40';
-  if (status === 'error')
-    return 'bg-red-500/15 text-red-300 border-red-500/40';
+  if (status === 'error') return 'bg-red-500/15 text-red-300 border-red-500/40';
   return 'bg-slate-500/15 text-slate-300 border-slate-500/40';
 };
 

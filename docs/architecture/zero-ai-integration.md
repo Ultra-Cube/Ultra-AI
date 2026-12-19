@@ -54,17 +54,17 @@ flowchart LR
 
 ## Layer Responsibilities
 
-| Layer | Responsibility | Primary Scope |
-| --- | --- | --- |
-| ZeroAI UI | Local control surface for the assistant | WSL device |
-| Speech-to-Text | Convert speech to text locally | WSL device |
-| Memory Layer | Store conversation state, preferences, and task history | Local-first with optional sync |
-| Brain and Policy | Decide the next action and routing path | Local device |
-| OpenClaw | Route requests to a local model, workflow, tool, or Ultra AI | Control plane |
-| Local Model Layer | Run Ollama by default and AirLLM later for heavier workloads | Local inference |
-| n8n | Execute repeatable automations and orchestration | Workflow backbone |
-| Local Tools and Apps | Open files, launch apps, run local utilities | Device actions |
-| Ultra AI Cloud and Network | Distributed and shared capabilities beyond the device | Network platform |
+| Layer                      | Responsibility                                               | Primary Scope                  |
+| -------------------------- | ------------------------------------------------------------ | ------------------------------ |
+| ZeroAI UI                  | Local control surface for the assistant                      | WSL device                     |
+| Speech-to-Text             | Convert speech to text locally                               | WSL device                     |
+| Memory Layer               | Store conversation state, preferences, and task history      | Local-first with optional sync |
+| Brain and Policy           | Decide the next action and routing path                      | Local device                   |
+| OpenClaw                   | Route requests to a local model, workflow, tool, or Ultra AI | Control plane                  |
+| Local Model Layer          | Run Ollama by default and AirLLM later for heavier workloads | Local inference                |
+| n8n                        | Execute repeatable automations and orchestration             | Workflow backbone              |
+| Local Tools and Apps       | Open files, launch apps, run local utilities                 | Device actions                 |
+| Ultra AI Cloud and Network | Distributed and shared capabilities beyond the device        | Network platform               |
 
 ## Routing Rules
 

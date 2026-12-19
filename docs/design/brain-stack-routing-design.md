@@ -100,9 +100,9 @@ Extend `models/model-zoo.yaml` — per-candidate fields:
 ```yaml
 strengths: [reasoning, code, arabic, vision, tool-calling, speed]
 specialties: [backend, frontend, security-audit, legal, arabic-nlp]
-max_complexity: low|medium|high          # ceiling from complexity-evaluator
+max_complexity: low|medium|high # ceiling from complexity-evaluator
 cost_tier: free|local|cheap|premium
-data_class: public|internal|confidential  # feeds model-policy rules
+data_class: public|internal|confidential # feeds model-policy rules
 ```
 
 - **Router rule (extends `model-policy` skill + gateway):**
@@ -123,12 +123,12 @@ data_class: public|internal|confidential  # feeds model-policy rules
 New workspace package `platform/core` (`@ultra-ai/core`) — deliberately
 thin (~500-800 LOC target):
 
-| Module | Responsibility |
-| --- | --- |
-| `classify.ts` | wraps complexity-evaluator + skill-classifier contracts |
-| `resolve.ts` | loads registries → emits `RouteDecision` |
-| `route-decision.ts` | schema + validation (zod) + logging hook |
-| `capabilities.ts` | serves the capability map (§5) |
+| Module              | Responsibility                                          |
+| ------------------- | ------------------------------------------------------- |
+| `classify.ts`       | wraps complexity-evaluator + skill-classifier contracts |
+| `resolve.ts`        | loads registries → emits `RouteDecision`                |
+| `route-decision.ts` | schema + validation (zod) + logging hook                |
+| `capabilities.ts`   | serves the capability map (§5)                          |
 
 - **No LLM calls inside core** for tier-(a) paths; LLM fallback calls go
   through the gateway like everything else.
@@ -163,7 +163,7 @@ New generated artifact `brain-stack/capabilities/capability-map.yaml` +
   `agents/teams/*.yaml`, `mcp/mcp.json`, `workflows/`, Open WebUI control
   tools, core-api routes (`docs/audit/api-catalogue.md`).
 - **Schema:** `capability → {skills[], models[], agents[], tools[],
-  environments[], entry_points[]}`.
+environments[], entry_points[]}`.
 - **Generator:** `node scripts/gen-capability-map.mjs` (same pattern as
   `gen-team-artifacts.mjs`); `--check` mode for CI drift detection.
 - **Served by:** `ultra-ai-core.getCapabilities()` → powers skill-classifier
@@ -179,7 +179,7 @@ Design:
 
 - **`subagent` contract** in `agents/protocol.md` (new): a sub-agent =
   `{parent_task_id, role, skills_subset, model_req, budget, owned_paths,
-  return_contract}`.
+return_contract}`.
 - **Spawn rule:** complexity ≥ 66 OR domain requires parallel tracks →
   a00-orchestrator may fan out to a-sub profile (subset of the 16, e.g.
   a03-architect for design review, a14-qa-security for audit) via Hermes
@@ -194,16 +194,16 @@ Design:
 New directory `brain-stack/environments/` — one `ENVIRONMENT.md` per work
 environment. Initial set (owner's examples + obvious gaps):
 
-| File | Environment | Key constraints |
-| --- | --- | --- |
-| `development.md` | dev | Node 24/nvm, turbo `--concurrency=30`, WSL 12GB cap, lint+type-check gates, no prod deploys |
-| `design.md` | design | overlay MCP, brand tokens `ultra-theme.css`, no backend calls, asset outputs to `platform/frontend/public` |
-| `editing.md` | media/editing | ffmpeg/remotion skills, file-size budgets, no cloud uploads without gate |
-| `qa.md` | testing/QA | playwright, evidence-report required, no source edits |
-| `business.md` | business/ops | read-mostly, legal-auditor for contracts, no code changes |
-| `research.md` | research/docs | docs-router skill mandatory for *.md, citation rules |
-| `security.md` | security audit | 007 skill, read-only + report artifacts, no exploits |
-| `devops.md` | infra/deploy | docker/compose only, port-matrix checks, owner approval for restarts |
+| File             | Environment    | Key constraints                                                                                            |
+| ---------------- | -------------- | ---------------------------------------------------------------------------------------------------------- |
+| `development.md` | dev            | Node 24/nvm, turbo `--concurrency=30`, WSL 12GB cap, lint+type-check gates, no prod deploys                |
+| `design.md`      | design         | overlay MCP, brand tokens `ultra-theme.css`, no backend calls, asset outputs to `platform/frontend/public` |
+| `editing.md`     | media/editing  | ffmpeg/remotion skills, file-size budgets, no cloud uploads without gate                                   |
+| `qa.md`          | testing/QA     | playwright, evidence-report required, no source edits                                                      |
+| `business.md`    | business/ops   | read-mostly, legal-auditor for contracts, no code changes                                                  |
+| `research.md`    | research/docs  | docs-router skill mandatory for \*.md, citation rules                                                      |
+| `security.md`    | security audit | 007 skill, read-only + report artifacts, no exploits                                                       |
+| `devops.md`      | infra/deploy   | docker/compose only, port-matrix checks, owner approval for restarts                                       |
 
 **ENVIRONMENT.md schema (uniform):**
 
@@ -211,11 +211,11 @@ environment. Initial set (owner's examples + obvious gaps):
 ---
 name: development
 domain: dev
-skills_whitelist: [..]        # or skills_blacklist
-token_budget: {prompt: N, completion: N}
-model_prefs: {tier: local-first, fallbacks: [..]}
+skills_whitelist: [..] # or skills_blacklist
+token_budget: { prompt: N, completion: N }
+model_prefs: { tier: local-first, fallbacks: [..] }
 workflow: [steps]
-device_budget: {cpu: , ram_mb: , gpu: false}
+device_budget: { cpu, ram_mb, gpu: false }
 apps: [tools/services allowed]
 gates: [required approvals]
 ---
@@ -229,16 +229,16 @@ gates: [required approvals]
 
 ## 8. Build order (proposed)
 
-| Step | Deliverable | Depends on |
-| --- | --- | --- |
-| W-1 | `environments/` + `general.md` + 2 exemplars (development, qa) | — |
-| W-2 | `complexity-evaluator` skill + `score.ts` in core | W-1 |
-| W-3 | `skill-classifier` skill + generated `skills/index.json` | W-2 |
-| W-4 | model-zoo strength fields + router rule in model-policy | W-2 |
-| W-5 | `@ultra-ai/core` package + `/route` endpoint + repoint `route_task` | W-2..W-4 |
-| W-6 | `gen-capability-map.mjs` + capabilities tab data | W-3 |
-| W-7 | subagent protocol + profiles template + orchestrator dispatch rule | W-5 |
-| W-8 | remaining environment files + docs | W-1 |
+| Step | Deliverable                                                         | Depends on |
+| ---- | ------------------------------------------------------------------- | ---------- |
+| W-1  | `environments/` + `general.md` + 2 exemplars (development, qa)      | —          |
+| W-2  | `complexity-evaluator` skill + `score.ts` in core                   | W-1        |
+| W-3  | `skill-classifier` skill + generated `skills/index.json`            | W-2        |
+| W-4  | model-zoo strength fields + router rule in model-policy             | W-2        |
+| W-5  | `@ultra-ai/core` package + `/route` endpoint + repoint `route_task` | W-2..W-4   |
+| W-6  | `gen-capability-map.mjs` + capabilities tab data                    | W-3        |
+| W-7  | subagent protocol + profiles template + orchestrator dispatch rule  | W-5        |
+| W-8  | remaining environment files + docs                                  | W-1        |
 
 Each step independently shippable; W-1/W-2 deliver value alone (env
 profiles + complexity scoring usable by humans and runtimes even before

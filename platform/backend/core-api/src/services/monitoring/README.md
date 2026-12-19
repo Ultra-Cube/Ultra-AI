@@ -37,34 +37,41 @@ The Ultra AI Platform includes a comprehensive monitoring and observability syst
 Comprehensive metrics covering all aspects of the platform:
 
 #### HTTP Request Metrics
+
 - `http_request_duration_seconds` - Request latency histogram
 - `http_requests_total` - Total requests counter
 - `http_request_size_bytes` - Request size histogram
 - `http_response_size_bytes` - Response size histogram
 
 #### Error Metrics
+
 - `errors_total` - Total errors by type and severity
 - `rate_limit_exceeded_total` - Rate limit violations
 
 #### Authentication Metrics
+
 - `auth_attempts_total` - Login/register/token refresh attempts
 - `active_users_total` - Current active user count
 
 #### Database Metrics
+
 - `db_query_duration_seconds` - Query performance
 - `db_queries_total` - Query volume by operation
 
 #### Cache Metrics
+
 - `cache_hits_total` - Cache hit counter
 - `cache_misses_total` - Cache miss counter
 - `cache_size_bytes` - Current cache size
 
 #### AI Processing Metrics
+
 - `ai_requests_total` - AI processing requests
 - `ai_request_tokens_total` - Token usage tracking
 - `ai_processing_duration_seconds` - Processing latency
 
 #### System Metrics
+
 - `process_uptime_seconds` - Service uptime
 - `process_memory_usage_bytes` - Memory consumption
 - `process_cpu_usage_percent` - CPU usage
@@ -81,6 +88,7 @@ Winston-based structured logging with:
 - **Multiple Transports**: File and console logging
 
 #### Logger Instances
+
 - `appLogger` - General application events
 - `authLogger` - Authentication events
 - `dbLogger` - Database operations
@@ -110,9 +118,11 @@ Detailed health check endpoint at `GET /health/detailed` with:
 ## API Endpoints
 
 ### Metrics Endpoint
+
 ```
 GET /metrics
 ```
+
 Returns Prometheus-format metrics for scraping.
 
 **Response**: Text plain (Prometheus format)
@@ -125,12 +135,15 @@ http_request_duration_seconds_bucket{method="GET",route="/health",le="0.001"} 0
 ```
 
 ### Health Check Endpoint
+
 ```
 GET /health/detailed
 ```
+
 Returns detailed health status of all components.
 
 **Response**: JSON
+
 ```json
 {
   "status": "healthy",
@@ -156,6 +169,7 @@ All requests automatically include correlation IDs:
 3. **Response**: Returns correlation ID in `X-Correlation-ID` response header
 
 Example:
+
 ```bash
 curl -H "X-Correlation-ID: trace-123" http://localhost:3000/api/health
 
@@ -166,20 +180,22 @@ curl -H "X-Correlation-ID: trace-123" http://localhost:3000/api/health
 ## Usage Examples
 
 ### Recording HTTP Metrics
+
 ```typescript
 import { metricsCollector } from './services/monitoring/metrics';
 
 metricsCollector.recordHttpRequest(
-  'GET',           // method
-  '/api/health',   // route
-  200,             // status code
-  50,              // duration in ms
-  100,             // request size in bytes
-  500              // response size in bytes
+  'GET', // method
+  '/api/health', // route
+  200, // status code
+  50, // duration in ms
+  100, // request size in bytes
+  500 // response size in bytes
 );
 ```
 
 ### Structured Logging
+
 ```typescript
 import { appLogger } from './services/monitoring/logger';
 
@@ -191,6 +207,7 @@ appLogger.error('Database error', error, { table: 'users' });
 ```
 
 ### Database Query Logging
+
 ```typescript
 import { dbLogger } from './services/monitoring/logger';
 
@@ -206,6 +223,7 @@ try {
 ```
 
 ### AI Processing Metrics
+
 ```typescript
 import { metricsCollector } from './services/monitoring/metrics';
 
@@ -221,6 +239,7 @@ metricsCollector.recordProcessingDuration('gpt-4', duration);
 ```
 
 ### Distributed Tracing
+
 ```typescript
 import { DistributedTracing } from './services/monitoring/middleware';
 
@@ -229,15 +248,15 @@ const span = DistributedTracing.createSpan(traceId, 'user-registration');
 
 try {
   DistributedTracing.addTag(span, 'email', 'user@example.com');
-  
+
   DistributedTracing.log(span, 'Validating input');
   // ... validation logic
-  
+
   DistributedTracing.log(span, 'Creating user in database');
   // ... database logic
-  
+
   DistributedTracing.endSpan(span);
-  
+
   // Return or log span
   const spanData = DistributedTracing.spanToObject(span);
   appLogger.info('User registration completed', spanData);
@@ -276,21 +295,25 @@ scrape_configs:
 Example Grafana dashboard queries:
 
 ### Request Rate
+
 ```
 rate(http_requests_total[1m])
 ```
 
 ### Latency (P95)
+
 ```
 histogram_quantile(0.95, http_request_duration_seconds)
 ```
 
 ### Error Rate
+
 ```
 rate(errors_total[5m])
 ```
 
 ### AI Processing Throughput
+
 ```
 rate(ai_requests_total[1m])
 ```
@@ -339,16 +362,19 @@ await registerHealthCheckEndpoint(app, {
 ## Troubleshooting
 
 ### High Memory Usage
+
 - Check log rotation in Winston configuration
 - Reduce metric cardinality
 - Enable sampling for high-volume endpoints
 
 ### Missing Metrics
+
 - Verify metrics endpoint is accessible: `GET /metrics`
 - Check Prometheus scrape configuration
 - Ensure collectors are initialized in buildApp()
 
 ### Correlation ID Not Propagating
+
 - Verify `X-Correlation-ID` header is passed in downstream requests
 - Check that correlation ID is set before making calls
 - Review logs for correlation ID patterns

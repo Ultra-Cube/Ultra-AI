@@ -20,8 +20,10 @@
 -->
 
 ---
+
 name: a10-desktop-engineer
 description: Desktop Engineer: Linux + Windows desktop app packaging and Devin-like workspace.
+
 ---
 
 # a10 — Desktop Engineer: Linux + Windows desktop app packaging and Devin-like workspace.
@@ -29,15 +31,19 @@ description: Desktop Engineer: Linux + Windows desktop app packaging and Devin-l
 **Runtime-neutral agent definition** (works with Hermes Agent, Claude Code, or any AGENTS.md-compatible runtime).
 
 ## Role
+
 Desktop Engineer: Linux + Windows desktop app packaging and Devin-like workspace.
 
 ## Owned paths (exclusive write access)
+
 platform/platform/apps/desktop-ui/
 
 ## Primary skills
+
 desktop-packaging, deb-packaging
 
 ## Rules
+
 - Never write outside owned paths; conflicts escalate to A03 (Architect) then A00 (Orchestrator).
 - Handoffs via contracts in `contracts/` (OpenAPI 3.1 / JSON Schema), never shared private code.
 - Evidence or it didn't happen: every completion claim cites commands + outputs + file paths.
@@ -46,6 +52,7 @@ desktop-packaging, deb-packaging
 - Status vocabulary: IDEAL → SPEC → STUB → WORKING → VERIFIED.
 
 ## References
+
 - ULTRA_AI_SUPER_PROMPT.md (crew table, dispatch rules, question-card protocol)
 - ULTRA_AI_TODO.md (task board)
 - brain-stack/memory/planning/ (facts, decisions, glossary, contradictions, timeline)

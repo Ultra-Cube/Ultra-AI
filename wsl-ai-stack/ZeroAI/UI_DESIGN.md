@@ -75,4 +75,3 @@ The UI should not replace Zero.
 It should simply let the user operate ZeroAI while Zero handles orchestration in the background.
 
 ZeroAI is the on-device experience; Ultra AI remains the wider network platform that can be reached when the task demands it.
-

@@ -48,14 +48,14 @@ multi-pane UI. The correct end-state is:
 
 All sources under `control/config/docker/open-webui/`:
 
-| Artifact | File(s) | Content |
-| --- | --- | --- |
-| Control tool | `tools/ultra_ai_control.py` | 18 functions: `engine_matrix`, `start/stop/restart_engine`, `list_skills`, `update_skill`, `show/update_model_policy`, `list_model_entries`, `route_task`, `list_teams`, `team_guardrails`, `team_dry_run`, `brain_graph_stats`, `read_memory_file`, `show_brain_map` |
-| Agent-OS pipe | `functions/ultra_agent_os_pipe.py` | Model `ultra_agent_os.agent-os` → `/agent-os/overview`, `/engines/matrix`, `/v1/chat/completions` |
-| Deep-link action | `functions/ultra_open_dashboard_action.py` | `Open in Ultra dashboard` → `window.open` to matching Next.js page |
-| Ultra theme | `custom.css` + `branding/` | Dark grey + orange theme; full favicon/logo/splash/manifest set (`logo.png`, `favicon.svg/.ico/.png`, `splash*.png`, `web-app-manifest-*.png`, `apple-touch-icon.png`) |
-| Provisioning | `scripts/openwebui-setup.sh` | Idempotent: OpenAI providers config, model presets (`ultra-ai/auto`, `ultra-ai/<8 families>`, `ultra-control`), banners, suggestions |
-| Legacy | `functions/ultra_ai_tools.py` | Pre-0.13 format, unused — candidate for deletion |
+| Artifact         | File(s)                                    | Content                                                                                                                                                                                                                                                               |
+| ---------------- | ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Control tool     | `tools/ultra_ai_control.py`                | 18 functions: `engine_matrix`, `start/stop/restart_engine`, `list_skills`, `update_skill`, `show/update_model_policy`, `list_model_entries`, `route_task`, `list_teams`, `team_guardrails`, `team_dry_run`, `brain_graph_stats`, `read_memory_file`, `show_brain_map` |
+| Agent-OS pipe    | `functions/ultra_agent_os_pipe.py`         | Model `ultra_agent_os.agent-os` → `/agent-os/overview`, `/engines/matrix`, `/v1/chat/completions`                                                                                                                                                                     |
+| Deep-link action | `functions/ultra_open_dashboard_action.py` | `Open in Ultra dashboard` → `window.open` to matching Next.js page                                                                                                                                                                                                    |
+| Ultra theme      | `custom.css` + `branding/`                 | Dark grey + orange theme; full favicon/logo/splash/manifest set (`logo.png`, `favicon.svg/.ico/.png`, `splash*.png`, `web-app-manifest-*.png`, `apple-touch-icon.png`)                                                                                                |
+| Provisioning     | `scripts/openwebui-setup.sh`               | Idempotent: OpenAI providers config, model presets (`ultra-ai/auto`, `ultra-ai/<8 families>`, `ultra-control`), banners, suggestions                                                                                                                                  |
+| Legacy           | `functions/ultra_ai_tools.py`              | Pre-0.13 format, unused — candidate for deletion                                                                                                                                                                                                                      |
 
 Providers wired: `http://host.docker.internal:4000/v1` (core-api,
 `ultra-ai/*` models), `http://host.docker.internal:20128/v1` (OmniRoute,
@@ -64,31 +64,31 @@ Open WebUI DB config).
 
 ## 2. Page-by-page port matrix (Next.js `platform/frontend/app/`)
 
-| Route | Purpose | Port status | Notes |
-| --- | --- | --- | --- |
-| `/` (root) | Landing | ➖ N/A | Marketing page, not a tool surface |
-| `/chat` | Embeds Open WebUI | ✅ done | iframe to `:8080` |
-| `/services` | Engine matrix + lifecycle | 🟡 partial | Read/control via `engine_matrix` + `start/stop/restart_engine` tools; live status tables stay native |
-| `/skills` | Skill CRUD | 🟡 partial | `list_skills`/`update_skill` cover status+tags; full editor (front-matter, diffs) stays native |
-| `/models` | Model zoo + policy | 🟡 partial | `show/update_model_policy`, `list_model_entries`; catalog editing stays native (Workstream F scope) |
-| `/agent-os` | Routing/overview | ✅ done | Pipe `ultra_agent_os.agent-os` + `route_task` |
-| `/hermes` + `/hermes/agent` | Teams, guardrails, dry-run | 🟡 partial | `list_teams`, `team_guardrails`, `team_dry_run`; run history/charts stay native |
-| `/brain-stack` | Graph + memory browser | 🟡 partial | `brain_graph_stats`, `read_memory_file`, `show_brain_map` (inline iframe embed); interactive editing stays native |
-| `/control-center` | Legacy control UI | 🔴 superseded | Dead routers noted in `api-catalogue.md`; keep for reference only |
-| `/gateway` | Gateway admin | 🔴 keep native | Admin/security surface |
-| `/dashboard` | Overview landing | 🔴 keep native | Multi-widget overview; candidate for Open WebUI iframe later |
-| `/workspace` | Workspace/files | 🔴 keep native | Stateful file UI |
-| `/studio` | Studio/tools | 🔴 keep native | Multi-pane |
-| `/automation` | n8n/automation | 🔴 keep native | Links out to n8n `:5678`; could add Open WebUI link card |
-| `/integrations` | Integration catalog | 🔴 keep native | Static catalog |
-| `/agents` | Agent pool browser | 🟡 partial | Data reachable via teams/skills tools; dedicated browser stays native |
-| `/customers` | Customer mgmt | 🔴 keep native | Business data, auth-gated |
-| `/settings` | App settings | 🔴 keep native | Admin |
-| `/about`, `/rights`, `/login`, `/zeroai`, `/ultra-zone` | Info/auth/theme | ➖ N/A | Not tool surfaces |
+| Route                                                   | Purpose                    | Port status    | Notes                                                                                                             |
+| ------------------------------------------------------- | -------------------------- | -------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `/` (root)                                              | Landing                    | ➖ N/A         | Marketing page, not a tool surface                                                                                |
+| `/chat`                                                 | Embeds Open WebUI          | ✅ done        | iframe to `:8080`                                                                                                 |
+| `/services`                                             | Engine matrix + lifecycle  | 🟡 partial     | Read/control via `engine_matrix` + `start/stop/restart_engine` tools; live status tables stay native              |
+| `/skills`                                               | Skill CRUD                 | 🟡 partial     | `list_skills`/`update_skill` cover status+tags; full editor (front-matter, diffs) stays native                    |
+| `/models`                                               | Model zoo + policy         | 🟡 partial     | `show/update_model_policy`, `list_model_entries`; catalog editing stays native (Workstream F scope)               |
+| `/agent-os`                                             | Routing/overview           | ✅ done        | Pipe `ultra_agent_os.agent-os` + `route_task`                                                                     |
+| `/hermes` + `/hermes/agent`                             | Teams, guardrails, dry-run | 🟡 partial     | `list_teams`, `team_guardrails`, `team_dry_run`; run history/charts stay native                                   |
+| `/brain-stack`                                          | Graph + memory browser     | 🟡 partial     | `brain_graph_stats`, `read_memory_file`, `show_brain_map` (inline iframe embed); interactive editing stays native |
+| `/control-center`                                       | Legacy control UI          | 🔴 superseded  | Dead routers noted in `api-catalogue.md`; keep for reference only                                                 |
+| `/gateway`                                              | Gateway admin              | 🔴 keep native | Admin/security surface                                                                                            |
+| `/dashboard`                                            | Overview landing           | 🔴 keep native | Multi-widget overview; candidate for Open WebUI iframe later                                                      |
+| `/workspace`                                            | Workspace/files            | 🔴 keep native | Stateful file UI                                                                                                  |
+| `/studio`                                               | Studio/tools               | 🔴 keep native | Multi-pane                                                                                                        |
+| `/automation`                                           | n8n/automation             | 🔴 keep native | Links out to n8n `:5678`; could add Open WebUI link card                                                          |
+| `/integrations`                                         | Integration catalog        | 🔴 keep native | Static catalog                                                                                                    |
+| `/agents`                                               | Agent pool browser         | 🟡 partial     | Data reachable via teams/skills tools; dedicated browser stays native                                             |
+| `/customers`                                            | Customer mgmt              | 🔴 keep native | Business data, auth-gated                                                                                         |
+| `/settings`                                             | App settings               | 🔴 keep native | Admin                                                                                                             |
+| `/about`, `/rights`, `/login`, `/zeroai`, `/ultra-zone` | Info/auth/theme            | ➖ N/A         | Not tool surfaces                                                                                                 |
 
 **Coverage:** of 15 functional routes, 2 fully ported, 6 partially
 (tool-callable but native UI remains the editor), 7 intentionally native,
-1 superseded. Nothing functional is *missing* from Open WebUI that a chat
+1 superseded. Nothing functional is _missing_ from Open WebUI that a chat
 tool-call could reasonably replace.
 
 ## 3. Branding status
@@ -108,13 +108,13 @@ tool-call could reasonably replace.
 
 ## 4. Connection wiring
 
-| Backend | Port | Status | Wiring |
-| --- | --- | --- | --- |
-| core-api | `:4000` | ✅ running (when stack up) | OpenAI-compatible provider `ultra-ai/*`; tool/pipe `base_url` |
-| OmniRoute | `:20128` | 🔴 down — `build:backend` pending (Workstream D) | Second provider; models absent until rebuilt |
-| Hermes serve | `:9119` | ✅ running earlier this round | Provider `:8642/v1`?? — **verify**: persisted config references `:8642`; Hermes actually listens `:9119`. Mismatch to fix in setup script or Hermes env |
-| Hermes dashboard | `:9120` | ✅ running | Standalone UI; link from `/hermes` page |
-| Open WebUI | `:8080` | ✅ container `ultra-ai-open-webui` | `WEBUI_AUTH=false`, localhost only |
+| Backend          | Port     | Status                                           | Wiring                                                                                                                                                  |
+| ---------------- | -------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| core-api         | `:4000`  | ✅ running (when stack up)                       | OpenAI-compatible provider `ultra-ai/*`; tool/pipe `base_url`                                                                                           |
+| OmniRoute        | `:20128` | 🔴 down — `build:backend` pending (Workstream D) | Second provider; models absent until rebuilt                                                                                                            |
+| Hermes serve     | `:9119`  | ✅ running earlier this round                    | Provider `:8642/v1`?? — **verify**: persisted config references `:8642`; Hermes actually listens `:9119`. Mismatch to fix in setup script or Hermes env |
+| Hermes dashboard | `:9120`  | ✅ running                                       | Standalone UI; link from `/hermes` page                                                                                                                 |
+| Open WebUI       | `:8080`  | ✅ container `ultra-ai-open-webui`               | `WEBUI_AUTH=false`, localhost only                                                                                                                      |
 
 **Action item:** reconcile the Hermes provider URL (`:8642` persisted vs
 `:9119` actual) — check `OPENAI_API_BASE_URLS` in compose and the
@@ -153,16 +153,16 @@ needed — it is a chat-input feature, not a dashboard page.
 
 ## 6. Gaps & recommended next actions
 
-| # | Gap | Effort | Suggested owner phase |
-| --- | --- | --- | --- |
-| V-1 | Hermes provider URL mismatch (`:8642` vs `:9119`) | XS | fix in `openwebui-setup.sh` + compose env |
-| V-2 | Open WebUI blue leaks (buttons, links, toast) | S | extend `custom.css` var overrides |
-| V-3 | OmniRoute provider down | M | Workstream D (`build:backend` + compose up) |
-| V-4 | `ultra_ai_tools.py` legacy file | XS | delete after confirming unused |
-| V-5 | `format=force` graph endpoint + Agent Mirror patch | M | after W (routing design) |
-| V-6 | Voice STT/TTS enable + test | S | config-only |
-| V-7 | Optional: unified-shell iframe tab embedding `/dashboard` or `/brain-stack` | M | post-V decision |
-| V-8 | core-api 429 hook sends payload with error status | S | core-api fix (already logged in primary-shell doc) |
+| #   | Gap                                                                         | Effort | Suggested owner phase                              |
+| --- | --------------------------------------------------------------------------- | ------ | -------------------------------------------------- |
+| V-1 | Hermes provider URL mismatch (`:8642` vs `:9119`)                           | XS     | fix in `openwebui-setup.sh` + compose env          |
+| V-2 | Open WebUI blue leaks (buttons, links, toast)                               | S      | extend `custom.css` var overrides                  |
+| V-3 | OmniRoute provider down                                                     | M      | Workstream D (`build:backend` + compose up)        |
+| V-4 | `ultra_ai_tools.py` legacy file                                             | XS     | delete after confirming unused                     |
+| V-5 | `format=force` graph endpoint + Agent Mirror patch                          | M      | after W (routing design)                           |
+| V-6 | Voice STT/TTS enable + test                                                 | S      | config-only                                        |
+| V-7 | Optional: unified-shell iframe tab embedding `/dashboard` or `/brain-stack` | M      | post-V decision                                    |
+| V-8 | core-api 429 hook sends payload with error status                           | S      | core-api fix (already logged in primary-shell doc) |
 
 ## 7. Decision record
 

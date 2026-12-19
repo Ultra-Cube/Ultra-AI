@@ -29,13 +29,13 @@ tests.
 
 ## What it provides
 
-| Module | Purpose |
-|---|---|
-| `types.ts` | `UltraEvent` (`schema: "ultra.event.v1"`), `ExportBatch`, `ExportResult`, `ExportTarget` port, `OutboxRecord`, `ChainVerification` |
-| `signer.ts` | Ed25519 event signing (`node:crypto`), ULID generation, canonical JSON, `sha256` event hashing |
-| `outbox.ts` | `EventOutbox` — append-only, hash-chained, tamper-evident log; optional JSONL persistence + reload |
-| `exporter.ts` | `EventExporter` — drains pending events to targets in batches with per-target cursors and retry |
-| `mock-target.ts` | `MockExportTarget` — records batches, dedupes by event id, simulates failures/rejections |
+| Module           | Purpose                                                                                                                            |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `types.ts`       | `UltraEvent` (`schema: "ultra.event.v1"`), `ExportBatch`, `ExportResult`, `ExportTarget` port, `OutboxRecord`, `ChainVerification` |
+| `signer.ts`      | Ed25519 event signing (`node:crypto`), ULID generation, canonical JSON, `sha256` event hashing                                     |
+| `outbox.ts`      | `EventOutbox` — append-only, hash-chained, tamper-evident log; optional JSONL persistence + reload                                 |
+| `exporter.ts`    | `EventExporter` — drains pending events to targets in batches with per-target cursors and retry                                    |
+| `mock-target.ts` | `MockExportTarget` — records batches, dedupes by event id, simulates failures/rejections                                           |
 
 ## Event shape
 
@@ -46,7 +46,7 @@ tests.
   "ts": "2026-11-12T…Z",
   "type": "usage.model_call",
   "subject": { "instance": "…", "agent": "…", "session": "…" },
-  "payload": { },
+  "payload": {},
   "prev_hash": "sha256:…",
   "sig": { "alg": "Ed25519", "key_id": "…", "value": "base64…" }
 }
@@ -74,14 +74,31 @@ interface ExportTarget {
 ## Usage
 
 ```ts
-import { createEventSigner, EventOutbox, EventExporter, MockExportTarget } from '@ultra-ai/ultra-core-bridge';
+import {
+  createEventSigner,
+  EventOutbox,
+  EventExporter,
+  MockExportTarget,
+} from '@ultra-ai/ultra-core-bridge';
 
 const signer = createEventSigner({ keyId: 'instance-key-1' });
-const outbox = new EventOutbox({ instanceId: 'desktop-01', signer, persistPath: './outbox.jsonl' });
+const outbox = new EventOutbox({
+  instanceId: 'desktop-01',
+  signer,
+  persistPath: './outbox.jsonl',
+});
 const target = new MockExportTarget({ id: 'mock-ultra-core' });
-const exporter = new EventExporter({ records: () => outbox.list(), targets: [target], batchSize: 100 });
+const exporter = new EventExporter({
+  records: () => outbox.list(),
+  targets: [target],
+  batchSize: 100,
+});
 
-outbox.append('usage.model_call', { agent: 'a1' }, { model: 'mock', tokens: 42 });
+outbox.append(
+  'usage.model_call',
+  { agent: 'a1' },
+  { model: 'mock', tokens: 42 }
+);
 await exporter.flush();
 console.log(outbox.verifyChain()); // { ok: true }
 ```
@@ -90,7 +107,7 @@ console.log(outbox.verifyChain()); // { ok: true }
 
 Tokens, wallets, mining/rewards, smart contracts, chain nodes, private-key
 custody — per the project decision, blockchain/cryptocurrency functionality is
-deferred to later phases. Ed25519 keys here sign *events* only.
+deferred to later phases. Ed25519 keys here sign _events_ only.
 
 ## Scripts
 
@@ -101,12 +118,12 @@ deferred to later phases. Ed25519 keys here sign *events* only.
 `src/ops.ts` provides the operational surface; `HttpExportTarget` wires it in
 by default.
 
-| Control | Mechanism | Default |
-|---|---|---|
-| Kill switch | `ULTRA_CORE_ENABLED=false` (or `enabled:false` option) — `send()` throws, batch stays in outbox | enabled |
-| Read-only | `ULTRA_CORE_READ_ONLY=true` — `CoreClient` refuses `/v1/credits/*` mutations | false |
-| Metrics | `bridgeMetrics.render()` — Prometheus text exposition: `ultra_core_exports_total{result}`, `ultra_core_events_total{result}`, `ultra_core_export_duration_ms` | — |
-| Logs | `logEvent()` — JSON lines to stderr; `redactSecrets()` masks `token`/`key`/`secret`/`password`/`authorization` fields recursively | on |
+| Control     | Mechanism                                                                                                                                                     | Default |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Kill switch | `ULTRA_CORE_ENABLED=false` (or `enabled:false` option) — `send()` throws, batch stays in outbox                                                               | enabled |
+| Read-only   | `ULTRA_CORE_READ_ONLY=true` — `CoreClient` refuses `/v1/credits/*` mutations                                                                                  | false   |
+| Metrics     | `bridgeMetrics.render()` — Prometheus text exposition: `ultra_core_exports_total{result}`, `ultra_core_events_total{result}`, `ultra_core_export_duration_ms` | —       |
+| Logs        | `logEvent()` — JSON lines to stderr; `redactSecrets()` masks `token`/`key`/`secret`/`password`/`authorization` fields recursively                             | on      |
 
 Tokens: `UCI_INGEST_TOKEN` (ingest/keys), `UCI_ADMIN_TOKEN` (read routes,
 falls back to ingest token). See `.env.example`. Never log tokens or event

@@ -50,4 +50,3 @@ It should not become a second assistant surface for the user.
 - a memory-backed policy module
 - a tool registry for local apps and workflows
 - an OpenClaw bridge for model and action selection
-

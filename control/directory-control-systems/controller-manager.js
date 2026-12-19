@@ -42,7 +42,11 @@ class ControllerManager extends EventEmitter {
         controllers[name] = { error: err.message };
       }
     }
-    return { directory: this.projectRoot, timestamp: new Date().toISOString(), controllers };
+    return {
+      directory: this.projectRoot,
+      timestamp: new Date().toISOString(),
+      controllers,
+    };
   }
 
   async healthCheck() {
@@ -54,7 +58,11 @@ class ControllerManager extends EventEmitter {
         domains[name] = { healthy: false, error: err.message };
       }
     }
-    return { system: 'directory-control-systems', timestamp: new Date().toISOString(), domains };
+    return {
+      system: 'directory-control-systems',
+      timestamp: new Date().toISOString(),
+      domains,
+    };
   }
 
   async executeControllerCommand(name, method, ...args) {

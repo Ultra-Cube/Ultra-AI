@@ -4,22 +4,22 @@ Result: **working**. The viewer serves the Ultra-AI Brain-Stack graph on http://
 
 ## What runs
 
-| Part | Detail |
-|---|---|
-| Viewer | `cdeust/cortex-viz` @ `efb4159` (`python -m cortex_viz.server.http_standalone --type unified --port 3010`), pid via `external/github-forks/cortex-viz/.ua-runtime/viz.pid`, RSS about 50 MB |
-| Engine source | `cdeust/Cortex` @ `54176f1` (used only for its DDL, `get_all_ddl`) |
-| Store | Docker container `ultra-ai-cortex-pg` (`pgvector/pgvector:pg16`, 384 MB cap), 127.0.0.1:5434, db `cortex_ultra`, volume `ultra-ai-cortex-pgdata` |
-| Sync | `scripts/cortex-sync.py` reads core-api `:4000/brain-stack/graph` and writes Cortex tables directly (no torch, embeddings NULL) |
-| Launcher | `bash scripts/cortex-viz.sh install\|up\|down\|status\|sync` |
+| Part          | Detail                                                                                                                                                                                      |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Viewer        | `cdeust/cortex-viz` @ `efb4159` (`python -m cortex_viz.server.http_standalone --type unified --port 3010`), pid via `external/github-forks/cortex-viz/.ua-runtime/viz.pid`, RSS about 50 MB |
+| Engine source | `cdeust/Cortex` @ `54176f1` (used only for its DDL, `get_all_ddl`)                                                                                                                          |
+| Store         | Docker container `ultra-ai-cortex-pg` (`pgvector/pgvector:pg16`, 384 MB cap), 127.0.0.1:5434, db `cortex_ultra`, volume `ultra-ai-cortex-pgdata`                                            |
+| Sync          | `scripts/cortex-sync.py` reads core-api `:4000/brain-stack/graph` and writes Cortex tables directly (no torch, embeddings NULL)                                                             |
+| Launcher      | `bash scripts/cortex-viz.sh install\|up\|down\|status\|sync`                                                                                                                                |
 
 Licence: both cortex-viz and Cortex are MIT (`external/github-forks/cortex-viz/LICENSE`, "Copyright (c) 2026 Clement Deust"). Run as a separate process, not vendored into the tracked tree (`external/github-forks/` is gitignored).
 
 ## Ports
 
-| Port | Service |
-|---|---|
+| Port | Service                                                      |
+| ---- | ------------------------------------------------------------ |
 | 3010 | cortex-viz (added to `scripts/port-matrix.sh`, reports `up`) |
-| 5434 | cortex Postgres (127.0.0.1 only) |
+| 5434 | cortex Postgres (127.0.0.1 only)                             |
 
 ## Evidence (this session)
 

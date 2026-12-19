@@ -38,12 +38,12 @@ Hermes scrapes these plus host metrics from node-exporter.
 
 ## Components
 
-| Service       | Port  | Purpose                                  |
-|---------------|-------|------------------------------------------|
-| Grafana       | 3001  | Dashboards (auto-provisioned)            |
-| Prometheus    | 9090  | Scrape + alert-rule evaluation           |
-| Alertmanager  | 9093  | Alert routing (Slack/PagerDuty-ready)    |
-| node-exporter | 9100  | Host CPU / memory / disk metrics         |
+| Service       | Port | Purpose                               |
+| ------------- | ---- | ------------------------------------- |
+| Grafana       | 3001 | Dashboards (auto-provisioned)         |
+| Prometheus    | 9090 | Scrape + alert-rule evaluation        |
+| Alertmanager  | 9093 | Alert routing (Slack/PagerDuty-ready) |
+| node-exporter | 9100 | Host CPU / memory / disk metrics      |
 
 > Grafana uses host port **3001** so it never collides with the web app on 3000.
 
@@ -75,9 +75,10 @@ host-run app. The canonical API port is **4000**.
 
 Rules live in `prometheus/alerts.yml` (thresholds mirror
 `docs/PERFORMANCE_MONITORING_STRATEGY.md`): API/gateway down, p95 latency
+
 > 500ms, error rate > 1/s, host CPU > 80%, host memory > 85%. Wire a real
-receiver by editing `alertmanager/alertmanager.yml` (Slack/PagerDuty blocks are
-stubbed — inject secrets at deploy time, never commit them).
+> receiver by editing `alertmanager/alertmanager.yml` (Slack/PagerDuty blocks are
+> stubbed — inject secrets at deploy time, never commit them).
 
 ## Files
 

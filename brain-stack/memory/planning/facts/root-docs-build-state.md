@@ -22,6 +22,7 @@
 # Facts — Root docs, BUILD_PLAN, README (S2b batch)
 
 ## README.md (root) — ASPIRATIONAL/MARKETING, partially stale
+
 - Claims v1.0.0, MIT license, "10/10 quality" — conflicts with ADR-0002 (Apache-2.0, v0.2.0-planning tag).
 - ZeroAI positioned as local WSL assistant layer; Ultra AI = networked platform behind it.
 - Features: smart adaptive UI, multi-model AI gateway, developer tools library, "Gata-OS" integration (typo for Gate-OS), distributed OS via blockchain + CS digital currency rewards.
@@ -33,6 +34,7 @@
 - CONTRADICTION: MIT license claim vs Apache-2.0 decision.
 
 ## BUILD_PLAN.md (2026-08-23) — VERIFIED LIVE STATE (highest-value ops doc)
+
 - Static inspection of repo + planning docs; records real execution state.
 - Phase A done: package-lock.json created; type-check 9/9; **407 tests passing**; build 10/10.
 - Phase B1: real packages/ai-core — OpenAI/Anthropic/Mock providers w/ failover, Arabic intent keywords, wired to API POST /ai/process.
@@ -48,6 +50,7 @@
 - Estimate doc: phases A–E with dependency graph ai-core→api-gateway→api→apps/web; distributed behind Redis/Postgres.
 
 ## Implications for v2 plan
+
 - BUILD_PLAN proves monorepo apps/packages skeleton actually runs (api, gateway, web) — P1 platform core has a working base, not greenfield.
 - api-core now has real providers + Arabic intent — relevant for Hermes adapter layer design.
 - embedded-postgres path is the working dev DB; docker-compose Postgres is secondary.

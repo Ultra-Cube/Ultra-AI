@@ -161,7 +161,8 @@ export default function SettingsPage() {
           <a href={CREDITS.developer.url} target="_blank" rel="noreferrer">
             {CREDITS.developer.name}
           </a>
-          . <Link href="/about">About</Link> · <Link href="/rights">Rights &amp; Credits</Link>
+          . <Link href="/about">About</Link> ·{' '}
+          <Link href="/rights">Rights &amp; Credits</Link>
         </p>
         <p className="muted small">{copyrightLine()}</p>
       </section>

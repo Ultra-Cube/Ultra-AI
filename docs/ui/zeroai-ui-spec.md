@@ -71,17 +71,17 @@ flowchart TB
 
 ## Core Panels
 
-| Panel | Purpose |
-| --- | --- |
-| Status bar | Show whether ZeroAI, OpenClaw, Ollama, n8n, and tools are ready |
-| Voice input | Capture user speech or text |
-| Task inbox | Show incoming tasks and current assistant decisions |
-| Memory timeline | Show conversations, preferences, and prior actions |
-| Model and routing view | Show whether the task stayed local or escalated |
-| Workflow panel | Show n8n workflow execution and outcomes |
-| App launcher | Open local applications or utilities |
-| Logs and history | Show execution logs and safety traces |
-| Confirmation dialog | Ask for explicit approval for sensitive actions |
+| Panel                  | Purpose                                                         |
+| ---------------------- | --------------------------------------------------------------- |
+| Status bar             | Show whether ZeroAI, OpenClaw, Ollama, n8n, and tools are ready |
+| Voice input            | Capture user speech or text                                     |
+| Task inbox             | Show incoming tasks and current assistant decisions             |
+| Memory timeline        | Show conversations, preferences, and prior actions              |
+| Model and routing view | Show whether the task stayed local or escalated                 |
+| Workflow panel         | Show n8n workflow execution and outcomes                        |
+| App launcher           | Open local applications or utilities                            |
+| Logs and history       | Show execution logs and safety traces                           |
+| Confirmation dialog    | Ask for explicit approval for sensitive actions                 |
 
 ## Interaction Rules
 

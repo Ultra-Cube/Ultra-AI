@@ -5,12 +5,14 @@
  * `explainRoute(id)` can reconstruct the rationale later.
  */
 
+import { randomUUID } from 'node:crypto';
 import { appendFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { randomUUID } from 'node:crypto';
+
 import { z } from 'zod';
-import type { ComplexityScore } from './score';
+
 import type { SkillClassification } from './classify';
+import type { ComplexityScore } from './score';
 
 export const RouteDecisionSchema = z.object({
   /** Unique decision id: rt-<iso-ts>-<rand8>. */
@@ -65,11 +67,20 @@ export interface RouteLogEntry {
 }
 
 export function ledgerPath(repoRoot: string): string {
-  return join(repoRoot, 'brain-stack', 'memory', 'project', 'route-ledger.jsonl');
+  return join(
+    repoRoot,
+    'brain-stack',
+    'memory',
+    'project',
+    'route-ledger.jsonl'
+  );
 }
 
 /** Append a validated decision to the route ledger (JSONL). */
-export function appendDecision(repoRoot: string, decision: RouteDecision): void {
+export function appendDecision(
+  repoRoot: string,
+  decision: RouteDecision
+): void {
   const path = ledgerPath(repoRoot);
   mkdirSync(dirname(path), { recursive: true });
   const entry: RouteLogEntry = {
@@ -81,7 +92,10 @@ export function appendDecision(repoRoot: string, decision: RouteDecision): void 
 }
 
 /** Read back a decision by id; returns null when absent or ledger missing. */
-export function readDecision(repoRoot: string, id: string): RouteDecision | null {
+export function readDecision(
+  repoRoot: string,
+  id: string
+): RouteDecision | null {
   const path = ledgerPath(repoRoot);
   if (!existsSync(path)) return null;
   const lines = readFileSync(path, 'utf8').split('\n').filter(Boolean);
@@ -124,7 +138,9 @@ export function toDecisionRecord(
     `subagent=${subagent.allowed ? 'allowed' : 'denied'} profiles=[${subagent.suggested_profiles.join(', ') || 'none'}]`,
   ];
   if (classification.confidence < 0.6) {
-    rationale.push('confidence<0.6 → Tier-B LLM classification advised via gateway ultra-ai/auto');
+    rationale.push(
+      'confidence<0.6 → Tier-B LLM classification advised via gateway ultra-ai/auto'
+    );
   }
   return RouteDecisionSchema.parse({
     id: newDecisionId(now),

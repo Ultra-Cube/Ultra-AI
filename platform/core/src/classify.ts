@@ -160,12 +160,27 @@ const DOMAIN_RULES: DomainRule[] = [
 ];
 
 const INTENT_RULES: { intent: Intent; re: RegExp }[] = [
-  { intent: 'deploy', re: /\b(deploy|release|migrate|roll ?out|ship|publish)\b/i },
-  { intent: 'audit', re: /\b(audit|review|check|scan|inspect|verify|assess)\b/i },
-  { intent: 'plan', re: /\b(plan|design|architect|approach|strategy|roadmap|outline)\b/i },
-  { intent: 'fix', re: /\b(fix|bug|error|broken|fail|crash|regression|patch)\b/i },
+  {
+    intent: 'deploy',
+    re: /\b(deploy|release|migrate|roll ?out|ship|publish)\b/i,
+  },
+  {
+    intent: 'audit',
+    re: /\b(audit|review|check|scan|inspect|verify|assess)\b/i,
+  },
+  {
+    intent: 'plan',
+    re: /\b(plan|design|architect|approach|strategy|roadmap|outline)\b/i,
+  },
+  {
+    intent: 'fix',
+    re: /\b(fix|bug|error|broken|fail|crash|regression|patch)\b/i,
+  },
   { intent: 'explain', re: /^(what|how|why|explain|describe|tell me)\b/i },
-  { intent: 'build', re: /\b(build|create|add|implement|make|write|generate|scaffold)\b/i },
+  {
+    intent: 'build',
+    re: /\b(build|create|add|implement|make|write|generate|scaffold)\b/i,
+  },
 ];
 
 function matchDomain(text: string): { domain: Domain; hits: number }[] {
@@ -212,7 +227,8 @@ export function classify(request: string): SkillClassification {
   const second = ranked[1];
   // Confidence: base on hit margin; multi-domain ambiguity lowers it.
   let confidence = Math.min(0.95, 0.5 + top.hits * 0.15);
-  if (second && second.hits >= top.hits) confidence = Math.min(confidence, 0.55);
+  if (second && second.hits >= top.hits)
+    confidence = Math.min(confidence, 0.55);
   if (top.hits === 1 && words < 10) confidence = Math.min(confidence, 0.5);
 
   const skills = DOMAIN_SKILLS[top.domain].slice(0, 2);

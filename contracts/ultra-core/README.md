@@ -36,13 +36,13 @@ Contract-first boundary between **Ultra AI** (producer/readiness side) and
 
 ## Files
 
-| File | Purpose |
-|---|---|
-| `openapi.yaml` | OpenAPI 3.1 spec — health, keys, ingest, proofs, credits, registry, SSE callbacks |
-| `schemas/ultra-event.v1.schema.json` | Exact wire copy of `platform/services/ultra-core-bridge/src/types.ts` `UltraEvent` |
-| `schemas/export-batch.schema.json` | `ExportBatch` request body for `POST /v1/ingest/batches` |
-| `schemas/ingest-response.schema.json` | `ExportResult`-compatible response (200/207) |
-| `schemas/ultra-core-callback.v1.schema.json` | Inbound signed callback envelope |
+| File                                         | Purpose                                                                            |
+| -------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `openapi.yaml`                               | OpenAPI 3.1 spec — health, keys, ingest, proofs, credits, registry, SSE callbacks  |
+| `schemas/ultra-event.v1.schema.json`         | Exact wire copy of `platform/services/ultra-core-bridge/src/types.ts` `UltraEvent` |
+| `schemas/export-batch.schema.json`           | `ExportBatch` request body for `POST /v1/ingest/batches`                           |
+| `schemas/ingest-response.schema.json`        | `ExportResult`-compatible response (200/207)                                       |
+| `schemas/ultra-core-callback.v1.schema.json` | Inbound signed callback envelope                                                   |
 
 ## Semantics
 

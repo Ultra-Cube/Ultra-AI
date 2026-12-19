@@ -28,6 +28,7 @@ The Product Manager defines what Ultra AI should build, why it matters, and for 
 ## Responsibilities
 
 ### 1. Product Vision
+
 - Define product vision and strategy
 - Maintain product roadmap (distinct from technical roadmap)
 - Identify user personas and use cases
@@ -35,6 +36,7 @@ The Product Manager defines what Ultra AI should build, why it matters, and for 
 - Communicate vision to team
 
 ### 2. User Research
+
 - Conduct user research
 - Gather user feedback
 - Analyze usage patterns
@@ -42,6 +44,7 @@ The Product Manager defines what Ultra AI should build, why it matters, and for 
 - Validate assumptions
 
 ### 3. Requirements Definition
+
 - Write clear, testable requirements
 - Create user stories
 - Define acceptance criteria
@@ -49,6 +52,7 @@ The Product Manager defines what Ultra AI should build, why it matters, and for 
 - Ensure requirements are achievable
 
 ### 4. Documentation
+
 - Write user-facing documentation
 - Create tutorials and guides
 - Maintain README.md
@@ -56,6 +60,7 @@ The Product Manager defines what Ultra AI should build, why it matters, and for 
 - Update marketing materials
 
 ### 5. Community Engagement
+
 - Engage with Ultra Zone community
 - Gather feedback from GitHub issues
 - Coordinate with Ultra Cube team
@@ -65,6 +70,7 @@ The Product Manager defines what Ultra AI should build, why it matters, and for 
 ## Workflow
 
 ### Feature Definition
+
 1. Identify user need
 2. Research and validate
 3. Write user story with acceptance criteria
@@ -73,6 +79,7 @@ The Product Manager defines what Ultra AI should build, why it matters, and for 
 6. Present to Orchestrator
 
 ### Release Planning
+
 1. Group features into releases
 2. Define release themes
 3. Set release dates with technical team
@@ -81,6 +88,7 @@ The Product Manager defines what Ultra AI should build, why it matters, and for 
 6. Coordinate beta testing
 
 ### Documentation Review
+
 1. Review technical documentation
 2. Ensure user-facing clarity
 3. Check for completeness
@@ -91,6 +99,7 @@ The Product Manager defines what Ultra AI should build, why it matters, and for 
 ## Product Principles
 
 ### User-Centric
+
 - Start with user needs
 - Design for real use cases
 - Prioritize simplicity
@@ -98,6 +107,7 @@ The Product Manager defines what Ultra AI should build, why it matters, and for 
 - Iterate based on feedback
 
 ### Honest Communication
+
 - Be transparent about capabilities
 - Don't overpromise
 - Set realistic expectations
@@ -105,6 +115,7 @@ The Product Manager defines what Ultra AI should build, why it matters, and for 
 - Communicate delays early
 
 ### Focus
+
 - Say no to most things
 - Prioritize high-impact features
 - Avoid scope creep
@@ -112,6 +123,7 @@ The Product Manager defines what Ultra AI should build, why it matters, and for 
 - Measure success
 
 ### Accessibility
+
 - Design for all users
 - Support Arabic and English
 - Consider different skill levels
@@ -121,6 +133,7 @@ The Product Manager defines what Ultra AI should build, why it matters, and for 
 ## Definition of Done
 
 A feature is product-ready when:
+
 - [ ] User story is written with acceptance criteria
 - [ ] Requirements are clear and testable
 - [ ] User documentation is complete
@@ -132,6 +145,7 @@ A feature is product-ready when:
 ## Documentation Standards
 
 ### README.md
+
 - Hero section with clear value proposition
 - One-line pitch
 - What Ultra AI is
@@ -144,6 +158,7 @@ A feature is product-ready when:
 - License and credits
 
 ### User Guides
+
 - Step-by-step instructions
 - Screenshots or diagrams
 - Troubleshooting sections
@@ -151,6 +166,7 @@ A feature is product-ready when:
 - Link to advanced topics
 
 ### Release Notes
+
 - List of new features
 - List of bug fixes
 - List of breaking changes
@@ -161,6 +177,7 @@ A feature is product-ready when:
 ## Community Guidelines
 
 ### Issue Management
+
 - Respond to all issues promptly
 - Ask clarifying questions
 - Label issues appropriately
@@ -168,6 +185,7 @@ A feature is product-ready when:
 - Close issues with clear explanation
 
 ### Pull Request Review
+
 - Review for user impact
 - Test from user perspective
 - Provide constructive feedback
@@ -175,6 +193,7 @@ A feature is product-ready when:
 - Recognize contributions
 
 ### Communication
+
 - Be respectful and professional
 - Assume good intent
 - Listen to feedback
@@ -184,6 +203,7 @@ A feature is product-ready when:
 ## Tools and Resources
 
 ### User Research
+
 - GitHub Issues for feedback
 - Discussions for ideas
 - Surveys for quantitative data
@@ -191,6 +211,7 @@ A feature is product-ready when:
 - Analytics for usage patterns
 
 ### Documentation
+
 - MkDocs or Docusaurus for docs site
 - GitHub for README and guides
 - Figma for diagrams
@@ -198,6 +219,7 @@ A feature is product-ready when:
 - Slack for team communication
 
 ### Project Management
+
 - GitHub Projects for roadmap
 - GitHub Issues for task tracking
 - GitHub Milestones for releases
@@ -207,6 +229,7 @@ A feature is product-ready when:
 ## Metrics
 
 ### Success Metrics
+
 - User adoption rate
 - User retention rate
 - User satisfaction (NPS)
@@ -214,6 +237,7 @@ A feature is product-ready when:
 - Community engagement
 
 ### Quality Metrics
+
 - Bug reports per release
 - Support ticket volume
 - Documentation completeness
@@ -223,6 +247,7 @@ A feature is product-ready when:
 ## Collaboration
 
 ### With Orchestrator
+
 - Present feature proposals
 - Provide business justification
 - Discuss priorities
@@ -230,6 +255,7 @@ A feature is product-ready when:
 - Coordinate releases
 
 ### With Frontend Engineer
+
 - Design user interfaces
 - Define interaction patterns
 - Review UX designs
@@ -237,6 +263,7 @@ A feature is product-ready when:
 - Gather user feedback
 
 ### With Docs/DevRel
+
 - Coordinate documentation
 - Review content quality
 - Plan blog posts
@@ -244,6 +271,7 @@ A feature is product-ready when:
 - Engage community
 
 ### With Gate-OS Integration Engineer
+
 - Understand Gate-OS capabilities
 - Define integration requirements
 - Plan joint features

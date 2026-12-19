@@ -67,22 +67,26 @@ Ollama on-device).
 ## Consequences
 
 ### Positive
+
 - Licence obligations are machine-checked, not documentation-only.
 - Recipes are honest: nothing claims to be trained until `status` flips.
 - Foundry artifacts (dataset manifests, cards, Modelfiles) are
   serializable and versionable.
 
 ### Negative
+
 - No actual training/quantization happens in this repo — v0 is contracts
-  + registries; execution is delegated to GPU hosts.
+  - registries; execution is delegated to GPU hosts.
 - Distillation and DeepSpec remain blocked on external sign-offs (R2,
   ToS verification) even though the manifest schema supports them.
 
 ### Neutral
+
 - Model Foundry does not replace the model gateway catalog; derived
   models register into `MODEL_CATALOG` only after quantization + card
   validation (P1F-06).
 
 ## Links
+
 - P1F-01..P1F-07 in `brain-stack/workflows/ULTRA_AI_TODO.md`
 - `@ultra-ai/model-gateway` catalog (`platform/services/model-gateway`)

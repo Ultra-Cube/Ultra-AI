@@ -8,11 +8,11 @@ Verified 2026-12-11 on Hermes Agent v0.23.1 (`/home/pc/.local/bin/hermes`, sourc
 
 ## What runs where
 
-| Port | Process | Purpose | Health |
-|---|---|---|---|
-| 9119 | `hermes serve --skip-build` | headless JSON-RPC backend (`/api/ws`) | `GET /api/health` 200 |
-| 9120 | `hermes dashboard --isolated --skip-build --no-open` | web dashboard (uses prebuilt `hermes_cli/web_dist`, no build needed) | `GET /api/health` 200, `GET /` HTML |
-| 8642 | `hermes gateway run --replace` with `API_SERVER_*` env | OpenAI-compatible API (`api_server` platform) | `GET /health` (no auth), `GET /v1/models` (Bearer) |
+| Port | Process                                                | Purpose                                                              | Health                                             |
+| ---- | ------------------------------------------------------ | -------------------------------------------------------------------- | -------------------------------------------------- |
+| 9119 | `hermes serve --skip-build`                            | headless JSON-RPC backend (`/api/ws`)                                | `GET /api/health` 200                              |
+| 9120 | `hermes dashboard --isolated --skip-build --no-open`   | web dashboard (uses prebuilt `hermes_cli/web_dist`, no build needed) | `GET /api/health` 200, `GET /` HTML                |
+| 8642 | `hermes gateway run --replace` with `API_SERVER_*` env | OpenAI-compatible API (`api_server` platform)                        | `GET /health` (no auth), `GET /v1/models` (Bearer) |
 
 `hermes serve` does not run the OpenAI API. That is the `api_server` gateway platform, started by `hermes gateway run`.
 
@@ -48,11 +48,11 @@ Revert: `bash scripts/hermes.sh down`, then optionally `rm /home/pc/.config/ultr
 
 ## Framing headers
 
-| URL | X-Frame-Options | CSP frame-ancestors |
-|---|---|---|
-| `:9120/` (dashboard) | none | none |
-| `:9119/` | none | none |
-| `:8642/v1/*` | `DENY` | `frame-ancestors 'none'` |
+| URL                  | X-Frame-Options | CSP frame-ancestors      |
+| -------------------- | --------------- | ------------------------ |
+| `:9120/` (dashboard) | none            | none                     |
+| `:9119/`             | none            | none                     |
+| `:8642/v1/*`         | `DENY`          | `frame-ancestors 'none'` |
 
 The dashboard can be framed from `http://localhost:8080` and `http://localhost:3000`. The API is JSON only and is not meant to be framed.
 Hermes source was not patched. Open the dashboard in the iframe with host `localhost` (or `127.0.0.1`):

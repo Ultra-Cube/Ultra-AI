@@ -19,13 +19,8 @@
  * ╚══════════════════════════════════════════════════════════════════════════╝
  */
 
+import { explainRoute, getCapabilities, resolveRoute } from '@ultra-ai/core';
 import type { FastifyInstance } from 'fastify';
-
-import {
-  explainRoute,
-  getCapabilities,
-  resolveRoute,
-} from '@ultra-ai/core';
 
 export interface RouteOptions {
   repoRoot: string;
@@ -96,7 +91,9 @@ export async function routeRoutes(app: FastifyInstance, opts: RouteOptions) {
   app.get('/route/:id', async (request, reply) => {
     const { id } = request.params as { id: string };
     if (!id || id.length > 100) {
-      return reply.code(400).send({ error: 'id must be a string up to 100 chars' });
+      return reply
+        .code(400)
+        .send({ error: 'id must be a string up to 100 chars' });
     }
     const decision = explainRoute(repoRoot, id);
     if (!decision) {

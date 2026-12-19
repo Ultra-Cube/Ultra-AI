@@ -30,74 +30,241 @@
     {
       title: 'Control',
       items: [
-        ['dashboard', 'Dashboard', 'dash', DASH + '/dashboard', 'Platform overview'],
-        ['services', 'Services & Engines', 'dash', DASH + '/services', 'Engine matrix, start/stop'],
-        ['agent-os', 'Agent OS', 'dash', DASH + '/agent-os', 'Routing and agent overview'],
-        ['models', 'Models', 'dash', DASH + '/models', 'Model policy and entries'],
-        ['gateway', 'Model Gateway', 'dash', DASH + '/gateway', 'Providers and routing'],
-        ['control-center', 'Control Center', 'dash', DASH + '/control-center', 'Operations console'],
+        [
+          'dashboard',
+          'Dashboard',
+          'dash',
+          DASH + '/dashboard',
+          'Platform overview',
+        ],
+        [
+          'services',
+          'Services & Engines',
+          'dash',
+          DASH + '/services',
+          'Engine matrix, start/stop',
+        ],
+        [
+          'agent-os',
+          'Agent OS',
+          'dash',
+          DASH + '/agent-os',
+          'Routing and agent overview',
+        ],
+        [
+          'models',
+          'Models',
+          'dash',
+          DASH + '/models',
+          'Model policy and entries',
+        ],
+        [
+          'gateway',
+          'Model Gateway',
+          'dash',
+          DASH + '/gateway',
+          'Providers and routing',
+        ],
+        [
+          'control-center',
+          'Control Center',
+          'dash',
+          DASH + '/control-center',
+          'Operations console',
+        ],
         ['skills', 'Skills', 'dash', DASH + '/skills', 'Skill catalogue'],
         ['zeroai', 'Zero AI', 'dash', DASH + '/zeroai', 'Zero AI edge panel'],
-        ['agents', 'Agents', 'dash', DASH + '/agents', 'Agent orb scene']
-      ]
+        ['agents', 'Agents', 'dash', DASH + '/agents', 'Agent orb scene'],
+      ],
     },
     {
       title: 'Brain-Stack',
       items: [
-        ['brain-map', 'Map', 'dash', DASH + '/brain-stack?tab=map', 'Interactive brain map'],
-        ['brain-3d', '3D', 'dash', DASH + '/brain-stack?tab=3d', '3D brain graph'],
-        ['brain-live', 'Live', 'dash', DASH + '/brain-stack?tab=live', 'Live agent mirror'],
-        ['brain-components', 'Components', 'dash', DASH + '/brain-stack?tab=components', 'Brain-stack components'],
-        ['brain-skills', 'Skills (brain)', 'dash', DASH + '/brain-stack?tab=skills', 'Brain-stack skills'],
-        ['brain-prompts', 'Prompts', 'dash', DASH + '/brain-stack?tab=prompts', 'Prompt library']
-      ]
+        [
+          'brain-map',
+          'Map',
+          'dash',
+          DASH + '/brain-stack?tab=map',
+          'Interactive brain map',
+        ],
+        [
+          'brain-3d',
+          '3D',
+          'dash',
+          DASH + '/brain-stack?tab=3d',
+          '3D brain graph',
+        ],
+        [
+          'brain-live',
+          'Live',
+          'dash',
+          DASH + '/brain-stack?tab=live',
+          'Live agent mirror',
+        ],
+        [
+          'brain-components',
+          'Components',
+          'dash',
+          DASH + '/brain-stack?tab=components',
+          'Brain-stack components',
+        ],
+        [
+          'brain-skills',
+          'Skills (brain)',
+          'dash',
+          DASH + '/brain-stack?tab=skills',
+          'Brain-stack skills',
+        ],
+        [
+          'brain-prompts',
+          'Prompts',
+          'dash',
+          DASH + '/brain-stack?tab=prompts',
+          'Prompt library',
+        ],
+      ],
     },
     {
       title: 'Agents',
       items: [
-        ['hermes-teams', 'Hermes Teams', 'dash', DASH + '/hermes', 'Teams panel'],
-        ['hermes-agent', 'Hermes Agent', 'dash', DASH + '/hermes/agent', 'Hermes agent chat page (paid model)'],
-        ['hermes-dashboard', 'Hermes Dashboard', 'frame', 'http://' + HOST + ':9120/', 'Hermes web dashboard (chat costs money)'],
-        ['agent-mirror', 'Agent Mirror', 'frame', 'http://' + HOST + ':3008/', 'Live agent mirror']
-      ]
+        [
+          'hermes-teams',
+          'Hermes Teams',
+          'dash',
+          DASH + '/hermes',
+          'Teams panel',
+        ],
+        [
+          'hermes-agent',
+          'Hermes Agent',
+          'dash',
+          DASH + '/hermes/agent',
+          'Hermes agent chat page (paid model)',
+        ],
+        [
+          'hermes-dashboard',
+          'Hermes Dashboard',
+          'frame',
+          'http://' + HOST + ':9120/',
+          'Hermes web dashboard (chat costs money)',
+        ],
+        [
+          'agent-mirror',
+          'Agent Mirror',
+          'frame',
+          'http://' + HOST + ':3008/',
+          'Live agent mirror',
+        ],
+      ],
     },
     {
       title: 'Automation',
       items: [
-        ['n8n', 'n8n Workflows', 'tab', 'http://' + HOST + ':5678/', 'Workflow editor (sends X-Frame-Options: sameorigin, opens in a new tab)'],
-        ['automation', 'Automation', 'dash', DASH + '/automation', 'Automation page']
-      ]
+        [
+          'n8n',
+          'n8n Workflows',
+          'tab',
+          'http://' + HOST + ':5678/',
+          'Workflow editor (sends X-Frame-Options: sameorigin, opens in a new tab)',
+        ],
+        [
+          'automation',
+          'Automation',
+          'dash',
+          DASH + '/automation',
+          'Automation page',
+        ],
+      ],
     },
     {
       title: 'Ops',
       items: [
-        ['grafana', 'Grafana', 'tab', 'http://' + HOST + ':3001/', 'Metrics (forbids framing: opens in a new tab)'],
-        ['omniroute', 'OmniRoute Dashboard', 'tab', 'http://' + HOST + ':20128/dashboard', 'Router dashboard (forbids framing: opens in a new tab)'],
-        ['prometheus', 'Prometheus', 'tab', 'http://' + HOST + ':9090/', 'Metrics and targets (opens in a new tab)'],
-        ['alertmanager', 'Alertmanager', 'tab', 'http://' + HOST + ':9093/', 'Alerts and silences (opens in a new tab)'],
-        ['cortex-viz', 'Cortex Viz', 'tab', 'http://' + HOST + ':3010/', 'Brain-Stack memory graph; start with scripts/cortex-viz.sh up (opens in a new tab)']
-      ]
+        [
+          'grafana',
+          'Grafana',
+          'tab',
+          'http://' + HOST + ':3001/',
+          'Metrics (forbids framing: opens in a new tab)',
+        ],
+        [
+          'omniroute',
+          'OmniRoute Dashboard',
+          'tab',
+          'http://' + HOST + ':20128/dashboard',
+          'Router dashboard (forbids framing: opens in a new tab)',
+        ],
+        [
+          'prometheus',
+          'Prometheus',
+          'tab',
+          'http://' + HOST + ':9090/',
+          'Metrics and targets (opens in a new tab)',
+        ],
+        [
+          'alertmanager',
+          'Alertmanager',
+          'tab',
+          'http://' + HOST + ':9093/',
+          'Alerts and silences (opens in a new tab)',
+        ],
+        [
+          'cortex-viz',
+          'Cortex Viz',
+          'tab',
+          'http://' + HOST + ':3010/',
+          'Brain-Stack memory graph; start with scripts/cortex-viz.sh up (opens in a new tab)',
+        ],
+      ],
     },
     {
       title: 'System',
       items: [
-        ['settings', 'Settings', 'dash', DASH + '/settings', 'Platform settings'],
+        [
+          'settings',
+          'Settings',
+          'dash',
+          DASH + '/settings',
+          'Platform settings',
+        ],
         ['about', 'About', 'dash', DASH + '/about', 'About Ultra AI'],
         ['rights', 'Rights', 'dash', DASH + '/rights', 'Rights and licences'],
         ['customers', 'Customers', 'dash', DASH + '/customers', 'Customers'],
-        ['integrations', 'Integrations', 'dash', DASH + '/integrations', 'Integrations'],
+        [
+          'integrations',
+          'Integrations',
+          'dash',
+          DASH + '/integrations',
+          'Integrations',
+        ],
         ['studio', 'Studio', 'dash', DASH + '/studio', 'Studio'],
-        ['workspace', 'Workspace', 'dash', DASH + '/workspace', 'Dashboard workspace'],
-        ['ultra-zone', 'Ultra Zone', 'dash', DASH + '/ultra-zone', 'Ultra Zone team']
-      ]
-    }
+        [
+          'workspace',
+          'Workspace',
+          'dash',
+          DASH + '/workspace',
+          'Dashboard workspace',
+        ],
+        [
+          'ultra-zone',
+          'Ultra Zone',
+          'dash',
+          DASH + '/ultra-zone',
+          'Ultra Zone team',
+        ],
+      ],
+    },
   ];
 
   var SECTIONS = {};
   GROUPS.forEach(function (g) {
     g.items.forEach(function (it) {
       SECTIONS[it[0]] = {
-        id: it[0], title: it[1], kind: it[2], url: it[3], hint: it[4], group: g.title
+        id: it[0],
+        title: it[1],
+        kind: it[2],
+        url: it[3],
+        hint: it[4],
+        group: g.title,
       };
     });
   });
@@ -159,7 +326,7 @@
     '#ultra-root .u-gt{margin:20px 0 8px;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--u-acc2)}',
     '#ultra-root .u-note{max-width:520px;margin:12vh auto 0;text-align:center}',
     '#ultra-root .u-note p{color:var(--u-muted);margin:8px 0 18px}',
-    '@media (max-width:760px){#ultra-root{left:0}#ultra-root .u-nav{width:176px}#ultra-root .u-crumb{display:none}}'
+    '@media (max-width:760px){#ultra-root{left:0}#ultra-root .u-nav{width:176px}#ultra-root .u-crumb{display:none}}',
   ].join('\n');
 
   function injectStyle() {
@@ -178,13 +345,27 @@
   }
 
   // ---------- panel ----------
-  var root, titleEl, crumbEl, bodyEl, navItems = {}, current = null, frameEl = null;
+  var root,
+    titleEl,
+    crumbEl,
+    bodyEl,
+    navItems = {},
+    current = null,
+    frameEl = null;
 
   function readLast() {
-    try { return localStorage.getItem(STORE_KEY); } catch (e) { return null; }
+    try {
+      return localStorage.getItem(STORE_KEY);
+    } catch (e) {
+      return null;
+    }
   }
   function saveLast(id) {
-    try { localStorage.setItem(STORE_KEY, id); } catch (e) { /* ignore */ }
+    try {
+      localStorage.setItem(STORE_KEY, id);
+    } catch (e) {
+      /* ignore */
+    }
   }
 
   function buildPanel() {
@@ -197,16 +378,20 @@
     var nav = el('div', 'u-nav');
     var brand = el('div', 'u-brand');
     var logo = document.createElement('img');
-    logo.src = LOGO; logo.alt = '';
+    logo.src = LOGO;
+    logo.alt = '';
     var bt = el('div', null, 'Ultra AI');
     bt.appendChild(el('small', null, 'Control panel'));
-    brand.appendChild(logo); brand.appendChild(bt);
+    brand.appendChild(logo);
+    brand.appendChild(bt);
     nav.appendChild(brand);
 
     var scroll = el('div', 'u-scroll');
     var home = el('button', 'u-item', 'Launchpad');
     home.type = 'button';
-    home.addEventListener('click', function () { showHome(); });
+    home.addEventListener('click', function () {
+      showHome();
+    });
     navItems.__home = home;
     scroll.appendChild(home);
     GROUPS.forEach(function (g) {
@@ -218,13 +403,17 @@
         b.appendChild(el('span', null, s.title));
         if (s.kind === 'tab') b.appendChild(el('span', 'u-ext', '\u2197'));
         b.title = s.hint;
-        b.addEventListener('click', function () { openSection(s.id); });
+        b.addEventListener('click', function () {
+          openSection(s.id);
+        });
         navItems[s.id] = b;
         scroll.appendChild(b);
       });
     });
     nav.appendChild(scroll);
-    nav.appendChild(el('div', 'u-foot', 'Shell: Open WebUI \u00b7 Ultra Cube Tech'));
+    nav.appendChild(
+      el('div', 'u-foot', 'Shell: Open WebUI \u00b7 Ultra Cube Tech')
+    );
 
     var main = el('div', 'u-main');
     var bar = el('div', 'u-bar');
@@ -245,7 +434,9 @@
     close.type = 'button';
     close.title = 'Close (Esc)';
     close.addEventListener('click', closePanel);
-    [titleEl, crumbEl, sp, reload, ext, close].forEach(function (n) { bar.appendChild(n); });
+    [titleEl, crumbEl, sp, reload, ext, close].forEach(function (n) {
+      bar.appendChild(n);
+    });
     bodyEl = el('div', 'u-body');
     main.appendChild(bar);
     main.appendChild(bodyEl);
@@ -275,7 +466,13 @@
     setHash('');
     var pad = el('div', 'u-pad');
     pad.appendChild(el('h2', null, 'Ultra AI control panel'));
-    pad.appendChild(el('p', 'u-sub', 'Open WebUI is the shell. Pick a section to open it in this view.'));
+    pad.appendChild(
+      el(
+        'p',
+        'u-sub',
+        'Open WebUI is the shell. Pick a section to open it in this view.'
+      )
+    );
     GROUPS.forEach(function (g) {
       pad.appendChild(el('div', 'u-gt', g.title));
       var grid = el('div', 'u-grid');
@@ -283,9 +480,13 @@
         var s = SECTIONS[it[0]];
         var c = el('button', 'u-card');
         c.type = 'button';
-        c.appendChild(el('b', null, s.title + (s.kind === 'tab' ? ' \u2197' : '')));
+        c.appendChild(
+          el('b', null, s.title + (s.kind === 'tab' ? ' \u2197' : ''))
+        );
         c.appendChild(el('span', null, s.hint));
-        c.addEventListener('click', function () { openSection(s.id); });
+        c.addEventListener('click', function () {
+          openSection(s.id);
+        });
         grid.appendChild(c);
       });
       pad.appendChild(grid);
@@ -297,10 +498,18 @@
     var pad = el('div', 'u-pad');
     var box = el('div', 'u-note');
     box.appendChild(el('h2', null, s.title));
-    box.appendChild(el('p', null, 'This application forbids being shown inside another page (X-Frame-Options / frame-ancestors), so it opens in its own browser tab.'));
+    box.appendChild(
+      el(
+        'p',
+        null,
+        'This application forbids being shown inside another page (X-Frame-Options / frame-ancestors), so it opens in its own browser tab.'
+      )
+    );
     var b = el('button', 'u-btn primary', 'Open ' + s.title + ' \u2197');
     b.type = 'button';
-    b.addEventListener('click', function () { window.open(s.url, '_blank', 'noopener'); });
+    b.addEventListener('click', function () {
+      window.open(s.url, '_blank', 'noopener');
+    });
     box.appendChild(b);
     pad.appendChild(box);
     bodyEl.appendChild(pad);
@@ -312,7 +521,9 @@
     f.src = frameUrl(s);
     f.setAttribute('allow', 'clipboard-read; clipboard-write; fullscreen');
     var ld = el('div', 'u-loading', 'Loading ' + s.title + '\u2026');
-    f.addEventListener('load', function () { ld.classList.add('done'); });
+    f.addEventListener('load', function () {
+      ld.classList.add('done');
+    });
     bodyEl.appendChild(f);
     bodyEl.appendChild(ld);
     frameEl = f;
@@ -331,7 +542,8 @@
     titleEl.textContent = s.title;
     crumbEl.textContent = s.group;
     clearBody();
-    if (s.kind === 'tab') showTabNotice(s); else showFrame(s);
+    if (s.kind === 'tab') showTabNotice(s);
+    else showFrame(s);
     setHash(id);
   }
 
@@ -348,7 +560,11 @@
     positionPanel();
     var last = readLast();
     if (last && SECTIONS[last]) openSection(last);
-    else { root.classList.add('open'); syncButton(); showHome(); }
+    else {
+      root.classList.add('open');
+      syncButton();
+      showHome();
+    }
   }
 
   function closePanel() {
@@ -359,17 +575,29 @@
     setHash('');
   }
 
-  function isOpen() { return !!root && root.classList.contains('open'); }
+  function isOpen() {
+    return !!root && root.classList.contains('open');
+  }
 
   function setHash(id) {
     var want = id ? '#ultra=' + id : '';
-    if (location.hash === want || (!want && location.hash.indexOf('#ultra=') !== 0)) return;
+    if (
+      location.hash === want ||
+      (!want && location.hash.indexOf('#ultra=') !== 0)
+    )
+      return;
     if (want) {
       location.hash = want;
     } else {
       try {
-        history.replaceState(history.state, '', location.pathname + location.search);
-      } catch (e) { /* ignore */ }
+        history.replaceState(
+          history.state,
+          '',
+          location.pathname + location.search
+        );
+      } catch (e) {
+        /* ignore */
+      }
     }
   }
 
@@ -399,11 +627,13 @@
     b.title = 'Ultra control panel';
     b.setAttribute('aria-label', 'Ultra control panel');
     var img = document.createElement('img');
-    img.src = LOGO; img.alt = '';
+    img.src = LOGO;
+    img.alt = '';
     b.appendChild(img);
     b.appendChild(el('span', 'u-lbl', 'Ultra'));
     b.addEventListener('click', function () {
-      if (isOpen()) closePanel(); else openPanel();
+      if (isOpen()) closePanel();
+      else openPanel();
     });
     return b;
   }
@@ -430,8 +660,12 @@
     var a = findAnchor();
     if (a) {
       var node = a;
-      while (node.parentElement && node.parentElement.id !== 'sidebar' &&
-             node.parentElement.children.length === 1) node = node.parentElement;
+      while (
+        node.parentElement &&
+        node.parentElement.id !== 'sidebar' &&
+        node.parentElement.children.length === 1
+      )
+        node = node.parentElement;
       var parent = node.parentElement;
       var labeled = (a.textContent || '').trim().length > 0;
       var wrap = btn.parentElement;
@@ -439,14 +673,18 @@
         wrap = el('div', 'u-wrap');
         wrap.appendChild(btn);
       }
-      if (wrap.parentElement !== parent || wrap.previousElementSibling !== node) {
+      if (
+        wrap.parentElement !== parent ||
+        wrap.previousElementSibling !== node
+      ) {
         parent.insertBefore(wrap, node.nextSibling);
       }
       btn.classList.toggle('labeled', labeled);
       btn.classList.remove('floating');
     } else if (!btn.classList.contains('floating') || !btn.isConnected) {
       var w = btn.parentElement;
-      if (w && w.classList.contains('u-wrap') && w.parentElement) w.parentElement.removeChild(w);
+      if (w && w.classList.contains('u-wrap') && w.parentElement)
+        w.parentElement.removeChild(w);
       btn.classList.remove('labeled');
       btn.classList.add('floating');
       document.body.appendChild(btn);
@@ -485,7 +723,12 @@
     new MutationObserver(function (muts) {
       for (var i = 0; i < muts.length; i++) {
         var t = muts[i].target;
-        if (t && t.nodeType === 1 && (t.id === 'ultra-root' || (t.closest && t.closest('#ultra-root')))) continue;
+        if (
+          t &&
+          t.nodeType === 1 &&
+          (t.id === 'ultra-root' || (t.closest && t.closest('#ultra-root')))
+        )
+          continue;
         schedule();
         return;
       }
@@ -493,9 +736,16 @@
     window.addEventListener('resize', schedule);
     window.addEventListener('hashchange', onHash);
     window.addEventListener('popstate', onHash);
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && isOpen()) { e.preventDefault(); closePanel(); }
-    }, true);
+    document.addEventListener(
+      'keydown',
+      function (e) {
+        if (e.key === 'Escape' && isOpen()) {
+          e.preventDefault();
+          closePanel();
+        }
+      },
+      true
+    );
     var id = hashSection();
     if (id && SECTIONS[id]) openSection(id);
   }

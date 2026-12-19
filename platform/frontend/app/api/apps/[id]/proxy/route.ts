@@ -17,9 +17,9 @@
 // ║                                                                          ║
 // ╚══════════════════════════════════════════════════════════════════════════╝
 
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse } from 'next/server';
 
-import { getApp } from "../../catalog";
+import { getApp } from '../../catalog';
 
 /**
  * Whitelisted read-only proxy into external app APIs.
@@ -33,16 +33,16 @@ import { getApp } from "../../catalog";
  */
 
 const HOP_BY_HOP = new Set([
-  "connection",
-  "keep-alive",
-  "proxy-authenticate",
-  "proxy-authorization",
-  "te",
-  "trailer",
-  "transfer-encoding",
-  "upgrade",
-  "host",
-  "content-length",
+  'connection',
+  'keep-alive',
+  'proxy-authenticate',
+  'proxy-authorization',
+  'te',
+  'trailer',
+  'transfer-encoding',
+  'upgrade',
+  'host',
+  'content-length',
 ]);
 
 export async function GET(
@@ -52,7 +52,7 @@ export async function GET(
   const { id } = await params;
   const app = getApp(id);
   if (!app) {
-    return NextResponse.json({ error: "unknown app" }, { status: 404 });
+    return NextResponse.json({ error: 'unknown app' }, { status: 404 });
   }
   if (!app.apiBase) {
     return NextResponse.json(
@@ -60,7 +60,7 @@ export async function GET(
       { status: 400 }
     );
   }
-  if (app.requiresConfirm && req.nextUrl.searchParams.get("confirm") !== "1") {
+  if (app.requiresConfirm && req.nextUrl.searchParams.get('confirm') !== '1') {
     return NextResponse.json(
       {
         error: `${app.name} requires explicit confirmation for API access`,
@@ -71,10 +71,10 @@ export async function GET(
   }
 
   const base = new URL(app.baseUrl);
-  const rel = req.nextUrl.searchParams.get("path") ?? "";
-  const clean = rel.replace(/^\/+/, "");
-  const apiBase = app.apiBase.replace(/\/+$/, "").replace(/^\/+/, "");
-  if (apiBase && clean !== apiBase && !clean.startsWith(apiBase + "/")) {
+  const rel = req.nextUrl.searchParams.get('path') ?? '';
+  const clean = rel.replace(/^\/+/, '');
+  const apiBase = app.apiBase.replace(/\/+$/, '').replace(/^\/+/, '');
+  if (apiBase && clean !== apiBase && !clean.startsWith(apiBase + '/')) {
     return NextResponse.json(
       { error: `path must be under ${app.apiBase}` },
       { status: 400 }
@@ -82,25 +82,25 @@ export async function GET(
   }
   const target = new URL(`${base.origin}/${clean}`);
   if (target.host !== base.host || target.protocol !== base.protocol) {
-    return NextResponse.json({ error: "host not allowed" }, { status: 403 });
+    return NextResponse.json({ error: 'host not allowed' }, { status: 403 });
   }
 
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), 8000);
   try {
     const upstream = await fetch(target, {
-      method: "GET",
+      method: 'GET',
       signal: ctrl.signal,
-      redirect: "manual",
-      headers: { accept: "application/json" },
+      redirect: 'manual',
+      headers: { accept: 'application/json' },
     });
     const body = await upstream.text();
     const headers = new Headers();
     upstream.headers.forEach((v, k) => {
       if (!HOP_BY_HOP.has(k.toLowerCase())) headers.set(k, v);
     });
-    headers.set("x-ultra-app", app.id);
-    headers.set("x-ultra-proxy", "read-only");
+    headers.set('x-ultra-app', app.id);
+    headers.set('x-ultra-proxy', 'read-only');
     return new NextResponse(body, {
       status: upstream.status,
       headers,

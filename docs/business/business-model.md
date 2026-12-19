@@ -35,7 +35,7 @@ graph TB
         VP3[Earn While Contributing]
         VP4[Natural Language Interface]
     end
-    
+
     subgraph "Customer Segments"
         CS1[Individual Professionals]
         CS2[Small-Medium Businesses]
@@ -43,7 +43,7 @@ graph TB
         CS4[Privacy-conscious Users]
         CS5[Educational Institutions]
     end
-    
+
     subgraph "Revenue Streams"
         RS1[Subscription Fees]
         RS2[Transaction Commissions]
@@ -51,25 +51,25 @@ graph TB
         RS4[Enterprise Licenses]
         RS5[Consulting Services]
     end
-    
+
     subgraph "Key Partners"
         KP1[AI Model Providers]
         KP2[Cloud Infrastructure]
         KP3[Blockchain Networks]
         KP4[Hardware Manufacturers]
     end
-    
+
     VP1 --> CS1
     VP2 --> CS4
     VP3 --> CS2
     VP4 --> CS3
-    
+
     CS1 --> RS1
     CS2 --> RS2
     CS3 --> RS3
     CS4 --> RS4
     CS5 --> RS5
-    
+
     style VP1 fill:#ff6b6b
     style RS1 fill:#4ecdc4
     style CS1 fill:#45b7d1
@@ -82,13 +82,13 @@ graph TB
 
 #### **Subscription Tiers**
 
-| Tier | Price | Target Audience | Features |
-|------|-------|----------------|----------|
-| **Free** | $0/month | Individual Users | 100 tasks/month, Basic AI models |
-| **Professional** | $29/month | Professionals | 2,000 tasks/month, Advanced models |
-| **Business** | $99/month | Small Teams | 10,000 tasks/month, Team features |
-| **Enterprise** | $299/month | Large Organizations | Unlimited tasks, Custom models |
-| **Developer** | $49/month | Developers | API access, Custom integrations |
+| Tier             | Price      | Target Audience     | Features                           |
+| ---------------- | ---------- | ------------------- | ---------------------------------- |
+| **Free**         | $0/month   | Individual Users    | 100 tasks/month, Basic AI models   |
+| **Professional** | $29/month  | Professionals       | 2,000 tasks/month, Advanced models |
+| **Business**     | $99/month  | Small Teams         | 10,000 tasks/month, Team features  |
+| **Enterprise**   | $299/month | Large Organizations | Unlimited tasks, Custom models     |
+| **Developer**    | $49/month  | Developers          | API access, Custom integrations    |
 
 #### **Usage-Based Pricing**
 
@@ -96,13 +96,13 @@ graph TB
 interface PricingModel {
   baseSubscription: number;
   additionalTasks: {
-    simple: 0.01;     // $0.01 per task
-    complex: 0.05;    // $0.05 per task
-    premium: 0.10;    // $0.10 per task
+    simple: 0.01; // $0.01 per task
+    complex: 0.05; // $0.05 per task
+    premium: 0.1; // $0.10 per task
   };
   apiCalls: {
-    standard: 0.001;  // $0.001 per API call
-    premium: 0.005;   // $0.005 per premium API call
+    standard: 0.001; // $0.001 per API call
+    premium: 0.005; // $0.005 per premium API call
   };
   dataProcessing: 0.02; // $0.02 per GB processed
 }
@@ -175,7 +175,7 @@ interface SalesStrategy {
     'direct sales',
     'partner referrals',
     'conference networking',
-    'webinar series'
+    'webinar series',
   ];
 }
 ```
@@ -184,13 +184,13 @@ interface SalesStrategy {
 
 ### 1. 5-Year Revenue Forecast
 
-| Year | Users | Revenue | Growth Rate |
-|------|-------|---------|-------------|
-| **2025** | 10,000 | $500K | - |
-| **2026** | 50,000 | $2.5M | 400% |
-| **2027** | 150,000 | $8.5M | 240% |
-| **2028** | 400,000 | $25M | 194% |
-| **2029** | 1,000,000 | $65M | 160% |
+| Year     | Users     | Revenue | Growth Rate |
+| -------- | --------- | ------- | ----------- |
+| **2025** | 10,000    | $500K   | -           |
+| **2026** | 50,000    | $2.5M   | 400%        |
+| **2027** | 150,000   | $8.5M   | 240%        |
+| **2028** | 400,000   | $25M    | 194%        |
+| **2029** | 1,000,000 | $65M    | 160%        |
 
 ### 2. Revenue Composition Projection
 
@@ -207,31 +207,31 @@ pie title 2027 Revenue Breakdown ($8.5M)
 
 #### **Customer Acquisition Cost (CAC)**
 
-| Segment | CAC | Payback Period | LTV/CAC Ratio |
-|---------|-----|----------------|---------------|
-| **Individual** | $25 | 2 months | 8:1 |
-| **Professional** | $75 | 3 months | 12:1 |
-| **Business** | $200 | 2 months | 15:1 |
-| **Enterprise** | $2,000 | 6 months | 20:1 |
+| Segment          | CAC    | Payback Period | LTV/CAC Ratio |
+| ---------------- | ------ | -------------- | ------------- |
+| **Individual**   | $25    | 2 months       | 8:1           |
+| **Professional** | $75    | 3 months       | 12:1          |
+| **Business**     | $200   | 2 months       | 15:1          |
+| **Enterprise**   | $2,000 | 6 months       | 20:1          |
 
 #### **Customer Lifetime Value (LTV)**
 
 ```typescript
 interface LTVCalculation {
   individualUser: {
-    averageRevenue: 15;      // $15/month
-    churnRate: 0.05;         // 5% monthly
-    ltv: 200;                // $200 LTV
+    averageRevenue: 15; // $15/month
+    churnRate: 0.05; // 5% monthly
+    ltv: 200; // $200 LTV
   };
   businessUser: {
-    averageRevenue: 150;     // $150/month
-    churnRate: 0.02;         // 2% monthly
-    ltv: 3000;               // $3,000 LTV
+    averageRevenue: 150; // $150/month
+    churnRate: 0.02; // 2% monthly
+    ltv: 3000; // $3,000 LTV
   };
   enterpriseUser: {
-    averageRevenue: 1500;    // $1,500/month
-    churnRate: 0.01;         // 1% monthly
-    ltv: 40000;              // $40,000 LTV
+    averageRevenue: 1500; // $1,500/month
+    churnRate: 0.01; // 1% monthly
+    ltv: 40000; // $40,000 LTV
   };
 }
 ```
@@ -251,19 +251,19 @@ graph TB
         F --> G[CS Value Appreciation]
         G --> A
     end
-    
+
     subgraph "Value Creation"
         H[Network Growth]
         I[Processing Demand]
         J[Token Scarcity]
         K[Utility Expansion]
     end
-    
+
     B --> H
     C --> I
     E --> J
     F --> K
-    
+
     style B fill:#ff6b6b
     style E fill:#4ecdc4
     style G fill:#45b7d1
@@ -293,7 +293,7 @@ function calculateReward(
     uint256 speedBonus = baseReward * SPEED_MULTIPLIER / processingTime;
     uint256 qualityBonus = baseReward * qualityScore / 100;
     uint256 reputationBonus = baseReward * nodeReputation / 1000;
-    
+
     return baseReward + speedBonus + qualityBonus + reputationBonus;
 }
 ```
@@ -331,19 +331,19 @@ graph LR
     A --> C[Reward System]
     A --> D[Privacy First]
     A --> E[Natural Interface]
-    
+
     B --> F[Lower Costs]
     B --> G[Higher Reliability]
-    
+
     C --> H[Network Effects]
     C --> I[User Retention]
-    
+
     D --> J[Regulatory Compliance]
     D --> K[Trust Building]
-    
+
     E --> L[Broader Adoption]
     E --> M[Reduced Barriers]
-    
+
     style A fill:#ff6b6b
     style F fill:#4ecdc4
     style H fill:#4ecdc4
@@ -365,11 +365,11 @@ graph TB
     D --> E[Better Performance]
     E --> F[Lower Costs]
     F --> A
-    
+
     D --> G[Network Redundancy]
     G --> H[Higher Reliability]
     H --> A
-    
+
     style A fill:#90EE90
     style C fill:#87CEEB
     style E fill:#DDA0DD
@@ -395,13 +395,13 @@ graph TB
 
 ### 1. Business Metrics
 
-| Category | Metric | Target (Year 2) |
-|----------|--------|-----------------|
-| **Growth** | Monthly Active Users | 50,000 |
-| **Revenue** | Annual Recurring Revenue | $2.5M |
-| **Efficiency** | Customer Acquisition Cost | <$100 |
-| **Retention** | Monthly Churn Rate | <3% |
-| **Network** | Active Processing Nodes | 5,000 |
+| Category       | Metric                    | Target (Year 2) |
+| -------------- | ------------------------- | --------------- |
+| **Growth**     | Monthly Active Users      | 50,000          |
+| **Revenue**    | Annual Recurring Revenue  | $2.5M           |
+| **Efficiency** | Customer Acquisition Cost | <$100           |
+| **Retention**  | Monthly Churn Rate        | <3%             |
+| **Network**    | Active Processing Nodes   | 5,000           |
 
 ### 2. Network Health Metrics
 

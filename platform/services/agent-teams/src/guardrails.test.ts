@@ -94,13 +94,21 @@ describe('activation state', () => {
   it('only the "active" status leaves dry-run; "activated" does not', () => {
     const base = getTeam('dot')!;
     expect(base.status).toBe('active');
-    expect(deriveGuardrails({ ...base, status: 'activated' }).dryRunDefault).toBe(true);
-    expect(deriveGuardrails({ ...base, status: 'declared' }).dryRunDefault).toBe(true);
-    expect(deriveGuardrails({ ...base, status: 'active' }).dryRunDefault).toBe(false);
+    expect(
+      deriveGuardrails({ ...base, status: 'activated' }).dryRunDefault
+    ).toBe(true);
+    expect(
+      deriveGuardrails({ ...base, status: 'declared' }).dryRunDefault
+    ).toBe(true);
+    expect(deriveGuardrails({ ...base, status: 'active' }).dryRunDefault).toBe(
+      false
+    );
   });
   it('dry-run of an activated team performs no live action and blocks probes', () => {
     const t = dryRun(getTeam('anymodelbot')!, 0, new RateLimiter());
     expect(t.steps.some((s) => !s.allowed)).toBe(true);
-    expect(t.steps.some((s) => s.rule === 'allowList.apiHosts' && !s.allowed)).toBe(true);
+    expect(
+      t.steps.some((s) => s.rule === 'allowList.apiHosts' && !s.allowed)
+    ).toBe(true);
   });
 });

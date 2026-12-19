@@ -92,7 +92,9 @@ export function selectModel(
   const rule = policy.rules.find((r) => r.family === req.family);
   const needComplexity = requiredComplexity(req);
   const needData =
-    req.dataClass && DATA_CLASSES.has(req.dataClass) ? req.dataClass : undefined;
+    req.dataClass && DATA_CLASSES.has(req.dataClass)
+      ? req.dataClass
+      : undefined;
   const eligible = entries.filter(
     (e) =>
       e.family === req.family &&

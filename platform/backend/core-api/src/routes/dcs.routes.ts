@@ -24,6 +24,7 @@
 // ╚══════════════════════════════════════════════════════════════════════════╝
 
 import type { FastifyInstance } from 'fastify';
+
 import {
   dcsActionType,
   dcsDomainStatus,
@@ -64,7 +65,9 @@ export async function dcsRoutes(app: FastifyInstance): Promise<void> {
   app.get('/dcs/:domain/status', async (request, reply) => {
     const { domain } = request.params as { domain: string };
     if (!isDcsDomain(domain)) {
-      return reply.code(404).send({ error: 'unknown DCS domain', domain, allowed: DOMAINS });
+      return reply
+        .code(404)
+        .send({ error: 'unknown DCS domain', domain, allowed: DOMAINS });
     }
     try {
       const status = await dcsDomainStatus(domain);
@@ -81,13 +84,20 @@ export async function dcsRoutes(app: FastifyInstance): Promise<void> {
   // Execute a DCS command. Read-only commands (status/health/validate) run
   // directly; mutating commands require confirm=1 and are allowlisted.
   app.post('/dcs/:domain/:command', async (request, reply) => {
-    const { domain, command } = request.params as { domain: string; command: string };
+    const { domain, command } = request.params as {
+      domain: string;
+      command: string;
+    };
     if (!isDcsDomain(domain)) {
-      return reply.code(404).send({ error: 'unknown DCS domain', domain, allowed: DOMAINS });
+      return reply
+        .code(404)
+        .send({ error: 'unknown DCS domain', domain, allowed: DOMAINS });
     }
     const action = dcsActionType(domain, command);
     if (!action) {
-      return reply.code(400).send({ error: 'command not allowed', domain, command });
+      return reply
+        .code(400)
+        .send({ error: 'command not allowed', domain, command });
     }
     const body = (request.body ?? {}) as { args?: string[]; confirm?: string };
     if (action === 'write' && body.confirm !== '1') {

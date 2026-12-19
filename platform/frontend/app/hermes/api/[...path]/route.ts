@@ -29,8 +29,13 @@ const HERMES_API = process.env.HERMES_API_URL || 'http://127.0.0.1:8642';
 function hermesKey(): string {
   if (process.env.HERMES_API_KEY) return process.env.HERMES_API_KEY;
   try {
-    const raw = readFileSync(join(homedir(), '.config/ultra-ai/hermes-api.env'), 'utf8');
-    const m = raw.match(/^\s*(?:HERMES_API_KEY|API_SERVER_KEY)\s*=\s*"?([^"\r\n]+)"?\s*$/m);
+    const raw = readFileSync(
+      join(homedir(), '.config/ultra-ai/hermes-api.env'),
+      'utf8'
+    );
+    const m = raw.match(
+      /^\s*(?:HERMES_API_KEY|API_SERVER_KEY)\s*=\s*"?([^"\r\n]+)"?\s*$/m
+    );
     if (m) return m[1].trim();
   } catch {
     /* no key file */

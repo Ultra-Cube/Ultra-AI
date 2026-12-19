@@ -31,12 +31,12 @@
 
 ## Checks performed
 
-| Check | Result |
-|-------|--------|
-| Fence pairing (` ```mermaid ` … ` ``` `) | All scanned files have balanced fences |
-| Obvious syntax (`graph TD`, `sequenceDiagram`, `flowchart`) | Present and well-formed in architecture/business/planning docs |
-| Stale references to deleted paths | `docs/v2/*` diagrams reference v2 paths — marked SUPERSEDED, not errors |
-| ASCII-art corruption (`vlab` bug) | Already fixed in `23595f9c`/`cc32817d`; zero literal matches repo-wide |
+| Check                                                       | Result                                                                  |
+| ----------------------------------------------------------- | ----------------------------------------------------------------------- |
+| Fence pairing (` ```mermaid ` … ` ``` `)                    | All scanned files have balanced fences                                  |
+| Obvious syntax (`graph TD`, `sequenceDiagram`, `flowchart`) | Present and well-formed in architecture/business/planning docs          |
+| Stale references to deleted paths                           | `docs/v2/*` diagrams reference v2 paths — marked SUPERSEDED, not errors |
+| ASCII-art corruption (`vlab` bug)                           | Already fixed in `23595f9c`/`cc32817d`; zero literal matches repo-wide  |
 
 ## Known limitations
 

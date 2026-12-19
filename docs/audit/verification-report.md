@@ -25,32 +25,32 @@
 
 ## Verdict summary
 
-| Class | Result |
-|-------|--------|
-| `npm ci` (Node 24) | PASS — 1386 packages |
-| `turbo run type-check` | **PASS** — 36/36 (after `prisma generate`, see F-P3-01) |
-| `turbo run build` | **PASS** — 31/31 |
-| `turbo run test` | **FAIL** — `@ultra-ai/api` suite `src/index.test.ts` cannot run (Jest vs `import.meta`, F-P3-02); 378 tests pass, 57/60 turbo tasks ok |
-| `turbo run lint` | **FAIL** — `@ultra-ai/voice-recognition` (333 errors) + `@ultra-ai/memory-optimizer` (371 problems), all prettier CRLF `Delete ␍` (F-P3-03) |
-| `format:check` | **FAIL** — 21,052 prettier warnings; 75% in vendored `external-integrations/` + `.devin/` (F-P3-04); missing `prettier-plugin-svelte` for AionUi |
-| `copyright:check` | PASS (exit 0) — dry-run lists 7 files still lacking banner (audit docs + `next-env.d.ts`) |
-| `guard:check` | PASS (exit 0) — 10,429 untracked files not yet in manifest (informational) |
-| Docker stack / live services | UNVERIFIED — no docker CLI inside WSL; compose lives on Windows side (C-016) |
-| Engine supervisor catalog | UNVERIFIED — deferred (C-014) |
+| Class                        | Result                                                                                                                                           |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `npm ci` (Node 24)           | PASS — 1386 packages                                                                                                                             |
+| `turbo run type-check`       | **PASS** — 36/36 (after `prisma generate`, see F-P3-01)                                                                                          |
+| `turbo run build`            | **PASS** — 31/31                                                                                                                                 |
+| `turbo run test`             | **FAIL** — `@ultra-ai/api` suite `src/index.test.ts` cannot run (Jest vs `import.meta`, F-P3-02); 378 tests pass, 57/60 turbo tasks ok           |
+| `turbo run lint`             | **FAIL** — `@ultra-ai/voice-recognition` (333 errors) + `@ultra-ai/memory-optimizer` (371 problems), all prettier CRLF `Delete ␍` (F-P3-03)      |
+| `format:check`               | **FAIL** — 21,052 prettier warnings; 75% in vendored `external-integrations/` + `.devin/` (F-P3-04); missing `prettier-plugin-svelte` for AionUi |
+| `copyright:check`            | PASS (exit 0) — dry-run lists 7 files still lacking banner (audit docs + `next-env.d.ts`)                                                        |
+| `guard:check`                | PASS (exit 0) — 10,429 untracked files not yet in manifest (informational)                                                                       |
+| Docker stack / live services | UNVERIFIED — no docker CLI inside WSL; compose lives on Windows side (C-016)                                                                     |
+| Engine supervisor catalog    | UNVERIFIED — deferred (C-014)                                                                                                                    |
 
 ## 1. Executed checks
 
-| Check | Command | Result |
-|-------|---------|--------|
-| Install | `npm ci` (Node 24.16.0) | PASS, 1386 pkgs, ~36s |
-| Prisma client | `npx prisma generate` in `platform/backend/core-api` (schema `platform/database/prisma/schema.prisma`, Prisma 5.22.0) | PASS — required before type-check (F-P3-01) |
-| Type-check | `npm run type-check` → `turbo run type-check` | PASS 36/36 (35 cached, `@ultra-ai/api` fresh) |
-| Build | `npm run build` → `turbo run build` | PASS 31/31 |
-| Test | `npm run test` → `turbo run test` | FAIL — 1 suite (`@ultra-ai/api` `src/index.test.ts`) |
-| Lint | `npm run lint` → `turbo run lint` | FAIL — 2 workspaces, CRLF/prettier |
-| Format | `npm run format:check` | FAIL — 21,052 warnings repo-wide |
-| Copyright | `npm run copyright:check` | PASS exit 0; 7 `WOULD banner` notes |
-| File guard | `npm run guard:check` | PASS exit 0; manifest drift noted |
+| Check         | Command                                                                                                               | Result                                               |
+| ------------- | --------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| Install       | `npm ci` (Node 24.16.0)                                                                                               | PASS, 1386 pkgs, ~36s                                |
+| Prisma client | `npx prisma generate` in `platform/backend/core-api` (schema `platform/database/prisma/schema.prisma`, Prisma 5.22.0) | PASS — required before type-check (F-P3-01)          |
+| Type-check    | `npm run type-check` → `turbo run type-check`                                                                         | PASS 36/36 (35 cached, `@ultra-ai/api` fresh)        |
+| Build         | `npm run build` → `turbo run build`                                                                                   | PASS 31/31                                           |
+| Test          | `npm run test` → `turbo run test`                                                                                     | FAIL — 1 suite (`@ultra-ai/api` `src/index.test.ts`) |
+| Lint          | `npm run lint` → `turbo run lint`                                                                                     | FAIL — 2 workspaces, CRLF/prettier                   |
+| Format        | `npm run format:check`                                                                                                | FAIL — 21,052 warnings repo-wide                     |
+| Copyright     | `npm run copyright:check`                                                                                             | PASS exit 0; 7 `WOULD banner` notes                  |
+| File guard    | `npm run guard:check`                                                                                                 | PASS exit 0; manifest drift noted                    |
 
 ## 2. Findings
 

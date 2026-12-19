@@ -29,8 +29,7 @@ import { Logo, Icon } from '../components/Sidebar';
 // health probe and the "Standalone" escape link.
 const OPEN_WEBUI_URL =
   process.env.NEXT_PUBLIC_OPEN_WEBUI_URL ?? 'http://localhost:8080';
-const OPEN_WEBUI_EMBED =
-  process.env.NEXT_PUBLIC_OPEN_WEBUI_EMBED ?? '/webui/';
+const OPEN_WEBUI_EMBED = process.env.NEXT_PUBLIC_OPEN_WEBUI_EMBED ?? '/webui/';
 
 interface EngineHealth {
   id: string;
@@ -52,7 +51,9 @@ export default function ChatPage() {
       })
       .catch(() => {});
     fetch(`${OPEN_WEBUI_URL}/api/version`, { cache: 'no-store' })
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then((r) =>
+        r.ok ? r.json() : Promise.reject(new Error(String(r.status)))
+      )
       .then(() => {
         if (alive) setWebuiUp(true);
       })
@@ -110,8 +111,8 @@ export default function ChatPage() {
             <div className="uai-empty-title">Open WebUI is offline</div>
             <div className="uai-empty-sub">
               The Open WebUI container is not reachable at {OPEN_WEBUI_URL}.
-              Start it with <code>docker compose up -d open-webui</code>, or
-              use <Link href="/zeroai">ZeroAI</Link> meanwhile.
+              Start it with <code>docker compose up -d open-webui</code>, or use{' '}
+              <Link href="/zeroai">ZeroAI</Link> meanwhile.
             </div>
           </div>
         ) : (

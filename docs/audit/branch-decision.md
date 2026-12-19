@@ -49,7 +49,7 @@
 
 ## Alternatives considered
 
-| Option | Rejected because |
-|--------|------------------|
+| Option                  | Rejected because                                                                 |
+| ----------------------- | -------------------------------------------------------------------------------- |
 | New `release/v3` branch | Would orphan 206 commits of verified context; reconciliation maps to this branch |
-| Merge to `master` now | Release line decision belongs to owner; premature |
+| Merge to `master` now   | Release line decision belongs to owner; premature                                |

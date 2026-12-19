@@ -112,37 +112,37 @@ graph TB
 ```
 
 > **Repository layout note (WP-0, `docs/planning/layout-map.yaml`):** the paths
-> shown above are the *current* locations. The adopted target layout moves them
+> shown above are the _current_ locations. The adopted target layout moves them
 > to: `platform/frontend → platform/frontend`, `platform/backend/core-api → platform/backend/core-api`,
 > `platform/api/gateway → platform/api/gateway`, `platform/backend/ai-core →
-> platform/backend/ai-core`, `platform/shared → platform/shared`,
+platform/backend/ai-core`, `platform/shared → platform/shared`,
 > `platform/platform/apps/desktop-ui-ui → platform/platform/apps/desktop-ui-ui`, `platform/services/voice-recognition`
 > and `platform/services/memory-optimizer → platform/services/`, `platform/devtools/control-center
-> → platform/devtools/`, `platform/backend/distributed → platform/backend/distributed`
+→ platform/devtools/`, `platform/backend/distributed → platform/backend/distributed`
 > (parked), `packages/blockchain → platform/backend/blockchain` (deferred),
 > `infrastructure/monitoring/legacy-hermes → infrastructure/monitoring/legacy-hermes`,
 > `control/templates/kubernetes/ + docker assets → control/config|templates`, `infrastructure/automation/* →
-> infrastructure/automation/`, `memory/ → brain-stack/memory/ops/`,
+infrastructure/automation/`, `memory/ → brain-stack/memory/ops/`,
 > `skills/ → brain-stack/skills/legacy/`, `contracts/ → platform/api/contracts/`.
 > Package names (`@ultra-ai/*`) and runtime behavior do not change — only
 > directories move, per step-gated `git mv` in WP-0.
 
 ### Layer responsibilities & ground-truth status
 
-| Layer | Package(s) | Real? | LOC (src) | Notes |
-|-------|-----------|-------|-----------|-------|
-| 1 Experience | `platform/frontend` | ✅ real | ~1.8k | 5 pages + API proxy routes; now has global nav + live health strip |
-| 1 Experience | `platform/platform/apps/desktop-ui-ui` | 🟡 stub | 255 | EventEmitter shell, `ControlPanel`/`SystemTray`; **no real window yet** |
-| 2 Edge/ZeroAI | in `platform/frontend` + `platform/backend/core-api` | ✅ demo | — | dual-mode surface; JSON state file; **no auth** |
-| 2 Edge/Voice | `platform/services/voice-recognition` | 🟡 stub | 227 | types + skeletons only |
-| 3 Intelligence | `platform/backend/ai-core` | ✅ real | 468 | upgraded catalog, 3 providers, router w/ task affinity |
-| 4 API | `platform/backend/core-api` | ✅ real | 10.7k | 44 src files, 16 test files, Fastify + Prisma + RBAC |
-| 4 Gateway | `platform/api/gateway` | ✅ real | 655 | provider CRUD + health HTTP server |
-| 4 Shared | `platform/shared` | ✅ seed | 1 | shared types placeholder |
-| 5 Distributed | `platform/backend/distributed` | 🟡 real-but-unwired | 1.0k | chunker, P2P, orchestrator, rewards; not behind API yet |
-| 5 Memory-opt | `platform/services/memory-optimizer` | 🟡 stub | 268 | GC/optimizer skeletons |
-| 6 Monitoring | `infrastructure/monitoring/legacy-hermes` | ✅ real | — | Prometheus+Grafana+Alertmanager+node-exporter |
-| 6 Ops | `control/templates/kubernetes/`, `infrastructure/automation/ultra-stack.sh` | ✅ real | — | manifests validated (not cluster-deployed); launcher boots full stack |
+| Layer          | Package(s)                                                                  | Real?               | LOC (src) | Notes                                                                   |
+| -------------- | --------------------------------------------------------------------------- | ------------------- | --------- | ----------------------------------------------------------------------- |
+| 1 Experience   | `platform/frontend`                                                         | ✅ real             | ~1.8k     | 5 pages + API proxy routes; now has global nav + live health strip      |
+| 1 Experience   | `platform/platform/apps/desktop-ui-ui`                                      | 🟡 stub             | 255       | EventEmitter shell, `ControlPanel`/`SystemTray`; **no real window yet** |
+| 2 Edge/ZeroAI  | in `platform/frontend` + `platform/backend/core-api`                        | ✅ demo             | —         | dual-mode surface; JSON state file; **no auth**                         |
+| 2 Edge/Voice   | `platform/services/voice-recognition`                                       | 🟡 stub             | 227       | types + skeletons only                                                  |
+| 3 Intelligence | `platform/backend/ai-core`                                                  | ✅ real             | 468       | upgraded catalog, 3 providers, router w/ task affinity                  |
+| 4 API          | `platform/backend/core-api`                                                 | ✅ real             | 10.7k     | 44 src files, 16 test files, Fastify + Prisma + RBAC                    |
+| 4 Gateway      | `platform/api/gateway`                                                      | ✅ real             | 655       | provider CRUD + health HTTP server                                      |
+| 4 Shared       | `platform/shared`                                                           | ✅ seed             | 1         | shared types placeholder                                                |
+| 5 Distributed  | `platform/backend/distributed`                                              | 🟡 real-but-unwired | 1.0k      | chunker, P2P, orchestrator, rewards; not behind API yet                 |
+| 5 Memory-opt   | `platform/services/memory-optimizer`                                        | 🟡 stub             | 268       | GC/optimizer skeletons                                                  |
+| 6 Monitoring   | `infrastructure/monitoring/legacy-hermes`                                   | ✅ real             | —         | Prometheus+Grafana+Alertmanager+node-exporter                           |
+| 6 Ops          | `control/templates/kubernetes/`, `infrastructure/automation/ultra-stack.sh` | ✅ real             | —         | manifests validated (not cluster-deployed); launcher boots full stack   |
 
 **Dependency graph (verified from package.json):**
 `api → ai-core`; `api-gateway → shared`; `desktop-ui → shared + control-center`;
@@ -210,14 +210,14 @@ exposes and can start/stop independently.
 The platform is designed to absorb external projects behind the gateway
 abstraction rather than hard-depend on them:
 
-| External | Role | Status |
-|----------|------|--------|
-| OpenClaw | routing/control plane for ZeroAI | 🟡 bridge scripts |
-| n8n | workflow automation backbone | 🟡 proxy endpoints |
-| Ollama | local model inference | 🟡 provider slot in catalog |
-| Grafana/Prometheus | monitoring (Hermes) | ✅ real |
-| Gata-OS | hypothetical external OS | ⛔ mock only |
-| JARVIS / QuantMind / Kimi / etc. | optional adapters surfaced in dashboard | 🟡 catalog entries |
+| External                         | Role                                    | Status                      |
+| -------------------------------- | --------------------------------------- | --------------------------- |
+| OpenClaw                         | routing/control plane for ZeroAI        | 🟡 bridge scripts           |
+| n8n                              | workflow automation backbone            | 🟡 proxy endpoints          |
+| Ollama                           | local model inference                   | 🟡 provider slot in catalog |
+| Grafana/Prometheus               | monitoring (Hermes)                     | ✅ real                     |
+| Gata-OS                          | hypothetical external OS                | ⛔ mock only                |
+| JARVIS / QuantMind / Kimi / etc. | optional adapters surfaced in dashboard | 🟡 catalog entries          |
 
 Principle: **adapters, not core dependencies.** Each integration is optional and
 sits behind the gateway or ZeroAI routing layer.
@@ -230,17 +230,20 @@ The scattered 12-/17-/30-phase schemes are collapsed into the **3-phase model**
 the planning docs landed on, re-grounded against real code:
 
 ### Phase 1 — Core Infrastructure (make the real parts production-grade)
+
 - Wire ZeroAI to Postgres (replace JSON state file) + add auth.
 - Finish provider routing modes (quality/cost/latency/hybrid) in the gateway.
 - Real `/api/system/status` everywhere (done in web) + Hermes UI (this cycle).
 - CI (GitHub Actions: install → type-check → test → build).
 
 ### Phase 2 — Distributed Network (wire the parked power)
+
 - Put `platform/backend/distributed` behind the API task path (chunk → dispatch → aggregate).
 - Redis-backed task queue; node health + failover; consensus hardening.
 - Load/perf validation against the documented targets (<500ms p95, 1000+ concurrent).
 
 ### Phase 3 — Advanced Features (hardening + reach)
+
 - Security pass (OWASP, pen-test, MFA/SSO), GDPR/CCPA residency.
 - Desktop app (Electron) wrapping the web surface + Hermes.
 - Blockchain: deploy the reward contract or formally descope to off-chain.
@@ -251,30 +254,30 @@ the planning docs landed on, re-grounded against real code:
 
 The old docs contradict each other. Resolved positions:
 
-| Conflict | Resolution |
-|----------|-----------|
-| "100% complete" vs open critical work | **Not complete.** Real: api/ai-core/gateway/web/monitoring. Stub: desktop-ui, voice, memory-optimizer. Unwired: distributed. |
-| Phase count (12 / 17 / 30 / 3) | **3-phase model** (§7) is canonical. |
-| Test totals (104 / 191 / 306…) | **409 tests** pass today (verified): api 306, distributed 55, api-gateway 45, ai-core 3. |
-| API port 4000 vs 5555 | **4000** everywhere (k8s + Dockerfile already updated). |
-| Postgres 15 vs 16 | **15** (pinned in compose + k8s). |
-| `packages/web` vs `platform/frontend` | **`platform/frontend`** is the real path. |
-| Blockchain "done" vs stub | **Off-chain only.** No deployed contract. |
-| Missing `PROJECT_PHASES_AND_STATUS.md` | Superseded by **this** document. |
+| Conflict                               | Resolution                                                                                                                   |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| "100% complete" vs open critical work  | **Not complete.** Real: api/ai-core/gateway/web/monitoring. Stub: desktop-ui, voice, memory-optimizer. Unwired: distributed. |
+| Phase count (12 / 17 / 30 / 3)         | **3-phase model** (§7) is canonical.                                                                                         |
+| Test totals (104 / 191 / 306…)         | **409 tests** pass today (verified): api 306, distributed 55, api-gateway 45, ai-core 3.                                     |
+| API port 4000 vs 5555                  | **4000** everywhere (k8s + Dockerfile already updated).                                                                      |
+| Postgres 15 vs 16                      | **15** (pinned in compose + k8s).                                                                                            |
+| `packages/web` vs `platform/frontend`  | **`platform/frontend`** is the real path.                                                                                    |
+| Blockchain "done" vs stub              | **Off-chain only.** No deployed contract.                                                                                    |
+| Missing `PROJECT_PHASES_AND_STATUS.md` | Superseded by **this** document.                                                                                             |
 
 ---
 
 ## 9. Quick reference
 
-| Thing | Value |
-|-------|-------|
-| Package manager | npm workspaces + Turbo |
-| Node | ≥20 (host v22) |
-| API | Fastify, :4000, `/health` `/metrics` `/api-docs` `/ai/process` |
-| Gateway | :20129, provider CRUD + `/health` |
-| Web | Next.js 14, :3000 |
-| Monitoring | Grafana :3001, Prometheus :9090 |
-| DB | PostgreSQL 15 + Prisma (embedded binaries locally, see BUILD_PLAN.md) |
-| Full-system launcher | `infrastructure/automation/ultra-stack.sh` |
-| Smoke tests | `infrastructure/automation/smoke-test.sh` (8/8) |
-| Verified health | 409 tests, 20/20 turbo tasks green |
+| Thing                | Value                                                                 |
+| -------------------- | --------------------------------------------------------------------- |
+| Package manager      | npm workspaces + Turbo                                                |
+| Node                 | ≥20 (host v22)                                                        |
+| API                  | Fastify, :4000, `/health` `/metrics` `/api-docs` `/ai/process`        |
+| Gateway              | :20129, provider CRUD + `/health`                                     |
+| Web                  | Next.js 14, :3000                                                     |
+| Monitoring           | Grafana :3001, Prometheus :9090                                       |
+| DB                   | PostgreSQL 15 + Prisma (embedded binaries locally, see BUILD_PLAN.md) |
+| Full-system launcher | `infrastructure/automation/ultra-stack.sh`                            |
+| Smoke tests          | `infrastructure/automation/smoke-test.sh` (8/8)                       |
+| Verified health      | 409 tests, 20/20 turbo tasks green                                    |

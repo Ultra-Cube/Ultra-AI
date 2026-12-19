@@ -34,13 +34,13 @@ The repository was physically reorganized into the seven-tree layout declared in
 Unlike v0.2.0, this phase **moved and renamed** paths, so integrity is proven by
 `verify-moves --post` (**58/58 moves, 0 violations**) rather than `verify-additive`.
 
-| Phase | Commits | Content |
-|-------|---------|---------|
-| WP-0 STEP1–5 | `cbcfc9c` … `6f0d286` | Root docs → `docs/`; monorepo → `platform/`; docker/k8s/scripts/monitoring → `control/` + `infrastructure/`; `.env.example` → `environments/`; `release-assets/` gitignored |
-| WP-0 verify fix | `4279d8b` | `verify-moves --post` diffs git tree against pre-move base `1507dcc` |
-| WP-0 path rewrite | `96d0423` | workspaces, tsconfig extends, Docker/K8s manifests, 172 files rewritten; lint 9/9 + type-check 10/10 + build/test 21/21 green |
-| WP-0b conformance | `6421532` | ~35 missing placeholders created; `brain-stack/{agents,commands,hooks,mcp,rules}` added; `brain-stack/memory/ops/` created with `project-map.md`; 9 empty legacy dirs removed; 33 duplicate skills deduplicated from plugin |
-| Docs | `593e024` | README: post-migration layout tree, section functions, brain-stack memory/skills table |
+| Phase             | Commits               | Content                                                                                                                                                                                                                     |
+| ----------------- | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| WP-0 STEP1–5      | `cbcfc9c` … `6f0d286` | Root docs → `docs/`; monorepo → `platform/`; docker/k8s/scripts/monitoring → `control/` + `infrastructure/`; `.env.example` → `environments/`; `release-assets/` gitignored                                                 |
+| WP-0 verify fix   | `4279d8b`             | `verify-moves --post` diffs git tree against pre-move base `1507dcc`                                                                                                                                                        |
+| WP-0 path rewrite | `96d0423`             | workspaces, tsconfig extends, Docker/K8s manifests, 172 files rewritten; lint 9/9 + type-check 10/10 + build/test 21/21 green                                                                                               |
+| WP-0b conformance | `6421532`             | ~35 missing placeholders created; `brain-stack/{agents,commands,hooks,mcp,rules}` added; `brain-stack/memory/ops/` created with `project-map.md`; 9 empty legacy dirs removed; 33 duplicate skills deduplicated from plugin |
+| Docs              | `593e024`             | README: post-migration layout tree, section functions, brain-stack memory/skills table                                                                                                                                      |
 
 ## New canonical roots
 
@@ -83,7 +83,7 @@ Re-running `verify-moves --post 1507dcc` after WP-0b reports 20 flags, all expla
 
 - **17 × `SRC-STILL-EXISTS`** — `moves.tsv` contains identity rows (`src == dst`,
   e.g. `platform/frontend → platform/frontend`) generated for directories already
-  in place; the checker flags them because src still exists (it *is* dst).
+  in place; the checker flags them because src still exists (it _is_ dst).
 - **1 × `FILESET-DIFF` on `ultra-ai-v2/plugin → brain-stack/plugin`** — WP-0b
   intentionally deduplicated the plugin mirror: the 16 `agents/a*.md` now live in
   `brain-stack/agents/` and the 33 skills in `brain-stack/skills/ultra-ai-v2/`

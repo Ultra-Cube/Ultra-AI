@@ -142,6 +142,7 @@ The **Overview** tab provides a high-level view of your entire AI platform:
 #### AI Systems Grid
 
 Visual cards for each integrated AI system showing:
+
 - System name and icon
 - Current status (running/configured/imported)
 - Port number (if applicable)
@@ -151,6 +152,7 @@ Visual cards for each integrated AI system showing:
 #### Quick Actions Panel
 
 One-click access to common tasks:
+
 - Start AI Gateway
 - Configure OpenClaw
 - Setup JARVIS
@@ -167,6 +169,7 @@ The **Systems** tab provides detailed management of all AI systems:
 #### System Table
 
 Columns:
+
 - **System**: Name with icon
 - **Type**: System category (gateway, assistant, intelligence, etc.)
 - **Status**: Current state with color badge
@@ -188,6 +191,7 @@ The **Providers** tab manages all AI provider integrations:
 #### Provider Table
 
 Columns:
+
 - **Provider**: Provider name
 - **Status**: Active/Inactive with color badge
 - **Models**: Available models
@@ -209,6 +213,7 @@ The **Models** tab manages AI model configurations:
 #### Model Table
 
 Columns:
+
 - **Model**: Model name
 - **Provider**: Associated provider
 - **Status**: Active/Inactive
@@ -401,13 +406,13 @@ Common parameters to configure:
 
 ### Model Selection Guide
 
-| Use Case | Recommended Model | Cost | Speed |
-|----------|-------------------|------|-------|
-| Code Generation | GPT-4 Turbo | High | Fast |
-| Creative Writing | Claude 3 Opus | High | Medium |
-| Quick Tasks | GPT-3.5 Turbo | Low | Very Fast |
-| Multimodal | Gemini 1.5 Pro | Medium | Medium |
-| Cost-Effective | Mixtral 8x7B | Low | Fast |
+| Use Case         | Recommended Model | Cost   | Speed     |
+| ---------------- | ----------------- | ------ | --------- |
+| Code Generation  | GPT-4 Turbo       | High   | Fast      |
+| Creative Writing | Claude 3 Opus     | High   | Medium    |
+| Quick Tasks      | GPT-3.5 Turbo     | Low    | Very Fast |
+| Multimodal       | Gemini 1.5 Pro    | Medium | Medium    |
+| Cost-Effective   | Mixtral 8x7B      | Low    | Fast      |
 
 ---
 
@@ -575,6 +580,7 @@ npm start
 **Problem**: Gateway fails to start on port 20128
 
 **Solution**:
+
 ```bash
 # Check if port is in use
 lsof -i :20128
@@ -591,6 +597,7 @@ API_GATEWAY_PORT=20129
 **Problem**: Provider returns connection error
 
 **Solution**:
+
 1. Verify API key is correct
 2. Check internet connection
 3. Verify provider status page
@@ -602,6 +609,7 @@ API_GATEWAY_PORT=20129
 **Problem**: System runs out of memory
 
 **Solution**:
+
 1. Enable memory optimizer
 2. Reduce concurrent requests
 3. Clear cache
@@ -613,6 +621,7 @@ API_GATEWAY_PORT=20129
 **Problem**: Cannot connect to database
 
 **Solution**:
+
 ```bash
 # Check PostgreSQL is running
 sudo systemctl status postgresql
@@ -687,6 +696,7 @@ psql $DATABASE_URL
 ### Professional Support
 
 For enterprise support, contact us at:
+
 - Email: enterprise@ultra-ai.com
 - Phone: +1 (555) 123-4567
 

@@ -24,6 +24,7 @@
 source: docs/MASTER_ARCHITECTURE.md | status: VERIFIED-GROUND-TRUTH (written from code read; supersedes conflicting docs per §8)
 
 ## Platform reality (as of doc date)
+
 - Turborepo/npm-workspaces monorepo. Four ambitions ranked by realness:
   1. Working AI API + gateway (Fastify, auth/RBAC, model catalog, provider failover) — REAL, tested
   2. ZeroAI local-first assistant surface — real, demo-grade, NO auth
@@ -34,6 +35,7 @@ source: docs/MASTER_ARCHITECTURE.md | status: VERIFIED-GROUND-TRUTH (written fro
 - 409 tests pass, 20/20 turbo tasks green (api 306, distributed 55, api-gateway 45, ai-core 3)
 
 ## Six-layer model
+
 1 Experience: apps/web (Next.js 14, 5 pages), packages/desktop-ui (Electron stub)
 2 Edge/ZeroAI: dual simple/operator mode, JSON state file, no auth; packages/voice-recognition (stub)
 3 Intelligence: packages/ai-core (NLP/intent/planner/model-router), models.ts canonical catalog, providers OpenAI/Anthropic/Mock
@@ -42,20 +44,24 @@ source: docs/MASTER_ARCHITECTURE.md | status: VERIFIED-GROUND-TRUTH (written fro
 6 Data & Ops: Postgres15+Prisma, Redis, infrastructure/monitoring/legacy-hermes, control/templates/kubernetes/+Dockerfiles+ultra-stack.sh
 
 ## Model catalog (single source: packages/ai-core/src/models.ts)
+
 - OpenAI: gpt-5, gpt-5-mini, gpt-4.1, gpt-4.1-mini, gpt-4o, gpt-4o-mini
 - Anthropic: claude-opus-4.1, claude-sonnet-4.5, claude-haiku-4.5 (friendly ids → dated API ids via resolveAnthropicModel)
 - Ollama local: llama3.1, mistral, codellama
 - Default: gpt-5-mini; task affinity maps summarize/translate/analyze/generate/respond
 
 ## External integrations (adapters, not core deps)
+
 OpenClaw (routing/control for ZeroAI, bridge scripts) | n8n (workflow backbone, proxy endpoints) | Ollama (local inference) | Grafana/Prometheus (Hermes, real) | Gata-OS (mock only) | JARVIS/QuantMind/Kimi (catalog entries)
 
 ## Reconciled plan (3-phase canonical — collapses 12/17/30-phase schemes)
+
 - Phase 1 Core Infra: ZeroAI→Postgres + auth; gateway routing modes (quality/cost/latency/hybrid); CI pipeline
 - Phase 2 Distributed: wire packages/distributed behind API task path; Redis task queue; node health/failover; perf targets <500ms p95, 1000+ concurrent
 - Phase 3 Advanced: OWASP/security pass, GDPR/CCPA residency, Electron desktop, blockchain contract or formal descope
 
 ## Conflict resolutions (§8)
+
 - "100% complete" claims FALSE — real vs stub vs unwired as listed above
 - Phase count → 3-phase model canonical
 - Test totals → 409 verified

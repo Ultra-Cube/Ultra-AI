@@ -6,6 +6,7 @@
 
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+
 import { parse as parseYaml } from 'yaml';
 
 export interface EnvironmentSpec {
@@ -69,11 +70,15 @@ function parseFrontmatter(file: string): Record<string, unknown> {
   const m = text.match(/^---\r?\n([\s\S]*?)\r?\n---/);
   if (!m) return {};
   const parsed = parseYaml(m[1]);
-  return parsed && typeof parsed === 'object' ? (parsed as Record<string, unknown>) : {};
+  return parsed && typeof parsed === 'object'
+    ? (parsed as Record<string, unknown>)
+    : {};
 }
 
 function asStringArray(v: unknown): string[] | undefined {
-  return Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : undefined;
+  return Array.isArray(v)
+    ? v.filter((x): x is string => typeof x === 'string')
+    : undefined;
 }
 
 function asNumber(v: unknown): number | undefined {
@@ -81,7 +86,10 @@ function asNumber(v: unknown): number | undefined {
 }
 
 /** Load one environment spec from brain-stack/environments/<name>.md. */
-export function loadEnvironment(repoRoot: string, name: string): EnvironmentSpec | null {
+export function loadEnvironment(
+  repoRoot: string,
+  name: string
+): EnvironmentSpec | null {
   const path = join(repoRoot, 'brain-stack', 'environments', `${name}.md`);
   if (!existsSync(path)) return null;
   const fm = parseFrontmatter(path);
@@ -155,7 +163,12 @@ export function loadModelZoo(repoRoot: string): ModelZoo | null {
 
 /** Load capability-map.yaml (hand-authored initial artifact, CP-W6). */
 export function loadCapabilityMap(repoRoot: string): CapabilityMap | null {
-  const path = join(repoRoot, 'brain-stack', 'capabilities', 'capability-map.yaml');
+  const path = join(
+    repoRoot,
+    'brain-stack',
+    'capabilities',
+    'capability-map.yaml'
+  );
   if (!existsSync(path)) return null;
   const doc = parseYaml(readFileSync(path, 'utf8')) as Record<string, unknown>;
   const entries = doc?.entries ?? doc?.capabilities;
@@ -168,7 +181,8 @@ export function loadCapabilityMap(repoRoot: string): CapabilityMap | null {
         }))
       : [];
   return {
-    schema_version: typeof doc?.schema_version === 'string' ? doc.schema_version : undefined,
+    schema_version:
+      typeof doc?.schema_version === 'string' ? doc.schema_version : undefined,
     updated: typeof doc?.updated === 'string' ? doc.updated : undefined,
     entries: list,
   };

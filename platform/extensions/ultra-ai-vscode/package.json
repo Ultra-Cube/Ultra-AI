@@ -13,21 +13,50 @@
   "engines": {
     "vscode": "^1.85.0"
   },
-  "categories": ["AI", "Other"],
+  "categories": [
+    "AI",
+    "Other"
+  ],
   "icon": "icon.png",
   "main": "./extension.js",
-  "activationEvents": ["onStartupFinished"],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
   "contributes": {
     "commands": [
-      { "command": "ultraAi.openControlPanel", "title": "Open Control Panel", "category": "Ultra AI" },
-      { "command": "ultraAi.openDashboard", "title": "Open Dashboard", "category": "Ultra AI" },
-      { "command": "ultraAi.openHermesDashboard", "title": "Open Hermes Dashboard", "category": "Ultra AI" },
-      { "command": "ultraAi.routeSelection", "title": "Route Selection", "category": "Ultra AI" },
-      { "command": "ultraAi.showHealth", "title": "Show Platform Health", "category": "Ultra AI" }
+      {
+        "command": "ultraAi.openControlPanel",
+        "title": "Open Control Panel",
+        "category": "Ultra AI"
+      },
+      {
+        "command": "ultraAi.openDashboard",
+        "title": "Open Dashboard",
+        "category": "Ultra AI"
+      },
+      {
+        "command": "ultraAi.openHermesDashboard",
+        "title": "Open Hermes Dashboard",
+        "category": "Ultra AI"
+      },
+      {
+        "command": "ultraAi.routeSelection",
+        "title": "Route Selection",
+        "category": "Ultra AI"
+      },
+      {
+        "command": "ultraAi.showHealth",
+        "title": "Show Platform Health",
+        "category": "Ultra AI"
+      }
     ],
     "menus": {
       "editor/context": [
-        { "command": "ultraAi.routeSelection", "when": "editorHasSelection", "group": "navigation@99" }
+        {
+          "command": "ultraAi.routeSelection",
+          "when": "editorHasSelection",
+          "group": "navigation@99"
+        }
       ]
     },
     "configuration": {

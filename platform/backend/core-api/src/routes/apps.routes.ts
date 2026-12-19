@@ -23,6 +23,7 @@
 // ╚══════════════════════════════════════════════════════════════════════════╝
 
 import type { FastifyInstance } from 'fastify';
+
 import {
   APP_CATALOG,
   isReadOnlyProxy,
@@ -46,15 +47,26 @@ export async function appsRoutes(app: FastifyInstance): Promise<void> {
     const { id } = request.params as { id: string };
     const appDef = findApp(id);
     if (!appDef) return reply.code(404).send({ error: 'unknown app', id });
-    const [status] = await listApps(true).then((list) => list.filter((a) => a.id === id));
-    return status ?? { ...appDef, online: false, checkedAt: new Date().toISOString() };
+    const [status] = await listApps(true).then((list) =>
+      list.filter((a) => a.id === id)
+    );
+    return (
+      status ?? {
+        ...appDef,
+        online: false,
+        checkedAt: new Date().toISOString(),
+      }
+    );
   });
 
   // Read-only GET proxy into an external app's API. Sensitive/write paths and
   // paths not in the connector's readOnlyPaths list are rejected.
   app.get('/apps/:id/proxy', async (request, reply) => {
     const { id } = request.params as { id: string };
-    const { path: rawPath, confirm } = request.query as { path?: string; confirm?: string };
+    const { path: rawPath, confirm } = request.query as {
+      path?: string;
+      confirm?: string;
+    };
     const appDef = findApp(id);
     if (!appDef) return reply.code(404).send({ error: 'unknown app', id });
 
@@ -69,7 +81,10 @@ export async function appsRoutes(app: FastifyInstance): Promise<void> {
           path: pathname,
         });
       }
-      return reply.code(403).send({ error: 'path is not in the read-only allowlist', path: pathname });
+      return reply.code(403).send({
+        error: 'path is not in the read-only allowlist',
+        path: pathname,
+      });
     }
 
     try {

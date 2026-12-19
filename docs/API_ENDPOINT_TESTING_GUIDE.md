@@ -25,6 +25,7 @@
 **Status**: ✅ All Phase 6-9 Features Integrated
 
 This guide demonstrates how to test all the features implemented in Phases 6-9:
+
 - **Phase 6**: Role-Based Access Control (RBAC)
 - **Phase 7**: API Documentation (Swagger)
 - **Phase 8**: Monitoring & Observability
@@ -52,6 +53,7 @@ The API server will start on: **http://localhost:4000**
 **URL**: http://localhost:4000/api-docs
 
 **Features**:
+
 - Interactive API testing interface
 - OpenAPI 3.1 specification
 - Security scheme configuration (Bearer JWT)
@@ -59,6 +61,7 @@ The API server will start on: **http://localhost:4000**
 - Try-it-out functionality for all endpoints
 
 **Screenshot Preview**:
+
 ```
 ┌─────────────────────────────────────────┐
 │  Ultra AI Platform API Documentation   │
@@ -149,6 +152,7 @@ health_check_status{component="api"} 1
 ```
 
 **Testing**:
+
 ```bash
 curl http://localhost:4000/metrics
 
@@ -163,6 +167,7 @@ curl http://localhost:4000/metrics | grep "http_requests_total"
 **URL**: http://localhost:4000/health/detailed
 
 **Response**:
+
 ```json
 {
   "status": "healthy",
@@ -188,6 +193,7 @@ curl http://localhost:4000/metrics | grep "http_requests_total"
 ```
 
 **Testing**:
+
 ```bash
 # Check overall health
 curl http://localhost:4000/health/detailed | jq
@@ -201,11 +207,13 @@ curl http://localhost:4000/health/detailed | jq '.components.database'
 All requests automatically get correlation IDs for distributed tracing.
 
 **Request Headers**:
+
 ```
 X-Correlation-ID: req_abc123xyz
 ```
 
 **Log Output**:
+
 ```json
 {
   "timestamp": "2026-03-05T15:30:45.123Z",
@@ -256,6 +264,7 @@ X-Correlation-ID: req_abc123xyz
 ### Cache Performance Testing
 
 **1. First Request (Cache Miss)**:
+
 ```bash
 time curl http://localhost:4000/admin/dashboard \
   -H "Authorization: Bearer YOUR_JWT_TOKEN"
@@ -264,6 +273,7 @@ time curl http://localhost:4000/admin/dashboard \
 ```
 
 **2. Second Request (Cache Hit)**:
+
 ```bash
 time curl http://localhost:4000/admin/dashboard \
   -H "Authorization: Bearer YOUR_JWT_TOKEN"
@@ -272,12 +282,14 @@ time curl http://localhost:4000/admin/dashboard \
 ```
 
 **Cache Statistics**:
+
 ```bash
 curl http://localhost:4000/admin/stats \
   -H "Authorization: Bearer YOUR_JWT_TOKEN" | jq '.cache'
 ```
 
 **Response**:
+
 ```json
 {
   "cache": {
@@ -326,6 +338,7 @@ curl -X POST http://localhost:4000/auth/register \
 ```
 
 **Response**:
+
 ```json
 {
   "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
@@ -337,6 +350,7 @@ curl -X POST http://localhost:4000/auth/register \
 ```
 
 **JWT Payload** (decoded):
+
 ```json
 {
   "sub": "user_abc123",
@@ -361,12 +375,14 @@ curl -X POST http://localhost:4000/auth/login \
 #### 3. Access Admin Dashboard (Requires ADMIN Role)
 
 **With USER role** (403 Forbidden):
+
 ```bash
 curl -X GET http://localhost:4000/admin/dashboard \
   -H "Authorization: Bearer USER_JWT_TOKEN"
 ```
 
 **Response**:
+
 ```json
 {
   "error": "Insufficient permissions. Required: ADMIN or SUPER_ADMIN"
@@ -374,12 +390,14 @@ curl -X GET http://localhost:4000/admin/dashboard \
 ```
 
 **With ADMIN role** (200 OK):
+
 ```bash
 curl -X GET http://localhost:4000/admin/dashboard \
   -H "Authorization: Bearer ADMIN_JWT_TOKEN"
 ```
 
 **Response**:
+
 ```json
 {
   "message": "Admin dashboard data",
@@ -407,6 +425,7 @@ curl -X GET "http://localhost:4000/admin/users?page=1&limit=10" \
 ```
 
 **Response**:
+
 ```json
 {
   "users": [
@@ -440,6 +459,7 @@ curl -X GET http://localhost:4000/admin/stats \
 ```
 
 **Response**:
+
 ```json
 {
   "cache": {
@@ -493,40 +513,40 @@ UPDATE "User" SET role = 'SUPER_ADMIN' WHERE email = 'superadmin@example.com';
 
 ### Public Endpoints
 
-| Method | Endpoint | Description | Auth Required |
-|--------|----------|-------------|---------------|
-| GET | `/health` | Basic health check | ❌ |
-| GET | `/health/detailed` | Detailed component health | ❌ |
-| GET | `/metrics` | Prometheus metrics | ❌ |
-| GET | `/api-docs` | Swagger UI | ❌ |
-| POST | `/auth/register` | Register new user | ❌ |
-| POST | `/auth/login` | Login user | ❌ |
-| POST | `/auth/refresh` | Refresh JWT token | ✅ |
+| Method | Endpoint           | Description               | Auth Required |
+| ------ | ------------------ | ------------------------- | ------------- |
+| GET    | `/health`          | Basic health check        | ❌            |
+| GET    | `/health/detailed` | Detailed component health | ❌            |
+| GET    | `/metrics`         | Prometheus metrics        | ❌            |
+| GET    | `/api-docs`        | Swagger UI                | ❌            |
+| POST   | `/auth/register`   | Register new user         | ❌            |
+| POST   | `/auth/login`      | Login user                | ❌            |
+| POST   | `/auth/refresh`    | Refresh JWT token         | ✅            |
 
 ### RBAC Protected Endpoints
 
-| Method | Endpoint | Required Role | Description |
-|--------|----------|---------------|-------------|
-| GET | `/admin/dashboard` | ADMIN, SUPER_ADMIN | Dashboard statistics |
-| GET | `/admin/users` | ADMIN, SUPER_ADMIN | List all users |
-| GET | `/admin/stats` | MODERATOR+ | System statistics |
+| Method | Endpoint           | Required Role      | Description          |
+| ------ | ------------------ | ------------------ | -------------------- |
+| GET    | `/admin/dashboard` | ADMIN, SUPER_ADMIN | Dashboard statistics |
+| GET    | `/admin/users`     | ADMIN, SUPER_ADMIN | List all users       |
+| GET    | `/admin/stats`     | MODERATOR+         | System statistics    |
 
 ### AI Endpoints
 
-| Method | Endpoint | Description | Auth Required |
-|--------|----------|-------------|---------------|
-| POST | `/ai/process` | Process AI request | ❌ |
-| POST | `/ai/advanced-process` | Advanced AI with routing | ❌ |
-| GET | `/ai/models` | List available models | ❌ |
-| GET | `/ai/gateway/health` | Gateway health status | ❌ |
+| Method | Endpoint               | Description              | Auth Required |
+| ------ | ---------------------- | ------------------------ | ------------- |
+| POST   | `/ai/process`          | Process AI request       | ❌            |
+| POST   | `/ai/advanced-process` | Advanced AI with routing | ❌            |
+| GET    | `/ai/models`           | List available models    | ❌            |
+| GET    | `/ai/gateway/health`   | Gateway health status    | ❌            |
 
 ### Compliance Endpoints
 
-| Method | Endpoint | Description | Auth Required |
-|--------|----------|-------------|---------------|
-| POST | `/compliance/consent` | Record user consent | ❌ |
-| GET | `/compliance/consent/:userId` | Check consent status | ❌ |
-| POST | `/compliance/data-export` | Export user data | ✅ |
+| Method | Endpoint                      | Description          | Auth Required |
+| ------ | ----------------------------- | -------------------- | ------------- |
+| POST   | `/compliance/consent`         | Record user consent  | ❌            |
+| GET    | `/compliance/consent/:userId` | Check consent status | ❌            |
+| POST   | `/compliance/data-export`     | Export user data     | ✅            |
 
 ---
 
@@ -564,12 +584,12 @@ TOKEN=$(echo $RESPONSE | jq -r '.token')
 
 if [ "$TOKEN" != "null" ]; then
   echo "✅ User registration working"
-  
+
   # Try admin endpoint (should fail with 403)
   STATUS=$(curl -s -o /dev/null -w '%{http_code}' \
     $API_BASE/admin/dashboard \
     -H "Authorization: Bearer $TOKEN")
-  
+
   if [ "$STATUS" == "403" ]; then
     echo "✅ RBAC working (USER role blocked from admin endpoint)"
   fi
@@ -579,6 +599,7 @@ echo -e "\n=== All Features Tested ==="
 ```
 
 **Run the script**:
+
 ```bash
 chmod +x test-api-features.sh
 ./test-api-features.sh
@@ -590,19 +611,20 @@ chmod +x test-api-features.sh
 
 ### Expected Response Times
 
-| Endpoint | Cache Hit | Cache Miss | DB Query |
-|----------|-----------|------------|----------|
-| `/health` | <1ms | <5ms | N/A |
-| `/admin/dashboard` | <10ms | 50-150ms | 100-200ms |
-| `/admin/users` | <10ms | 100-300ms | 200-500ms |
-| `/ai/process` | N/A | 500-2000ms | N/A |
-| `/metrics` | <1ms | <5ms | N/A |
+| Endpoint           | Cache Hit | Cache Miss | DB Query  |
+| ------------------ | --------- | ---------- | --------- |
+| `/health`          | <1ms      | <5ms       | N/A       |
+| `/admin/dashboard` | <10ms     | 50-150ms   | 100-200ms |
+| `/admin/users`     | <10ms     | 100-300ms  | 200-500ms |
+| `/ai/process`      | N/A       | 500-2000ms | N/A       |
+| `/metrics`         | <1ms      | <5ms       | N/A       |
 
 ### Cache Hit Rate
 
 **Expected**: 75-90% after warmup period
 
 **Monitor with**:
+
 ```bash
 curl http://localhost:4000/admin/stats \
   -H "Authorization: Bearer ADMIN_TOKEN" \
@@ -616,6 +638,7 @@ curl http://localhost:4000/admin/stats \
 ### Issue: Swagger UI not loading
 
 **Check**:
+
 ```bash
 curl http://localhost:4000/api-docs
 # Should return HTML page, not 404
@@ -626,6 +649,7 @@ curl http://localhost:4000/api-docs
 ### Issue: Metrics endpoint returns 404
 
 **Check**:
+
 ```bash
 curl http://localhost:4000/metrics
 # Should return Prometheus format
@@ -636,6 +660,7 @@ curl http://localhost:4000/metrics
 ### Issue: 403 Forbidden on admin endpoints
 
 **Check JWT payload**:
+
 ```bash
 # Decode JWT at jwt.io or:
 node -e "console.log(JSON.parse(Buffer.from('JWT_PAYLOAD_PART'.split('.')[1], 'base64')))"
@@ -646,12 +671,14 @@ node -e "console.log(JSON.parse(Buffer.from('JWT_PAYLOAD_PART'.split('.')[1], 'b
 ### Issue: Cache not working
 
 **Check Redis connection**:
+
 ```bash
 redis-cli ping
 # Should return "PONG"
 ```
 
 **Check cache stats**:
+
 ```bash
 curl http://localhost:4000/admin/stats | jq '.cache'
 ```
@@ -663,6 +690,7 @@ curl http://localhost:4000/admin/stats | jq '.cache'
 ### Prometheus Configuration
 
 **prometheus.yml**:
+
 ```yaml
 global:
   scrape_interval: 15s
@@ -675,6 +703,7 @@ scrape_configs:
 ```
 
 **Start Prometheus**:
+
 ```bash
 prometheus --config.file=prometheus.yml
 ```
@@ -684,6 +713,7 @@ prometheus --config.file=prometheus.yml
 ### Grafana Dashboard
 
 **Import Ultra AI Dashboard**:
+
 1. Open Grafana: http://localhost:3000
 2. Add Prometheus data source: http://localhost:9090
 3. Create dashboard with panels:
@@ -705,6 +735,7 @@ All Phase 6-9 features are now fully integrated and testable:
 - ✅ **RBAC**: 4-level role hierarchy with protected endpoints
 
 **Next Steps**:
+
 - Start API server: `npm run dev --workspace=platform/backend/core-api`
 - Open Swagger UI: http://localhost:4000/api-docs
 - Monitor metrics: http://localhost:4000/metrics

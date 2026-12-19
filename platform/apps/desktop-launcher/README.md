@@ -2,12 +2,12 @@
 
 PowerShell launcher for the Ultra AI stack that runs in WSL.
 
-| File | Purpose |
-| --- | --- |
-| `UltraAI.ps1` | Starts `scripts/dev-stack.sh up` in WSL (hidden), waits for `:8080`, opens Open WebUI with `msedge --app=http://localhost:8080`. Log: `%LOCALAPPDATA%\UltraAI\launcher.log`. |
-| `install.ps1` | Per-user install to `%LOCALAPPDATA%\UltraAI`, Start Menu and Desktop shortcuts, uninstall entry under `HKCU\...\Uninstall\UltraAI`. `-Silent` suppresses the dialog. |
-| `uninstall.ps1` | Removes shortcuts, registry entry and the install dir. The WSL stack is untouched. |
-| `UltraAI.ico` | Icon (copy of `distribution/assets/branding/icons/icon.ico`). |
+| File            | Purpose                                                                                                                                                                      |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `UltraAI.ps1`   | Starts `scripts/dev-stack.sh up` in WSL (hidden), waits for `:8080`, opens Open WebUI with `msedge --app=http://localhost:8080`. Log: `%LOCALAPPDATA%\UltraAI\launcher.log`. |
+| `install.ps1`   | Per-user install to `%LOCALAPPDATA%\UltraAI`, Start Menu and Desktop shortcuts, uninstall entry under `HKCU\...\Uninstall\UltraAI`. `-Silent` suppresses the dialog.         |
+| `uninstall.ps1` | Removes shortcuts, registry entry and the install dir. The WSL stack is untouched.                                                                                           |
+| `UltraAI.ico`   | Icon (copy of `distribution/assets/branding/icons/icon.ico`).                                                                                                                |
 
 Defaults assume distro `Ubuntu` and repo `/home/pc/ucube/project/Ultra-AI`. Override with
 `-Distro` / `-RepoPath` or the env vars `ULTRAAI_WSL_DISTRO` / `ULTRAAI_REPO`.

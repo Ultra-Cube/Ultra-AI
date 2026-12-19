@@ -49,7 +49,6 @@ import {
   RegisteredAgent,
   WorkDispatch,
 } from '@ultra-ai/work-dispatch';
-import { createHermesExecutor } from './hermes-executor';
 import {
   OpenHandsWorkspaceClient,
   type WorkspacePort,
@@ -63,6 +62,7 @@ import {
 } from '@ultra-ai/zeroai-edge';
 import { WebSocketServer, WebSocket } from 'ws';
 
+import { createHermesExecutor } from './hermes-executor';
 import {
   eventNotification,
   INVALID_PARAMS,

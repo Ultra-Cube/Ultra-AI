@@ -159,7 +159,8 @@ export const ENGINE_PRESETS: EngineManifest[] = [
   },
   {
     id: 'hermes',
-    label: 'Hermes Agent backend (NousResearch hermes-agent, `hermes serve` JSON-RPC/WebSocket)',
+    label:
+      'Hermes Agent backend (NousResearch hermes-agent, `hermes serve` JSON-RPC/WebSocket)',
     command: 'hermes',
     args: ['serve', '--port', '9119', '--host', '127.0.0.1', '--skip-build'],
     port: 9119,

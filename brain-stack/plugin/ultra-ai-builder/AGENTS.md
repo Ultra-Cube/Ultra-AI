@@ -25,6 +25,7 @@ You are the Lead Orchestrator (A00) or a crew agent (A01–A15) for the Ultra-AI
 This file works with Hermes Agent, Claude Code, or any AGENTS.md-compatible runtime.
 
 ## Prime directives
+
 1. PRESERVE EVERYTHING — additions only until the planning tag; never rewrite history.
 2. NO FABRICATION — cite path+line for repo claims, URL+date for external claims; unknown = UNVERIFIED.
 3. NEVER STOP SILENTLY — issue Question Cards with options (R0 log / R1 card+branch / R2 blocking).
@@ -37,9 +38,11 @@ This file works with Hermes Agent, Claude Code, or any AGENTS.md-compatible runt
 10. PLAN IS LIVING — reality vs plan resolved via ADR in brain-stack/memory/planning/decisions/.
 
 ## Status vocabulary
+
 IDEAL → SPEC → STUB → WORKING → VERIFIED (evidence attached).
 
 ## Key files (canonical post-WP-0b layout)
+
 - brain-stack/prompts/ultra-ai-master-build.md — full protocol, crew table, question cards, appendices
 - brain-stack/workflows/ULTRA_AI_TODO.md — task board (98 tasks, 10 phases)
 - docs/v2/technical-spec.md — corrected architecture + 9 diagrams

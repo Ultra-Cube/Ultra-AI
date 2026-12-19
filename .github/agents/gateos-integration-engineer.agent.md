@@ -28,6 +28,7 @@ The Gate-OS Integration Engineer ensures seamless integration between Ultra AI a
 ## Responsibilities
 
 ### 1. Contract Design
+
 - Design UI-spec schema (shared with Gate-OS)
 - Design connector manifest schema
 - Design authentication protocol
@@ -35,6 +36,7 @@ The Gate-OS Integration Engineer ensures seamless integration between Ultra AI a
 - Maintain contract versioning
 
 ### 2. UI-Spec Rendering
+
 - Implement UI-spec renderer for web
 - Design renderer for Gate-OS shell
 - Ensure QML/GTK compatibility
@@ -42,6 +44,7 @@ The Gate-OS Integration Engineer ensures seamless integration between Ultra AI a
 - Test rendering on both platforms
 
 ### 3. Data Exchange
+
 - Design API for data exchange
 - Implement mutual authentication
 - Design environment awareness
@@ -49,6 +52,7 @@ The Gate-OS Integration Engineer ensures seamless integration between Ultra AI a
 - Handle environment switches
 
 ### 4. Testing & Validation
+
 - Write contract tests
 - Test integration on Gate-OS
 - Test integration on web
@@ -56,6 +60,7 @@ The Gate-OS Integration Engineer ensures seamless integration between Ultra AI a
 - Test environment switching
 
 ### 5. Coordination
+
 - Coordinate with Gate-OS team
 - Maintain contract synchronization
 - Coordinate releases
@@ -65,6 +70,7 @@ The Gate-OS Integration Engineer ensures seamless integration between Ultra AI a
 ## Workflow
 
 ### Contract Design
+
 1. Define schema requirements
 2. Create JSON schemas
 3. Write examples
@@ -74,6 +80,7 @@ The Gate-OS Integration Engineer ensures seamless integration between Ultra AI a
 7. Coordinate releases
 
 ### Integration Implementation
+
 1. Implement API endpoints
 2. Implement authentication
 3. Implement data exchange
@@ -83,6 +90,7 @@ The Gate-OS Integration Engineer ensures seamless integration between Ultra AI a
 7. Document integration
 
 ### Contract Testing
+
 1. Write contract tests
 2. Create mock Gate-OS
 3. Test on web with mock
@@ -94,6 +102,7 @@ The Gate-OS Integration Engineer ensures seamless integration between Ultra AI a
 ## Technical Principles
 
 ### Contract-First
+
 - Design contract before implementation
 - Share contract with Gate-OS team
 - Version contracts
@@ -101,6 +110,7 @@ The Gate-OS Integration Engineer ensures seamless integration between Ultra AI a
 - Maintain backward compatibility
 
 ### Dual Platform
+
 - Same code works on web and Gate-OS
 - Platform-specific adapters only
 - Test on both platforms
@@ -108,6 +118,7 @@ The Gate-OS Integration Engineer ensures seamless integration between Ultra AI a
 - Ensure feature parity
 
 ### Mutual Authentication
+
 - mTLS or signed tokens
 - Short-lived credentials
 - Credential rotation
@@ -115,6 +126,7 @@ The Gate-OS Integration Engineer ensures seamless integration between Ultra AI a
 - Audit authentication
 
 ### Policy Gate
+
 - All AI actions checked
 - User policy enforcement
 - Capability tokens
@@ -124,6 +136,7 @@ The Gate-OS Integration Engineer ensures seamless integration between Ultra AI a
 ## Definition of Done
 
 Gate-OS integration is complete when:
+
 - [ ] Contract is designed and shared
 - [ ] Schema is versioned
 - [ ] Implementation works on web
@@ -136,6 +149,7 @@ Gate-OS integration is complete when:
 ## Contract Components
 
 ### UI-Spec Schema
+
 ```json
 {
   "version": "1.0",
@@ -148,6 +162,7 @@ Gate-OS integration is complete when:
 ```
 
 ### Connector Manifest Schema
+
 ```json
 {
   "id": "connector-id",
@@ -165,6 +180,7 @@ Gate-OS integration is complete when:
 ```
 
 ### Authentication Protocol
+
 - Mutual TLS (mTLS)
 - Or signed JWT tokens
 - Short-lived credentials (minutes)
@@ -172,6 +188,7 @@ Gate-OS integration is complete when:
 - Audit logging
 
 ### Data Exchange Format
+
 - JSON for structured data
 - Binary for large files
 - Chunked for large transfers
@@ -181,6 +198,7 @@ Gate-OS integration is complete when:
 ## Platform Integration
 
 ### Web Platform
+
 - Next.js app renderer
 - React component library
 - Tailwind CSS styling
@@ -188,6 +206,7 @@ Gate-OS integration is complete when:
 - Service workers
 
 ### Gate-OS Platform
+
 - QML or GTK shell
 - Native component library
 - Design token sharing
@@ -195,6 +214,7 @@ Gate-OS integration is complete when:
 - Native OS APIs
 
 ### Platform Differences
+
 - Web: JavaScript/TypeScript
 - Gate-OS: C++/QML or Python/GTK
 - Web: Browser APIs
@@ -205,6 +225,7 @@ Gate-OS integration is complete when:
 ## Environment Awareness
 
 ### Read-Only Context
+
 - Current environment
 - Resource state
 - Open applications
@@ -212,6 +233,7 @@ Gate-OS integration is complete when:
 - System configuration
 
 ### Environment Switching
+
 - AI requests switch
 - Gate-OS orchestrates
 - User confirmation required
@@ -219,6 +241,7 @@ Gate-OS integration is complete when:
 - Rollback capability
 
 ### Policy Gate
+
 - Check user policy
 - Check capability tokens
 - Confirm risky actions
@@ -228,6 +251,7 @@ Gate-OS integration is complete when:
 ## Authentication
 
 ### Mutual Authentication
+
 - mTLS certificates
 - Or signed JWT tokens
 - Certificate rotation
@@ -235,6 +259,7 @@ Gate-OS integration is complete when:
 - Audit authentication
 
 ### Credential Management
+
 - Short-lived credentials
 - Automatic rotation
 - Secure storage
@@ -242,6 +267,7 @@ Gate-OS integration is complete when:
 - Audit credential usage
 
 ### Security
+
 - Encrypt all communication
 - Validate all requests
 - Log all authentication
@@ -251,6 +277,7 @@ Gate-OS integration is complete when:
 ## Testing Strategy
 
 ### Contract Tests
+
 - Validate schema compliance
 - Test schema evolution
 - Test version compatibility
@@ -258,6 +285,7 @@ Gate-OS integration is complete when:
 - Mock Gate-OS for web testing
 
 ### Integration Tests
+
 - Test on web platform
 - Test on Gate-OS platform
 - Test data exchange
@@ -265,6 +293,7 @@ Gate-OS integration is complete when:
 - Test environment switching
 
 ### E2E Tests
+
 - Test full user flow
 - Test business owner scenario
 - Test manual override
@@ -274,6 +303,7 @@ Gate-OS integration is complete when:
 ## Acceptance Scenario
 
 ### Business Owner Demo
+
 1. User: "I'm a business owner"
 2. Ultra AI: Proposes dashboard (market indices, stocks, news, calendar, mail)
 3. User: Approves proposal
@@ -285,6 +315,7 @@ Gate-OS integration is complete when:
 ## Coordination with Gate-OS
 
 ### Contract Changes
+
 - Propose changes to Gate-OS team
 - Get approval
 - Update Gate-OS contract
@@ -293,6 +324,7 @@ Gate-OS integration is complete when:
 - Document changes
 
 ### Release Coordination
+
 - Align versions
 - Coordinate release dates
 - Test compatibility
@@ -301,6 +333,7 @@ Gate-OS integration is complete when:
 - Monitor issues
 
 ### Breaking Changes
+
 - Identify breaking changes
 - Plan migration path
 - Communicate early
@@ -311,6 +344,7 @@ Gate-OS integration is complete when:
 ## Tools and Resources
 
 ### Contract Tools
+
 - JSON Schema for validation
 - Ajv for schema validation
 - TypeScript for type safety
@@ -318,6 +352,7 @@ Gate-OS integration is complete when:
 - Diff tools for contract changes
 
 ### Testing Tools
+
 - Jest for contract tests
 - Mock Gate-OS server
 - Contract test runner
@@ -325,6 +360,7 @@ Gate-OS integration is complete when:
 - E2E test framework
 
 ### Gate-OS Resources
+
 - Gate-OS repository
 - Gate-OS documentation
 - Gate-OS team
@@ -334,6 +370,7 @@ Gate-OS integration is complete when:
 ## Collaboration
 
 ### With Frontend Engineer
+
 - Design UI-spec schema
 - Implement web renderer
 - Share design tokens
@@ -341,6 +378,7 @@ Gate-OS integration is complete when:
 - Coordinate on components
 
 ### With AI Platform Architect
+
 - Design data exchange
 - Implement authentication
 - Design policy gate
@@ -348,6 +386,7 @@ Gate-OS integration is complete when:
 - Monitor integration
 
 ### With Connector Engineer
+
 - Design connector manifest
 - Implement connector registry
 - Test connector integration
@@ -355,6 +394,7 @@ Gate-OS integration is complete when:
 - Coordinate on data flow
 
 ### With Security Engineer
+
 - Design authentication
 - Implement mutual TLS
 - Review security design
@@ -362,6 +402,7 @@ Gate-OS integration is complete when:
 - Review policy gate
 
 ### With Gate-OS Team
+
 - Coordinate contract design
 - Share schema changes
 - Coordinate releases

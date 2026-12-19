@@ -40,23 +40,23 @@ Requests: `{ jsonrpc:'2.0', id, method, params }`.
 Responses: `{ jsonrpc:'2.0', id, result | error:{code,message} }`.
 Server pushes runtime events as notifications `{ method:'event', params:<RuntimeEvent> }`.
 
-| Method | Params | Result |
-|---|---|---|
-| `health` | — | `{status, uptime, clients}` |
-| `sessions.create` | `{agentId?}` | session |
-| `sessions.get` | `{id}` | session / -32601 |
-| `sessions.list` | — | session[] |
-| `tasks.run` | `{sessionId, prompt}` | task |
-| `tasks.get` / `tasks.list` | `{id}` / — | task / task[] |
-| `memory.read` | `{id}` | entry / null |
-| `memory.query` | `{namespace?, scope?, limit?}` | entry[] |
-| `memory.write` | `{scope?, namespace?, content, metadata?}` | entry |
-| `memory.delete` | `{id}` | `{ok}` |
-| `skills.list` / `skills.register` / `skills.match` | — / `{skill}` / `{prompt}` | skill[] / `{ok}` / skill[] |
-| `providers.list` / `providers.set` | — / `{name, model?}` | string[] / `{ok,provider,model}` |
-| `tools.list` | — | string[] |
-| `engine.set` | `{engine}` | `{ok, engine}` |
-| `config.get` | — | runtime config summary |
+| Method                                             | Params                                     | Result                           |
+| -------------------------------------------------- | ------------------------------------------ | -------------------------------- |
+| `health`                                           | —                                          | `{status, uptime, clients}`      |
+| `sessions.create`                                  | `{agentId?}`                               | session                          |
+| `sessions.get`                                     | `{id}`                                     | session / -32601                 |
+| `sessions.list`                                    | —                                          | session[]                        |
+| `tasks.run`                                        | `{sessionId, prompt}`                      | task                             |
+| `tasks.get` / `tasks.list`                         | `{id}` / —                                 | task / task[]                    |
+| `memory.read`                                      | `{id}`                                     | entry / null                     |
+| `memory.query`                                     | `{namespace?, scope?, limit?}`             | entry[]                          |
+| `memory.write`                                     | `{scope?, namespace?, content, metadata?}` | entry                            |
+| `memory.delete`                                    | `{id}`                                     | `{ok}`                           |
+| `skills.list` / `skills.register` / `skills.match` | — / `{skill}` / `{prompt}`                 | skill[] / `{ok}` / skill[]       |
+| `providers.list` / `providers.set`                 | — / `{name, model?}`                       | string[] / `{ok,provider,model}` |
+| `tools.list`                                       | —                                          | string[]                         |
+| `engine.set`                                       | `{engine}`                                 | `{ok, engine}`                   |
+| `config.get`                                       | —                                          | runtime config summary           |
 
 ## Notes
 

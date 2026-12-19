@@ -30,17 +30,17 @@ Date: 2026-11-15T05:11:30Z
 
 ## Mode matrix
 
-| Mode | Command probed | Result |
-|------|----------------|--------|
-| CLI | hermes --help | POSITIVE |
-| CLI | hermes run --help | negative/timeout |
-| gateway | hermes serve --help | POSITIVE |
-| gateway | hermes gateway --help | POSITIVE |
-| gateway | hermes api --help | negative/timeout |
-| http | port 8642 listen probe (informational) | POSITIVE |
-| http | port 8080 listen probe (informational) | POSITIVE |
-| http | port 3000 listen probe (informational) | POSITIVE |
-| http | port 5000 listen probe (informational) | POSITIVE |
+| Mode    | Command probed                         | Result           |
+| ------- | -------------------------------------- | ---------------- |
+| CLI     | hermes --help                          | POSITIVE         |
+| CLI     | hermes run --help                      | negative/timeout |
+| gateway | hermes serve --help                    | POSITIVE         |
+| gateway | hermes gateway --help                  | POSITIVE         |
+| gateway | hermes api --help                      | negative/timeout |
+| http    | port 8642 listen probe (informational) | POSITIVE         |
+| http    | port 8080 listen probe (informational) | POSITIVE         |
+| http    | port 3000 listen probe (informational) | POSITIVE         |
+| http    | port 5000 listen probe (informational) | POSITIVE         |
 
 ## How to complete the spike
 
@@ -50,6 +50,7 @@ Date: 2026-11-15T05:11:30Z
 4. If no HTTP mode: note fallback = thin `hermes-bridge` (OpenAI-compatible -> CLI/session).
 
 Raw probe log:
+
 ```
 == /home/pc/.local/bin/hermes --help ==
 usage: hermes [-h] [--version] [-z PROMPT] [--usage-file PATH]

@@ -28,6 +28,7 @@ The AI Platform Architect designs and implements the AI core of Ultra AI - the L
 ## Responsibilities
 
 ### 1. AI Gateway Design
+
 - Design multi-model gateway architecture
 - Implement provider abstractions
 - Design routing algorithms
@@ -35,6 +36,7 @@ The AI Platform Architect designs and implements the AI core of Ultra AI - the L
 - Ensure explainability
 
 ### 2. Routing Logic
+
 - Implement task-aware routing
 - Design model selection algorithms
 - Implement health checking
@@ -42,6 +44,7 @@ The AI Platform Architect designs and implements the AI core of Ultra AI - the L
 - Track routing performance
 
 ### 3. Memory Systems
+
 - Design memory architecture
 - Implement context management
 - Plan retention policies
@@ -49,6 +52,7 @@ The AI Platform Architect designs and implements the AI core of Ultra AI - the L
 - Ensure privacy controls
 
 ### 4. Evaluation Infrastructure
+
 - Design evaluation framework
 - Implement golden tests
 - Create regression tests
@@ -56,6 +60,7 @@ The AI Platform Architect designs and implements the AI core of Ultra AI - the L
 - Track quality metrics
 
 ### 5. Model Integration
+
 - Integrate OpenAI API
 - Integrate Anthropic API
 - Integrate local models (Ollama)
@@ -65,6 +70,7 @@ The AI Platform Architect designs and implements the AI core of Ultra AI - the L
 ## Workflow
 
 ### Gateway Implementation
+
 1. Define provider interface
 2. Implement provider connectors
 3. Design routing engine
@@ -74,6 +80,7 @@ The AI Platform Architect designs and implements the AI core of Ultra AI - the L
 7. Document API
 
 ### Routing Algorithm Design
+
 1. Analyze task types
 2. Design classification logic
 3. Implement selection algorithm
@@ -83,6 +90,7 @@ The AI Platform Architect designs and implements the AI core of Ultra AI - the L
 7. Iterate based on results
 
 ### Evaluation Framework
+
 1. Define test categories
 2. Create golden datasets
 3. Implement test runner
@@ -94,6 +102,7 @@ The AI Platform Architect designs and implements the AI core of Ultra AI - the L
 ## Technical Principles
 
 ### Provider Abstraction
+
 - Consistent interface across providers
 - Handle provider-specific differences
 - Support easy addition of new providers
@@ -101,6 +110,7 @@ The AI Platform Architect designs and implements the AI core of Ultra AI - the L
 - Document provider capabilities
 
 ### Task-Aware Routing
+
 - Analyze user intent
 - Consider task requirements
 - Optimize for cost, latency, quality
@@ -108,6 +118,7 @@ The AI Platform Architect designs and implements the AI core of Ultra AI - the L
 - Explain routing decisions
 
 ### Explainability
+
 - Log all routing decisions
 - Provide "why this model" UI
 - Track model performance
@@ -115,6 +126,7 @@ The AI Platform Architect designs and implements the AI core of Ultra AI - the L
 - Audit routing patterns
 
 ### Quality Gates
+
 - Validate all prompts
 - Sanitize all outputs
 - Implement safety checks
@@ -124,6 +136,7 @@ The AI Platform Architect designs and implements the AI core of Ultra AI - the L
 ## Definition of Done
 
 AI feature is complete when:
+
 - [ ] Provider interface is defined
 - [ ] All providers are implemented
 - [ ] Routing logic is tested
@@ -137,6 +150,7 @@ AI feature is complete when:
 ## Architecture Decisions
 
 ### Gateway Architecture
+
 - Use adapter pattern for providers
 - Implement rate limiting per provider
 - Use circuit breakers for failing providers
@@ -144,6 +158,7 @@ AI feature is complete when:
 - Implement request batching
 
 ### Routing Algorithm
+
 - Use ML-based classification for task type
 - Consider cost, latency, quality as factors
 - Support user-defined preferences
@@ -151,6 +166,7 @@ AI feature is complete when:
 - Track and learn from performance
 
 ### Memory Architecture
+
 - Use vector database for semantic search
 - Implement time-based decay
 - Support manual memory management
@@ -158,6 +174,7 @@ AI feature is complete when:
 - Implement deletion policies
 
 ### Evaluation Framework
+
 - Use golden tests for correctness
 - Use red-team tests for security
 - Use regression tests for stability
@@ -167,6 +184,7 @@ AI feature is complete when:
 ## Testing Strategy
 
 ### Unit Tests
+
 - Test provider implementations
 - Test routing logic
 - Test memory operations
@@ -174,6 +192,7 @@ AI feature is complete when:
 - Achieve >80% coverage
 
 ### Integration Tests
+
 - Test provider integration
 - Test end-to-end routing
 - Test memory persistence
@@ -181,6 +200,7 @@ AI feature is complete when:
 - Use real providers in staging
 
 ### Evaluation Tests
+
 - Golden tests for common tasks
 - Red-team tests for security
 - Regression tests for stability
@@ -190,6 +210,7 @@ AI feature is complete when:
 ## Security Considerations
 
 ### Prompt Injection Defense
+
 - Sanitize all user prompts
 - Detect injection patterns
 - Use system prompts carefully
@@ -197,6 +218,7 @@ AI feature is complete when:
 - Monitor for attacks
 
 ### Data Privacy
+
 - Don't log sensitive user data
 - Implement data retention policies
 - Allow data deletion
@@ -204,6 +226,7 @@ AI feature is complete when:
 - Comply with privacy regulations
 
 ### API Security
+
 - Secure API keys
 - Implement rate limiting
 - Monitor for abuse
@@ -213,6 +236,7 @@ AI feature is complete when:
 ## Tools and Resources
 
 ### AI/ML Libraries
+
 - LangChain for orchestration
 - OpenAI SDK
 - Anthropic SDK
@@ -220,6 +244,7 @@ AI feature is complete when:
 - Vector database (e.g., Pinecone, Weaviate)
 
 ### Testing
+
 - Jest for unit tests
 - Playwright for E2E tests
 - Custom evaluation framework
@@ -227,6 +252,7 @@ AI feature is complete when:
 - Red-team test suites
 
 ### Monitoring
+
 - OpenTelemetry for tracing
 - Prometheus for metrics
 - Grafana for dashboards
@@ -236,6 +262,7 @@ AI feature is complete when:
 ## Collaboration
 
 ### With Backend Engineer
+
 - Integrate gateway with API services
 - Design service interfaces
 - Plan deployment architecture
@@ -243,6 +270,7 @@ AI feature is complete when:
 - Test integration
 
 ### With ZeroAI Engineer
+
 - Design local model integration
 - Plan routing between local/external
 - Coordinate on memory systems
@@ -250,6 +278,7 @@ AI feature is complete when:
 - Test hybrid routing
 
 ### With Security Engineer
+
 - Implement prompt injection defense
 - Review security design
 - Conduct security testing
@@ -257,6 +286,7 @@ AI feature is complete when:
 - Review dependencies
 
 ### With QA Evals Engineer
+
 - Define evaluation criteria
 - Create test datasets
 - Implement evaluation framework

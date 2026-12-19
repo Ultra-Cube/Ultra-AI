@@ -1,20 +1,23 @@
 // Ultra AI — Ultra Cube Tech (ucubetech.com) — [UCUBETECH-COPYRIGHT]
 // Plain CommonJS extension, no build step. Works in VS Code, Kiro and Code-OSS.
-"use strict";
+'use strict';
 
-const vscode = require("vscode");
+const vscode = require('vscode');
 
 const POLL_MS = 30000;
 const HTTP_TIMEOUT_MS = 5000;
 
 function cfg() {
-  const c = vscode.workspace.getConfiguration("ultraAi");
-  const trim = (v, d) => String(v || d).replace(/\/+$/, "");
+  const c = vscode.workspace.getConfiguration('ultraAi');
+  const trim = (v, d) => String(v || d).replace(/\/+$/, '');
   return {
-    coreApiUrl: trim(c.get("coreApiUrl"), "http://localhost:4000"),
-    openWebUiUrl: trim(c.get("openWebUiUrl"), "http://localhost:8080"),
-    dashboardUrl: trim(c.get("dashboardUrl"), "http://localhost:3000"),
-    hermesDashboardUrl: trim(c.get("hermesDashboardUrl"), "http://localhost:9120"),
+    coreApiUrl: trim(c.get('coreApiUrl'), 'http://localhost:4000'),
+    openWebUiUrl: trim(c.get('openWebUiUrl'), 'http://localhost:8080'),
+    dashboardUrl: trim(c.get('dashboardUrl'), 'http://localhost:3000'),
+    hermesDashboardUrl: trim(
+      c.get('hermesDashboardUrl'),
+      'http://localhost:9120'
+    ),
   };
 }
 
@@ -24,13 +27,17 @@ async function http(method, url, body) {
   try {
     const res = await fetch(url, {
       method,
-      headers: body === undefined ? {} : { "content-type": "application/json" },
+      headers: body === undefined ? {} : { 'content-type': 'application/json' },
       body: body === undefined ? undefined : JSON.stringify(body),
       signal: ctrl.signal,
     });
     const text = await res.text();
     let data = text;
-    try { data = JSON.parse(text); } catch { /* keep raw text */ }
+    try {
+      data = JSON.parse(text);
+    } catch {
+      /* keep raw text */
+    }
     return { ok: res.ok, status: res.status, data };
   } finally {
     clearTimeout(timer);
@@ -41,8 +48,10 @@ async function http(method, url, body) {
 async function openPanel(title, url) {
   try {
     const panel = vscode.window.createWebviewPanel(
-      "ultraAi.panel", title, vscode.ViewColumn.Active,
-      { enableScripts: true, retainContextWhenHidden: true },
+      'ultraAi.panel',
+      title,
+      vscode.ViewColumn.Active,
+      { enableScripts: true, retainContextWhenHidden: true }
     );
     const u = new URL(url);
     panel.webview.html = `<!DOCTYPE html><html><head><meta charset="UTF-8">
@@ -57,30 +66,33 @@ async function openPanel(title, url) {
 }
 
 function activate(context) {
-  const out = vscode.window.createOutputChannel("Ultra AI");
+  const out = vscode.window.createOutputChannel('Ultra AI');
   context.subscriptions.push(out);
 
-  const status = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 50);
-  status.command = "ultraAi.showHealth";
-  status.text = "$(circle-outline) Ultra AI";
-  status.tooltip = "Ultra AI platform health (click for details)";
+  const status = vscode.window.createStatusBarItem(
+    vscode.StatusBarAlignment.Left,
+    50
+  );
+  status.command = 'ultraAi.showHealth';
+  status.text = '$(circle-outline) Ultra AI';
+  status.tooltip = 'Ultra AI platform health (click for details)';
   status.show();
   context.subscriptions.push(status);
 
   async function pollHealth() {
     const { coreApiUrl } = cfg();
     try {
-      const r = await http("GET", `${coreApiUrl}/health`);
+      const r = await http('GET', `${coreApiUrl}/health`);
       if (r.ok) {
-        status.text = "$(check) Ultra AI";
+        status.text = '$(check) Ultra AI';
         status.tooltip = `core-api healthy (${coreApiUrl})`;
         status.backgroundColor = undefined;
       } else {
-        status.text = "$(warning) Ultra AI";
+        status.text = '$(warning) Ultra AI';
         status.tooltip = `core-api responded HTTP ${r.status} (${coreApiUrl})`;
       }
     } catch (err) {
-      status.text = "$(error) Ultra AI";
+      status.text = '$(error) Ultra AI';
       status.tooltip = `core-api unreachable at ${coreApiUrl}: ${err && err.message}`;
     }
   }
@@ -88,45 +100,64 @@ function activate(context) {
   const timer = setInterval(pollHealth, POLL_MS);
   context.subscriptions.push({ dispose: () => clearInterval(timer) });
 
-  const reg = (id, fn) => context.subscriptions.push(vscode.commands.registerCommand(id, fn));
+  const reg = (id, fn) =>
+    context.subscriptions.push(vscode.commands.registerCommand(id, fn));
 
-  reg("ultraAi.openControlPanel", () => openPanel("Ultra AI Control Panel", cfg().openWebUiUrl));
-  reg("ultraAi.openDashboard", () => openPanel("Ultra AI Dashboard", cfg().dashboardUrl));
-  reg("ultraAi.openHermesDashboard", () => openPanel("Hermes Dashboard", cfg().hermesDashboardUrl));
+  reg('ultraAi.openControlPanel', () =>
+    openPanel('Ultra AI Control Panel', cfg().openWebUiUrl)
+  );
+  reg('ultraAi.openDashboard', () =>
+    openPanel('Ultra AI Dashboard', cfg().dashboardUrl)
+  );
+  reg('ultraAi.openHermesDashboard', () =>
+    openPanel('Hermes Dashboard', cfg().hermesDashboardUrl)
+  );
 
-  reg("ultraAi.routeSelection", async () => {
+  reg('ultraAi.routeSelection', async () => {
     const editor = vscode.window.activeTextEditor;
-    const task = editor ? editor.document.getText(editor.selection).trim() : "";
+    const task = editor ? editor.document.getText(editor.selection).trim() : '';
     if (!task) {
-      vscode.window.showWarningMessage("Ultra AI: select some text describing the task first.");
+      vscode.window.showWarningMessage(
+        'Ultra AI: select some text describing the task first.'
+      );
       return;
     }
     if (task.length > 2000) {
-      vscode.window.showWarningMessage("Ultra AI: selection exceeds the 2000 character limit of POST /route.");
+      vscode.window.showWarningMessage(
+        'Ultra AI: selection exceeds the 2000 character limit of POST /route.'
+      );
       return;
     }
     const url = `${cfg().coreApiUrl}/route`;
     out.show(true);
-    out.appendLine(`> POST ${url}  task=${JSON.stringify(task.slice(0, 120))}${task.length > 120 ? "..." : ""}`);
+    out.appendLine(
+      `> POST ${url}  task=${JSON.stringify(task.slice(0, 120))}${task.length > 120 ? '...' : ''}`
+    );
     try {
-      const r = await http("POST", url, { task });
+      const r = await http('POST', url, { task });
       out.appendLine(`< HTTP ${r.status}`);
-      out.appendLine(typeof r.data === "string" ? r.data : JSON.stringify(r.data, null, 2));
+      out.appendLine(
+        typeof r.data === 'string' ? r.data : JSON.stringify(r.data, null, 2)
+      );
     } catch (err) {
       out.appendLine(`! request failed: ${err && err.message}`);
-      vscode.window.showErrorMessage(`Ultra AI: route request failed (${err && err.message}).`);
+      vscode.window.showErrorMessage(
+        `Ultra AI: route request failed (${err && err.message}).`
+      );
     }
   });
 
-  reg("ultraAi.showHealth", async () => {
+  reg('ultraAi.showHealth', async () => {
     const { coreApiUrl } = cfg();
     out.show(true);
-    for (const path of ["/health", "/engines/matrix"]) {
+    for (const path of ['/health', '/engines/matrix']) {
       out.appendLine(`> GET ${coreApiUrl}${path}`);
       try {
-        const r = await http("GET", `${coreApiUrl}${path}`);
+        const r = await http('GET', `${coreApiUrl}${path}`);
         out.appendLine(`< HTTP ${r.status}`);
-        out.appendLine(typeof r.data === "string" ? r.data : JSON.stringify(r.data, null, 2));
+        out.appendLine(
+          typeof r.data === 'string' ? r.data : JSON.stringify(r.data, null, 2)
+        );
       } catch (err) {
         out.appendLine(`! request failed: ${err && err.message}`);
       }

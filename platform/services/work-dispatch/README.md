@@ -52,7 +52,11 @@ const dispatcher = new WorkDispatcher({
 });
 
 const result = await dispatcher.dispatch({
-  task: { kind: 'code', payload: { repo: 'Ultra-AI' }, sensitivity: 'internal' },
+  task: {
+    kind: 'code',
+    payload: { repo: 'Ultra-AI' },
+    sensitivity: 'internal',
+  },
   route: { target: 'hermes', priority: 5 },
 });
 ```

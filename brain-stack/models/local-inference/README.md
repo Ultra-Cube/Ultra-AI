@@ -43,11 +43,13 @@ Hermes / Ultra-AI  ──OpenAI-compatible HTTP──▶  local inference server
 ## Hardware requirement
 
 Local inference needs a **GPU** for any usable throughput.
+
 - **This box: no GPU, ~1.3 GB free RAM → do not run inference here.**
 - Target: a GPU host (CUDA). Size the GPU to the model + serving engine you pick.
 - Model weights download in full first; ensure enough disk (a 70B model ≈ 100 GB+).
 
 Check hardware before attempting anything:
+
 ```bash
 nvidia-smi --query-gpu=name,memory.total --format=csv 2>/dev/null \
   || echo "NO GPU — do not run local inference here"
@@ -57,19 +59,19 @@ df -h .
 
 ## Files in this directory
 
-| File | Purpose |
-|---|---|
-| `README.md` | This overview — concept + the GPU hardware requirement. |
-| `brain.config.yaml` | Documented Hermes custom-provider block pointing at the local endpoint. |
+| File                   | Purpose                                                                                            |
+| ---------------------- | -------------------------------------------------------------------------------------------------- |
+| `README.md`            | This overview — concept + the GPU hardware requirement.                                            |
+| `brain.config.yaml`    | Documented Hermes custom-provider block pointing at the local endpoint.                            |
 | `run-airllm-server.sh` | **Example (NOT executed)** template that would load a model via AirLLM and serve it on a GPU host. |
 
 ## Choosing an inference engine
 
-| Engine | Use when | Notes |
-|---|---|---|
-| **vLLM** | You have enough VRAM for the model and want throughput + an OpenAI-compatible server | Best default for serving. `--served-model-name`, exposes `/v1`. |
-| **llama.cpp** (`llama-server`) | CPU or small-GPU, quantized GGUF weights | Much faster than AirLLM on CPU; OpenAI-compatible server built in. |
-| **AirLLM** | Model is far larger than VRAM (e.g. 70B on 4–8 GB) and throughput doesn't matter | Layer-by-layer streaming from disk → slow; good for running huge models on tiny GPUs. Installed at `/opt/data/venvs/airllm`. See the `airllm` skill. |
+| Engine                         | Use when                                                                             | Notes                                                                                                                                                |
+| ------------------------------ | ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **vLLM**                       | You have enough VRAM for the model and want throughput + an OpenAI-compatible server | Best default for serving. `--served-model-name`, exposes `/v1`.                                                                                      |
+| **llama.cpp** (`llama-server`) | CPU or small-GPU, quantized GGUF weights                                             | Much faster than AirLLM on CPU; OpenAI-compatible server built in.                                                                                   |
+| **AirLLM**                     | Model is far larger than VRAM (e.g. 70B on 4–8 GB) and throughput doesn't matter     | Layer-by-layer streaming from disk → slow; good for running huge models on tiny GPUs. Installed at `/opt/data/venvs/airllm`. See the `airllm` skill. |
 
 Rule of thumb: **vLLM if it fits, llama.cpp for CPU/quantized, AirLLM only when the
 model won't otherwise fit.** AirLLM does not ship an OpenAI server, so the example

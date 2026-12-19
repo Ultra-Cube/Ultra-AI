@@ -20,24 +20,27 @@
 -->
 
 ---
+
 name: development
 domain: dev
 skills_whitelist:
-  - contract-first-api
-  - test-strategy
-  - evidence-report
-  - engine-adapter
-  - provider-adapters
-  - skill-authoring
-  - adr-writing
-  - preservation-guard
-  - kanban-orchestration
-token_budget: { prompt: 64000, completion: 8192 }
-model_prefs: { tier: local-first, fallbacks: [ultra-ai/auto, deepseek-v3.2] }
-workflow: [classify, plan, implement, lint, type-check, test, commit]
-device_budget: { cpu: high, ram_mb: 6144, gpu: false }
-apps: [filesystem, github-readonly, core-api:4000, frontend:3000, hermes:9119, ollama:11434]
-gates: [lint-pass, type-check-pass, tests-pass, owner-approval-for-push]
+
+- contract-first-api
+- test-strategy
+- evidence-report
+- engine-adapter
+- provider-adapters
+- skill-authoring
+- adr-writing
+- preservation-guard
+- kanban-orchestration
+  token_budget: { prompt: 64000, completion: 8192 }
+  model_prefs: { tier: local-first, fallbacks: [ultra-ai/auto, deepseek-v3.2] }
+  workflow: [classify, plan, implement, lint, type-check, test, commit]
+  device_budget: { cpu: high, ram_mb: 6144, gpu: false }
+  apps: [filesystem, github-readonly, core-api:4000, frontend:3000, hermes:9119, ollama:11434]
+  gates: [lint-pass, type-check-pass, tests-pass, owner-approval-for-push]
+
 ---
 
 # Environment: development

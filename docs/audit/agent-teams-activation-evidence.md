@@ -7,11 +7,11 @@ No prompt was sent to Hermes, OmniRoute or any model. Every step below is determ
 
 `AgentTeam.status` gains a value `activated` (`platform/services/agent-teams/src/index.ts`).
 
-| Status | Meaning | `dryRunDefault` |
-|---|---|---|
-| `declared` | YAML only | true |
-| `activated` | Hermes profile + OpenClaw manifest generated, n8n workflow imported and published, guardrails verified, dry-run enforced | true |
-| `active` | Live dispatch allowed (calls the paid Hermes path) | false |
+| Status      | Meaning                                                                                                                  | `dryRunDefault` |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------ | --------------- |
+| `declared`  | YAML only                                                                                                                | true            |
+| `activated` | Hermes profile + OpenClaw manifest generated, n8n workflow imported and published, guardrails verified, dry-run enforced | true            |
+| `active`    | Live dispatch allowed (calls the paid Hermes path)                                                                       | false           |
 
 `activated` stays in dry-run, so workflows take the `/hermes/teams/:id/dry-run` branch and never reach `/work/dispatch`. Promotion to `active` is the owner's decision and is not done here.
 
@@ -34,13 +34,13 @@ No prompt was sent to Hermes, OmniRoute or any model. Every step below is determ
 
 ## Teams
 
-| Team | Workflow active in n8n | Webhook/trigger | API state | Result |
-|---|---|---|---|---|
-| Dot | yes (schedule, hourly) | scheduled | activated | activated |
-| Muse | yes | webhook run verified | activated | activated |
-| Grok Bot | yes | webhook (not fired) | activated | activated |
-| SkillTree | yes (schedule, daily) | scheduled | activated | activated |
-| AnyModelBot | yes | webhook run verified, escalated | activated | activated |
+| Team        | Workflow active in n8n | Webhook/trigger                 | API state | Result    |
+| ----------- | ---------------------- | ------------------------------- | --------- | --------- |
+| Dot         | yes (schedule, hourly) | scheduled                       | activated | activated |
+| Muse        | yes                    | webhook run verified            | activated | activated |
+| Grok Bot    | yes                    | webhook (not fired)             | activated | activated |
+| SkillTree   | yes (schedule, daily)  | scheduled                       | activated | activated |
+| AnyModelBot | yes                    | webhook run verified, escalated | activated | activated |
 
 Because the schedule workflows are published, Dot (hourly) and SkillTree (daily) now run the dry-run branch on their own. They do not call a model.
 
@@ -88,6 +88,7 @@ and change `model.default`.
 waits up to 200 s.
 
 **Evidence**
+
 - `GET /hermes/teams` → `anymodelbot, dot, grok-bot, muse, skilltree` all `active`.
 - Direct api_server turn: `"content": "team Muse online."` (2055 tokens, local model).
 - `POST /work/dispatch` (target hermes, agent muse) → `status: completed`,
@@ -96,6 +97,7 @@ waits up to 200 s.
 - n8n webhook `anymodelbot-code-review` → `status: completed`, `escalate:false` (24.8 s).
 
 **Side-effect decisions**
+
 - Stray envelope `bus-1` (empty dispatch from the earlier test): gone after the bridge restart
   (the bus is in-memory); `POST /work/bus/ack` was added to core-api for future clean-ups.
 - Escalation threshold: per team `policies.escalate_blocked_over` (default 3).

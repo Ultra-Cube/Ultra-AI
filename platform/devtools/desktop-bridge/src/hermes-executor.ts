@@ -52,7 +52,9 @@ export function readHermesKey(
   try {
     const m = fs
       .readFileSync(file, 'utf8')
-      .match(/^\s*(?:HERMES_API_KEY|API_SERVER_KEY)\s*=\s*"?([^"\r\n]+)"?\s*$/m);
+      .match(
+        /^\s*(?:HERMES_API_KEY|API_SERVER_KEY)\s*=\s*"?([^"\r\n]+)"?\s*$/m
+      );
     return m ? m[1].trim() : null;
   } catch {
     return null;
@@ -74,14 +76,24 @@ export function teamPrompt(d: WorkDispatch): string {
   ].join('\n');
 }
 
-export function createHermesExecutor(opts: HermesExecutorOptions = {}): DispatchExecutor & {
+export function createHermesExecutor(
+  opts: HermesExecutorOptions = {}
+): DispatchExecutor & {
   usage(): { day: string; calls: number; max: number };
 } {
-  const base = (opts.baseUrl ?? process.env.HERMES_API_URL ?? 'http://127.0.0.1:8642/v1').replace(/\/+$/, '');
-  const model = opts.model ?? process.env.HERMES_DISPATCH_MODEL ?? 'hermes-agent';
-  const maxPerDay = opts.maxPerDay ?? Number(process.env.HERMES_DISPATCH_MAX_PER_DAY ?? 40);
-  const maxTokens = opts.maxTokens ?? Number(process.env.HERMES_DISPATCH_MAX_TOKENS ?? 600);
-  const timeoutMs = opts.timeoutMs ?? Number(process.env.HERMES_DISPATCH_TIMEOUT_MS ?? 120000);
+  const base = (
+    opts.baseUrl ??
+    process.env.HERMES_API_URL ??
+    'http://127.0.0.1:8642/v1'
+  ).replace(/\/+$/, '');
+  const model =
+    opts.model ?? process.env.HERMES_DISPATCH_MODEL ?? 'hermes-agent';
+  const maxPerDay =
+    opts.maxPerDay ?? Number(process.env.HERMES_DISPATCH_MAX_PER_DAY ?? 40);
+  const maxTokens =
+    opts.maxTokens ?? Number(process.env.HERMES_DISPATCH_MAX_TOKENS ?? 600);
+  const timeoutMs =
+    opts.timeoutMs ?? Number(process.env.HERMES_DISPATCH_TIMEOUT_MS ?? 120000);
   const doFetch = opts.fetchImpl ?? fetch;
   const now = opts.now ?? (() => new Date());
   let day = '';
@@ -103,7 +115,9 @@ export function createHermesExecutor(opts: HermesExecutorOptions = {}): Dispatch
     async execute(d, deps) {
       roll();
       if (calls >= maxPerDay) {
-        throw new Error(`hermes daily cap reached (${maxPerDay} calls on ${day})`);
+        throw new Error(
+          `hermes daily cap reached (${maxPerDay} calls on ${day})`
+        );
       }
       const key = opts.apiKey === undefined ? readHermesKey() : opts.apiKey;
       if (!key) throw new Error('hermes api key not configured');
@@ -114,7 +128,10 @@ export function createHermesExecutor(opts: HermesExecutorOptions = {}): Dispatch
       try {
         const res = await doFetch(`${base}/chat/completions`, {
           method: 'POST',
-          headers: { 'content-type': 'application/json', authorization: `Bearer ${key}` },
+          headers: {
+            'content-type': 'application/json',
+            authorization: `Bearer ${key}`,
+          },
           body: JSON.stringify({
             model,
             max_tokens: maxTokens,

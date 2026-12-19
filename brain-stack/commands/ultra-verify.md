@@ -20,8 +20,8 @@
 -->
 
 ---
-description: Verify preservation baseline and additive-only changes.
----
+
+## description: Verify preservation baseline and additive-only changes.
 
 # /ultra-verify
 

@@ -45,13 +45,19 @@ const bank = new MyBankAdapter(); // implements BankAdapter
 const bridge = new MemoryBridge({ store: new FtsMemoryStore(), bank });
 
 const pointer = await bridge.remember({
-  scope: "project", kind: "decision",
-  title: "Deploy freeze on Fridays",
-  payload: { rule: "no deploys friday" },
+  scope: 'project',
+  kind: 'decision',
+  title: 'Deploy freeze on Fridays',
+  payload: { rule: 'no deploys friday' },
 });
 
-const forHermes = await bridge.recallForHermes("deploy freeze");
-await bridge.rememberFromHermes({ scope: "agent", kind: "episode", title: "...", payload });
+const forHermes = await bridge.recallForHermes('deploy freeze');
+await bridge.rememberFromHermes({
+  scope: 'agent',
+  kind: 'episode',
+  title: '...',
+  payload,
+});
 ```
 
 ## Tests

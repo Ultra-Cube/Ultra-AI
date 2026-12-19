@@ -1,17 +1,22 @@
 import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+
+import { getCapabilities } from '../src/capabilities';
 import { classify } from '../src/classify';
-import { scoreComplexity } from '../src/score';
-import { RouteDecisionSchema } from '../src/route-decision';
+import {
+  loadEnvironment,
+  loadModelZoo,
+  listEnvironments,
+} from '../src/registry';
 import {
   resolveRoute,
   explainRoute,
   selectModelForRoute,
   suggestSubagents,
 } from '../src/resolve';
-import { loadEnvironment, loadModelZoo, listEnvironments } from '../src/registry';
-import { getCapabilities } from '../src/capabilities';
+import { RouteDecisionSchema } from '../src/route-decision';
+import { scoreComplexity } from '../src/score';
 
 /** Build a minimal repo root with brain-stack artifacts for resolver tests. */
 function fakeRepo(): string {

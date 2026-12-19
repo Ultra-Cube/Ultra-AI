@@ -32,46 +32,46 @@
 
 ## 0. Start here
 
-| Doc | Purpose |
-|---|---|
-| [README.md](README.md) | Project entry point (repo root) |
-| [AGENTS.md](../AGENTS.md) | Agent operating guide — commands, conventions, WSL rules |
-| [PROMPT.md](../PROMPT.md) | Owner master prompt — source of all phase requirements |
-| [docs/audit/prompt-phase-status.md](audit/prompt-phase-status.md) | **Canonical phase ledger** — every PROMPT.md item with status/evidence |
-| [docs/audit/waiting-queue.md](audit/waiting-queue.md) | Owner-action items blocking progress |
-| [docs/branch-guide.md](branch-guide.md) | Branch inventory + proposed workstream branches |
-| [brain-stack/memory/project/](../brain-stack/memory/project/) | Machine-facing project memory artifacts (state, decisions, API surface) |
+| Doc                                                               | Purpose                                                                 |
+| ----------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| [README.md](README.md)                                            | Project entry point (repo root)                                         |
+| [AGENTS.md](../AGENTS.md)                                         | Agent operating guide — commands, conventions, WSL rules                |
+| [PROMPT.md](../PROMPT.md)                                         | Owner master prompt — source of all phase requirements                  |
+| [docs/audit/prompt-phase-status.md](audit/prompt-phase-status.md) | **Canonical phase ledger** — every PROMPT.md item with status/evidence  |
+| [docs/audit/waiting-queue.md](audit/waiting-queue.md)             | Owner-action items blocking progress                                    |
+| [docs/branch-guide.md](branch-guide.md)                           | Branch inventory + proposed workstream branches                         |
+| [brain-stack/memory/project/](../brain-stack/memory/project/)     | Machine-facing project memory artifacts (state, decisions, API surface) |
 
 ---
 
 ## 1. `docs/` root — canonical platform docs (24 files)
 
-| Doc | Topic |
-|---|---|
-| AGENT_STUDIO_ARCHITECTURE.md | Agent Studio subsystem design |
-| API_DOCUMENTATION.md | Public API reference |
-| API_ENDPOINT_TESTING_GUIDE.md | Endpoint testing procedures |
-| CONSOLIDATED_ENGINEERING_SPEC.md | Consolidated engineering specification |
-| DEPLOYMENT_DEVOPS_STRATEGY.md | DevOps/deployment strategy |
-| DEPLOYMENT_SCRIPTS.md | Deployment script reference |
-| DOCKER_SETUP.md | Docker environment setup |
-| FEATURES_IMPLEMENTED.md | Feature inventory |
-| G42_T2_LEGAL_OPINION.md | G42/T2 legal opinion |
-| LEGAL_COMPLIANCE_FRAMEWORK.md | Legal compliance framework |
-| MASTER_AGENT_PROMPT.md | Master agent prompt |
-| MASTER_ARCHITECTURE.md | Master architecture overview |
-| OPEN_WEBUI_INTEGRATION.md | Open WebUI integration notes |
-| OWNERSHIP_AND_INTEGRITY.md | Ownership & integrity policy |
-| PERFORMANCE_MONITORING_STRATEGY.md | Performance monitoring strategy |
-| POC_VALIDATION_STRATEGY.md | PoC validation approach |
-| PRODUCTION_DEPLOYMENT.md | Production deployment guide |
-| PROJECT_GOVERNANCE_FRAMEWORK.md | Governance & decision-making |
-| RESOURCE_ACQUISITION_STRATEGY.md | Resource acquisition strategy |
-| T2_VALUE_LAYER_DESIGN.md | T2 value-layer design |
-| UPSTREAM_INTEGRATION_INVENTORY.md | Upstream integrations inventory |
-| README.md | docs/ folder readme |
-| DOCUMENTATION_INDEX.md | This file |
-| branch-guide.md | Branch guide |
+| Doc                                | Topic                                  |
+| ---------------------------------- | -------------------------------------- |
+| AGENT_STUDIO_ARCHITECTURE.md       | Agent Studio subsystem design          |
+| API_DOCUMENTATION.md               | Public API reference                   |
+| API_ENDPOINT_TESTING_GUIDE.md      | Endpoint testing procedures            |
+| CONSOLIDATED_ENGINEERING_SPEC.md   | Consolidated engineering specification |
+| DEPLOYMENT_DEVOPS_STRATEGY.md      | DevOps/deployment strategy             |
+| DEPLOYMENT_SCRIPTS.md              | Deployment script reference            |
+| DOCKER_SETUP.md                    | Docker environment setup               |
+| FEATURES_IMPLEMENTED.md            | Feature inventory                      |
+| G42_T2_LEGAL_OPINION.md            | G42/T2 legal opinion                   |
+| LEGAL_COMPLIANCE_FRAMEWORK.md      | Legal compliance framework             |
+| MASTER_AGENT_PROMPT.md             | Master agent prompt                    |
+| MASTER_ARCHITECTURE.md             | Master architecture overview           |
+| OPEN_WEBUI_INTEGRATION.md          | Open WebUI integration notes           |
+| OWNERSHIP_AND_INTEGRITY.md         | Ownership & integrity policy           |
+| PERFORMANCE_MONITORING_STRATEGY.md | Performance monitoring strategy        |
+| POC_VALIDATION_STRATEGY.md         | PoC validation approach                |
+| PRODUCTION_DEPLOYMENT.md           | Production deployment guide            |
+| PROJECT_GOVERNANCE_FRAMEWORK.md    | Governance & decision-making           |
+| RESOURCE_ACQUISITION_STRATEGY.md   | Resource acquisition strategy          |
+| T2_VALUE_LAYER_DESIGN.md           | T2 value-layer design                  |
+| UPSTREAM_INTEGRATION_INVENTORY.md  | Upstream integrations inventory        |
+| README.md                          | docs/ folder readme                    |
+| DOCUMENTATION_INDEX.md             | This file                              |
+| branch-guide.md                    | Branch guide                           |
 
 ## 2. `docs/adr/` — Architecture Decision Records (3)
 
@@ -97,7 +97,7 @@ PLAN_RECONCILIATION_2026-11 · PROJECT_STATUS_REPORT · REMAINING_TASKS · ULTRA
 
 ## 6. `docs/phases/` — Phase deliverables (6)
 
-PHASE_18_* (checklist, completion, deliverables, delivery) · PHASE_19_* (completion, delivery)
+PHASE*18*_ (checklist, completion, deliverables, delivery) · PHASE*19*_ (completion, delivery)
 
 ## 7. `docs/guides/` — How-to (2)
 

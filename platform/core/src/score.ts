@@ -34,7 +34,8 @@ const SIMPLE_RE = /\b(simple|quick|just|one[- ]liner|typo|rename)\b/i;
 const CROSS_RE =
   /\b(across|multiple (services|repos|packages|modules)|monorepo|end[- ]to[- ]end|integration between|whole (codebase|repo|system))\b/i;
 const STEP_RE = /^\s*(\d+[.)]|[-*•])\s+\S/gm;
-const FILE_RE = /[\w./-]+\.(ts|tsx|js|jsx|py|rs|go|java|md|ya?ml|json|sql|css|html)\b/g;
+const FILE_RE =
+  /[\w./-]+\.(ts|tsx|js|jsx|py|rs|go|java|md|ya?ml|json|sql|css|html)\b/g;
 
 function bandFor(score: number): ComplexityBand {
   if (score <= 30) return 'trivial';

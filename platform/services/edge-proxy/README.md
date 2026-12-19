@@ -35,16 +35,16 @@ Single-origin reverse proxy for Ultra-AI (P1A-08): one public origin fronts the 
 ## Usage
 
 ```ts
-import { createEdgeProxy } from "@ultra-ai/edge-proxy";
+import { createEdgeProxy } from '@ultra-ai/edge-proxy';
 
 const server = createEdgeProxy({
   listenPort: 443,
   jwtSecret: process.env.ULTRA_AI_JWT_SECRET!,
-  jwtIssuer: "ultra-ai",
+  jwtIssuer: 'ultra-ai',
   routes: [
-    { prefix: "/api", target: "http://127.0.0.1:4000" },
-    { prefix: "/engines/n8n", target: "http://127.0.0.1:5678", auth: true },
-    { prefix: "/", target: "http://127.0.0.1:3000" },
+    { prefix: '/api', target: 'http://127.0.0.1:4000' },
+    { prefix: '/engines/n8n', target: 'http://127.0.0.1:5678', auth: true },
+    { prefix: '/', target: 'http://127.0.0.1:3000' },
   ],
 });
 server.listen(443);

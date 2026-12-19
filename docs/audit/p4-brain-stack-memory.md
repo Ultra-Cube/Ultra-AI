@@ -20,11 +20,11 @@ losing provenance. brain-stack/ remains temporary staging pending owner redistri
 
 ## Deliverables added
 
-| File | Purpose |
-|------|---------|
-| `brain-stack/memory/planning/decisions/ADR-INDEX.md` | Unified index of both ADR series; marks REFERENCED-but-unwritten ADRs (0003, 0004, 0008, 0009, 0010) and fixes the numbering-collision rule |
-| `brain-stack/memory/planning/facts/INDEX.md` | Index of the 8 canonical fact files + pointers to ops/planning/extracts stores |
-| `brain-stack/memory/planning/contradictions.md` (+C-14…C-20) | Audit-register conflicts appended with crosswalk to `docs/audit/conflict-register.md` |
+| File                                                         | Purpose                                                                                                                                     |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `brain-stack/memory/planning/decisions/ADR-INDEX.md`         | Unified index of both ADR series; marks REFERENCED-but-unwritten ADRs (0003, 0004, 0008, 0009, 0010) and fixes the numbering-collision rule |
+| `brain-stack/memory/planning/facts/INDEX.md`                 | Index of the 8 canonical fact files + pointers to ops/planning/extracts stores                                                              |
+| `brain-stack/memory/planning/contradictions.md` (+C-14…C-20) | Audit-register conflicts appended with crosswalk to `docs/audit/conflict-register.md`                                                       |
 
 ## Findings
 
@@ -56,13 +56,13 @@ brain-stack + API docs").
 
 ### Deliverables added (v3.1)
 
-| File | Purpose |
-|------|---------|
-| `brain-stack/memory/project/README.md` | Store index + read order + provenance rules |
-| `brain-stack/memory/project/identity.md` | Project identity, org, ownership, licence posture |
-| `brain-stack/memory/project/decisions.md` | Consolidated decision ledger (P0 cards, ADRs, conflicts) |
-| `brain-stack/memory/project/state.md` | Current audit state: branch, commits, phase status, probe results |
-| `brain-stack/memory/project/open-items.md` | Open items incl. C-024…C-027 and deferred cleanups |
+| File                                        | Purpose                                                                               |
+| ------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `brain-stack/memory/project/README.md`      | Store index + read order + provenance rules                                           |
+| `brain-stack/memory/project/identity.md`    | Project identity, org, ownership, licence posture                                     |
+| `brain-stack/memory/project/decisions.md`   | Consolidated decision ledger (P0 cards, ADRs, conflicts)                              |
+| `brain-stack/memory/project/state.md`       | Current audit state: branch, commits, phase status, probe results                     |
+| `brain-stack/memory/project/open-items.md`  | Open items incl. C-024…C-027 and deferred cleanups                                    |
 | `brain-stack/memory/project/api-surface.md` | API docs index for R33: ultra-core OpenAPI contract, core-api route map, doc pointers |
 
 ### Status update

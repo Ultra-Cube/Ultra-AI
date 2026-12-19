@@ -61,7 +61,9 @@ export interface CustomersDoc {
   updatedAt: string | null;
 }
 
-type Result<T> = { value: T; error?: undefined } | { value?: undefined; error: string };
+type Result<T> =
+  | { value: T; error?: undefined }
+  | { value?: undefined; error: string };
 
 function isObj(v: unknown): v is Record<string, unknown> {
   return typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -103,7 +105,8 @@ function validateClient(raw: unknown, i: number): Result<CustomerClient> {
   };
   for (const r of Object.values(fields)) if (r.error) return at(r.error);
   const status = fields.status.value || 'active';
-  if (!CLIENT_STATUS.includes(status)) return at('status must be active or paused');
+  if (!CLIENT_STATUS.includes(status))
+    return at('status must be active or paused');
   const teams = raw.teams ?? 0;
   if (typeof teams !== 'number' || !Number.isFinite(teams) || teams < 0) {
     return at('teams must be a non-negative number');
@@ -137,7 +140,8 @@ function validateTeam(raw: unknown, i: number): Result<CustomerTeam> {
   };
   for (const r of Object.values(fields)) if (r.error) return at(r.error);
   const schedule = fields.schedule.value || 'manual';
-  if (!isValidSchedule(schedule)) return at('schedule must be "manual" or a 5-field cron');
+  if (!isValidSchedule(schedule))
+    return at('schedule must be "manual" or a 5-field cron');
   const dataClass = fields.dataClass.value || 'internal';
   if (!DATA_CLASSES.includes(dataClass)) return at('invalid dataClass');
   const tasks = raw.tasks ?? [];
@@ -171,9 +175,10 @@ function validateTeam(raw: unknown, i: number): Result<CustomerTeam> {
 }
 
 /** Validate a PUT body. Requires the current schema version. */
-export function validateCustomers(
-  input: unknown
-): { doc?: Pick<CustomersDoc, 'clients' | 'teams'>; error?: string } {
+export function validateCustomers(input: unknown): {
+  doc?: Pick<CustomersDoc, 'clients' | 'teams'>;
+  error?: string;
+} {
   if (!isObj(input)) return { error: 'body must be an object' };
   if (input.version !== CUSTOMERS_VERSION) {
     return { error: `version must be ${CUSTOMERS_VERSION}` };
@@ -181,8 +186,10 @@ export function validateCustomers(
   if (!Array.isArray(input.clients) || !Array.isArray(input.teams)) {
     return { error: 'clients and teams must be arrays' };
   }
-  if (input.clients.length > MAX_CLIENTS) return { error: `at most ${MAX_CLIENTS} clients` };
-  if (input.teams.length > MAX_TEAMS) return { error: `at most ${MAX_TEAMS} teams` };
+  if (input.clients.length > MAX_CLIENTS)
+    return { error: `at most ${MAX_CLIENTS} clients` };
+  if (input.teams.length > MAX_TEAMS)
+    return { error: `at most ${MAX_TEAMS} teams` };
   const clients: CustomerClient[] = [];
   const teams: CustomerTeam[] = [];
   const seenC = new Set<string>();
@@ -190,14 +197,16 @@ export function validateCustomers(
   for (const [i, c] of input.clients.entries()) {
     const r = validateClient(c, i);
     if (!r.value) return { error: r.error };
-    if (seenC.has(r.value.id)) return { error: `clients[${i}]: duplicate id ${r.value.id}` };
+    if (seenC.has(r.value.id))
+      return { error: `clients[${i}]: duplicate id ${r.value.id}` };
     seenC.add(r.value.id);
     clients.push(r.value);
   }
   for (const [i, t] of input.teams.entries()) {
     const r = validateTeam(t, i);
     if (!r.value) return { error: r.error };
-    if (seenT.has(r.value.id)) return { error: `teams[${i}]: duplicate id ${r.value.id}` };
+    if (seenT.has(r.value.id))
+      return { error: `teams[${i}]: duplicate id ${r.value.id}` };
     seenT.add(r.value.id);
     teams.push(r.value);
   }

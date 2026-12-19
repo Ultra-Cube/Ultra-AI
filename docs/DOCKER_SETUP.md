@@ -115,15 +115,18 @@ chmod +x docker-manage.sh
 Once services are running:
 
 ### API Server
+
 - **HTTP**: `http://localhost:5555`
 - **Health Check**: `http://localhost:5555/health`
 - **Swagger UI**: `http://localhost:5555/api-docs`
 - **Metrics**: `http://localhost:5555/metrics`
 
 ### Web Application
+
 - **URL**: `http://localhost:3000`
 
 ### Databases
+
 - **PostgreSQL**: `localhost:5432`
   - User: `ultra_ai_user`
   - Database: `ultra_ai_db`
@@ -135,6 +138,7 @@ Once services are running:
   - Connection: `mongodb://ultra_ai_user:password@localhost:27017/ultra_ai_db`
 
 ### Cache & Tools
+
 - **Redis**: `localhost:6379`
 - **Adminer** (Database UI): `http://localhost:8081`
 - **Redis Commander** (Cache UI): `http://localhost:8082`
@@ -144,6 +148,7 @@ Once services are running:
 ## Common Commands
 
 ### Start Services
+
 ```bash
 # Using docker-manage script
 ./docker-manage.sh start
@@ -153,6 +158,7 @@ docker-compose up -d
 ```
 
 ### Stop Services
+
 ```bash
 # Using docker-manage script
 ./docker-manage.sh stop
@@ -162,11 +168,13 @@ docker-compose down
 ```
 
 ### Restart Services
+
 ```bash
 ./docker-manage.sh restart
 ```
 
 ### View Logs
+
 ```bash
 # All services
 ./docker-manage.sh logs
@@ -179,16 +187,19 @@ docker-compose down
 ```
 
 ### Build Images
+
 ```bash
 ./docker-manage.sh build
 ```
 
 ### Check Status
+
 ```bash
 ./docker-manage.sh status
 ```
 
 ### Cleanup Everything
+
 ```bash
 ./docker-manage.sh cleanup
 ```
@@ -214,6 +225,7 @@ docker-compose exec api npx prisma db seed
 ### Accessing Database UI
 
 **Adminer** (for PostgreSQL & MongoDB):
+
 - URL: `http://localhost:8081`
 - Select database system and enter credentials
 - Default user: `ultra_ai_user`
@@ -249,10 +261,10 @@ Edit `docker-compose.yml` to set memory limits:
 services:
   api:
     environment:
-      NODE_OPTIONS: "--max-old-space-size=1024"
+      NODE_OPTIONS: '--max-old-space-size=1024'
   web:
     environment:
-      NODE_OPTIONS: "--max-old-space-size=512"
+      NODE_OPTIONS: '--max-old-space-size=512'
 ```
 
 ### CPU Configuration
@@ -303,6 +315,7 @@ DB_PORT=5433
 ### Memory issues
 
 Increase Docker Desktop memory allocation:
+
 - Docker Desktop → Settings → Resources → Memory → Increase to 8GB+
 
 ## Production Considerations
@@ -416,6 +429,7 @@ Services communicate using the `ultra-ai-network` bridge network:
 ## Support
 
 For issues or questions:
+
 1. Check logs: `./docker-manage.sh logs`
 2. Review Docker documentation: https://docs.docker.com
 3. Check service health: `./docker-manage.sh status`

@@ -32,8 +32,8 @@ confirmation — treat as `SPEC`, not `VERIFIED`.
 
 ## Files
 
-| File | Purpose |
-|---|---|
+| File           | Purpose                                                                                             |
+| -------------- | --------------------------------------------------------------------------------------------------- |
 | `openapi.yaml` | OpenAPI 3.1 contract: capabilities, environment profiles, adaptive UI spec, intents, events, health |
 
 ## Consumers

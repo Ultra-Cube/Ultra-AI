@@ -20,11 +20,13 @@
 -->
 
 # 🚀 KUBERNETES COMMANDS REFERENCE GUIDE
+
 ## Quick Reference for Ultra AI Platform
 
 ---
 
 ## 📋 TABLE OF CONTENTS
+
 1. [Deployment Commands](#deployment)
 2. [Debugging Commands](#debugging)
 3. [Monitoring Commands](#monitoring)
@@ -41,6 +43,7 @@
 ## <a name="deployment"></a>🚀 DEPLOYMENT COMMANDS
 
 ### Deploy Using Script
+
 ```bash
 # Full deployment
 ./k8s-deploy.sh full
@@ -65,6 +68,7 @@
 ```
 
 ### Manual Deployment
+
 ```bash
 # Deploy all using Kustomize
 kubectl apply -k control/templates/kubernetes/
@@ -97,6 +101,7 @@ kubectl apply -f control/templates/kubernetes/12-hpa-and-policies.yaml
 ```
 
 ### Check Deployment Status
+
 ```bash
 # Get all resources
 kubectl get all -n ultra-ai
@@ -124,6 +129,7 @@ kubectl get service -n ultra-ai
 ## <a name="debugging"></a>🔍 DEBUGGING COMMANDS
 
 ### Inspect Pod
+
 ```bash
 # Describe pod
 kubectl describe pod <pod-name> -n ultra-ai
@@ -136,6 +142,7 @@ kubectl describe pod <pod-name> -n ultra-ai | grep -A 20 Events:
 ```
 
 ### Pod Execution
+
 ```bash
 # Get shell in pod
 kubectl exec -it <pod-name> -n ultra-ai -- /bin/sh
@@ -151,6 +158,7 @@ kubectl exec -it <pod-name> -c <container-name> -n ultra-ai -- /bin/sh
 ```
 
 ### Check Health
+
 ```bash
 # Health check endpoint
 kubectl exec -it deployment/api -n ultra-ai -- curl localhost:5555/health
@@ -166,6 +174,7 @@ kubectl exec -it mongodb-0 -n ultra-ai -- mongosh --eval "db.adminCommand('ping'
 ```
 
 ### Check Events
+
 ```bash
 # Get all events
 kubectl get events -n ultra-ai
@@ -181,6 +190,7 @@ kubectl describe pod <pod-name> -n ultra-ai | tail -20
 ```
 
 ### Resource Debugging
+
 ```bash
 # Check node resources
 kubectl top nodes
@@ -203,6 +213,7 @@ kubectl describe pvc postgres-pvc -n ultra-ai
 ## <a name="monitoring"></a>📊 MONITORING COMMANDS
 
 ### View Metrics
+
 ```bash
 # Pod CPU/Memory
 kubectl top pods -n ultra-ai
@@ -225,6 +236,7 @@ kubectl get hpa -n ultra-ai -w
 ```
 
 ### Pod Affinity & Scheduling
+
 ```bash
 # Get pod node placement
 kubectl get pods -n ultra-ai -o wide
@@ -240,6 +252,7 @@ kubectl explain pod.spec.affinity
 ```
 
 ### Network Policies
+
 ```bash
 # Get network policies
 kubectl get networkpolicies -n ultra-ai
@@ -256,6 +269,7 @@ kubectl get networkpolicies --all-namespaces
 ## <a name="scaling"></a>⚖️ SCALING COMMANDS
 
 ### Manual Scaling
+
 ```bash
 # Scale API deployment
 kubectl scale deployment api -n ultra-ai --replicas=5
@@ -268,6 +282,7 @@ kubectl get deployment -n ultra-ai -o custom-columns=NAME:.metadata.name,REPLICA
 ```
 
 ### HPA Management
+
 ```bash
 # Get HPA details
 kubectl get hpa -n ultra-ai
@@ -289,6 +304,7 @@ kubectl get hpa -n ultra-ai --watch
 ```
 
 ### StatefulSet Scaling
+
 ```bash
 # Scale PostgreSQL
 kubectl scale statefulset postgres -n ultra-ai --replicas=1
@@ -305,6 +321,7 @@ kubectl get statefulset -n ultra-ai -o wide
 ## <a name="logs"></a>📝 LOG COMMANDS
 
 ### View Logs
+
 ```bash
 # Get pod logs
 kubectl logs <pod-name> -n ultra-ai
@@ -329,6 +346,7 @@ kubectl logs <pod-name> -n ultra-ai --all-containers=true
 ```
 
 ### Log Filtering
+
 ```bash
 # Get logs with grep
 kubectl logs deployment/api -n ultra-ai | grep "ERROR"
@@ -347,6 +365,7 @@ kubectl logs <pod-name> -n ultra-ai -f --tail=50
 ```
 
 ### Log Export
+
 ```bash
 # Export all logs
 kubectl logs deployment/api -n ultra-ai > api-logs.txt
@@ -365,6 +384,7 @@ done
 ## <a name="networking"></a>🌐 NETWORKING COMMANDS
 
 ### Service Management
+
 ```bash
 # Get services
 kubectl get svc -n ultra-ai
@@ -383,6 +403,7 @@ kubectl edit svc api -n ultra-ai
 ```
 
 ### Ingress Management
+
 ```bash
 # Get ingress
 kubectl get ingress -n ultra-ai
@@ -401,6 +422,7 @@ kubectl get ingress ultra-ai-ingress -n ultra-ai -o yaml
 ```
 
 ### Port Forwarding
+
 ```bash
 # Forward API port
 kubectl port-forward -n ultra-ai svc/api 5555:5555
@@ -422,6 +444,7 @@ kubectl port-forward -n ultra-ai pod/api-0 5555:5555
 ```
 
 ### Network Testing
+
 ```bash
 # Test connectivity from pod
 kubectl exec -it deployment/api -n ultra-ai -- curl http://postgres:5432
@@ -441,6 +464,7 @@ kubectl run -it --rm --image=busybox:1.28 --restart=Never net-debug -- /bin/sh
 ## <a name="storage"></a>💾 STORAGE COMMANDS
 
 ### Persistent Volume Management
+
 ```bash
 # Get PersistentVolumes
 kubectl get pv
@@ -459,6 +483,7 @@ kubectl patch pvc postgres-pvc -n ultra-ai -p '{"spec":{"resources":{"requests":
 ```
 
 ### Storage Classes
+
 ```bash
 # Get storage classes
 kubectl get storageclass
@@ -471,6 +496,7 @@ kubectl patch storageclass fast-ssd -p '{"metadata": {"annotations":{"storagecla
 ```
 
 ### Database Backups
+
 ```bash
 # PostgreSQL backup
 kubectl exec postgres-0 -n ultra-ai -- \
@@ -492,6 +518,7 @@ kubectl cp ultra-ai/postgres-0:/var/lib/postgresql/data/backup.sql.gz ./backup.s
 ## <a name="configuration"></a>⚙️ CONFIGURATION COMMANDS
 
 ### ConfigMap Management
+
 ```bash
 # Get ConfigMaps
 kubectl get configmap -n ultra-ai
@@ -510,6 +537,7 @@ kubectl get configmap api-config -n ultra-ai -o yaml
 ```
 
 ### Secret Management
+
 ```bash
 # Get Secrets
 kubectl get secret -n ultra-ai
@@ -531,6 +559,7 @@ kubectl get secret app-secrets -n ultra-ai -o jsonpath='{.data.JWT_SECRET}' | ba
 ```
 
 ### Environment Variables
+
 ```bash
 # Get pod environment variables
 kubectl exec deployment/api -n ultra-ai -- env
@@ -544,6 +573,7 @@ kubectl exec deployment/api -n ultra-ai -- env | grep DATABASE_URL
 ## <a name="security"></a>🔒 SECURITY COMMANDS
 
 ### RBAC Management
+
 ```bash
 # Get ServiceAccounts
 kubectl get sa -n ultra-ai
@@ -562,6 +592,7 @@ kubectl describe secret $(kubectl get secret -n ultra-ai | grep api-sa-token | a
 ```
 
 ### Pod Security
+
 ```bash
 # Check security context
 kubectl get pod <pod-name> -n ultra-ai -o yaml | grep -A 20 securityContext
@@ -574,6 +605,7 @@ kubectl get pods -n ultra-ai -o jsonpath='{range .items[*]}{.metadata.name}{"\t"
 ```
 
 ### Network Policies
+
 ```bash
 # Get network policies
 kubectl get networkpolicies -n ultra-ai
@@ -590,6 +622,7 @@ kubectl run -it --rm --image=busybox:1.28 --restart=Never debug -- /bin/sh
 ## <a name="cleanup"></a>🧹 CLEANUP COMMANDS
 
 ### Delete Resources
+
 ```bash
 # Delete deployment
 kubectl delete deployment api -n ultra-ai
@@ -611,6 +644,7 @@ kubectl delete namespace ultra-ai
 ```
 
 ### Cleanup Old Resources
+
 ```bash
 # Delete completed jobs
 kubectl delete job -n ultra-ai --field-selector status.successful=1
@@ -630,6 +664,7 @@ kubectl delete pvc -n ultra-ai --field-selector status.phase=Released
 ## 🎯 COMMON WORKFLOWS
 
 ### Deploying a New Version
+
 ```bash
 # 1. Update image
 kubectl set image deployment/api api=ultra-ai-api:v2.0 -n ultra-ai
@@ -645,6 +680,7 @@ kubectl rollout history deployment/api -n ultra-ai
 ```
 
 ### Debugging Pod Crashes
+
 ```bash
 # 1. Get pod status
 kubectl get pod <pod-name> -n ultra-ai
@@ -664,6 +700,7 @@ kubectl describe node <node-name>
 ```
 
 ### Database Access
+
 ```bash
 # PostgreSQL shell
 kubectl exec -it postgres-0 -n ultra-ai -- psql -U postgres
@@ -679,6 +716,7 @@ kubectl exec postgres-0 -n ultra-ai -- psql -U postgres -d ultra_ai -c "SELECT *
 ```
 
 ### Performance Analysis
+
 ```bash
 # CPU/Memory usage
 kubectl top pods -n ultra-ai
@@ -698,11 +736,13 @@ kubectl get hpa api-hpa -n ultra-ai -o jsonpath='{.status.currentMetrics}'
 ## 📚 HELPFUL RESOURCES
 
 ### Kubernetes Documentation
+
 - [Official Kubectl Cheatsheet](https://kubernetes.io/docs/reference/kubectl/cheatsheet/)
 - [Kubectl Commands Reference](https://kubernetes.io/docs/reference/generated/kubectl/kubectl-commands/)
 - [API Resources](https://kubernetes.io/docs/reference/generated/kubernetes-api/)
 
 ### Ultra AI Platform Specific
+
 - [Phase 19 K8s Guide](./PHASE_19_K8S_GUIDE.md)
 - [Docker Guide](./docs/DOCKER_SETUP.md)
 - [Architecture Documentation](./docs/architecture/)
@@ -711,16 +751,16 @@ kubectl get hpa api-hpa -n ultra-ai -o jsonpath='{.status.currentMetrics}'
 
 ## 🆘 TROUBLESHOOTING QUICK LINKS
 
-| Issue | Command |
-|-------|---------|
-| Pod won't start | `kubectl describe pod <pod-name> -n ultra-ai` |
-| Logs aren't showing | `kubectl logs <pod-name> -n ultra-ai --previous` |
+| Issue               | Command                                                 |
+| ------------------- | ------------------------------------------------------- |
+| Pod won't start     | `kubectl describe pod <pod-name> -n ultra-ai`           |
+| Logs aren't showing | `kubectl logs <pod-name> -n ultra-ai --previous`        |
 | Service unreachable | `kubectl get svc -n ultra-ai` + `kubectl exec ... curl` |
-| PVC not binding | `kubectl describe pvc <pvc-name> -n ultra-ai` |
-| High CPU usage | `kubectl top pods -n ultra-ai` |
-| Storage full | `kubectl get pvc -n ultra-ai` + expand volume |
-| Network issues | `kubectl describe networkpolicies -n ultra-ai` |
-| RBAC permissions | `kubectl auth can-i <verb> <resource>` |
+| PVC not binding     | `kubectl describe pvc <pvc-name> -n ultra-ai`           |
+| High CPU usage      | `kubectl top pods -n ultra-ai`                          |
+| Storage full        | `kubectl get pvc -n ultra-ai` + expand volume           |
+| Network issues      | `kubectl describe networkpolicies -n ultra-ai`          |
+| RBAC permissions    | `kubectl auth can-i <verb> <resource>`                  |
 
 ---
 

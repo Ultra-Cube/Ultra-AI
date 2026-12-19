@@ -30,24 +30,28 @@ Security is paramount for Ultra AI. All security-sensitive code must follow stri
 ## Core Security Principles
 
 ### 1. Defense in Depth
+
 - Layer security controls
 - Don't rely on single point of failure
 - Implement multiple barriers
 - Assume each layer can fail
 
 ### 2. Least Privilege
+
 - Grant minimum necessary permissions
 - Use role-based access control
 - Implement privilege escalation
 - Regular audit permissions
 
 ### 3. Fail Securely
+
 - Default to deny
 - Fail closed, not open
 - Don't leak information on errors
 - Implement secure defaults
 
 ### 4. Security by Design
+
 - Design security from the start
 - Don't bolt on security later
 - Threat model all features
@@ -56,6 +60,7 @@ Security is paramount for Ultra AI. All security-sensitive code must follow stri
 ## Secrets Management
 
 ### Storage
+
 - Never commit secrets to git
 - Use environment variables
 - Use secret management systems (Vault, AWS Secrets Manager)
@@ -63,6 +68,7 @@ Security is paramount for Ultra AI. All security-sensitive code must follow stri
 - Rotate secrets regularly
 
 ### Transmission
+
 - Use TLS for all network communication
 - Verify certificates
 - Use mutual TLS where appropriate
@@ -70,6 +76,7 @@ Security is paramount for Ultra AI. All security-sensitive code must follow stri
 - Use secure protocols only
 
 ### Access
+
 - Limit who can access secrets
 - Audit secret access
 - Use service accounts
@@ -79,6 +86,7 @@ Security is paramount for Ultra AI. All security-sensitive code must follow stri
 ## Authentication
 
 ### User Authentication
+
 - Use strong password policies
 - Implement multi-factor authentication
 - Support OAuth2/OIDC
@@ -86,6 +94,7 @@ Security is paramount for Ultra AI. All security-sensitive code must follow stri
 - Implement rate limiting
 
 ### Service Authentication
+
 - Use mutual TLS
 - Use JWT with short expiration
 - Implement token rotation
@@ -93,6 +102,7 @@ Security is paramount for Ultra AI. All security-sensitive code must follow stri
 - Log authentication events
 
 ### Session Management
+
 - Use secure session cookies
 - Implement session timeout
 - Invalidate sessions on logout
@@ -102,6 +112,7 @@ Security is paramount for Ultra AI. All security-sensitive code must follow stri
 ## Authorization
 
 ### Access Control
+
 - Implement RBAC (Role-Based Access Control)
 - Use ABAC (Attribute-Based Access Control) where needed
 - Default to deny
@@ -109,6 +120,7 @@ Security is paramount for Ultra AI. All security-sensitive code must follow stri
 - Regular audit access
 
 ### API Authorization
+
 - Use OAuth2 scopes
 - Validate permissions on each request
 - Implement rate limiting per user
@@ -116,6 +128,7 @@ Security is paramount for Ultra AI. All security-sensitive code must follow stri
 - Log authorization decisions
 
 ### Resource Authorization
+
 - Check ownership before access
 - Implement sharing controls
 - Use ACLs for fine-grained control
@@ -125,6 +138,7 @@ Security is paramount for Ultra AI. All security-sensitive code must follow stri
 ## Input Validation
 
 ### User Input
+
 - Validate all user inputs
 - Sanitize inputs for context
 - Use parameterized queries
@@ -132,6 +146,7 @@ Security is paramount for Ultra AI. All security-sensitive code must follow stri
 - Reject invalid inputs early
 
 ### File Uploads
+
 - Validate file types
 - Scan for malware
 - Limit file sizes
@@ -139,6 +154,7 @@ Security is paramount for Ultra AI. All security-sensitive code must follow stri
 - Generate safe filenames
 
 ### API Input
+
 - Validate request schemas
 - Use strong typing
 - Implement request size limits
@@ -148,6 +164,7 @@ Security is paramount for Ultra AI. All security-sensitive code must follow stri
 ## Output Encoding
 
 ### Cross-Site Scripting (XSS) Prevention
+
 - Encode all user-generated content
 - Use Content Security Policy
 - Implement XSS filtering
@@ -155,6 +172,7 @@ Security is paramount for Ultra AI. All security-sensitive code must follow stri
 - Validate and sanitize output
 
 ### SQL Injection Prevention
+
 - Use parameterized queries
 - Use ORM frameworks
 - Validate inputs
@@ -162,6 +180,7 @@ Security is paramount for Ultra AI. All security-sensitive code must follow stri
 - Audit database queries
 
 ### Command Injection Prevention
+
 - Avoid shell commands
 - Use safe APIs
 - Validate all arguments
@@ -171,6 +190,7 @@ Security is paramount for Ultra AI. All security-sensitive code must follow stri
 ## Cryptography
 
 ### Encryption
+
 - Use standard algorithms (AES-256, RSA, ECDSA)
 - Use authenticated encryption
 - Never implement custom crypto
@@ -178,6 +198,7 @@ Security is paramount for Ultra AI. All security-sensitive code must follow stri
 - Key management is critical
 
 ### Hashing
+
 - Use slow hashes for passwords (bcrypt, argon2)
 - Use salted hashes
 - Use appropriate hash functions
@@ -185,6 +206,7 @@ Security is paramount for Ultra AI. All security-sensitive code must follow stri
 - Compare hashes in constant time
 
 ### Key Management
+
 - Generate keys securely
 - Store keys securely
 - Rotate keys regularly
@@ -194,6 +216,7 @@ Security is paramount for Ultra AI. All security-sensitive code must follow stri
 ## Network Security
 
 ### Transport Security
+
 - Use TLS 1.2 or higher
 - Disable weak ciphers
 - Use HSTS
@@ -201,6 +224,7 @@ Security is paramount for Ultra AI. All security-sensitive code must follow stri
 - Regular certificate rotation
 
 ### Firewall Rules
+
 - Default deny inbound
 - Only allow necessary ports
 - Implement network segmentation
@@ -208,6 +232,7 @@ Security is paramount for Ultra AI. All security-sensitive code must follow stri
 - Regular audit rules
 
 ### API Security
+
 - Implement rate limiting
 - Use API keys
 - Implement CORS properly
@@ -217,6 +242,7 @@ Security is paramount for Ultra AI. All security-sensitive code must follow stri
 ## Logging and Monitoring
 
 ### Security Logging
+
 - Log all authentication events
 - Log authorization failures
 - Log configuration changes
@@ -224,6 +250,7 @@ Security is paramount for Ultra AI. All security-sensitive code must follow stri
 - Don't log sensitive data
 
 ### Monitoring
+
 - Monitor for suspicious activity
 - Set up alerts for security events
 - Monitor for brute force attacks
@@ -231,6 +258,7 @@ Security is paramount for Ultra AI. All security-sensitive code must follow stri
 - Regular security audits
 
 ### Incident Response
+
 - Have incident response plan
 - Document security incidents
 - Contain incidents quickly
@@ -240,6 +268,7 @@ Security is paramount for Ultra AI. All security-sensitive code must follow stri
 ## Vulnerability Management
 
 ### Dependency Scanning
+
 - Scan dependencies regularly
 - Update dependencies promptly
 - Review security advisories
@@ -247,6 +276,7 @@ Security is paramount for Ultra AI. All security-sensitive code must follow stri
 - Pin production dependencies
 
 ### Penetration Testing
+
 - Regular penetration tests
 - Red team exercises
 - Bug bounty program
@@ -254,6 +284,7 @@ Security is paramount for Ultra AI. All security-sensitive code must follow stri
 - Retest after fixes
 
 ### Security Reviews
+
 - Code reviews for security
 - Architecture reviews
 - Threat modeling
@@ -263,6 +294,7 @@ Security is paramount for Ultra AI. All security-sensitive code must follow stri
 ## Prompt Injection Defense
 
 ### Input Sanitization
+
 - Sanitize all user prompts
 - Detect injection patterns
 - Use allowlisting
@@ -270,6 +302,7 @@ Security is paramount for Ultra AI. All security-sensitive code must follow stri
 - Monitor for attacks
 
 ### Output Filtering
+
 - Filter model outputs
 - Detect harmful content
 - Validate output format
@@ -277,6 +310,7 @@ Security is paramount for Ultra AI. All security-sensitive code must follow stri
 - Allow user flagging
 
 ### System Prompts
+
 - Design robust system prompts
 - Define clear boundaries
 - Use instruction following
@@ -286,6 +320,7 @@ Security is paramount for Ultra AI. All security-sensitive code must follow stri
 ## Compliance
 
 ### Data Protection
+
 - Implement data retention policies
 - Support data deletion requests
 - Implement data export
@@ -293,6 +328,7 @@ Security is paramount for Ultra AI. All security-sensitive code must follow stri
 - Document data flows
 
 ### Audit Requirements
+
 - Maintain audit logs
 - Regular compliance audits
 - Document controls
@@ -302,6 +338,7 @@ Security is paramount for Ultra AI. All security-sensitive code must follow stri
 ## Testing
 
 ### Security Testing
+
 - Unit tests for security logic
 - Integration tests for auth flows
 - Penetration testing
@@ -309,6 +346,7 @@ Security is paramount for Ultra AI. All security-sensitive code must follow stri
 - Dependency scanning
 
 ### Code Review
+
 - Security-focused code reviews
 - Review sensitive code changes
 - Review dependency additions

@@ -289,15 +289,15 @@ flowchart TB
 
 ## A9. Event type to Ultra-Core capability map
 
-| Event type (ultra.event.v1) | Emitted by | Ultra-Core capability | Tier |
-|---|---|---|---|
-| `usage.model_call` | model gateway | metering, credit settlement, audit anchoring | T0 anchor, T1 settle |
-| `usage.tool_call` | agents network | audit anchoring, spending caps | T0 |
-| `contribution.compute` | device mesh (re-scoped) | contribution record only; rewards disabled | T0 record, T2 reward |
-| `provenance.skill_published` | skill registry | signed provenance registry | T0 |
-| `provenance.memory_snapshot` | Memory Bank | content-hash anchoring | T0 |
-| `provenance.approval` (PROPOSED) | approvals inbox | human-approval evidence | T0 |
-| Inbound `credits.balance_changed` | Ultra-Core | update console and agent budgets | T1 |
-| Inbound `anchor.confirmed` | Ultra-Core | attach proof to traces | T0 |
-| Inbound `governance.policy_changed` | Ultra-Core | update gateway policy parameters, with timelock | T1 |
-| Inbound `registry.item_revoked` | Ultra-Core | disable revoked skill or key | T0 |
+| Event type (ultra.event.v1)         | Emitted by              | Ultra-Core capability                           | Tier                 |
+| ----------------------------------- | ----------------------- | ----------------------------------------------- | -------------------- |
+| `usage.model_call`                  | model gateway           | metering, credit settlement, audit anchoring    | T0 anchor, T1 settle |
+| `usage.tool_call`                   | agents network          | audit anchoring, spending caps                  | T0                   |
+| `contribution.compute`              | device mesh (re-scoped) | contribution record only; rewards disabled      | T0 record, T2 reward |
+| `provenance.skill_published`        | skill registry          | signed provenance registry                      | T0                   |
+| `provenance.memory_snapshot`        | Memory Bank             | content-hash anchoring                          | T0                   |
+| `provenance.approval` (PROPOSED)    | approvals inbox         | human-approval evidence                         | T0                   |
+| Inbound `credits.balance_changed`   | Ultra-Core              | update console and agent budgets                | T1                   |
+| Inbound `anchor.confirmed`          | Ultra-Core              | attach proof to traces                          | T0                   |
+| Inbound `governance.policy_changed` | Ultra-Core              | update gateway policy parameters, with timelock | T1                   |
+| Inbound `registry.item_revoked`     | Ultra-Core              | disable revoked skill or key                    | T0                   |

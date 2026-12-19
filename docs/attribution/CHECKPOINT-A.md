@@ -7,25 +7,25 @@ Date: 2026-12-09. All evidence below was produced by commands in the repo.
 Source: `docs/attribution/IDENTITIES.md` (GitHub REST API, checked 2026-12-04).
 `gh` is not installed in this WSL distro, so the lookup was not re-run today.
 
-| Login | Numeric ID | Type | Trailer used |
-|---|---|---|---|
-| Fadhel-SH | 172836087 | User | primary author = committer |
-| UltraCube-AI | 364963749 | User | Co-authored-by |
-| Ultra-Zone | 231636225 | User | Co-authored-by |
-| ucubetech | 212409486 | User | Co-authored-by |
-| Ultra-Cube (org) | n/a | Organization | `Organization:` credit trailer |
-| ultra-zone (team) | n/a | Team | `Team:` credit trailer |
+| Login             | Numeric ID | Type         | Trailer used                   |
+| ----------------- | ---------- | ------------ | ------------------------------ |
+| Fadhel-SH         | 172836087  | User         | primary author = committer     |
+| UltraCube-AI      | 364963749  | User         | Co-authored-by                 |
+| Ultra-Zone        | 231636225  | User         | Co-authored-by                 |
+| ucubetech         | 212409486  | User         | Co-authored-by                 |
+| Ultra-Cube (org)  | n/a        | Organization | `Organization:` credit trailer |
+| ultra-zone (team) | n/a        | Team         | `Team:` credit trailer         |
 
 ## 2. Layers present
 
-| Layer | File | Status |
-|---|---|---|
-| Single source of truth | `.github/commit-identities.yml` | present |
-| prepare-commit-msg | `.githooks/prepare-commit-msg` (+ `.husky/` shim) | present |
-| commit-msg validator | `.githooks/commit-msg` | present |
-| Shared checker | `scripts/check_commit_attribution.py` | present |
-| CI | `.github/workflows/commit-attribution.yml` | present, runs on pull requests |
-| Template, mailmap, CODEOWNERS | `.gitmessage`, `.mailmap`, `.github/CODEOWNERS` | present |
+| Layer                         | File                                              | Status                         |
+| ----------------------------- | ------------------------------------------------- | ------------------------------ |
+| Single source of truth        | `.github/commit-identities.yml`                   | present                        |
+| prepare-commit-msg            | `.githooks/prepare-commit-msg` (+ `.husky/` shim) | present                        |
+| commit-msg validator          | `.githooks/commit-msg`                            | present                        |
+| Shared checker                | `scripts/check_commit_attribution.py`             | present                        |
+| CI                            | `.github/workflows/commit-attribution.yml`        | present, runs on pull requests |
+| Template, mailmap, CODEOWNERS | `.gitmessage`, `.mailmap`, `.github/CODEOWNERS`   | present                        |
 
 ## 3. Unit tests
 

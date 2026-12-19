@@ -23,20 +23,20 @@ supersedes the 2026-11-28 `master..HEAD`-scoped version (216 commits). See `git-
 
 ## Churn hotspots (files touched most across all refs)
 
-| Count | File |
-|---|---|
-| 45 | brain-stack/memory/ops/status.md |
-| 38 | brain-stack/workflows/ULTRA_AI_TODO.md |
-| 23 | README.md |
-| 22 | platform/backend/core-api/src/index.ts |
-| 22 | packages/api/src/index.ts |
-| 16 | platform/frontend/app/ultra-theme.css |
-| 15 | brain-stack/memory/ops/project-map.md |
-| 14 | platform/services/ultra-core-bridge/src/index.ts |
-| 14 | .gitignore |
-| 13 | wsl-ai-stack/scripts/{start-all,setup-n8n,openclaw-bridge,bootstrap-wsl-ai}.sh |
-| 13 | platform/services/ultra-core-bridge/src/core-client.ts |
-| 13 | platform/devtools/desktop-bridge/src/server.ts |
+| Count | File                                                                           |
+| ----- | ------------------------------------------------------------------------------ |
+| 45    | brain-stack/memory/ops/status.md                                               |
+| 38    | brain-stack/workflows/ULTRA_AI_TODO.md                                         |
+| 23    | README.md                                                                      |
+| 22    | platform/backend/core-api/src/index.ts                                         |
+| 22    | packages/api/src/index.ts                                                      |
+| 16    | platform/frontend/app/ultra-theme.css                                          |
+| 15    | brain-stack/memory/ops/project-map.md                                          |
+| 14    | platform/services/ultra-core-bridge/src/index.ts                               |
+| 14    | .gitignore                                                                     |
+| 13    | wsl-ai-stack/scripts/{start-all,setup-n8n,openclaw-bridge,bootstrap-wsl-ai}.sh |
+| 13    | platform/services/ultra-core-bridge/src/core-client.ts                         |
+| 13    | platform/devtools/desktop-bridge/src/server.ts                                 |
 
 Interpretation: churn concentrated in status/ledger docs (expected — continuous audit logging),
 core-api, packages/api, frontend theme, ultra-core-bridge, desktop-bridge, and the

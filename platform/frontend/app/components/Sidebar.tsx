@@ -165,15 +165,33 @@ export function Logo() {
         <path d="M16 8.5 L20.5 6.4 L23.5 8.2" strokeWidth="1" />
         <circle cx="23.5" cy="8.2" r="0.9" fill="var(--accent)" stroke="none" />
         <path d="M11.5 10.8 L14 8.9" strokeWidth="1" />
-        <circle cx="11.5" cy="10.8" r="0.9" fill="var(--accent)" stroke="none" />
+        <circle
+          cx="11.5"
+          cy="10.8"
+          r="0.9"
+          fill="var(--accent)"
+          stroke="none"
+        />
         <path d="M8.5 15.5 L12 15.5 L12 18.5" strokeWidth="1" />
         <circle cx="8.5" cy="15.5" r="0.9" fill="var(--accent)" stroke="none" />
         <circle cx="12" cy="18.5" r="0.9" fill="var(--accent)" stroke="none" />
         <path d="M23.5 15.5 L20 15.5 L20 18.5" strokeWidth="1" />
-        <circle cx="23.5" cy="15.5" r="0.9" fill="var(--accent)" stroke="none" />
+        <circle
+          cx="23.5"
+          cy="15.5"
+          r="0.9"
+          fill="var(--accent)"
+          stroke="none"
+        />
         <circle cx="20" cy="18.5" r="0.9" fill="var(--accent)" stroke="none" />
         <path d="M16 19 L16 23.5 L13.5 25.5" strokeWidth="1" />
-        <circle cx="13.5" cy="25.5" r="0.9" fill="var(--accent)" stroke="none" />
+        <circle
+          cx="13.5"
+          cy="25.5"
+          r="0.9"
+          fill="var(--accent)"
+          stroke="none"
+        />
       </g>
     </svg>
   );

@@ -20,20 +20,23 @@
 -->
 
 ---
+
 name: qa
 domain: qa
 skills_whitelist:
-  - test-strategy
-  - evidence-report
-  - eval-harness
-  - evals
-  - agents
-token_budget: { prompt: 48000, completion: 8192 }
-model_prefs: { tier: local-first, fallbacks: [ultra-ai/auto] }
-workflow: [classify, plan-cases, execute, evidence, report]
-device_budget: { cpu: high, ram_mb: 3072, gpu: false }
-apps: [playwright, frontend:3000, core-api:4000, hermes:9119]
-gates: [evidence-report-required, no-source-edits]
+
+- test-strategy
+- evidence-report
+- eval-harness
+- evals
+- agents
+  token_budget: { prompt: 48000, completion: 8192 }
+  model_prefs: { tier: local-first, fallbacks: [ultra-ai/auto] }
+  workflow: [classify, plan-cases, execute, evidence, report]
+  device_budget: { cpu: high, ram_mb: 3072, gpu: false }
+  apps: [playwright, frontend:3000, core-api:4000, hermes:9119]
+  gates: [evidence-report-required, no-source-edits]
+
 ---
 
 # Environment: qa

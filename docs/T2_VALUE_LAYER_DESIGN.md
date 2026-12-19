@@ -6,6 +6,7 @@
 ║   [UCUBETECH-COPYRIGHT]                                                  ║
 ╚══════════════════════════════════════════════════════════════════════════╝
 -->
+
 # T2 Value Layer — Design (NOT ENABLED)
 
 **Status:** DESIGN ONLY — G-4.2 gate remains CLOSED pending written legal
@@ -35,14 +36,14 @@ approvals) are already mock-validated; T2 extends the same contract surface.
 
 ## Proposed contract surface (draft, not in openapi.yaml yet)
 
-| Endpoint | Purpose | Gate |
-|---|---|---|
-| `POST /v1/value/accounts` | Register a settlement account (chain address + custody ref) | approval_ref |
-| `GET /v1/value/balances` | Read token/credit balances per account | T2 tier flag |
-| `POST /v1/value/transfers` | Peer/platform transfer with memo + approval_ref | approval_ref + timelock |
-| `POST /v1/value/rewards/issue` | Issue rewards to agents/customers | governance.policy_changed |
-| `POST /v1/value/settle` | Settle a T1 reservation on-chain | settlement proof |
-| `GET /v1/value/receipts/{id}` | Fetch on-chain receipt / tx hash | — |
+| Endpoint                       | Purpose                                                     | Gate                      |
+| ------------------------------ | ----------------------------------------------------------- | ------------------------- |
+| `POST /v1/value/accounts`      | Register a settlement account (chain address + custody ref) | approval_ref              |
+| `GET /v1/value/balances`       | Read token/credit balances per account                      | T2 tier flag              |
+| `POST /v1/value/transfers`     | Peer/platform transfer with memo + approval_ref             | approval_ref + timelock   |
+| `POST /v1/value/rewards/issue` | Issue rewards to agents/customers                           | governance.policy_changed |
+| `POST /v1/value/settle`        | Settle a T1 reservation on-chain                            | settlement proof          |
+| `GET /v1/value/receipts/{id}`  | Fetch on-chain receipt / tx hash                            | —                         |
 
 All responses reuse the contract `Error` model; all writes are idempotent
 (`Idempotency-Key` header, same as ingest).

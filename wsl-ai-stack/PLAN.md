@@ -128,6 +128,7 @@ Acceptance:
 
 - The docs show how the model layer swaps without changing the bridge path
 - OpenClaw can be pointed at Kimi once the provider profile is ready
+
 ## Phase 6: AirLLM GPU lane
 
 - [x] Add the AirLLM WSL bootstrap script

@@ -13,13 +13,13 @@ Date: 2026-12-06 · Scope: adopt Open WebUI design language in `platform/fronten
 
 ## Pattern mapping applied to the dashboard
 
-| Open WebUI pattern | Ultra AI dashboard equivalent | Status |
-|---|---|---|
-| Prominent chat input as primary action | New "Ask Ultra AI" prompt bar on `/dashboard` deep-linking into embedded WebUI | Added 2026-12-06 |
-| Suggestion chips under input | 3 quick-prompt chips (status summary, engine health, docs) | Added |
-| Left sidebar = navigation/history | Existing `Sidebar` component in `layout.tsx` | Already present |
-| Minimal header, muted metadata | `page-head` + `muted` last-check line | Already present |
-| Dark surface + single accent | `ultra-theme.css` / `design-system.css` tokens; WebUI `custom.css` uses same palette | Already aligned |
+| Open WebUI pattern                     | Ultra AI dashboard equivalent                                                        | Status           |
+| -------------------------------------- | ------------------------------------------------------------------------------------ | ---------------- |
+| Prominent chat input as primary action | New "Ask Ultra AI" prompt bar on `/dashboard` deep-linking into embedded WebUI       | Added 2026-12-06 |
+| Suggestion chips under input           | 3 quick-prompt chips (status summary, engine health, docs)                           | Added            |
+| Left sidebar = navigation/history      | Existing `Sidebar` component in `layout.tsx`                                         | Already present  |
+| Minimal header, muted metadata         | `page-head` + `muted` last-check line                                                | Already present  |
+| Dark surface + single accent           | `ultra-theme.css` / `design-system.css` tokens; WebUI `custom.css` uses same palette | Already aligned  |
 
 ## Library note
 

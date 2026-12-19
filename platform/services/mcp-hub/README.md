@@ -27,14 +27,14 @@ P1A-05 — MCP hub: registers MCP servers over pluggable transports
 global deny list.
 
 ```ts
-import { McpHub, InMemoryTransportFactory } from "@ultra-ai/mcp-hub";
+import { McpHub, InMemoryTransportFactory } from '@ultra-ai/mcp-hub';
 
 const hub = new McpHub({
   transportFactory: new StdioTransportFactory(), // plug real transport
-  policies: { github: { deny: ["delete_*"] } },
+  policies: { github: { deny: ['delete_*'] } },
 });
-await hub.loadConfigFile(require("./brain-stack/mcp/mcp.json"));
-await hub.callTool("filesystem", "read_file", { path: "/a" });
+await hub.loadConfigFile(require('./brain-stack/mcp/mcp.json'));
+await hub.callTool('filesystem', 'read_file', { path: '/a' });
 ```
 
 Real transports implement `McpTransportConn` (`listTools`/`callTool`/`close`)

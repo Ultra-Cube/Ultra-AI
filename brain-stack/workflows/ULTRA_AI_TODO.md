@@ -94,6 +94,7 @@ flowchart LR
 ## P0 — FOUNDATION (owner steps 1–3)
 
 ### P0a — Before the planning tag (additions only)
+
 - [x] **P0-01** Verify facts F1–F10 against the live repo; log deviations · A01 · `VERIFIED` — evidence: F1-F11 re-checked on live HEAD 1aa16b6 (brain-stack/memory/planning/facts/repo-state.yaml)
 - [ ] **P0-02** Baseline manifest + `git bundle` backup · A01 · `WORKING` · 🔒 R2 (tag push) — evidence: local tag baseline/pre-planning-20261109 + baseline/baseline.sha256 done; push of the tag awaits the R2 card
 - [x] **P0-03** Issue gate cards G-0.1 … G-0.6 · A00 · `VERIFIED` — evidence: G-0.1…G-0.6 answered 2026-11-09 (brain-stack/memory/planning/decisions/ledger.md); G-1.9 raised
@@ -106,17 +107,18 @@ flowchart LR
 - [ ] **P0-09** Contradiction ledger (phases, ports, versions, "100% complete" claims) · A01+A03 · `WORKING` — evidence: 35 rows with citations in brain-stack/memory/planning/contradictions.md (C-001…C-035); some rows marked verify
 - [ ] **P0-10** ADR-0001…0010 (layout, licence, naming, Hermes core, supervisor, data policy, engine policy, desktop, Gate-OS contract, outbox) · A03 · `WORKING` — evidence: ADR-0001..0007 written (PROPOSED until their gates are answered)
 - [ ] **P0-11** Legal matrix review, `THIRD_PARTY.md`, SBOM template · A04 · `WORKING` — evidence: legal/licence_matrix.yaml (20 rows) + THIRD_PARTY.md placeholder; SBOM template pending
-- [ ] **P0-12** Orphan recovery plan for the 5 gitlinks (record SHAs, mirror plan) · A04+A01 · `WORKING` — evidence: 5 pins recorded (external-integrations/_PINS.md); all 5 upstreams verified public with pinned SHA = tip (git ls-remote 2026-11-09); licences read (Biome GPL-3.0!); infrastructure/automation/mirror_gitlinks.sh dry-run OK; execution awaits owner `gh` login
+- [ ] **P0-12** Orphan recovery plan for the 5 gitlinks (record SHAs, mirror plan) · A04+A01 · `WORKING` — evidence: 5 pins recorded (external-integrations/\_PINS.md); all 5 upstreams verified public with pinned SHA = tip (git ls-remote 2026-11-09); licences read (Biome GPL-3.0!); infrastructure/automation/mirror_gitlinks.sh dry-run OK; execution awaits owner `gh` login
 - [ ] **P0-13** Commit additions on `release/planning-study` · A00 · `WORKING` — evidence: additive commits on release/planning-study (local)
 - [ ] **P0-14** Independent `verify-additive` + `verify-tag` run · A14 · `WORKING` — verify-tag.mjs + pre-release-check.mjs created; bundle check fails correctly until package-release.mjs produces bundle
 - [ ] **P0-15** Publish pre-release + assets (manifest, tarball, bundle, notes) · A00 · `IDEA` 🔒 R2 G-0.2
 
 ### P0b — After the tag (normal commits on `v2` branch)
+
 - [ ] **P0-16** Commit `package-lock.json`; make CI `npm ci` green · A05 · `WORKING` — evidence: root cause: package-lock.json was git-ignored (.gitignore:138); removed; lockfile committed (780 KB); `npm ci --ignore-scripts` from a clean tree = 1376 packages in 36 s; real CI run and Prisma postinstall still UNVERIFIED (branch v2/foundation, not merged)
 - [ ] **P0-17** Add `LICENSE` per G-0.3; replace over-claiming README sections; fix clone URL · A15 · `WORKING` 🔒 — evidence: LICENSE (Apache-2.0 text), NOTICE, package.json licence fields (7 files incl. wsl-ai-stack ISC), new README with status table, old README archived at docs/archive/README.v0.1.0.md (branch v2/foundation, R1: not merged until the owner confirms)
 - [ ] **P0-18** Archive stale `.github/copilot-instructions.md` (`git mv` to archive) and write a correct one · A15 · `IDEA` 🔒 R2
 - [ ] **P0-19** Sentinel rename (copy; old stack kept with deprecation note) · A09 · `WORKING` 🔒 G-0.4 — evidence: monitoring/sentinel created (renamed copy, YAML/JSON parse OK, script syntax OK, 0 'hermes' left) + deprecation note in infrastructure/monitoring/legacy-hermes/README.md; the /hermes web page rename is still pending
-- [ ] **P0-20** "Gata-OS" → "Gate-OS" in all *new* docs; legacy fixed via archive+replace · A15 · `WORKING` — evidence: new README uses Gate-OS; legacy files containing 'Gata-OS' untouched until archive-and-replace
+- [ ] **P0-20** "Gata-OS" → "Gate-OS" in all _new_ docs; legacy fixed via archive+replace · A15 · `WORKING` — evidence: new README uses Gate-OS; legacy files containing 'Gata-OS' untouched until archive-and-replace
 - [ ] **P0-21** Run the documented 306 API tests and Prisma migrations on a networked host · A14 · `IDEA`
 - [ ] **P0-22** Build allowlist that excludes Skales (BSL 1.1) and any `PENDING` licence · A04 · `WORKING` — evidence: infrastructure/automation/licence-gate.mjs + `npm run licence:gate` + CI job; passes on 34 build-surface files, fails when a Dockerfile references external-integrations/skales (negative test); PENDING licences are not enforced yet
 
@@ -125,24 +127,26 @@ flowchart LR
 ## P1 — PLATFORM CORE (owner item 2)
 
 ### P1A — Brain (Hermes Agent) and runtime supervisor · A05, A06
+
 - [x] **P1A-01** Spike: Hermes Agent embed modes (CLI, gateway, any HTTP/OpenAI-compatible API) on Linux, WSL2 and native Windows (experimental) · `DONE` (WSL2) — Hermes v0.23.1 installed at `/home/pc/.local/bin/hermes`; `hermes gateway run` + `platforms.api_server` exposes OpenAI-compatible API on `127.0.0.1:8642` (`/v1/chat/completions`, `/v1/models`, `/v1/responses`, `/v1/runs`, `/api/sessions`; Bearer auth via `platforms.api_server.extra.key`). Results: `docs/spikes/hermes-embed-results-wsl2-2026-11-15.md` — no hermes-bridge required. Remaining: provider credentials (`hermes auth add`) + bare-Linux/Windows-native reruns
 - [x] **P1A-02** `brain` package: process manager, health, config merge (`~/.hermes/config.yaml` custom provider → platform gateway) · DONE — @ultra-ai/brain (platform/services/brain), YAML/JSON layer merge + child-process lifecycle + readiness, 9 tests
 - [x] **P1A-03** Memory service: Memory Bank ↔ Hermes memory bridge (pointers), FTS5 index, optional pgvector · DONE — @ultra-ai/memory-bridge (platform/services/memory-bridge), pointer records + FTS index + sha256 payload hashes + BankAdapter, 7 tests
-- [x] **P1A-04** Skill registry: import/export agentskills.io format, versioning, signing, scopes · DONE — @ultra-ai/skill-registry (platform/services/skill-registry), SKILL.md scan + scopes/platforms/query + pluggable signing + pack manifests, 9 tests 
-- [x] **P1A-05** MCP hub exposing platform tools to Hermes/OpenClaw · DONE — @ultra-ai/mcp-hub (platform/services/mcp-hub), pluggable transports + policies + mcp.json loader, 6 tests 
+- [x] **P1A-04** Skill registry: import/export agentskills.io format, versioning, signing, scopes · DONE — @ultra-ai/skill-registry (platform/services/skill-registry), SKILL.md scan + scopes/platforms/query + pluggable signing + pack manifests, 9 tests
+- [x] **P1A-05** MCP hub exposing platform tools to Hermes/OpenClaw · DONE — @ultra-ai/mcp-hub (platform/services/mcp-hub), pluggable transports + policies + mcp.json loader, 6 tests
 - [x] **P1A-06** Engine manifest schema (id, pinned version, checksum, licence row, ports, health, data dirs) · DONE — engine-supervisor manifests.ts + manifests for all engines
 - [x] **P1A-07** Supervisor: install/start/stop/update, non-root, loopback-only by default · DONE — engine-supervisor lifecycle wired bridge/core-api/UI, wsl runtime support
 - [x] **P1A-08** Single-origin reverse proxy + SSO (JWT) + CSP so engines are used inside the platform · DONE — @ultra-ai/edge-proxy (platform/services/edge-proxy): longest-prefix routes, per-route JWT auth, identity header injection, CSP+security headers, 18 tests
 - [x] **P1A-09** Port registry and conflict resolver (4000, 20128, 20129, 18789, 11434, 5678, 7860, 8080, 3000 …) · DONE — @ultra-ai/port-registry (platform/services/port-registry), claims/offset/skip strategies, 11 tests
 - [x] **P1A-10** Secrets vault abstraction (OS keychain / env), no secrets in git · DONE — @ultra-ai/secrets-vault (platform/services/secrets-vault), EnvProvider/FileProvider + pluggable SecretProvider, 9 tests
-- [x] **P1A-11** Health and metrics to Sentinel (Prometheus/Grafana) · DONE — sentinel targetFiles + engine-supervisor toSentinelTargets exporter, prometheus scrape already wired 
+- [x] **P1A-11** Health and metrics to Sentinel (Prometheus/Grafana) · DONE — sentinel targetFiles + engine-supervisor toSentinelTargets exporter, prometheus scrape already wired
 - [x] **P1A-12** Signed, hash-chained event outbox (hooks for Ultra Core; no keys held by platform) · A13 · DONE — ultra-core-bridge outbox + Ed25519 signer + mock target
 
 ### P1B — Model gateway and models · A07
+
 - [x] **P1B-01** Adapter port (`generate`, `stream`, `embed`, `toolCall`) + conformance tests · DONE — @ultra-ai/model-gateway chat-completions adapter + 15 tests
 - [x] **P1B-02** Adapters: OpenAI, Anthropic, Ollama, generic OpenAI-compatible · DONE — provider registry in model-gateway + 15 tests
 - [x] **P1B-03** Adapters: **DeepSeek** (V4-Pro, V4-Flash, `reasoning_effort`), **Z.ai GLM** (5 / 5.1 / 5.2), **Moonshot Kimi** (K2.6 / K3) · DONE — deepseek/glm/kimi providers in model-gateway catalog
-- [x] **P1B-04** **Manus** connector (closed service, user API key, treated as an *agent provider*); evaluate **OpenManus** (MIT) · DONE — manus provider (public-only) in model-gateway
+- [x] **P1B-04** **Manus** connector (closed service, user API key, treated as an _agent provider_); evaluate **OpenManus** (MIT) · DONE — manus provider (public-only) in model-gateway
 - [x] **P1B-05** Routing engine: quality/cost/latency/hybrid, ordered fallback, circuit breaker, trace schema · DONE — model-gateway router + breaker + metering, 15 tests
 - [ ] **P1B-06** Data-classification policy engine, region/residency tags, consent prompts · `IDEA` 🔒 G-1.5 R2
 - [x] **P1B-07** Model catalog (single source of truth): licence, context, modality, hardware fit, region · DONE — model-gateway provider/model catalog (region+licence fields)
@@ -151,18 +155,20 @@ flowchart LR
 - [ ] **P1B-10** Routing evaluation harness with golden prompts · A14 · `IDEA`
 
 ### P1C — Embedded engines (no leaving the platform, no manual installs) · A08
+
 - [ ] **P1C-01** **Ollama** adapter: model pull, hardware probe, GGUF import · `IDEA`
 - [ ] **P1C-02** **OpenClaw** sidecar (gateway :18789, Node ≥ 22): channel pairing UI, skills sync with Hermes · `IDEA`
 - [ ] **P1C-03** **9router** sidecar · `IDEA`
 - [~] **P1C-04** **Open WebUI** sidecar, branding kept, wired to Hermes · `IDEA` 🔒 G-1.4 R2 — PARTIAL: `platform/services/hermes-openai-bridge` exposes HermesRuntime as OpenAI-compatible /v1/chat/completions (port 9400, compose service added, 4 tests); Open WebUI needs the connection added in Admin→Connections (UI step) — G-1.4 branding gate still open
 - [ ] **P1C-05** **Langflow** sidecar (default flow builder) · `IDEA` 🔒 G-1.1
 - [ ] **P1C-06** **Dify** sidecar, single-tenant per install, logo kept · `IDEA` 🔒 G-1.3 R2
-- [ ] **P1C-07** **n8n** adapter: detect/connect a *user-installed* instance; never bundled · `IDEA` 🔒 G-1.2 R2
+- [ ] **P1C-07** **n8n** adapter: detect/connect a _user-installed_ instance; never bundled · `IDEA` 🔒 G-1.2 R2
 - [ ] **P1C-08** **OpenHands** sidecar (MIT core only; `enterprise/` excluded) · `IDEA`
 - [ ] **P1C-09** `WorkflowEngine` port + one automation API across Langflow / Dify / n8n · `IDEA`
 - [ ] **P1C-10** Engine conformance suite; CI fails if an engine's licence row is not `APPROVED` · A04+A14 · `IDEA`
 
 ### P1D — Experience (chat, automation, 3D, ZeroAI) · A09
+
 - [ ] **P1D-01** Console shell (Next.js), Arabic RTL + English, design tokens · `IDEA`
 - [ ] **P1D-02** Chat hub: Hermes through embedded Open WebUI + native quick-chat · `IDEA` 🔒 G-1.8
 - [ ] **P1D-03** Automation hub: unified view of Langflow / Dify / n8n flows · `IDEA`
@@ -174,6 +180,7 @@ flowchart LR
 - [ ] **P1D-09** Accessibility audit (WCAG 2.2 AA), `prefers-reduced-motion` · A14 · `IDEA`
 
 ### P1E — Agents network · A06, A08
+
 - [x] **P1E-01** Agent registry · DONE — agent-network registry in @ultra-ai/work-dispatch
 - [x] **P1E-02** Task bus and protocols · DONE — task bus in agent-network (@ultra-ai/work-dispatch)
 - [x] **P1E-03** Delegation policies, approvals, budgets · DONE — delegation policies + confirmation gate in work-dispatch
@@ -181,6 +188,7 @@ flowchart LR
 - [ ] **P1E-05** Map existing 32-persona Studio to the dev-time crew; keep it out of the product API · A03 · `IDEA`
 
 ### P1F — Model Foundry v0 (the "model-making" idea, DeepSeek-inspired) · A11
+
 - [x] **P1F-01** Foundry ADR: stages, artifacts, hardware tiers · DONE — model-foundry recipes marked unverified
 - [x] **P1F-02** Dataset pipeline with per-dataset licence tracking · DONE — model-foundry datasets + licence fields, 14 tests
 - [x] **P1F-03** SFT/LoRA recipe, runnable on a GPU host · DONE (contract) — recipe registered `unverified` until GPU host run
@@ -192,6 +200,7 @@ flowchart LR
 ---
 
 ## P2 — DESKTOP APP, LINUX AND WINDOWS (owner item 3) · A10
+
 - [ ] **P2-01** Decision records for G-2.1 (shell) and G-2.2 (Devin-like workspace) · A03 · 🔒
 - [x] **P2-02** Shell skeleton + sidecar launcher, tray, update channel · DONE — desktop-ui shell + SystemTray + AutoUpdater
 - [x] **P2-03** Linux: `.deb` + AppImage; Windows: installer + code-signing plan · DONE — package-desktop.mjs emits .deb/.AppImage/.iss; signing plan pending
@@ -206,6 +215,7 @@ flowchart LR
 ---
 
 ## P3 — GATE-OS READINESS (owner item 4; integration points only) · A12
+
 - [ ] **P3-01** `/v1` contract (profiles, environments, AI intents, adaptive-UI events, capability scopes) in OpenAPI 3.1 + JSON Schema · `IDEA` 🔒 G-3.1
 - [ ] **P3-02** Map the seven environments (Everyday, Gaming, Dev, Design, Media, Security, Business) to AI profiles and adaptive-UI presets · `IDEA`
 - [ ] **P3-03** Gate-OS adapter + mock orchestrator + contract tests · `IDEA`
@@ -217,6 +227,7 @@ flowchart LR
 ---
 
 ## P4 — ULTRA CORE BRIDGE (owner item 1; deferred beyond readiness) · A13
+
 - [ ] **P4-01** Obtain the Ultra Core interface from the owner (public information not found) · A00 · 🔒 G-4.1 R2
 - [ ] **P4-02** Event schema v1 (usage, contribution, provenance), canonical JSON, Ed25519 signing, hash chain · `IDEA`
 - [ ] **P4-03** Outbox + exporter port + offline queue · `IDEA`
@@ -227,6 +238,7 @@ flowchart LR
 ---
 
 ## P4B — ULTRA CORE INTEGRATION ENVIRONMENT (contract-first; blockchain deferred) · A13 (+A01/A03/A14/A15 where noted)
+
 > Owner direction 2026-11-17: Ultra-Core is the **receiver** of signed `ultra.event.v1` batches and the **publisher** of signed `ultra-core.callback.v1` callbacks. Ultra AI remains the producer/readiness side and holds **no chain keys, wallets, tokens, mining, rewards, or transferable-value features**. Rollout tiers: **T0** evidence/provenance, **T1** off-chain credits behind approvals, **T2** value/token layer **BLOCKED** by G-4.2 pending written legal opinion. Contract-first: OpenAPI/JSON Schema before code; real Ultra-Core calls stay mock-validated until the owner supplies the live contract.
 
 - [ ] **P4B-01** Verify current state: run `platform/services/ultra-core-bridge` tests; reconcile P4-02/03/04 vs README/status; check A13 owned path (`platform/packages/...` vs actual `platform/services/...`); diagram count 116 vs 117; port 4000 vs 5555 env policy Question Card; check `platform/backend/outbox` duplication; write `brain-stack/memory/ops/ultra-core-integration-status.md` · A01+A03 · `IDEA`
@@ -251,28 +263,29 @@ flowchart LR
 
 `ULTRA_AI_BUILD_PROMPT.md` (authoritative spec, WPs WP-0…WP-12) is merged into the S-phase roadmap per owner decision. WP items become tasks inside their S-phase commits; each S-phase gets one named commit.
 
-| S-phase | Work packages | Focus |
-|---|---|---|
+| S-phase                      | Work packages                                                                                                     | Focus                                                                                                                   |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | S4a — Migration & foundation | WP-0 (+ re-produce missing `v2/foundation` fixes: package-lock, `monitoring/sentinel`, port fixes, test baseline) | `infrastructure/automation/` tools, `layout-map.yaml`, `moves.tsv`, verify-moves/verify-rewrites, full-layout migration |
-| S4b — Platform core v1 | WP-1 (outbox), WP-2 (supervisor+engines WP-6 manifests), WP-3 (gateway) | signed event outbox, runtime supervisor, model gateway |
-| S5 — Brain & experience | WP-5 (Hermes bridge), WP-4 (adaptive UI), WP-7 (console+3D), WP-8 (agents network) | brain bridge spike, ZeroAI UI, console, agent registry |
-| S6 — Engines & foundry | WP-6 (engine adapters), WP-9 (Model Foundry v0) | engine sidecars, workflow port, foundry pipeline |
-| S7 — Desktop | WP-10 | Tauri 2 shell, installers, first-run wizard |
-| S8 — External readiness | WP-11 (Gate-OS), WP-12 (Ultra Core bridge) | `/v1` contract, signed outbox exporter |
+| S4b — Platform core v1       | WP-1 (outbox), WP-2 (supervisor+engines WP-6 manifests), WP-3 (gateway)                                           | signed event outbox, runtime supervisor, model gateway                                                                  |
+| S5 — Brain & experience      | WP-5 (Hermes bridge), WP-4 (adaptive UI), WP-7 (console+3D), WP-8 (agents network)                                | brain bridge spike, ZeroAI UI, console, agent registry                                                                  |
+| S6 — Engines & foundry       | WP-6 (engine adapters), WP-9 (Model Foundry v0)                                                                   | engine sidecars, workflow port, foundry pipeline                                                                        |
+| S7 — Desktop                 | WP-10                                                                                                             | Tauri 2 shell, installers, first-run wizard                                                                             |
+| S8 — External readiness      | WP-11 (Gate-OS), WP-12 (Ultra Core bridge)                                                                        | `/v1` contract, signed outbox exporter                                                                                  |
 
 Errata in the build prompt (tag `baseline/pre-planning-20261111`, `v0.2.0-planning` already pushed, `v2/foundation` absent) is recorded in its final section. G-1.9 answered: **Hermes brain + OpenClaw engine**.
 
 ---
 
 ## Decision ledger (filled by A00 as the owner answers)
-| Gate | Date | Choice | Rationale | Evidence |
-|---|---|---|---|---|
-| G-0.1 | 2026-11-09 | Hermes Agent + Claude Code (hybrid) | shared SKILL.md format | brain-stack/memory/planning/decisions/ledger.md |
-| G-0.2 | 2026-11-09 | `v0.2.0-planning` | recommended default | brain-stack/memory/planning/decisions/ledger.md |
-| G-0.3 | 2026-11-09 | Apache-2.0 | patent grant; matrix-compatible | ADR-0008 |
-| G-0.4 | 2026-11-09 | Rename monitoring to Sentinel | name clash with Hermes Agent | ADR-0002 |
-| G-0.5 | 2026-11-09 | New `platform/` tree beside legacy | legacy stays buildable | ADR-0001 |
-| G-0.6 | 2026-11-09 | Mirror into Ultra-Cube + `.gitmodules` after the tag | content recoverable, SHAs = tips | external-integrations/_PINS.md |
+
+| Gate  | Date       | Choice                                               | Rationale                        | Evidence                                        |
+| ----- | ---------- | ---------------------------------------------------- | -------------------------------- | ----------------------------------------------- |
+| G-0.1 | 2026-11-09 | Hermes Agent + Claude Code (hybrid)                  | shared SKILL.md format           | brain-stack/memory/planning/decisions/ledger.md |
+| G-0.2 | 2026-11-09 | `v0.2.0-planning`                                    | recommended default              | brain-stack/memory/planning/decisions/ledger.md |
+| G-0.3 | 2026-11-09 | Apache-2.0                                           | patent grant; matrix-compatible  | ADR-0008                                        |
+| G-0.4 | 2026-11-09 | Rename monitoring to Sentinel                        | name clash with Hermes Agent     | ADR-0002                                        |
+| G-0.5 | 2026-11-09 | New `platform/` tree beside legacy                   | legacy stays buildable           | ADR-0001                                        |
+| G-0.6 | 2026-11-09 | Mirror into Ultra-Cube + `.gitmodules` after the tag | content recoverable, SHAs = tips | external-integrations/\_PINS.md                 |
 
 ---
 

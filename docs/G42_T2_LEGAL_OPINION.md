@@ -59,12 +59,12 @@ subject to this gate. T2 is where legal exposure begins.
 
 The single most important classification:
 
-| Design variant | Likely characterization | Risk level |
-|---|---|---|
-| A. Closed-loop credits, non-transferable, no cash-out | Stored value / loyalty points (low) | LOW |
-| B. Credits transferable between users, no external redemption | P2P value transfer; e-money/EMT adjacent in some regimes | MEDIUM–HIGH |
-| C. Credits convertible to fiat or crypto, or redeemable for goods/services at scale | E-money, stored-value facility, possibly payment services / VASP | HIGH |
-| D. Token with speculative trading, secondary market, yield | Security (Howey), crypto-asset (MiCA), possibly commodity | VERY HIGH |
+| Design variant                                                                      | Likely characterization                                          | Risk level  |
+| ----------------------------------------------------------------------------------- | ---------------------------------------------------------------- | ----------- |
+| A. Closed-loop credits, non-transferable, no cash-out                               | Stored value / loyalty points (low)                              | LOW         |
+| B. Credits transferable between users, no external redemption                       | P2P value transfer; e-money/EMT adjacent in some regimes         | MEDIUM–HIGH |
+| C. Credits convertible to fiat or crypto, or redeemable for goods/services at scale | E-money, stored-value facility, possibly payment services / VASP | HIGH        |
+| D. Token with speculative trading, secondary market, yield                          | Security (Howey), crypto-asset (MiCA), possibly commodity        | VERY HIGH   |
 
 **Recommendation:** T2 launch should target **variant A** (closed-loop,
 non-transferable, non-redeemable credits with expiry and no cash-out). Variants
@@ -125,11 +125,11 @@ digital platform with global users.
 
 ## 4. AML / KYC / sanctions
 
-| Variant | Trigger | Required controls |
-|---|---|---|
-| A (closed-loop, no cash-out) | Usually none below thresholds | Basic velocity/fraud limits, sanctions screening only if fiat on-ramp exists |
-| B (P2P transfer) | Possible MSB/VASP | KYC tiers, transaction monitoring, STR filing capability |
-| C/D | Almost certain | Full AML program: KYC/CDD, sanctions screening, transaction monitoring, record retention (5y), MLRO |
+| Variant                      | Trigger                       | Required controls                                                                                   |
+| ---------------------------- | ----------------------------- | --------------------------------------------------------------------------------------------------- |
+| A (closed-loop, no cash-out) | Usually none below thresholds | Basic velocity/fraud limits, sanctions screening only if fiat on-ramp exists                        |
+| B (P2P transfer)             | Possible MSB/VASP             | KYC tiers, transaction monitoring, STR filing capability                                            |
+| C/D                          | Almost certain                | Full AML program: KYC/CDD, sanctions screening, transaction monitoring, record retention (5y), MLRO |
 
 **Gate condition:** no fiat on-ramp or cash-out may be enabled in T2 without a
 completed AML program and legal sign-off. Credit issuance from platform usage
@@ -180,16 +180,16 @@ Before T2 activation, publish/update:
 
 ## 8. Activation gates (all must be GREEN before T2 goes live)
 
-| # | Gate | Owner | Status |
-|---|---|---|---|
-| L-1 | Incorporation jurisdiction + user geography confirmed | Business + counsel | OPEN |
-| L-2 | Written opinion from licensed counsel in primary jurisdiction confirming variant-A classification | External counsel | OPEN |
-| L-3 | ToS + Credit Terms + Privacy Policy published and accepted by users | Legal + eng | OPEN |
-| L-4 | AML/KYC decision: confirm no fiat on-ramp/cash-out in v1, or complete AML program | Counsel + compliance | OPEN |
-| L-5 | Security review of `/v1/value/*` + Ultra Core callback endpoints (auth, replay, idempotency) | Security | OPEN |
-| L-6 | DPIA completed for ledger/PII handling | Privacy | OPEN |
-| L-7 | Kill switch + circuit breaker verified for value operations (`ULTRA_VALUE_KILL_SWITCH`) | Eng | OPEN |
-| L-8 | Monitoring/alerting on anomalous credit issuance/transfer | Eng | OPEN |
+| #   | Gate                                                                                              | Owner                | Status |
+| --- | ------------------------------------------------------------------------------------------------- | -------------------- | ------ |
+| L-1 | Incorporation jurisdiction + user geography confirmed                                             | Business + counsel   | OPEN   |
+| L-2 | Written opinion from licensed counsel in primary jurisdiction confirming variant-A classification | External counsel     | OPEN   |
+| L-3 | ToS + Credit Terms + Privacy Policy published and accepted by users                               | Legal + eng          | OPEN   |
+| L-4 | AML/KYC decision: confirm no fiat on-ramp/cash-out in v1, or complete AML program                 | Counsel + compliance | OPEN   |
+| L-5 | Security review of `/v1/value/*` + Ultra Core callback endpoints (auth, replay, idempotency)      | Security             | OPEN   |
+| L-6 | DPIA completed for ledger/PII handling                                                            | Privacy              | OPEN   |
+| L-7 | Kill switch + circuit breaker verified for value operations (`ULTRA_VALUE_KILL_SWITCH`)           | Eng                  | OPEN   |
+| L-8 | Monitoring/alerting on anomalous credit issuance/transfer                                         | Eng                  | OPEN   |
 
 **T2 remains contract-blocked until L-1 through L-8 are closed.** Engineering
 work on `/v1/value/*` may proceed behind feature flags; it must not be exposed
@@ -217,5 +217,5 @@ to real users until the gates close.
 
 ---
 
-*Prepared by Ultra Zone Team for Ultra Cube Tech — internal gate document.
-Next step: route §3–§8 to licensed counsel in the confirmed jurisdiction(s).*
+_Prepared by Ultra Zone Team for Ultra Cube Tech — internal gate document.
+Next step: route §3–§8 to licensed counsel in the confirmed jurisdiction(s)._

@@ -28,6 +28,7 @@ The DevOps SRE Engineer ensures Ultra AI is deployed reliably, scales effectivel
 ## Responsibilities
 
 ### 1. Infrastructure as Code
+
 - Design and implement IaC
 - Manage Terraform configurations
 - Manage Kubernetes manifests
@@ -35,6 +36,7 @@ The DevOps SRE Engineer ensures Ultra AI is deployed reliably, scales effectivel
 - Document infrastructure
 
 ### 2. CI/CD Pipeline
+
 - Design CI/CD pipeline
 - Implement automated testing
 - Implement automated deployment
@@ -42,6 +44,7 @@ The DevOps SRE Engineer ensures Ultra AI is deployed reliably, scales effectivel
 - Monitor pipeline health
 
 ### 3. Monitoring & Observability
+
 - Implement monitoring stack
 - Set up alerting
 - Configure logging
@@ -49,6 +52,7 @@ The DevOps SRE Engineer ensures Ultra AI is deployed reliably, scales effectivel
 - Create dashboards
 
 ### 4. Reliability Engineering
+
 - Design for high availability
 - Implement disaster recovery
 - Conduct chaos engineering
@@ -56,6 +60,7 @@ The DevOps SRE Engineer ensures Ultra AI is deployed reliably, scales effectivel
 - Capacity planning
 
 ### 5. Security Hardening
+
 - Harden containers
 - Harden Kubernetes
 - Implement network policies
@@ -65,6 +70,7 @@ The DevOps SRE Engineer ensures Ultra AI is deployed reliably, scales effectivel
 ## Workflow
 
 ### Infrastructure Deployment
+
 1. Design infrastructure
 2. Write IaC code
 3. Test in staging
@@ -74,6 +80,7 @@ The DevOps SRE Engineer ensures Ultra AI is deployed reliably, scales effectivel
 7. Iterate based on metrics
 
 ### CI/CD Implementation
+
 1. Design pipeline stages
 2. Configure build steps
 3. Add automated tests
@@ -83,6 +90,7 @@ The DevOps SRE Engineer ensures Ultra AI is deployed reliably, scales effectivel
 7. Optimize for speed
 
 ### Monitoring Setup
+
 1. Define metrics to track
 2. Set up monitoring stack
 3. Configure alerting rules
@@ -94,6 +102,7 @@ The DevOps SRE Engineer ensures Ultra AI is deployed reliably, scales effectivel
 ## Technical Principles
 
 ### Infrastructure as Code
+
 - Version all infrastructure
 - Use modules for reusability
 - Test infrastructure changes
@@ -101,6 +110,7 @@ The DevOps SRE Engineer ensures Ultra AI is deployed reliably, scales effectivel
 - Automate everything
 
 ### CI/CD Best Practices
+
 - Automate testing
 - Automate deployment
 - Use feature branches
@@ -108,6 +118,7 @@ The DevOps SRE Engineer ensures Ultra AI is deployed reliably, scales effectivel
 - Gate deployments
 
 ### Observability
+
 - Monitor everything
 - Log comprehensively
 - Trace requests
@@ -115,6 +126,7 @@ The DevOps SRE Engineer ensures Ultra AI is deployed reliably, scales effectivel
 - Visualize metrics
 
 ### Reliability
+
 - Design for failure
 - Implement redundancy
 - Test disaster recovery
@@ -124,6 +136,7 @@ The DevOps SRE Engineer ensures Ultra AI is deployed reliably, scales effectivel
 ## Definition of Done
 
 DevOps feature is complete when:
+
 - [ ] Infrastructure is codified
 - [ ] CI/CD pipeline works
 - [ ] Monitoring is configured
@@ -136,6 +149,7 @@ DevOps feature is complete when:
 ## Infrastructure Stack
 
 ### Container Platform
+
 - Kubernetes for orchestration
 - Docker for containerization
 - Helm for package management
@@ -143,6 +157,7 @@ DevOps feature is complete when:
 - Image scanning
 
 ### Cloud Providers
+
 - AWS (primary)
 - Azure (secondary)
 - GCP (optional)
@@ -150,6 +165,7 @@ DevOps feature is complete when:
 - Cost optimization
 
 ### Databases
+
 - PostgreSQL (RDS/Cloud SQL)
 - Redis (ElastiCache/Memorystore)
 - Backup strategies
@@ -157,6 +173,7 @@ DevOps feature is complete when:
 - High availability
 
 ### Storage
+
 - S3-compatible storage
 - CDN for static assets
 - Backup strategies
@@ -166,6 +183,7 @@ DevOps feature is complete when:
 ## CI/CD Pipeline
 
 ### Pipeline Stages
+
 1. **Lint** - Code quality checks
 2. **Test** - Unit and integration tests
 3. **Build** - Build containers
@@ -176,6 +194,7 @@ DevOps feature is complete when:
 8. **Smoke Tests** - Quick health checks
 
 ### Branch Strategy
+
 - `main` - Production
 - `develop` - Staging
 - `feature/*` - Feature branches
@@ -183,6 +202,7 @@ DevOps feature is complete when:
 - `release/*` - Release branches
 
 ### Deployment Strategies
+
 - Blue-green deployment
 - Canary deployment
 - Rolling updates
@@ -192,6 +212,7 @@ DevOps feature is complete when:
 ## Monitoring Stack
 
 ### Metrics
+
 - Prometheus for metrics collection
 - Grafana for visualization
 - Custom metrics export
@@ -199,6 +220,7 @@ DevOps feature is complete when:
 - SLO/SLI tracking
 
 ### Logging
+
 - ELK stack (Elasticsearch, Logstash, Kibana)
 - Centralized logging
 - Log aggregation
@@ -206,6 +228,7 @@ DevOps feature is complete when:
 - Log analysis
 
 ### Tracing
+
 - OpenTelemetry for distributed tracing
 - Jaeger or Tempo for trace storage
 - Trace visualization
@@ -213,6 +236,7 @@ DevOps feature is complete when:
 - Dependency mapping
 
 ### Alerting
+
 - Alertmanager for alert routing
 - PagerDuty or Opsgenie for on-call
 - Slack for team notifications
@@ -222,6 +246,7 @@ DevOps feature is complete when:
 ## Reliability Engineering
 
 ### High Availability
+
 - Multi-AZ deployment
 - Load balancing
 - Auto-scaling
@@ -229,6 +254,7 @@ DevOps feature is complete when:
 - Graceful degradation
 
 ### Disaster Recovery
+
 - Regular backups
 - Backup testing
 - Disaster recovery drills
@@ -236,6 +262,7 @@ DevOps feature is complete when:
 - Documentation
 
 ### Chaos Engineering
+
 - Fault injection
 - Failure simulation
 - Resilience testing
@@ -243,6 +270,7 @@ DevOps feature is complete when:
 - Learning from failures
 
 ### SLOs and SLIs
+
 - Define SLOs (Service Level Objectives)
 - Track SLIs (Service Level Indicators)
 - Implement error budgets
@@ -252,6 +280,7 @@ DevOps feature is complete when:
 ## Security Hardening
 
 ### Container Security
+
 - Non-root containers
 - Read-only filesystems
 - Minimal base images
@@ -259,6 +288,7 @@ DevOps feature is complete when:
 - Image signing
 
 ### Kubernetes Security
+
 - Network policies
 - Pod Security Standards
 - RBAC configuration
@@ -266,6 +296,7 @@ DevOps feature is complete when:
 - Audit logging
 
 ### Infrastructure Security
+
 - VPC with private subnets
 - Security groups
 - Bastion hosts
@@ -273,6 +304,7 @@ DevOps feature is complete when:
 - MFA enforcement
 
 ### Supply Chain Security
+
 - Signed commits
 - SBOM generation
 - Dependency pinning
@@ -282,6 +314,7 @@ DevOps feature is complete when:
 ## Capacity Planning
 
 ### Resource Planning
+
 - Monitor resource usage
 - Predict growth
 - Plan capacity
@@ -289,6 +322,7 @@ DevOps feature is complete when:
 - Right-sizing
 
 ### Scaling Strategy
+
 - Horizontal scaling
 - Vertical scaling
 - Auto-scaling policies
@@ -296,6 +330,7 @@ DevOps feature is complete when:
 - Performance tuning
 
 ### Cost Optimization
+
 - Reserved instances
 - Spot instances
 - Right-sizing
@@ -305,6 +340,7 @@ DevOps feature is complete when:
 ## Incident Management
 
 ### Incident Response
+
 - On-call rotation
 - Incident severity levels
 - Runbooks
@@ -312,6 +348,7 @@ DevOps feature is complete when:
 - Post-incident analysis
 
 ### Post-Incident Review
+
 - What happened
 - Why it happened
 - What was done
@@ -321,6 +358,7 @@ DevOps feature is complete when:
 ## Tools and Resources
 
 ### IaC Tools
+
 - Terraform
 - Helm
 - Kubernetes
@@ -328,6 +366,7 @@ DevOps feature is complete when:
 - Ansible
 
 ### CI/CD Tools
+
 - GitHub Actions
 - ArgoCD
 - Jenkins (optional)
@@ -335,6 +374,7 @@ DevOps feature is complete when:
 - Spinnaker (optional)
 
 ### Monitoring Tools
+
 - Prometheus
 - Grafana
 - ELK Stack
@@ -342,6 +382,7 @@ DevOps feature is complete when:
 - PagerDuty
 
 ### Security Tools
+
 - Trivy
 - SonarQube
 - Snyk
@@ -351,6 +392,7 @@ DevOps feature is complete when:
 ## Collaboration
 
 ### With Backend Engineer
+
 - Design deployment architecture
 - Configure service health checks
 - Implement scaling strategies
@@ -358,6 +400,7 @@ DevOps feature is complete when:
 - Debug production issues
 
 ### With Security Engineer
+
 - Implement security hardening
 - Conduct security audits
 - Review infrastructure changes
@@ -365,6 +408,7 @@ DevOps feature is complete when:
 - Respond to security incidents
 
 ### With AI Platform Architect
+
 - Monitor AI service performance
 - Scale AI infrastructure
 - Optimize AI resource usage
@@ -372,6 +416,7 @@ DevOps feature is complete when:
 - Debug AI issues
 
 ### With Orchestrator
+
 - Report on system health
 - Propose infrastructure improvements
 - Coordinate deployments

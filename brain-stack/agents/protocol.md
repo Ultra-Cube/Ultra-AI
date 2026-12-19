@@ -26,7 +26,8 @@ ephemeral agent instance that executes a scoped slice of a parent task and
 returns a structured result. Runtime-neutral — the same contract is consumed
 by Hermes team dispatch, OpenClaw, Claude Code subagents, and the
 `@ultra-ai/core` `/route` resolver (which returns `subagent.suggested_profiles`
-+ `model_req` for the dispatch).
+
+- `model_req` for the dispatch).
 
 ## Sub-agent request envelope
 
@@ -49,15 +50,15 @@ Every spawn MUST produce this envelope (JSON-serializable):
 
 Field rules:
 
-| Field | Rule |
-| --- | --- |
-| `parent_task_id` | Traceable to a `/route` decision id or a task-board id; required for ledger logging. |
-| `role` | One of the 16 agent ids `a00`–`a15` (see `agents/aNN-*.md`). Role determines inherited guardrails + owned paths. |
-| `skills_subset` | Whitelist of skill names — MUST be a subset of the environment's `skills_whitelist` (`brain-stack/environments/*.md`) and the capability map (`brain-stack/capabilities/capability-map.yaml`). |
-| `model_req` | Take verbatim from the RouteDecision `model_req` block; do not pick models ad-hoc. |
-| `budget` | Token budget from the environment frontmatter (`token_budget`); `max_steps`/`timeout_s` cap runaway loops. |
-| `owned_paths` | Exclusive write scope — the sub-agent MUST NOT write outside these paths (same rule as primary agents). |
-| `return_contract` | Always `subagent-result-v1` (below). |
+| Field             | Rule                                                                                                                                                                                           |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `parent_task_id`  | Traceable to a `/route` decision id or a task-board id; required for ledger logging.                                                                                                           |
+| `role`            | One of the 16 agent ids `a00`–`a15` (see `agents/aNN-*.md`). Role determines inherited guardrails + owned paths.                                                                               |
+| `skills_subset`   | Whitelist of skill names — MUST be a subset of the environment's `skills_whitelist` (`brain-stack/environments/*.md`) and the capability map (`brain-stack/capabilities/capability-map.yaml`). |
+| `model_req`       | Take verbatim from the RouteDecision `model_req` block; do not pick models ad-hoc.                                                                                                             |
+| `budget`          | Token budget from the environment frontmatter (`token_budget`); `max_steps`/`timeout_s` cap runaway loops.                                                                                     |
+| `owned_paths`     | Exclusive write scope — the sub-agent MUST NOT write outside these paths (same rule as primary agents).                                                                                        |
+| `return_contract` | Always `subagent-result-v1` (below).                                                                                                                                                           |
 
 ## Sub-agent result contract (v1)
 
@@ -108,11 +109,11 @@ re-derive.
 
 ## Runtime mapping
 
-| Runtime | Spawn mechanism |
-| --- | --- |
-| Hermes | Team dispatch (AT-02..09) with the envelope as the task payload |
-| Claude Code | `Task`/subagent tool with the same envelope fields in the prompt |
-| OpenClaw | Agent profile under `profiles/openclaw/` + envelope |
-| core-api | `POST /route` returns `subagent` block; caller executes per above |
+| Runtime     | Spawn mechanism                                                   |
+| ----------- | ----------------------------------------------------------------- |
+| Hermes      | Team dispatch (AT-02..09) with the envelope as the task payload   |
+| Claude Code | `Task`/subagent tool with the same envelope fields in the prompt  |
+| OpenClaw    | Agent profile under `profiles/openclaw/` + envelope               |
+| core-api    | `POST /route` returns `subagent` block; caller executes per above |
 
 The envelope is the contract — runtimes translate, never reinterpret.

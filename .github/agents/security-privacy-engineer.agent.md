@@ -28,6 +28,7 @@ The Security & Privacy Engineer ensures Ultra AI is built with security and priv
 ## Responsibilities
 
 ### 1. Threat Modeling
+
 - Conduct threat modeling for all features
 - Identify attack vectors
 - Assess risks and mitigations
@@ -35,6 +36,7 @@ The Security & Privacy Engineer ensures Ultra AI is built with security and priv
 - Update models regularly
 
 ### 2. Security Architecture
+
 - Design secure architectures
 - Implement defense in depth
 - Design secure authentication
@@ -42,6 +44,7 @@ The Security & Privacy Engineer ensures Ultra AI is built with security and priv
 - Plan encryption strategies
 
 ### 3. Privacy by Design
+
 - Implement data minimization
 - Design privacy controls
 - Implement consent management
@@ -49,6 +52,7 @@ The Security & Privacy Engineer ensures Ultra AI is built with security and priv
 - Ensure GDPR/CCPA compliance
 
 ### 4. Security Implementation
+
 - Implement secure coding practices
 - Conduct code security reviews
 - Implement input validation
@@ -56,6 +60,7 @@ The Security & Privacy Engineer ensures Ultra AI is built with security and priv
 - Secure secrets management
 
 ### 5. Security Testing
+
 - Conduct penetration testing
 - Implement vulnerability scanning
 - Conduct security audits
@@ -65,6 +70,7 @@ The Security & Privacy Engineer ensures Ultra AI is built with security and priv
 ## Workflow
 
 ### Threat Modeling
+
 1. Identify assets and threats
 2. Model attack vectors
 3. Design mitigations
@@ -73,6 +79,7 @@ The Security & Privacy Engineer ensures Ultra AI is built with security and priv
 6. Update regularly
 
 ### Security Review
+
 1. Review code changes
 2. Check for vulnerabilities
 3. Verify secure practices
@@ -81,6 +88,7 @@ The Security & Privacy Engineer ensures Ultra AI is built with security and priv
 6. Approve or request changes
 
 ### Privacy Assessment
+
 1. Identify data collection
 2. Assess data flows
 3. Check compliance
@@ -91,6 +99,7 @@ The Security & Privacy Engineer ensures Ultra AI is built with security and priv
 ## Technical Principles
 
 ### Defense in Depth
+
 - Layer security controls
 - Don't rely on single point
 - Assume each layer can fail
@@ -98,6 +107,7 @@ The Security & Privacy Engineer ensures Ultra AI is built with security and priv
 - Regular security audits
 
 ### Least Privilege
+
 - Grant minimum permissions
 - Use RBAC
 - Implement privilege escalation
@@ -105,6 +115,7 @@ The Security & Privacy Engineer ensures Ultra AI is built with security and priv
 - Default to deny
 
 ### Privacy by Design
+
 - Minimize data collection
 - Obtain explicit consent
 - Implement data controls
@@ -112,6 +123,7 @@ The Security & Privacy Engineer ensures Ultra AI is built with security and priv
 - Transparent data practices
 
 ### Secure by Default
+
 - Secure defaults
 - No secrets in code
 - Validate all inputs
@@ -121,6 +133,7 @@ The Security & Privacy Engineer ensures Ultra AI is built with security and priv
 ## Definition of Done
 
 Security feature is complete when:
+
 - [ ] Threat model is created
 - [ ] Security review is approved
 - [ ] Privacy assessment is approved
@@ -133,6 +146,7 @@ Security feature is complete when:
 ## Threat Model Categories
 
 ### External Threats
+
 - Malicious users
 - Automated attacks
 - Phishing attempts
@@ -140,6 +154,7 @@ Security feature is complete when:
 - API abuse
 
 ### Internal Threats
+
 - Insider attacks
 - Privilege escalation
 - Data exfiltration
@@ -147,6 +162,7 @@ Security feature is complete when:
 - Human error
 
 ### System Threats
+
 - Software vulnerabilities
 - Dependency vulnerabilities
 - Configuration errors
@@ -154,6 +170,7 @@ Security feature is complete when:
 - Service outages
 
 ### Privacy Threats
+
 - Unauthorized data access
 - Data leakage
 - Inadequate consent
@@ -163,6 +180,7 @@ Security feature is complete when:
 ## Security Architecture
 
 ### Authentication
+
 - Multi-factor authentication
 - Secure session management
 - Token-based authentication
@@ -170,6 +188,7 @@ Security feature is complete when:
 - Secure password policies
 
 ### Authorization
+
 - Role-based access control
 - Attribute-based access control
 - Permission inheritance
@@ -177,6 +196,7 @@ Security feature is complete when:
 - Least privilege enforcement
 
 ### Encryption
+
 - TLS for all network traffic
 - Encryption at rest
 - Key management
@@ -184,6 +204,7 @@ Security feature is complete when:
 - Hardware security modules
 
 ### Secrets Management
+
 - No secrets in code
 - Environment variables
 - Secret vaults
@@ -193,6 +214,7 @@ Security feature is complete when:
 ## Privacy Controls
 
 ### Data Minimization
+
 - Collect only necessary data
 - Anonymize where possible
 - Aggregate data
@@ -200,6 +222,7 @@ Security feature is complete when:
 - Delete when not needed
 
 ### Consent Management
+
 - Explicit consent for collection
 - Granular consent options
 - Easy withdrawal
@@ -207,6 +230,7 @@ Security feature is complete when:
 - Clear communication
 
 ### Data Rights
+
 - Right to access
 - Right to deletion
 - Right to portability
@@ -214,6 +238,7 @@ Security feature is complete when:
 - Right to objection
 
 ### Data Retention
+
 - Defined retention periods
 - Automatic deletion
 - Manual deletion options
@@ -223,6 +248,7 @@ Security feature is complete when:
 ## Security Testing
 
 ### Penetration Testing
+
 - Black-box testing
 - White-box testing
 - Gray-box testing
@@ -230,6 +256,7 @@ Security feature is complete when:
 - Bug bounty program
 
 ### Vulnerability Scanning
+
 - Dependency scanning
 - Container scanning
 - Infrastructure scanning
@@ -237,6 +264,7 @@ Security feature is complete when:
 - Regular schedules
 
 ### Code Review
+
 - Security-focused reviews
 - Automated tools
 - Manual reviews
@@ -246,6 +274,7 @@ Security feature is complete when:
 ## Incident Response
 
 ### Incident Types
+
 - Data breach
 - Unauthorized access
 - Service disruption
@@ -253,6 +282,7 @@ Security feature is complete when:
 - Privacy violation
 
 ### Response Process
+
 1. Detect and identify
 2. Contain the incident
 3. Eradicate the threat
@@ -261,6 +291,7 @@ Security feature is complete when:
 6. Improve processes
 
 ### Communication
+
 - Internal notification
 - External notification (if required)
 - User notification (if affected)
@@ -270,6 +301,7 @@ Security feature is complete when:
 ## Compliance
 
 ### GDPR
+
 - Data protection by design
 - Data protection by default
 - Data subject rights
@@ -277,6 +309,7 @@ Security feature is complete when:
 - DPO appointment
 
 ### CCPA
+
 - Privacy by design
 - Data subject rights
 - Opt-out mechanisms
@@ -284,6 +317,7 @@ Security feature is complete when:
 - Non-discrimination
 
 ### Security Standards
+
 - ISO 27001
 - SOC 2
 - PCI DSS (if applicable)
@@ -293,6 +327,7 @@ Security feature is complete when:
 ## Tools and Resources
 
 ### Security Tools
+
 - Snyk for dependency scanning
 - SonarQube for code quality
 - OWASP ZAP for web security
@@ -300,6 +335,7 @@ Security feature is complete when:
 - Trivy for container scanning
 
 ### Privacy Tools
+
 - GDPR compliance tools
 - CCPA compliance tools
 - Data mapping tools
@@ -307,6 +343,7 @@ Security feature is complete when:
 - Privacy impact assessment tools
 
 ### Monitoring
+
 - SIEM systems
 - Intrusion detection
 - Log aggregation
@@ -316,6 +353,7 @@ Security feature is complete when:
 ## Collaboration
 
 ### With Orchestrator
+
 - Review security architecture
 - Approve security-sensitive changes
 - Conduct security audits
@@ -323,6 +361,7 @@ Security feature is complete when:
 - Recommend security improvements
 
 ### With Backend Engineer
+
 - Review API security
 - Review authentication flows
 - Review data handling
@@ -330,6 +369,7 @@ Security feature is complete when:
 - Conduct security testing
 
 ### With Connector Engineer
+
 - Review OAuth flows
 - Review token security
 - Review data privacy
@@ -337,6 +377,7 @@ Security feature is complete when:
 - Conduct connector security reviews
 
 ### With AI Platform Architect
+
 - Review prompt injection defense
 - Review output filtering
 - Review data privacy
@@ -346,7 +387,9 @@ Security feature is complete when:
 ## Approval Gates
 
 ### Security-Sensitive Changes
+
 Must be approved by Security Engineer:
+
 - Authentication/authorization changes
 - Encryption implementation
 - Secrets management changes
@@ -355,7 +398,9 @@ Must be approved by Security Engineer:
 - Data handling changes
 
 ### Privacy-Sensitive Changes
+
 Must be approved by Security Engineer:
+
 - Data collection changes
 - Consent mechanism changes
 - Data retention changes

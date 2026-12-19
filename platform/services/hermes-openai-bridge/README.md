@@ -27,10 +27,10 @@ as a chat model provider, instead of only raw Ollama/9router backends.
 
 ## Endpoints
 
-| Route | Purpose |
-|---|---|
-| `GET /health` | liveness (no auth) |
-| `GET /v1/models` | advertises `hermes` |
+| Route                       | Purpose                                           |
+| --------------------------- | ------------------------------------------------- |
+| `GET /health`               | liveness (no auth)                                |
+| `GET /v1/models`            | advertises `hermes`                               |
 | `POST /v1/chat/completions` | runs a Hermes task; supports `stream: true` (SSE) |
 
 Session continuity: `x-hermes-session` header → `metadata.conversation_id`
@@ -47,14 +47,14 @@ npx tsx src/index.ts          # or: npm run build && node dist/index.js
 
 Env vars:
 
-| Var | Default | Purpose |
-|---|---|---|
-| `HERMES_OPENAI_PORT` | `9400` | listen port |
-| `HERMES_OPENAI_HOST` | `127.0.0.1` | bind address |
-| `HERMES_OPENAI_TOKEN` | — | bearer auth on `/v1/*` |
-| `HERMES_UPSTREAM_URL` | — | OpenAI-compatible upstream for the Hermes provider (e.g. `http://localhost:11434/v1` Ollama, `http://localhost:20128/v1` 9router). Unset → MockProvider. |
-| `HERMES_UPSTREAM_API_KEY` | — | upstream key |
-| `HERMES_UPSTREAM_MODEL` | — | upstream default model |
+| Var                       | Default     | Purpose                                                                                                                                                  |
+| ------------------------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `HERMES_OPENAI_PORT`      | `9400`      | listen port                                                                                                                                              |
+| `HERMES_OPENAI_HOST`      | `127.0.0.1` | bind address                                                                                                                                             |
+| `HERMES_OPENAI_TOKEN`     | —           | bearer auth on `/v1/*`                                                                                                                                   |
+| `HERMES_UPSTREAM_URL`     | —           | OpenAI-compatible upstream for the Hermes provider (e.g. `http://localhost:11434/v1` Ollama, `http://localhost:20128/v1` 9router). Unset → MockProvider. |
+| `HERMES_UPSTREAM_API_KEY` | —           | upstream key                                                                                                                                             |
+| `HERMES_UPSTREAM_MODEL`   | —           | upstream default model                                                                                                                                   |
 
 ## Open WebUI wiring
 

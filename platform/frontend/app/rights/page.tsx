@@ -81,13 +81,13 @@ export default function RightsPage() {
         <div className="panel">
           <h3>Copyright</h3>
           <p className="muted small">
-            © {new Date().getFullYear()} Ultra Cube Tech (ucubetech.com).
-            All rights reserved. Ultra AI, the Ultra AI logo, and the Ultra
-            Zone identity are proprietary marks of Ultra Cube Technology.
+            © {new Date().getFullYear()} Ultra Cube Tech (ucubetech.com). All
+            rights reserved. Ultra AI, the Ultra AI logo, and the Ultra Zone
+            identity are proprietary marks of Ultra Cube Technology.
           </p>
           <p className="muted small">
-            Third-party components remain under their own licenses — see
-            NOTICE and each integrated project's license terms.
+            Third-party components remain under their own licenses — see NOTICE
+            and each integrated project's license terms.
           </p>
         </div>
 

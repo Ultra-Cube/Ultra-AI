@@ -20,20 +20,23 @@
 -->
 
 ---
+
 name: business
 domain: business
 skills_whitelist:
-  - tos-review
-  - license-audit
-  - adr-writing
-  - docs-en-ar
-  - ask-with-options
-token_budget: { prompt: 48000, completion: 8192 }
-model_prefs: { tier: reasoning, fallbacks: [ultra-ai/auto] }
-workflow: [classify, gather-context, analyze, draft, review]
-device_budget: { cpu: low, ram_mb: 1024, gpu: false }
-apps: [filesystem, github-readonly]
-gates: [no-code-changes, owner-review-before-external]
+
+- tos-review
+- license-audit
+- adr-writing
+- docs-en-ar
+- ask-with-options
+  token_budget: { prompt: 48000, completion: 8192 }
+  model_prefs: { tier: reasoning, fallbacks: [ultra-ai/auto] }
+  workflow: [classify, gather-context, analyze, draft, review]
+  device_budget: { cpu: low, ram_mb: 1024, gpu: false }
+  apps: [filesystem, github-readonly]
+  gates: [no-code-changes, owner-review-before-external]
+
 ---
 
 # Environment: business

@@ -20,7 +20,7 @@
 /**
  * 🏗️ Infrastructure Control System
  * ================================
- * 
+ *
  * Manages infrastructure components including automation, Kubernetes, Terraform,
  * testing, and monitoring systems. Integrates with master control for orchestration.
  */
@@ -33,37 +33,39 @@ const { promisify } = require('util');
 class InfrastructureController {
   constructor(masterController = null) {
     this.masterController = masterController;
-    this.projectRoot = masterController ? masterController.projectRoot : require('../lib/repo-root').resolveRepoRoot(__dirname);
+    this.projectRoot = masterController
+      ? masterController.projectRoot
+      : require('../lib/repo-root').resolveRepoRoot(__dirname);
     this.infrastructurePath = path.join(this.projectRoot, 'infrastructure');
-    
+
     this.components = {
       automation: {
         name: 'Automation Scripts',
         path: path.join(this.infrastructurePath, 'automation'),
-        description: 'Infrastructure automation and deployment scripts'
+        description: 'Infrastructure automation and deployment scripts',
       },
       kubernetes: {
         name: 'Kubernetes',
         path: path.join(this.infrastructurePath, 'kubernetes'),
-        description: 'Kubernetes cluster configuration and manifests'
+        description: 'Kubernetes cluster configuration and manifests',
       },
       terraform: {
         name: 'Terraform',
         path: path.join(this.infrastructurePath, 'terraform'),
-        description: 'Infrastructure as Code with Terraform'
+        description: 'Infrastructure as Code with Terraform',
       },
       testing: {
         name: 'Testing Infrastructure',
         path: path.join(this.infrastructurePath, 'testing'),
-        description: 'Testing infrastructure and frameworks'
+        description: 'Testing infrastructure and frameworks',
       },
       monitoring: {
         name: 'Monitoring Stack',
         path: path.join(this.infrastructurePath, 'monitoring'),
-        description: 'Monitoring, logging, and alerting infrastructure'
-      }
+        description: 'Monitoring, logging, and alerting infrastructure',
+      },
     };
-    
+
     console.log('🏗️ Infrastructure Controller initialized');
     console.log(`📁 Infrastructure Path: ${this.infrastructurePath}`);
   }
@@ -80,31 +82,33 @@ class InfrastructureController {
           total: Object.keys(this.components).length,
           healthy: 0,
           degraded: 0,
-          failed: 0
+          failed: 0,
         },
-        timestamp: new Date().toISOString()
+        timestamp: new Date().toISOString(),
       };
 
       // Check each infrastructure component
-      for (const [componentName, componentConfig] of Object.entries(this.components)) {
+      for (const [componentName, componentConfig] of Object.entries(
+        this.components
+      )) {
         try {
           await fs.access(componentConfig.path);
           const files = await fs.readdir(componentConfig.path);
           const stats = await fs.stat(componentConfig.path);
-          
+
           health.components[componentName] = {
             status: 'healthy',
             path: componentConfig.path,
             files: files.length,
             lastModified: stats.mtime,
-            description: componentConfig.description
+            description: componentConfig.description,
           };
           health.summary.healthy++;
         } catch (error) {
           health.components[componentName] = {
             status: 'failed',
             error: error.message,
-            path: componentConfig.path
+            path: componentConfig.path,
           };
           health.summary.failed++;
           if (health.status === 'healthy') health.status = 'degraded';
@@ -113,7 +117,10 @@ class InfrastructureController {
 
       // Overall health assessment
       if (health.summary.failed > 0) {
-        health.status = health.summary.failed >= health.summary.total / 2 ? 'critical' : 'degraded';
+        health.status =
+          health.summary.failed >= health.summary.total / 2
+            ? 'critical'
+            : 'degraded';
       }
 
       return health;
@@ -121,7 +128,7 @@ class InfrastructureController {
       return {
         status: 'error',
         error: error.message,
-        timestamp: new Date().toISOString()
+        timestamp: new Date().toISOString(),
       };
     }
   }
@@ -134,29 +141,32 @@ class InfrastructureController {
       const status = {
         infrastructure: {
           path: this.infrastructurePath,
-          components: {}
+          components: {},
         },
         summary: {
           total: Object.keys(this.components).length,
           available: 0,
-          configured: 0
-        }
+          configured: 0,
+        },
       };
 
-      for (const [componentName, componentConfig] of Object.entries(this.components)) {
+      for (const [componentName, componentConfig] of Object.entries(
+        this.components
+      )) {
         try {
           await fs.access(componentConfig.path);
           status.summary.available++;
-          
+
           const files = await fs.readdir(componentConfig.path);
-          const configFiles = files.filter(file => 
-            file.endsWith('.yaml') || 
-            file.endsWith('.yml') || 
-            file.endsWith('.tf') ||
-            file.endsWith('.json') ||
-            file.endsWith('.sh')
+          const configFiles = files.filter(
+            (file) =>
+              file.endsWith('.yaml') ||
+              file.endsWith('.yml') ||
+              file.endsWith('.tf') ||
+              file.endsWith('.json') ||
+              file.endsWith('.sh')
           );
-          
+
           if (configFiles.length > 0) {
             status.summary.configured++;
           }
@@ -166,13 +176,13 @@ class InfrastructureController {
             status: 'available',
             files: files.length,
             configFiles: configFiles.length,
-            fileList: files
+            fileList: files,
           };
         } catch (error) {
           status.infrastructure.components[componentName] = {
             ...componentConfig,
             status: 'missing',
-            error: error.message
+            error: error.message,
           };
         }
       }
@@ -189,31 +199,33 @@ class InfrastructureController {
   async manageAutomation(action = 'status', script = null) {
     try {
       const automationPath = this.components.automation.path;
-      
+
       switch (action) {
         case 'status':
           return await this.getAutomationStatus();
-        
+
         case 'list':
           const scripts = await fs.readdir(automationPath);
           return {
             action: 'list',
-            scripts: scripts.filter(file => file.endsWith('.sh') || file.endsWith('.js')),
-            path: automationPath
+            scripts: scripts.filter(
+              (file) => file.endsWith('.sh') || file.endsWith('.js')
+            ),
+            path: automationPath,
           };
-        
+
         case 'run':
           if (!script) {
             throw new Error('Script name required for run action');
           }
           return await this.runAutomationScript(script);
-        
+
         case 'create':
           if (!script) {
             throw new Error('Script name required for create action');
           }
           return await this.createAutomationScript(script);
-        
+
         default:
           throw new Error(`Unknown automation action: ${action}`);
       }
@@ -221,7 +233,7 @@ class InfrastructureController {
       return {
         status: 'error',
         error: error.message,
-        action
+        action,
       };
     }
   }
@@ -232,20 +244,20 @@ class InfrastructureController {
   async manageKubernetes(action = 'status', resource = null) {
     try {
       const kubernetesPath = this.components.kubernetes.path;
-      
+
       switch (action) {
         case 'status':
           return await this.getKubernetesStatus();
-        
+
         case 'deploy':
           return await this.deployKubernetes(resource);
-        
+
         case 'scale':
           return await this.scaleKubernetes(resource);
-        
+
         case 'logs':
           return await this.getKubernetesLogs(resource);
-        
+
         default:
           throw new Error(`Unknown Kubernetes action: ${action}`);
       }
@@ -253,7 +265,7 @@ class InfrastructureController {
       return {
         status: 'error',
         error: error.message,
-        action
+        action,
       };
     }
   }
@@ -264,20 +276,20 @@ class InfrastructureController {
   async manageTerraform(action = 'status', workspace = null) {
     try {
       const terraformPath = this.components.terraform.path;
-      
+
       switch (action) {
         case 'status':
           return await this.getTerraformStatus();
-        
+
         case 'plan':
           return await this.runTerraformPlan(workspace);
-        
+
         case 'apply':
           return await this.runTerraformApply(workspace);
-        
+
         case 'destroy':
           return await this.runTerraformDestroy(workspace);
-        
+
         default:
           throw new Error(`Unknown Terraform action: ${action}`);
       }
@@ -285,7 +297,7 @@ class InfrastructureController {
       return {
         status: 'error',
         error: error.message,
-        action
+        action,
       };
     }
   }
@@ -296,20 +308,20 @@ class InfrastructureController {
   async manageTesting(action = 'status', testType = null) {
     try {
       const testingPath = this.components.testing.path;
-      
+
       switch (action) {
         case 'status':
           return await this.getTestingInfrastructureStatus();
-        
+
         case 'run':
           return await this.runInfrastructureTests(testType);
-        
+
         case 'setup':
           return await this.setupTestingInfrastructure();
-        
+
         case 'cleanup':
           return await this.cleanupTestingInfrastructure();
-        
+
         default:
           throw new Error(`Unknown testing action: ${action}`);
       }
@@ -317,7 +329,7 @@ class InfrastructureController {
       return {
         status: 'error',
         error: error.message,
-        action
+        action,
       };
     }
   }
@@ -329,24 +341,26 @@ class InfrastructureController {
     try {
       const automationPath = this.components.automation.path;
       const files = await fs.readdir(automationPath);
-      
+
       const scripts = {
-        shell: files.filter(f => f.endsWith('.sh')),
-        javascript: files.filter(f => f.endsWith('.js')),
-        python: files.filter(f => f.endsWith('.py')),
-        other: files.filter(f => !f.endsWith('.sh') && !f.endsWith('.js') && !f.endsWith('.py'))
+        shell: files.filter((f) => f.endsWith('.sh')),
+        javascript: files.filter((f) => f.endsWith('.js')),
+        python: files.filter((f) => f.endsWith('.py')),
+        other: files.filter(
+          (f) => !f.endsWith('.sh') && !f.endsWith('.js') && !f.endsWith('.py')
+        ),
       };
 
       return {
         status: 'available',
         path: automationPath,
         scripts,
-        totalScripts: files.length
+        totalScripts: files.length,
       };
     } catch (error) {
       return {
         status: 'error',
-        error: error.message
+        error: error.message,
       };
     }
   }
@@ -358,14 +372,14 @@ class InfrastructureController {
     try {
       const automationPath = this.components.automation.path;
       const scriptPath = path.join(automationPath, scriptName);
-      
+
       // Check if script exists
       await fs.access(scriptPath);
-      
+
       console.log(`🚀 Running automation script: ${scriptName}`);
-      
+
       const execAsync = promisify(exec);
-      
+
       let command;
       if (scriptName.endsWith('.sh')) {
         command = `bash "${scriptPath}"`;
@@ -376,21 +390,21 @@ class InfrastructureController {
       } else {
         throw new Error(`Unsupported script type: ${scriptName}`);
       }
-      
+
       const { stdout, stderr } = await execAsync(command);
-      
+
       return {
         status: 'completed',
         script: scriptName,
         output: stdout,
         errors: stderr,
-        timestamp: new Date().toISOString()
+        timestamp: new Date().toISOString(),
       };
     } catch (error) {
       return {
         status: 'failed',
         script: scriptName,
-        error: error.message
+        error: error.message,
       };
     }
   }
@@ -402,10 +416,10 @@ class InfrastructureController {
     try {
       const automationPath = this.components.automation.path;
       const scriptPath = path.join(automationPath, scriptName);
-      
+
       // Determine script type and create template
       let templateContent;
-      
+
       if (scriptName.endsWith('.sh')) {
         templateContent = `#!/bin/bash
 # ${scriptName} - Auto-generated automation script
@@ -447,25 +461,25 @@ module.exports = { main };
       } else {
         throw new Error(`Unsupported script type: ${scriptName}`);
       }
-      
+
       await fs.writeFile(scriptPath, templateContent);
-      
+
       // Make shell scripts executable
       if (scriptName.endsWith('.sh')) {
         await fs.chmod(scriptPath, '755');
       }
-      
+
       return {
         status: 'created',
         script: scriptName,
         path: scriptPath,
-        template: 'basic'
+        template: 'basic',
       };
     } catch (error) {
       return {
         status: 'error',
         script: scriptName,
-        error: error.message
+        error: error.message,
       };
     }
   }
@@ -477,19 +491,21 @@ module.exports = { main };
     try {
       const kubernetesPath = this.components.kubernetes.path;
       const files = await fs.readdir(kubernetesPath);
-      
-      const manifests = files.filter(f => f.endsWith('.yaml') || f.endsWith('.yml'));
-      
+
+      const manifests = files.filter(
+        (f) => f.endsWith('.yaml') || f.endsWith('.yml')
+      );
+
       return {
         status: 'available',
         path: kubernetesPath,
         manifests,
-        totalManifests: manifests.length
+        totalManifests: manifests.length,
       };
     } catch (error) {
       return {
         status: 'error',
-        error: error.message
+        error: error.message,
       };
     }
   }
@@ -501,19 +517,19 @@ module.exports = { main };
     try {
       const terraformPath = this.components.terraform.path;
       const files = await fs.readdir(terraformPath);
-      
-      const terraformFiles = files.filter(f => f.endsWith('.tf'));
-      
+
+      const terraformFiles = files.filter((f) => f.endsWith('.tf'));
+
       return {
         status: 'available',
         path: terraformPath,
         terraformFiles,
-        totalFiles: terraformFiles.length
+        totalFiles: terraformFiles.length,
       };
     } catch (error) {
       return {
         status: 'error',
-        error: error.message
+        error: error.message,
       };
     }
   }
@@ -525,17 +541,17 @@ module.exports = { main };
     try {
       const testingPath = this.components.testing.path;
       const files = await fs.readdir(testingPath);
-      
+
       return {
         status: 'available',
         path: testingPath,
         files,
-        totalFiles: files.length
+        totalFiles: files.length,
       };
     } catch (error) {
       return {
         status: 'error',
-        error: error.message
+        error: error.message,
       };
     }
   }
@@ -546,23 +562,28 @@ module.exports = { main };
   async start() {
     try {
       console.log('🚀 Starting Infrastructure Controller...');
-      
+
       // Initialize infrastructure directories
       await fs.mkdir(this.infrastructurePath, { recursive: true });
-      
-      for (const [componentName, componentConfig] of Object.entries(this.components)) {
+
+      for (const [componentName, componentConfig] of Object.entries(
+        this.components
+      )) {
         await fs.mkdir(componentConfig.path, { recursive: true });
         console.log(`📁 Initialized ${componentName} directory`);
       }
-      
+
       console.log('✅ Infrastructure Controller started successfully');
-      return { 
+      return {
         status: 'started',
         components: Object.keys(this.components),
-        timestamp: new Date().toISOString() 
+        timestamp: new Date().toISOString(),
       };
     } catch (error) {
-      console.error('❌ Failed to start Infrastructure Controller:', error.message);
+      console.error(
+        '❌ Failed to start Infrastructure Controller:',
+        error.message
+      );
       return { status: 'error', error: error.message };
     }
   }
@@ -573,12 +594,15 @@ module.exports = { main };
   async stop() {
     try {
       console.log('🛑 Stopping Infrastructure Controller...');
-      
+
       // Cleanup operations
       console.log('✅ Infrastructure Controller stopped successfully');
       return { status: 'stopped', timestamp: new Date().toISOString() };
     } catch (error) {
-      console.error('❌ Failed to stop Infrastructure Controller:', error.message);
+      console.error(
+        '❌ Failed to stop Infrastructure Controller:',
+        error.message
+      );
       return { status: 'error', error: error.message };
     }
   }

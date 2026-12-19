@@ -20,9 +20,11 @@
 -->
 
 ---
+
 name: kanban-worker
 description: Implements a single story/task by delegating to the right specialist agent, runs code-review and quality gates before marking done
 platforms: [darwin, linux, win32]
+
 ---
 
 # Kanban Worker Skill
@@ -51,19 +53,19 @@ Implements a single user story or task by delegating to the appropriate speciali
 
 ```yaml
 story:
-  id: "STORY-123"
-  title: "Add user authentication API endpoint"
-  description: "As a developer, I want a /auth/login endpoint so users can authenticate"
-  type: "api"  # feature|api|ui|data|ml|config|refactor|bug
+  id: 'STORY-123'
+  title: 'Add user authentication API endpoint'
+  description: 'As a developer, I want a /auth/login endpoint so users can authenticate'
+  type: 'api' # feature|api|ui|data|ml|config|refactor|bug
   acceptance_criteria:
-    - "POST /api/auth/login accepts email and password"
-    - "Returns JWT token on success"
-    - "Returns 401 on invalid credentials"
-    - "Rate limiting: 5 attempts per minute"
-  technical_approach: "Fastify route with bcrypt password validation, JWT signing, Redis rate limiter"
-  domains: ["backend"]
-  dependencies: []  # Must be resolved before starting
-  adr_references: ["ADR-012-jwt-authentication"]
+    - 'POST /api/auth/login accepts email and password'
+    - 'Returns JWT token on success'
+    - 'Returns 401 on invalid credentials'
+    - 'Rate limiting: 5 attempts per minute'
+  technical_approach: 'Fastify route with bcrypt password validation, JWT signing, Redis rate limiter'
+  domains: ['backend']
+  dependencies: [] # Must be resolved before starting
+  adr_references: ['ADR-012-jwt-authentication']
 ```
 
 ## Workflow
@@ -81,6 +83,7 @@ story:
 2. **Select specialist agent based on story type:**
 
    **Backend stories (api, data, refactor with backend code):**
+
    ```
    Type: api → api-developer
    Type: data, schema changes → database-engineer
@@ -89,6 +92,7 @@ story:
    ```
 
    **Frontend stories (ui, feature with frontend):**
+
    ```
    Type: ui, components → ui-developer
    Type: ui + API integration → frontend-integrator
@@ -96,6 +100,7 @@ story:
    ```
 
    **ML/AI stories (ml, data pipelines):**
+
    ```
    Type: ml, model training → ml-engineer
    Type: ml deployment → mlops-engineer
@@ -104,6 +109,7 @@ story:
    ```
 
    **Infrastructure stories (config, deployment):**
+
    ```
    Type: cloud resources → cloud-engineer
    Type: CI/CD, automation → devops-engineer
@@ -112,6 +118,7 @@ story:
    ```
 
    **Quality & Design stories:**
+
    ```
    Type: testing → qa-engineer
    Type: performance → performance-engineer
@@ -133,23 +140,24 @@ story:
 **Goal:** Specialist implements the story following ask-before-write protocol
 
 4. **Delegate to selected specialist:**
+
    ```
    delegate_task(
      agent: "[selected-specialist]",
      task: "Implement story: [STORY_TITLE]
-     
+
      Story ID: [ID]
      Type: [TYPE]
-     
+
      Description: [DESCRIPTION]
-     
+
      Acceptance Criteria:
      [list each criterion with checkbox]
-     
+
      Technical Approach: [APPROACH]
-     
+
      ADR References: [list ADRs to read]
-     
+
      Instructions:
      1. Read referenced ADRs and existing code to understand patterns
      2. Propose implementation approach (file structure, key decisions)
@@ -160,10 +168,10 @@ story:
      7. Show implementation and ask: 'May I write these files?'
      8. Wait for explicit user approval before writing
      9. After writing, run tests and report results
-     
+
      Required test evidence for story type '[TYPE]':
      [list type-specific test requirements from table below]
-     
+
      DO NOT write any files without explicit user approval.
      DO NOT skip tests - test evidence is required.
      ASK about edge cases not covered in acceptance criteria."
@@ -193,18 +201,19 @@ story:
 
 7. **Verify test evidence based on story type:**
 
-   | Story Type | Required Test Evidence |
-   |------------|------------------------|
-   | **feature** | Unit tests + integration tests + acceptance screenshots/demo |
-   | **api** | API tests (request/response) + contract tests + OpenAPI spec updated |
-   | **ui** | Component tests + visual regression (snapshots) + accessibility scan (WCAG) |
-   | **data** | Migration tests (up/down) + rollback tests + data validation checks |
-   | **ml** | Training metrics logged + evaluation results + inference tests (sample predictions) |
-   | **config** | Smoke tests (services start) + rollback plan documented |
-   | **refactor** | Existing tests pass + coverage maintained or improved |
-   | **bug** | Regression test (reproduces bug, now passes) + root cause documented |
+   | Story Type   | Required Test Evidence                                                              |
+   | ------------ | ----------------------------------------------------------------------------------- |
+   | **feature**  | Unit tests + integration tests + acceptance screenshots/demo                        |
+   | **api**      | API tests (request/response) + contract tests + OpenAPI spec updated                |
+   | **ui**       | Component tests + visual regression (snapshots) + accessibility scan (WCAG)         |
+   | **data**     | Migration tests (up/down) + rollback tests + data validation checks                 |
+   | **ml**       | Training metrics logged + evaluation results + inference tests (sample predictions) |
+   | **config**   | Smoke tests (services start) + rollback plan documented                             |
+   | **refactor** | Existing tests pass + coverage maintained or improved                               |
+   | **bug**      | Regression test (reproduces bug, now passes) + root cause documented                |
 
 8. **Run test suite:**
+
    ```
    Specialist executes tests and collects evidence:
    - Test framework output (pass/fail counts)
@@ -215,12 +224,13 @@ story:
    ```
 
 9. **Validate coverage:**
+
    ```
    Check test coverage meets thresholds:
    - New code: ≥80% coverage (lines)
    - Critical paths: 100% coverage
    - Edge cases: explicitly tested
-   
+
    If coverage insufficient:
    - Specialist adds missing tests
    - Re-run coverage check
@@ -233,6 +243,7 @@ story:
 **Goal:** Validate implementation quality before marking done
 
 10. **Prepare code review context:**
+
     ```
     Collect implementation artifacts:
     - List of files created/modified
@@ -243,25 +254,26 @@ story:
     ```
 
 11. **Delegate to domain lead for review:**
+
     ```
     delegate_task(
       agent: "[domain-lead]",
       task: "Code review for story: [STORY_TITLE]
-      
+
       Story ID: [ID]
       Implemented by: [specialist-agent]
-      
+
       Files changed:
       [list each file with new/modified/deleted status]
-      
+
       Implementation approach:
       [brief summary from specialist]
-      
+
       Test results:
       - Tests passing: [count]
       - Coverage: [percentage]
       - Test evidence: [type-specific evidence]
-      
+
       Please review for:
       1. Code quality (readability, maintainability, patterns)
       2. Architecture adherence (follows ADRs, tech approach)
@@ -269,17 +281,18 @@ story:
       4. Security concerns (input validation, auth, data exposure)
       5. Performance implications
       6. Documentation (comments, API docs, README updates)
-      
+
       Run CODE-REVIEW gate and return verdict:
       - APPROVE: Ready to merge
       - APPROVE_WITH_SUGGESTIONS: Acceptable, minor suggestions
       - CHANGES_REQUIRED: Issues that must be fixed
-      
+
       Provide specific, actionable feedback."
     )
     ```
 
 12. **Run CODE-REVIEW gate:**
+
     ```
     Execute CODE-REVIEW gate with context:
     - File path and content
@@ -287,11 +300,12 @@ story:
     - Test coverage percentage
     - Lint errors (if any)
     - Security warnings (if any)
-    
+
     Gate returns verdict: APPROVE | APPROVE_WITH_SUGGESTIONS | CHANGES_REQUIRED
     ```
 
 13. **Handle review feedback:**
+
     ```
     If CHANGES_REQUIRED:
     - Extract specific issues from domain lead feedback
@@ -299,13 +313,13 @@ story:
     - Specialist addresses each issue
     - Re-run CODE-REVIEW gate
     - Loop until APPROVE or APPROVE_WITH_SUGGESTIONS
-    
+
     If APPROVE_WITH_SUGGESTIONS:
     - Present suggestions to user
     - Ask: "Accept as-is or address suggestions?"
     - If user wants suggestions addressed, loop back to specialist
     - Otherwise, proceed to acceptance
-    
+
     If APPROVE:
     - Proceed to acceptance gate
     ```
@@ -317,37 +331,39 @@ story:
 **Goal:** Validate story meets all acceptance criteria and is ready to mark done
 
 14. **Run ACCEPTANCE gate:**
+
     ```
     Execute ACCEPTANCE gate checking:
-    
+
     ✅ Acceptance Criteria Verified:
     - Each criterion has evidence (test output, screenshot, review confirmation)
     - Traceability: map each criterion to test or verification method
-    
+
     ✅ Test Evidence Complete:
     - Required tests exist per story type (from table above)
     - Coverage meets standards (≥80% for new code)
     - No skipped/disabled tests without justification
-    
+
     ✅ Code Quality:
     - CODE-REVIEW gate passed
     - Linting/formatting checks pass
     - No security or vulnerability warnings
-    
+
     ✅ Documentation:
     - API docs updated (if API changes)
     - README/setup updated (if setup changes)
     - ADR created (if architecture decision made)
     - Inline comments for complex logic
-    
+
     ✅ No Deviations:
     - No unplanned scope changes
     - Any deviations from spec documented and approved by user
-    
+
     Gate returns verdict: ACCEPTED | REVISIONS_NEEDED | REJECTED
     ```
 
 15. **Present acceptance results to user:**
+
     ```
     Show user:
     - Acceptance gate verdict and reasoning
@@ -355,22 +371,23 @@ story:
     - Test evidence summary
     - Code review outcome
     - Files changed summary
-    
+
     Ask: "Does this implementation meet your expectations?"
     ```
 
 16. **Handle acceptance verdict:**
+
     ```
     If ACCEPTED + user confirms:
     - Mark story DONE
     - Document completion (timestamp, implementing agent, test evidence location)
     - Return success to orchestrator (if called from kanban-orchestrator)
-    
+
     If REVISIONS_NEEDED:
     - Show specific revisions needed
     - Delegate back to specialist with revision list
     - Re-run acceptance after revisions
-    
+
     If REJECTED:
     - Escalate to Product Manager and Tech Lead
     - Present issue: implementation doesn't meet criteria
@@ -385,6 +402,7 @@ story:
 **Goal:** Clean up and prepare story for integration
 
 17. **Generate story completion artifact:**
+
     ```
     Create completion summary:
     - Story ID and title
@@ -398,6 +416,7 @@ story:
     ```
 
 18. **Update story status:**
+
     ```
     Mark story as DONE in tracking system:
     - Status: DONE
@@ -480,21 +499,25 @@ Design:
 ## Escalation Paths
 
 **Specialist encounters issue:**
+
 ```
 Specialist → Domain Lead → Tech Lead (if cross-domain) → User
 ```
 
 **Ambiguous specification:**
+
 ```
 Specialist → Domain Lead → Product Manager → User
 ```
 
 **Technical blocker:**
+
 ```
 Specialist → Domain Lead → Tech Lead → Chief Architect → User
 ```
 
 **Scope change discovered:**
+
 ```
 Specialist → Domain Lead → Product Manager + Tech Lead → Engineering Manager → User
 ```
@@ -506,27 +529,29 @@ Specialist → Domain Lead → Product Manager + Tech Lead → Engineering Manag
 **Critical: Never write without user approval**
 
 1. **Proposal phase:**
+
    ```
-   Specialist: "I propose implementing this as [approach]. 
+   Specialist: "I propose implementing this as [approach].
    This will create/modify these files:
    - platform/backend/core-api/src/auth/login.ts (new)
    - platform/backend/core-api/src/auth/login.test.ts (new)
    - platform/backend/core-api/src/routes.ts (edit - add route)
-   
+
    Does this approach look correct?"
-   
+
    [Wait for user confirmation]
    ```
 
 2. **Implementation phase:**
+
    ```
    Specialist: "Implementation complete. May I write these files?
    - platform/backend/core-api/src/auth/login.ts (142 lines)
    - platform/backend/core-api/src/auth/login.test.ts (89 lines)
    - platform/backend/core-api/src/routes.ts (add 3 lines)
-   
+
    [Show key code snippets if requested]"
-   
+
    [Wait for explicit "yes" or "approve" from user]
    ```
 
@@ -542,17 +567,18 @@ Specialist → Domain Lead → Product Manager + Tech Lead → Engineering Manag
 **Story:** Add user profile API endpoint
 
 **Input:**
+
 ```yaml
 story:
-  id: "US-42"
-  title: "Add GET /api/users/:id/profile endpoint"
-  type: "api"
+  id: 'US-42'
+  title: 'Add GET /api/users/:id/profile endpoint'
+  type: 'api'
   acceptance_criteria:
-    - "Returns user profile with name, email, avatar"
-    - "Returns 404 if user not found"
-    - "Returns 401 if not authenticated"
-  technical_approach: "Fastify route, query users table, return sanitized profile"
-  domains: ["backend"]
+    - 'Returns user profile with name, email, avatar'
+    - 'Returns 404 if user not found'
+    - 'Returns 401 if not authenticated'
+  technical_approach: 'Fastify route, query users table, return sanitized profile'
+  domains: ['backend']
 ```
 
 **Execution:**
@@ -560,6 +586,7 @@ story:
 1. **Agent selection:** Story type "api" → select `api-developer`
 
 2. **Delegation:**
+
    ```
    Delegate to api-developer with story context and instructions
    ```
@@ -598,12 +625,13 @@ story:
 
 ## Quality Gate Summary
 
-| Gate | Phase | Verdict Options | Blocking |
-|------|-------|-----------------|----------|
-| CODE-REVIEW | 4 | APPROVE / APPROVE_WITH_SUGGESTIONS / CHANGES_REQUIRED | Yes |
-| ACCEPTANCE | 5 | ACCEPTED / REVISIONS_NEEDED / REJECTED | Yes |
+| Gate        | Phase | Verdict Options                                       | Blocking |
+| ----------- | ----- | ----------------------------------------------------- | -------- |
+| CODE-REVIEW | 4     | APPROVE / APPROVE_WITH_SUGGESTIONS / CHANGES_REQUIRED | Yes      |
+| ACCEPTANCE  | 5     | ACCEPTED / REVISIONS_NEEDED / REJECTED                | Yes      |
 
 Additional type-specific gates may apply:
+
 - API-CONTRACT for API stories
 - TEST-COVERAGE for all stories
 - ACCESSIBILITY for UI stories

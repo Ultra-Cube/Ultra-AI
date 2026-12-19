@@ -31,16 +31,16 @@ Incus system containers, Tailscale) and is documented by the owner as failing on
 virtualisation. Instead, the exact prerequisite checks were run inside this WSL distro to pin
 the failure point with evidence.
 
-| Requirement | Check | Result |
-| --- | --- | --- |
-| Ubuntu 22.04+ | `lsb_release -ds` | PASS — Ubuntu 24.04 |
-| systemd as PID 1 | `ps -p 1 -o comm=` | PASS — systemd |
-| Clean/dedicated host | — | FAIL — shared dev environment (this distro runs the Ultra-AI dev stack) |
-| ZFS (kernel module + tools) | `lsmod \| grep zfs`; `zpool status` | FAIL — module absent, no `/dev/zfs`, `zpool` not found |
-| Incus (system containers) | `which incus`; `incus --version` | FAIL — not installed |
-| Tailscale | `which tailscale`; `tailscale status` | FAIL — not installed |
-| Docker | `docker version` | Docker Desktop shim present (CLI reachable; C-016 WSL-integration toggle still open) |
-| RAM | `free -h` | 11 Gi total — below the 16-32 GB sizing |
+| Requirement                 | Check                                 | Result                                                                               |
+| --------------------------- | ------------------------------------- | ------------------------------------------------------------------------------------ |
+| Ubuntu 22.04+               | `lsb_release -ds`                     | PASS — Ubuntu 24.04                                                                  |
+| systemd as PID 1            | `ps -p 1 -o comm=`                    | PASS — systemd                                                                       |
+| Clean/dedicated host        | —                                     | FAIL — shared dev environment (this distro runs the Ultra-AI dev stack)              |
+| ZFS (kernel module + tools) | `lsmod \| grep zfs`; `zpool status`   | FAIL — module absent, no `/dev/zfs`, `zpool` not found                               |
+| Incus (system containers)   | `which incus`; `incus --version`      | FAIL — not installed                                                                 |
+| Tailscale                   | `which tailscale`; `tailscale status` | FAIL — not installed                                                                 |
+| Docker                      | `docker version`                      | Docker Desktop shim present (CLI reachable; C-016 WSL-integration toggle still open) |
+| RAM                         | `free -h`                             | 11 Gi total — below the 16-32 GB sizing                                              |
 
 ## 2. Failure point (precise)
 
@@ -53,7 +53,7 @@ unprivileged user namespaces + overlayfs + cgroup delegation that WSL2 only part
 supports; the documented result is a broken `incus` service. Nested container-in-WSL was
 already flagged as unsupported in the owner's research notes.
 
-Third blocker (policy, not technical): AgentVerse-OS expects a *dedicated* server. This WSL
+Third blocker (policy, not technical): AgentVerse-OS expects a _dedicated_ server. This WSL
 distro is the Ultra-AI dev environment itself — installing it here would collide with the
 running dev stack (turbo dev, ~13 Docker containers, port matrix 3000-19477).
 
@@ -83,18 +83,18 @@ docker compose up -d    # postgres, redis, n8n, open-webui, ollama, grafana, pro
 
 Verification matrix (all localhost URLs):
 
-| Port | Service | Check |
-| --- | --- | --- |
-| 3000 | frontend (Next.js) | `curl -sf localhost:3000` |
-| 4000 | core-api | `curl -sf localhost:4000/health` |
-| 5678 | n8n | `curl -sf localhost:5678/healthz` |
-| 8080 | open-webui | `curl -sf localhost:8080/health` |
-| 9119 | hermes backend | `curl -sf localhost:9119/health` |
-| 9120 | hermes dashboard | `curl -sf localhost:9120` |
-| 11434 | ollama | `curl -sf localhost:11434/api/tags` |
-| 18789 | openclaw | `curl -sf localhost:18789` |
-| 19477 | desktop-bridge | `curl -sf localhost:19477/health` |
-| 20128 | omniroute | `curl -sf localhost:20128/health` |
+| Port  | Service            | Check                               |
+| ----- | ------------------ | ----------------------------------- |
+| 3000  | frontend (Next.js) | `curl -sf localhost:3000`           |
+| 4000  | core-api           | `curl -sf localhost:4000/health`    |
+| 5678  | n8n                | `curl -sf localhost:5678/healthz`   |
+| 8080  | open-webui         | `curl -sf localhost:8080/health`    |
+| 9119  | hermes backend     | `curl -sf localhost:9119/health`    |
+| 9120  | hermes dashboard   | `curl -sf localhost:9120`           |
+| 11434 | ollama             | `curl -sf localhost:11434/api/tags` |
+| 18789 | openclaw           | `curl -sf localhost:18789`          |
+| 19477 | desktop-bridge     | `curl -sf localhost:19477/health`   |
+| 20128 | omniroute          | `curl -sf localhost:20128/health`   |
 
 ### Mode B — inside an AgentVerse-OS project container (future, owner-gated)
 
@@ -115,7 +115,7 @@ are already provided by the container image.
 ### Mode C — hybrid (recommended interim)
 
 Keep Mode A on this machine for daily work. If/when the owner provisions the Ubuntu host,
-run Mode B there as a *pilot workspace* — Ultra-AI needs zero code changes either way. If the
+run Mode B there as a _pilot workspace_ — Ultra-AI needs zero code changes either way. If the
 pilot passes, Mode B becomes the permanent host and Mode A remains the fallback.
 
 ## 4. What Ultra-AI needs from AgentVerse-OS: nothing
@@ -126,16 +126,17 @@ memory limits (12 GB WSL cap vs per-project container limits).
 
 ## 5. Owner actions (waiting queue)
 
-| # | Action | Blocks |
-| --- | --- | --- |
-| X-1 | Decide whether to provision a dedicated Ubuntu host/VM for the AgentVerse pilot | Mode B entirely |
-| X-2 | If yes: confirm 16-32 GB RAM + ZFS-capable disk + Tailscale account, then run the installer from the AgentVerse-OS README | pilot start |
-| X-3 | C-016 (Docker Desktop → WSL Integration → Ubuntu) still needed for Mode A Docker services | Mode A compose stack |
+| #   | Action                                                                                                                    | Blocks               |
+| --- | ------------------------------------------------------------------------------------------------------------------------- | -------------------- |
+| X-1 | Decide whether to provision a dedicated Ubuntu host/VM for the AgentVerse pilot                                           | Mode B entirely      |
+| X-2 | If yes: confirm 16-32 GB RAM + ZFS-capable disk + Tailscale account, then run the installer from the AgentVerse-OS README | pilot start          |
+| X-3 | C-016 (Docker Desktop → WSL Integration → Ubuntu) still needed for Mode A Docker services                                 | Mode A compose stack |
 
 Until X-1 is answered, Mode A is the only active mode and the install attempt is closed as
 **documented failure — by design, not by accident**.
 
 ## 6. Second attempt (2026-12-18)
+
 Constraints: no kernel modules, no Windows system-setting changes, no root-level installs on the shared dev distro.
 
 Re-probe (inside WSL, kernel `6.6.87.2-microsoft-standard-WSL2`, Ubuntu 24.04.4):

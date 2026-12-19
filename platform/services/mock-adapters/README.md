@@ -45,12 +45,12 @@ npm run start --workspace=@ultra-ai/mock-adapters
 
 ## Endpoints
 
-| Method | Path                      | Description                              |
-| ------ | ------------------------- | ---------------------------------------- |
-| GET    | `/health`                 | Service-level health + list of adapters  |
-| GET    | `/adapters`               | Adapter catalog (ids, names, types)      |
-| GET    | `/adapters/:id/health`    | Per-adapter health (status, uptime)      |
-| GET    | `/adapters/:id/status`    | Per-adapter rich status (live metrics)   |
+| Method | Path                   | Description                             |
+| ------ | ---------------------- | --------------------------------------- |
+| GET    | `/health`              | Service-level health + list of adapters |
+| GET    | `/adapters`            | Adapter catalog (ids, names, types)     |
+| GET    | `/adapters/:id/health` | Per-adapter health (status, uptime)     |
+| GET    | `/adapters/:id/status` | Per-adapter rich status (live metrics)  |
 
 Each adapter rotates through `running` / `busy` / `degraded` and reports
 growing uptime and request counts, so the integration layer sees honest,

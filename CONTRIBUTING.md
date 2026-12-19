@@ -19,7 +19,6 @@
 ╚══════════════════════════════════════════════════════════════════════════╝
 -->
 
-
 # Contributing to Ultra AI Platform
 
 First off, thank you for considering contributing to Ultra AI Platform! It's people like you that make this platform such a great tool.
@@ -34,29 +33,29 @@ This project and everyone participating in it is governed by our Code of Conduct
 
 Before creating bug reports, please check the existing issues as you might find out that you don't need to create one. When you are creating a bug report, please include as many details as possible:
 
-* **Use a clear and descriptive title**
-* **Describe the exact steps to reproduce the problem**
-* **Provide specific examples to demonstrate the steps**
-* **Describe the behavior you observed and what behavior you expected**
-* **Include screenshots if applicable**
-* **Include your environment details** (OS, Node version, etc.)
+- **Use a clear and descriptive title**
+- **Describe the exact steps to reproduce the problem**
+- **Provide specific examples to demonstrate the steps**
+- **Describe the behavior you observed and what behavior you expected**
+- **Include screenshots if applicable**
+- **Include your environment details** (OS, Node version, etc.)
 
 ### Suggesting Enhancements
 
 Enhancement suggestions are tracked as GitHub issues. When creating an enhancement suggestion, please include:
 
-* **Use a clear and descriptive title**
-* **Provide a detailed description of the suggested enhancement**
-* **Explain why this enhancement would be useful**
-* **List any examples of how it might work**
+- **Use a clear and descriptive title**
+- **Provide a detailed description of the suggested enhancement**
+- **Explain why this enhancement would be useful**
+- **List any examples of how it might work**
 
 ### Pull Requests
 
-* Fill in the required template
-* Follow the TypeScript/JavaScript style guide
-* Include appropriate test coverage
-* Update documentation as needed
-* End all files with a newline
+- Fill in the required template
+- Follow the TypeScript/JavaScript style guide
+- Include appropriate test coverage
+- Update documentation as needed
+- End all files with a newline
 
 ## 💻 Development Process
 
@@ -98,11 +97,11 @@ npm run dev
 
 ### 4. Make Your Changes
 
-* Write clear, concise commit messages
-* Follow the commit message convention (see below)
-* Add tests for new features
-* Ensure all tests pass
-* Update documentation if needed
+- Write clear, concise commit messages
+- Follow the commit message convention (see below)
+- Add tests for new features
+- Ensure all tests pass
+- Update documentation if needed
 
 ### 5. Commit Your Changes
 
@@ -119,6 +118,7 @@ git commit -m "test(api): add tests for user endpoints"
 ```
 
 **Types:**
+
 - `feat`: A new feature
 - `fix`: A bug fix
 - `docs`: Documentation changes
@@ -131,6 +131,7 @@ git commit -m "test(api): add tests for user endpoints"
 - `ci`: CI/CD changes
 
 **Scopes:**
+
 - `ai`, `api`, `ui`, `distributed`, `blockchain`, `p2p`, `auth`, `db`, `security`, `core`, `backend`, `frontend`, `docs`, `deps`
 
 ### 6. Push and Create Pull Request
@@ -162,20 +163,20 @@ npm test -- path/to/test/file.test.ts
 
 ### Writing Tests
 
-* Write tests for all new features
-* Maintain or improve code coverage
-* Use descriptive test names
-* Follow the AAA pattern (Arrange, Act, Assert)
+- Write tests for all new features
+- Maintain or improve code coverage
+- Use descriptive test names
+- Follow the AAA pattern (Arrange, Act, Assert)
 
 ```typescript
 describe('Feature Name', () => {
   it('should do something specific', () => {
     // Arrange
     const input = 'test';
-    
+
     // Act
     const result = someFunction(input);
-    
+
     // Assert
     expect(result).toBe('expected');
   });
@@ -186,13 +187,13 @@ describe('Feature Name', () => {
 
 ### TypeScript/JavaScript
 
-* Use TypeScript for all new code
-* Follow the ESLint configuration
-* Use meaningful variable names
-* Write self-documenting code
-* Add comments for complex logic
-* Prefer async/await over promises
-* Use const by default, let when necessary, never var
+- Use TypeScript for all new code
+- Follow the ESLint configuration
+- Use meaningful variable names
+- Write self-documenting code
+- Add comments for complex logic
+- Prefer async/await over promises
+- Use const by default, let when necessary, never var
 
 ### Code Organization
 
@@ -223,13 +224,13 @@ function helperFunction() {
 
 ### Documentation
 
-* Use JSDoc for public APIs
-* Include examples in documentation
-* Keep README up to date
-* Document complex algorithms
-* Add inline comments for tricky code
+- Use JSDoc for public APIs
+- Include examples in documentation
+- Keep README up to date
+- Document complex algorithms
+- Add inline comments for tricky code
 
-```typescript
+````typescript
 /**
  * Processes a user request and returns the result
  * @param request - The user request object
@@ -247,15 +248,15 @@ async function processRequest(
 ): Promise<Result> {
   // Implementation
 }
-```
+````
 
 ## 🔒 Security
 
-* Never commit sensitive data (keys, passwords, tokens)
-* Use environment variables for configuration
-* Report security vulnerabilities privately
-* Follow security best practices
-* Keep dependencies up to date
+- Never commit sensitive data (keys, passwords, tokens)
+- Use environment variables for configuration
+- Report security vulnerabilities privately
+- Follow security best practices
+- Keep dependencies up to date
 
 ## 📋 Pull Request Checklist
 
@@ -274,9 +275,10 @@ Before submitting your PR, make sure:
 ## 📞 Questions?
 
 Feel free to ask questions by:
-* Opening a GitHub Discussion
-* Joining our Discord server (link in README)
-* Emailing us at dev@ucubetech.com
+
+- Opening a GitHub Discussion
+- Joining our Discord server (link in README)
+- Emailing us at dev@ucubetech.com
 
 ## 📄 License
 

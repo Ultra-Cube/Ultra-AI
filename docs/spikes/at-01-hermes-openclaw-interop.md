@@ -14,17 +14,17 @@ Start: `setsid nohup ~/.local/bin/hermes serve --port 9119 --host 127.0.0.1 --sk
 
 ## Results
 
-| Probe | Result |
-|---|---|
-| `GET :9119/api/health` | 200 `{"ok":true,"version":"0.23.1","auth_required":false}` |
-| `GET :9119/api/status` | 200 (version, config version) |
-| `GET :9119/api/models`, `/api/sessions` without token | 401 |
-| `GET :9119/v1/models`, `/health` | 404 (headless backend; use `hermes dashboard` or `hermes-openai-bridge` for OpenAI shape) |
-| WebSocket upgrade `:9119/ws`, `/rpc` without token | 403 |
-| WebSocket upgrade `:9119/api/ws?token=<session token>` | 101 (accepted) |
-| `GET :18789/health` (OpenClaw) | 200 `{"ok":true,"status":"live"}` |
-| WebSocket upgrade `:18789/`, `/ws`, `/gateway` | 101 (accepted) |
-| TCP OpenClaw host to :9119, Hermes host to :18789 | both reachable |
+| Probe                                                  | Result                                                                                    |
+| ------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
+| `GET :9119/api/health`                                 | 200 `{"ok":true,"version":"0.23.1","auth_required":false}`                                |
+| `GET :9119/api/status`                                 | 200 (version, config version)                                                             |
+| `GET :9119/api/models`, `/api/sessions` without token  | 401                                                                                       |
+| `GET :9119/v1/models`, `/health`                       | 404 (headless backend; use `hermes dashboard` or `hermes-openai-bridge` for OpenAI shape) |
+| WebSocket upgrade `:9119/ws`, `/rpc` without token     | 403                                                                                       |
+| WebSocket upgrade `:9119/api/ws?token=<session token>` | 101 (accepted)                                                                            |
+| `GET :18789/health` (OpenClaw)                         | 200 `{"ok":true,"status":"live"}`                                                         |
+| WebSocket upgrade `:18789/`, `/ws`, `/gateway`         | 101 (accepted)                                                                            |
+| TCP OpenClaw host to :9119, Hermes host to :18789      | both reachable                                                                            |
 
 The Hermes session token is embedded in the HTML served at `GET :9119/`
 (`window.__HERMES_SESSION_TOKEN__`, 43 characters).
@@ -116,12 +116,12 @@ Docs: `external-integrations/AI-assistant_openclaw/docs/gateway/protocol.md`; sc
 
 ### Verdict per direction
 
-| Direction | Verdict |
-|---|---|
-| Client to Hermes (JSON-RPC over `/api/ws`) | Verified: 4 calls answered, `gateway.ready` event received. |
-| Client to OpenClaw (`connect` + `health`/`status`) | Verified with the gateway token, no pairing. |
-| OpenClaw uses Hermes as backend | Possible by config only, over Hermes' OpenAI-compatible API server (not `/api/ws`). Not applied, not tested end to end. |
-| Hermes uses OpenClaw as backend | Possible by config only, over OpenClaw's OpenAI-compatible HTTP endpoint. Not applied, not tested end to end. |
+| Direction                                          | Verdict                                                                                                                 |
+| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Client to Hermes (JSON-RPC over `/api/ws`)         | Verified: 4 calls answered, `gateway.ready` event received.                                                             |
+| Client to OpenClaw (`connect` + `health`/`status`) | Verified with the gateway token, no pairing.                                                                            |
+| OpenClaw uses Hermes as backend                    | Possible by config only, over Hermes' OpenAI-compatible API server (not `/api/ws`). Not applied, not tested end to end. |
+| Hermes uses OpenClaw as backend                    | Possible by config only, over OpenClaw's OpenAI-compatible HTTP endpoint. Not applied, not tested end to end.           |
 
 There is no native Hermes-to-OpenClaw message bridge over the two WebSocket protocols. They are different
 protocols (JSON-RPC 2.0 vs `req/res/event` frames), so direct WS interop would need an adapter in code, which
@@ -133,6 +133,7 @@ started by the Hermes gateway process, not by `hermes serve`.
 ### Config needed for wiring (not applied)
 
 OpenClaw to Hermes (Hermes as a model provider for OpenClaw):
+
 1. Run the Hermes gateway with the `api_server` platform enabled and `API_SERVER_KEY` set in `~/.hermes/.env`
    (`API_SERVER_PORT` optional, default 8642). It serves `/v1/chat/completions`, `/v1/responses`, `/v1/models`.
 2. In `~/.openclaw/openclaw.json` add a custom provider (format per `docs/gateway/local-models.md:150`):
@@ -141,6 +142,7 @@ OpenClaw to Hermes (Hermes as a model provider for OpenClaw):
    Caveat: the Hermes agent runs its own tools, so OpenClaw would see Hermes as a plain chat model.
 
 Hermes to OpenClaw (OpenClaw as a custom OpenAI endpoint for Hermes):
+
 1. In OpenClaw: `gateway.http.endpoints.chatCompletions.enabled: true` (`docs/gateway/openai-http-api.md:99`).
    Bearer auth uses the existing `gateway.auth.token`. This endpoint grants full operator access; keep it on loopback.
 2. In `~/.hermes/config.yaml`: `model: { provider: "custom", base_url: "http://127.0.0.1:18789/v1", default: "openclaw" }`
@@ -153,6 +155,7 @@ The OpenClaw `/v1/models` request returned 200 without credentials in a quick pr
 The generated `brain-stack/agents/profiles/openclaw/*.json` use a custom schema (`ultra-ai/openclaw-agent@1`)
 that OpenClaw does not read. Verified-correct values the generator can keep: gateway WS URL
 `ws://127.0.0.1:18789` and health URL `http://127.0.0.1:18789/health`. Fields to change or document:
+
 - `gateway.url`: keep, but add `protocol: 4` and `auth: { mode: "token", tokenEnv: "OPENCLAW_GATEWAY_TOKEN" }`
   (never write the token into the file).
 - `hermes.url: "http://127.0.0.1:9119"` is the `hermes serve` dashboard/RPC origin; the JSON-RPC endpoint is

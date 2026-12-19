@@ -28,6 +28,7 @@ This guide covers the complete deployment strategy for the Ultra AI Platform acr
 ## Infrastructure Overview
 
 ### System Architecture
+
 ```
 ┌─────────────────────────────────────────────────────────────────┐
 │                     Client/Load Balancer                         │
@@ -57,15 +58,17 @@ This guide covers the complete deployment strategy for the Ultra AI Platform acr
 ## Deployment Environments
 
 ### 1. Development Environment
+
 - **Deployment Platform**: Docker Compose (Local)
 - **Database**: SQLite in-memory + PostgreSQL dev instance
-- **Features Enabled**: 
+- **Features Enabled**:
   - Hot module reloading
   - Debug logging
   - Test data seeding
   - Mock Ethereum (Ganache)
 
 ### 2. Staging Environment
+
 - **Deployment Platform**: Kubernetes (AWS EKS / GCP GKE)
 - **Database**: PostgreSQL RDS (dev tier)
 - **Features Enabled**:
@@ -76,6 +79,7 @@ This guide covers the complete deployment strategy for the Ultra AI Platform acr
   - 2 replicas for services
 
 ### 3. Production Environment
+
 - **Deployment Platform**: Kubernetes (AWS EKS or GCP GKE)
 - **Database**: PostgreSQL RDS (Multi-AZ, backup enabled)
 - **Features Enabled**:
@@ -89,6 +93,7 @@ This guide covers the complete deployment strategy for the Ultra AI Platform acr
 ## Deployment Checklist
 
 ### Pre-Deployment Validation
+
 - [ ] All tests passing (npm run test)
 - [ ] TypeScript type checks passing (npm run type-check)
 - [ ] Security audit completed
@@ -98,6 +103,7 @@ This guide covers the complete deployment strategy for the Ultra AI Platform acr
 - [ ] Documentation updated
 
 ### Infrastructure Setup
+
 - [ ] Kubernetes cluster provisioned
 - [ ] PostgreSQL database created with backups
 - [ ] Redis cluster configured
@@ -108,6 +114,7 @@ This guide covers the complete deployment strategy for the Ultra AI Platform acr
 - [ ] Logging stack deployed (ELK/Loki)
 
 ### Application Deployment
+
 - [ ] Docker images built and pushed
 - [ ] Kubernetes manifests applied
 - [ ] Secrets (API keys, DB creds) configured
@@ -119,6 +126,7 @@ This guide covers the complete deployment strategy for the Ultra AI Platform acr
 ## Deployment Commands
 
 ### Build & Push Docker Images
+
 ```bash
 # Build images
 docker build -t ultra-ai/api:latest -f platform/backend/core-api/Dockerfile .
@@ -132,6 +140,7 @@ docker push ultra-ai/distributed:latest
 ```
 
 ### Kubernetes Deployment
+
 ```bash
 # Create namespace
 kubectl create namespace ultra-ai
@@ -156,6 +165,7 @@ kubectl logs deployment/api -n ultra-ai
 ```
 
 ### Database Migration
+
 ```bash
 # Run pending migrations
 npm run db:migrate
@@ -170,6 +180,7 @@ pg_dump <db-url> > backup-$(date +%Y%m%d).sql
 ## Monitoring & Observability
 
 ### Key Metrics
+
 - **API**:
   - Response time (p50, p95, p99)
   - Error rate (4xx, 5xx)
@@ -189,6 +200,7 @@ pg_dump <db-url> > backup-$(date +%Y%m%d).sql
   - Smart contract calls
 
 ### Alert Thresholds
+
 - API response time > 500ms: WARNING
 - API error rate > 1%: CRITICAL
 - Database CPU > 80%: WARNING
@@ -196,6 +208,7 @@ pg_dump <db-url> > backup-$(date +%Y%m%d).sql
 - Task failure rate > 5%: WARNING
 
 ### Log Aggregation
+
 - Collect logs from all pods
 - Index by timestamp, service, environment
 - Retention: 30 days (prod), 7 days (staging)
@@ -204,6 +217,7 @@ pg_dump <db-url> > backup-$(date +%Y%m%d).sql
 ## Disaster Recovery
 
 ### Backup Strategy
+
 - **Database**: Daily automated backups
   - Retention: 30 days
   - Cross-region replication
@@ -214,12 +228,13 @@ pg_dump <db-url> > backup-$(date +%Y%m%d).sql
   - Secrets managed by sealed-secrets
   - Rollback capable within 5 minutes
 
-- **Blockchain Data**: 
+- **Blockchain Data**:
   - Synced from IPFS nodes
   - Local backups before migrations
   - Immutable transaction history
 
 ### Recovery Procedures
+
 **RTO (Recovery Time Objective)**: < 30 minutes
 **RPO (Recovery Point Objective)**: < 5 minutes
 
@@ -244,19 +259,21 @@ pg_dump <db-url> > backup-$(date +%Y%m%d).sql
 ## Cost Optimization
 
 ### Estimated Monthly Costs (Production)
-| Component | Instance Type | Count | Est. Cost |
-|-----------|---------------|-------|-----------|
-| API Container (EKS) | t3.medium | 3 | $120 |
-| Web Container (EKS) | t3.small | 3 | $90 |
-| P2P Nodes (EKS) | m5.large | 5 | $400 |
-| PostgreSQL RDS | Multi-AZ db.t3.medium | 1 | $300 |
-| Redis Cache | cache.t3.micro | 1 | $40 |
-| MongoDB Atlas | M10 | 1 | $150 |
-| CDN/DDoS (CloudFlare) | Pro | 1 | $200 |
-| Storage (S3) | Standard | 1TB | $20 |
-| **Total Monthly** | | | **$1,320** |
+
+| Component             | Instance Type         | Count | Est. Cost  |
+| --------------------- | --------------------- | ----- | ---------- |
+| API Container (EKS)   | t3.medium             | 3     | $120       |
+| Web Container (EKS)   | t3.small              | 3     | $90        |
+| P2P Nodes (EKS)       | m5.large              | 5     | $400       |
+| PostgreSQL RDS        | Multi-AZ db.t3.medium | 1     | $300       |
+| Redis Cache           | cache.t3.micro        | 1     | $40        |
+| MongoDB Atlas         | M10                   | 1     | $150       |
+| CDN/DDoS (CloudFlare) | Pro                   | 1     | $200       |
+| Storage (S3)          | Standard              | 1TB   | $20        |
+| **Total Monthly**     |                       |       | **$1,320** |
 
 ### Cost Reduction Strategies
+
 - Use reserved instances for 30% discount
 - Implement auto-scaling for peak hours
 - Compress images and optimize assets
@@ -266,18 +283,21 @@ pg_dump <db-url> > backup-$(date +%Y%m%d).sql
 ## Security Considerations
 
 ### Network Security
+
 - WAF rules to block malicious traffic
 - DDoS protection (CloudFlare Argo Smart Routing)
 - VPC isolation between services
 - Encrypted inter-service communication
 
 ### Data Security
+
 - Encryption at rest (AES-256)
 - Encryption in transit (TLS 1.3)
 - Database encryption enabled
 - Regular security audits
 
 ### Access Control
+
 - MFA for admin/deployment access
 - RBAC for Kubernetes
 - Service accounts with minimal permissions
@@ -286,12 +306,14 @@ pg_dump <db-url> > backup-$(date +%Y%m%d).sql
 ## Performance Optimization
 
 ### Targets
+
 - API response time: < 200ms (p95)
 - Web page load: < 2s
 - Database queries: < 50ms
 - Distributed task processing: < 5s per 1MB
 
 ### Strategies
+
 - Database query optimization (indexes, caching)
 - Static asset caching (CloudFlare, S3)
 - API response compression (gzip)
@@ -301,6 +323,7 @@ pg_dump <db-url> > backup-$(date +%Y%m%d).sql
 ## Compliance & Auditing
 
 ### GDPR Compliance
+
 - [ ] Data processing agreements signed
 - [ ] Privacy policy published
 - [ ] Cookie consent implemented
@@ -309,6 +332,7 @@ pg_dump <db-url> > backup-$(date +%Y%m%d).sql
 - [ ] Audit logs retained 90 days
 
 ### Security Testing
+
 - [ ] Penetration testing (quarterly)
 - [ ] Vulnerability scanning (automated weekly)
 - [ ] OWASP Top 10 review
@@ -318,6 +342,7 @@ pg_dump <db-url> > backup-$(date +%Y%m%d).sql
 ## Rollback Procedure
 
 ### Automated Rollback
+
 ```bash
 # Check deployment history
 kubectl rollout history deployment/api -n ultra-ai
@@ -331,6 +356,7 @@ kubectl logs deployment/api -n ultra-ai
 ```
 
 ### Manual Rollback
+
 1. Identify last known good version
 2. Update image tag in manifest
 3. Apply manifest: `kubectl apply -f control/templates/kubernetes/deployment-api.yaml`
@@ -340,6 +366,7 @@ kubectl logs deployment/api -n ultra-ai
 ## Maintenance Windows
 
 ### Scheduled Maintenance
+
 - **Frequency**: 1st Sunday of month, 2:00 AM UTC
 - **Duration**: 1 hour
 - **Maintenance Operations**:
@@ -349,6 +376,7 @@ kubectl logs deployment/api -n ultra-ai
   - Performance optimization
 
 ### Communication
+
 - Announce 2 weeks in advance
 - Status page updates
 - Email notifications to users
@@ -365,11 +393,13 @@ kubectl logs deployment/api -n ultra-ai
 ## Support & Escalation
 
 ### On-Call Rotation
+
 - Engineering lead: Primary
 - Senior engineer: Secondary
 - On-call escalation tree defined
 
 ### Response Times
+
 - P1 (Critical outage): 15 minutes response
 - P2 (Major issue): 1 hour response
 - P3 (Minor issue): 4 hours response

@@ -74,7 +74,8 @@ export function parsePolicyRequest(input: unknown): {
   request?: PolicyRequest;
   error?: string;
 } {
-  if (!input || typeof input !== 'object') return { error: 'body must be an object' };
+  if (!input || typeof input !== 'object')
+    return { error: 'body must be an object' };
   const b = input as Record<string, unknown>;
   const s = b.subject as Record<string, unknown> | undefined;
   if (
@@ -165,7 +166,11 @@ export function evaluatePolicy(
         deny('model.known', `unknown model or family ${res}`);
         break;
       }
-      if (rule) note(`model-policy:${rule.id}`, `rule ${rule.id} applies to family ${family}`);
+      if (rule)
+        note(
+          `model-policy:${rule.id}`,
+          `rule ${rule.id} applies to family ${family}`
+        );
       if (
         entry &&
         ctx.policy.blockResearchOnly &&
@@ -183,8 +188,7 @@ export function evaluatePolicy(
       if (
         entry &&
         req.dataClass &&
-        (DATA_RANK[entry.dataClass ?? 'public'] ?? 0) <
-          DATA_RANK[req.dataClass]
+        (DATA_RANK[entry.dataClass ?? 'public'] ?? 0) < DATA_RANK[req.dataClass]
       )
         deny(
           'model-policy:dataClass',

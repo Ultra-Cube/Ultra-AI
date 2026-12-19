@@ -31,10 +31,14 @@ test('distribution health check reports healthy', async () => {
 
 test('each template has a valid template.json', () => {
   const tdir = path.join(dist, 'templates');
-  const names = fs.readdirSync(tdir).filter((n) => fs.statSync(path.join(tdir, n)).isDirectory());
+  const names = fs
+    .readdirSync(tdir)
+    .filter((n) => fs.statSync(path.join(tdir, n)).isDirectory());
   assert.ok(names.length >= 4);
   for (const n of names) {
-    const meta = JSON.parse(fs.readFileSync(path.join(tdir, n, 'template.json'), 'utf8'));
+    const meta = JSON.parse(
+      fs.readFileSync(path.join(tdir, n, 'template.json'), 'utf8')
+    );
     assert.strictEqual(meta.name, n);
     assert.ok(Array.isArray(meta.files));
   }

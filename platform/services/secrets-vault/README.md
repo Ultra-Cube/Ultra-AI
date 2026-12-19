@@ -33,10 +33,17 @@ provider on `set`, unions `list()` for `listKeys()` (used by redaction sweeps),
 and exposes `envFor(keys)` to build child-process env maps.
 
 ```ts
-import { SecretsVault, EnvProvider, FileProvider } from '@ultra-ai/secrets-vault';
+import {
+  SecretsVault,
+  EnvProvider,
+  FileProvider,
+} from '@ultra-ai/secrets-vault';
 
 const vault = new SecretsVault({
-  providers: [new FileProvider('/etc/ultra/secrets.env'), new EnvProvider('ULTRA_')],
+  providers: [
+    new FileProvider('/etc/ultra/secrets.env'),
+    new EnvProvider('ULTRA_'),
+  ],
 });
 const key = await vault.get('DEEPSEEK_API_KEY');
 ```

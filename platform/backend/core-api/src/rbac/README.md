@@ -30,6 +30,7 @@ The Ultra AI Platform implements a comprehensive Role-Based Access Control (RBAC
 The system defines four role levels with hierarchical permissions:
 
 ### 1. USER (Basic User)
+
 - **Level**: 1
 - **Permissions**:
   - Read and update own profile
@@ -39,6 +40,7 @@ The system defines four role levels with hierarchical permissions:
 - **Use Case**: Regular platform users
 
 ### 2. MODERATOR
+
 - **Level**: 2
 - **Permissions**: Inherits from USER, plus:
   - Read user information
@@ -47,6 +49,7 @@ The system defines four role levels with hierarchical permissions:
 - **Use Case**: Content moderation and community management
 
 ### 3. ADMIN (Administrator)
+
 - **Level**: 3
 - **Permissions**: Inherits from MODERATOR, plus:
   - Manage users (create, update, delete)
@@ -57,6 +60,7 @@ The system defines four role levels with hierarchical permissions:
 - **Use Case**: Platform administration and management
 
 ### 4. SUPER_ADMIN (Super Administrator)
+
 - **Level**: 4
 - **Permissions**: Inherits from ADMIN, plus:
   - Manage system settings
@@ -68,6 +72,7 @@ The system defines four role levels with hierarchical permissions:
 ## Permission System
 
 Permissions are defined by:
+
 - **Resource**: The entity being accessed (e.g., 'user', 'content', 'system')
 - **Action**: The operation being performed (create, read, update, delete, manage)
 
@@ -81,7 +86,8 @@ The `manage` action grants all CRUD (Create, Read, Update, Delete) permissions f
 import { requireRole, UserRole } from './rbac';
 
 // Only ADMINs and SUPER_ADMINs can access
-router.get('/admin/dashboard',
+router.get(
+  '/admin/dashboard',
   requireRole(UserRole.ADMIN, UserRole.SUPER_ADMIN),
   (req, res) => {
     // Handler code
@@ -95,12 +101,9 @@ router.get('/admin/dashboard',
 import { requirePermission } from './rbac';
 
 // Requires 'user' manage permission
-router.put('/users/:id',
-  requirePermission('user', 'manage'),
-  (req, res) => {
-    // Handler code
-  }
-);
+router.put('/users/:id', requirePermission('user', 'manage'), (req, res) => {
+  // Handler code
+});
 ```
 
 ### 3. Require Minimum Role Level
@@ -109,7 +112,8 @@ router.put('/users/:id',
 import { requireMinimumRole, UserRole } from './rbac';
 
 // Requires at least MODERATOR role (MODERATOR, ADMIN, or SUPER_ADMIN)
-router.get('/audit-logs',
+router.get(
+  '/audit-logs',
   requireMinimumRole(UserRole.MODERATOR),
   (req, res) => {
     // Handler code
@@ -123,7 +127,8 @@ router.get('/audit-logs',
 import { requireOwnerOrAdmin } from './rbac';
 
 // User can access their own profile, or ADMINs can access any profile
-router.get('/users/:userId/profile',
+router.get(
+  '/users/:userId/profile',
   requireOwnerOrAdmin('userId'),
   (req, res) => {
     // Handler code
@@ -184,6 +189,7 @@ model User {
 ## API Responses
 
 ### Unauthorized (401)
+
 User is not authenticated:
 
 ```json
@@ -194,6 +200,7 @@ User is not authenticated:
 ```
 
 ### Forbidden (403)
+
 User lacks required role:
 
 ```json
@@ -243,18 +250,23 @@ npm test -- rbac
 ## Best Practices
 
 ### 1. Principle of Least Privilege
+
 Assign users the minimum role required for their function.
 
 ### 2. Use Specific Permissions
+
 Prefer `requirePermission()` over `requireRole()` when checking for specific actions.
 
 ### 3. Protect All Sensitive Routes
+
 Always protect admin and sensitive routes with appropriate RBAC middleware.
 
 ### 4. Validate Target Roles
+
 When allowing role updates, use `canManageUser()` to validate the manager can modify the target role.
 
 ### 5. Document Protected Routes
+
 Clearly document which roles/permissions are required for each route.
 
 ## Migration
@@ -301,14 +313,16 @@ await prisma.user.update({
 ```typescript
 export function customPermissionCheck(user: User): boolean {
   // Custom logic
-  return hasPermission(user.role, 'resource', 'action') && 
-         additionalCondition();
+  return (
+    hasPermission(user.role, 'resource', 'action') && additionalCondition()
+  );
 }
 ```
 
 ## Examples
 
 See [admin.routes.ts](./routes/admin.routes.ts) for complete implementation examples including:
+
 - Dashboard access control
 - User management endpoints
 - System settings protection
@@ -353,6 +367,7 @@ See [admin.routes.ts](./routes/admin.routes.ts) for complete implementation exam
 ## Support
 
 For questions or issues with RBAC:
+
 - Check the test files for usage examples
 - Review [admin.routes.ts](./routes/admin.routes.ts) for implementation patterns
 - Contact the development team

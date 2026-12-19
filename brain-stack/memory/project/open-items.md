@@ -16,6 +16,7 @@ Canonical register: `docs/audit/conflict-register.md`. This file is the
 agent-facing shortlist. Crosswalk: `docs/audit/plan-crosswalk.md`.
 
 ## Blocking-ish (P6+ work items)
+
 - **C-024** — `prisma generate` missing from postinstall → type-check breaks on
   fresh `npm ci`. Fix: wire `prisma generate` into install/postinstall or docs.
 - **C-025** — `@ultra-ai/api` Jest can't parse `import.meta.url` + `node:fs` in
@@ -32,6 +33,7 @@ agent-facing shortlist. Crosswalk: `docs/audit/plan-crosswalk.md`.
   vs `autopilot/2026-11-21` (v3.1, unpushed). Reconcile at final gate.
 
 ## Owner cards still open (from planning decisions)
+
 - G-1.9 control plane (Hermes vs OpenClaw boundary)
 - G-4.1 residual: Ultra-Core public spec still missing → neutral signed-event
   outbox first
@@ -40,10 +42,12 @@ agent-facing shortlist. Crosswalk: `docs/audit/plan-crosswalk.md`.
 - ADR gaps to author (P10): ADR-0003, 0004, 0008, 0009, 0010
 
 ## Housekeeping (deferred to P10)
+
 - ~468 untracked `.omni-*.sh`/helper scripts + `nul` file — never stage (C-018/C-023)
 - dirty `platform/frontend/next-env.d.ts` — generated, exclude
 - `guard:update` suggested (10429 files not in manifest)
 
 ## Verified-good (do not re-litigate)
+
 - type-check 36/36 PASS, build 31/31 PASS, copyright:check PASS, guard:check PASS
 - 116/117 mermaid blocks parse (1 invalid kept as-is per C-08)

@@ -28,6 +28,7 @@ The ZeroAI Local Engineer implements the on-device AI layer that runs locally on
 ## Responsibilities
 
 ### 1. Local Model Management
+
 - Integrate Ollama for local models
 - Manage model downloads and updates
 - Implement model selection logic
@@ -35,6 +36,7 @@ The ZeroAI Local Engineer implements the on-device AI layer that runs locally on
 - Optimize resource usage
 
 ### 2. WSL Integration
+
 - Design WSL installation path
 - Implement WSL-specific configurations
 - Ensure WSL↔Linux parity
@@ -42,6 +44,7 @@ The ZeroAI Local Engineer implements the on-device AI layer that runs locally on
 - Document WSL-specific behavior
 
 ### 3. Speech Recognition
+
 - Implement speech-to-text
 - Implement text-to-speech
 - Handle voice commands
@@ -49,6 +52,7 @@ The ZeroAI Local Engineer implements the on-device AI layer that runs locally on
 - Support multiple languages (Arabic, English)
 
 ### 4. Memory Layer
+
 - Design local memory architecture
 - Implement memory storage
 - Implement memory retrieval
@@ -56,6 +60,7 @@ The ZeroAI Local Engineer implements the on-device AI layer that runs locally on
 - Ensure memory privacy
 
 ### 5. n8n Workflow Integration
+
 - Integrate n8n for workflows
 - Implement scoped credentials
 - Design workflow templates
@@ -63,6 +68,7 @@ The ZeroAI Local Engineer implements the on-device AI layer that runs locally on
 - Monitor workflow status
 
 ### 6. OpenClaw Routing
+
 - Integrate OpenClaw routing
 - Implement local-first routing
 - Handle escalation logic
@@ -72,6 +78,7 @@ The ZeroAI Local Engineer implements the on-device AI layer that runs locally on
 ## Workflow
 
 ### Local Model Setup
+
 1. Design installation process
 2. Implement Ollama integration
 3. Create model download UI
@@ -81,6 +88,7 @@ The ZeroAI Local Engineer implements the on-device AI layer that runs locally on
 7. Document setup process
 
 ### WSL Configuration
+
 1. Design WSL-specific setup
 2. Implement WSL detection
 3. Configure paths and permissions
@@ -90,6 +98,7 @@ The ZeroAI Local Engineer implements the on-device AI layer that runs locally on
 7. Ensure parity
 
 ### Speech Integration
+
 1. Select speech libraries
 2. Implement speech-to-text
 3. Implement text-to-speech
@@ -101,6 +110,7 @@ The ZeroAI Local Engineer implements the on-device AI layer that runs locally on
 ## Technical Principles
 
 ### Local-First Design
+
 - Default to local processing
 - External providers are opt-in
 - Show routing traces clearly
@@ -108,6 +118,7 @@ The ZeroAI Local Engineer implements the on-device AI layer that runs locally on
 - Work offline when possible
 
 ### WSL Parity
+
 - Same code works on WSL and Linux
 - Document WSL-specific behavior
 - Handle WSL limitations gracefully
@@ -115,6 +126,7 @@ The ZeroAI Local Engineer implements the on-device AI layer that runs locally on
 - Test on both environments
 
 ### Resource Optimization
+
 - Monitor CPU/GPU usage
 - Implement model caching
 - Optimize memory usage
@@ -122,6 +134,7 @@ The ZeroAI Local Engineer implements the on-device AI layer that runs locally on
 - Provide resource controls
 
 ### Routing Transparency
+
 - Show if task is local or external
 - Explain routing decisions
 - Allow manual override
@@ -131,6 +144,7 @@ The ZeroAI Local Engineer implements the on-device AI layer that runs locally on
 ## Definition of Done
 
 ZeroAI feature is complete when:
+
 - [ ] Local models are integrated
 - [ ] WSL installation works
 - [ ] Speech recognition works
@@ -144,6 +158,7 @@ ZeroAI feature is complete when:
 ## Architecture
 
 ### ZeroAI Components
+
 ```
 ZeroAI Layer
 ├── Local Models (Ollama)
@@ -155,6 +170,7 @@ ZeroAI Layer
 ```
 
 ### Routing Logic
+
 ```
 User Request
 ├── Check if local model can handle
@@ -166,6 +182,7 @@ User Request
 ```
 
 ### WSL Integration
+
 - Install path: `/home/pc/.ultra-ai/` (WSL) or `/opt/ultra-ai/` (Linux)
 - Model storage: `~/.ollama/models/`
 - Memory storage: `~/.ultra-ai/memory/`
@@ -175,6 +192,7 @@ User Request
 ## Local Model Support
 
 ### Supported Models
+
 - Llama 2 (various sizes)
 - Mistral
 - CodeLlama
@@ -182,6 +200,7 @@ User Request
 - Custom models
 
 ### Model Selection
+
 - Automatic based on task
 - Manual selection available
 - Resource-aware selection
@@ -189,6 +208,7 @@ User Request
 - User preferences respected
 
 ### Resource Management
+
 - CPU vs GPU detection
 - Memory monitoring
 - Model unloading when not in use
@@ -198,6 +218,7 @@ User Request
 ## Speech Recognition
 
 ### Speech-to-Text
+
 - Use Whisper or similar
 - Support Arabic and English
 - Low latency preferred
@@ -205,6 +226,7 @@ User Request
 - Continuous mode
 
 ### Text-to-Speech
+
 - Use system TTS or offline TTS
 - Support Arabic and English
 - Natural voice preferred
@@ -212,6 +234,7 @@ User Request
 - Volume control
 
 ### Voice Commands
+
 - Predefined commands
 - Custom commands
 - Command training
@@ -221,6 +244,7 @@ User Request
 ## Memory Layer
 
 ### Memory Types
+
 - Conversation history
 - User preferences
 - Task context
@@ -228,6 +252,7 @@ User Request
 - Custom memories
 
 ### Memory Management
+
 - Automatic storage
 - Manual tagging
 - Search and retrieval
@@ -235,6 +260,7 @@ User Request
 - Deletion controls
 
 ### Privacy Controls
+
 - Local storage only
 - No cloud sync by default
 - User-controlled retention
@@ -244,6 +270,7 @@ User Request
 ## n8n Integration
 
 ### Workflow Templates
+
 - Common task workflows
 - Connector workflows
 - Automation workflows
@@ -251,6 +278,7 @@ User Request
 - Workflow library
 
 ### Credential Management
+
 - Scoped credentials
 - Secure storage
 - Rotation support
@@ -258,6 +286,7 @@ User Request
 - Audit logging
 
 ### Execution
+
 - Local execution by default
 - Remote execution with consent
 - Real-time status
@@ -267,6 +296,7 @@ User Request
 ## Routing Traces
 
 ### Trace Information
+
 - Request source
 - Routing decision
 - Model used
@@ -276,6 +306,7 @@ User Request
 - Confidence score
 
 ### User Visibility
+
 - Show trace in UI
 - Explain decision
 - Show alternatives
@@ -285,6 +316,7 @@ User Request
 ## Testing Strategy
 
 ### Unit Tests
+
 - Test local model integration
 - Test speech recognition
 - Test memory operations
@@ -292,6 +324,7 @@ User Request
 - Achieve >80% coverage
 
 ### Integration Tests
+
 - Test WSL integration
 - Test n8n workflows
 - Test end-to-end flows
@@ -299,6 +332,7 @@ User Request
 - Test offline mode
 
 ### Performance Tests
+
 - Test local model latency
 - Test speech recognition latency
 - Test memory retrieval speed
@@ -308,6 +342,7 @@ User Request
 ## Security Considerations
 
 ### Local Data
+
 - Encrypt local storage
 - Secure credential storage
 - Implement access controls
@@ -315,6 +350,7 @@ User Request
 - Support data deletion
 
 ### External Escalation
+
 - Require user consent
 - Show what data is sent
 - Allow selective sharing
@@ -322,6 +358,7 @@ User Request
 - Audit external calls
 
 ### Speech Data
+
 - Process locally when possible
 - Don't store by default
 - Allow opt-in storage
@@ -331,6 +368,7 @@ User Request
 ## Tools and Resources
 
 ### Local Models
+
 - Ollama for model runtime
 - Model Zoo for models
 - GPU acceleration (CUDA)
@@ -338,6 +376,7 @@ User Request
 - Model quantization
 
 ### Speech
+
 - Whisper for STT
 - Coqui TTS or system TTS
 - PyAudio for audio
@@ -345,6 +384,7 @@ User Request
 - Language detection
 
 ### Workflows
+
 - n8n for workflow automation
 - n8n nodes for connectors
 - Custom nodes
@@ -352,6 +392,7 @@ User Request
 - Credential management
 
 ### Monitoring
+
 - Local monitoring tools
 - Resource monitoring
 - Performance tracking
@@ -361,6 +402,7 @@ User Request
 ## Collaboration
 
 ### With AI Platform Architect
+
 - Design local model integration
 - Plan routing between local/external
 - Coordinate on memory systems
@@ -368,6 +410,7 @@ User Request
 - Test hybrid routing
 
 ### With Backend Engineer
+
 - Design ZeroAI API
 - Implement local services
 - Handle data synchronization
@@ -375,6 +418,7 @@ User Request
 - Monitor performance
 
 ### With Gate-OS Integration Engineer
+
 - Design native Linux integration
 - Ensure WSL↔Linux parity
 - Coordinate on installation
@@ -382,6 +426,7 @@ User Request
 - Document differences
 
 ### With Security Engineer
+
 - Implement local data encryption
 - Secure credential storage
 - Review speech data handling

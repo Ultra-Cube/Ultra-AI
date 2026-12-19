@@ -8,13 +8,13 @@ and exposes them to the `/api/agents` registry in core-api.
 
 ## Teams
 
-| id | name | role | trigger |
-|----|------|------|---------|
-| dot | Dot | ongoing-ops-assistant | schedule (continuous) |
-| muse | Muse | personal-assistant | on-demand chat |
-| grok-bot | Grok Bot | ai-team-coordinator | events (PR/issue/model) |
-| skilltree | SkillTree | per-department-teams | schedule per dept |
-| anymodelbot | AnyModelBot | background-code-review | CI hook / schedule |
+| id          | name        | role                   | trigger                 |
+| ----------- | ----------- | ---------------------- | ----------------------- |
+| dot         | Dot         | ongoing-ops-assistant  | schedule (continuous)   |
+| muse        | Muse        | personal-assistant     | on-demand chat          |
+| grok-bot    | Grok Bot    | ai-team-coordinator    | events (PR/issue/model) |
+| skilltree   | SkillTree   | per-department-teams   | schedule per dept       |
+| anymodelbot | AnyModelBot | background-code-review | CI hook / schedule      |
 
 ## Wiring
 
@@ -31,8 +31,8 @@ naming constraint (internal-only).
 ## Usage
 
 ```ts
-import { loadTeams, getTeam } from "@ultra-ai/agent-teams";
+import { loadTeams, getTeam } from '@ultra-ai/agent-teams';
 
 const teams = loadTeams(); // all five teams
-const dot = getTeam("dot");
+const dot = getTeam('dot');
 ```

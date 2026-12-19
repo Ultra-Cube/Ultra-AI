@@ -30,6 +30,7 @@ Infrastructure code defines how Ultra AI is deployed and run in production. This
 ## Docker Guidelines
 
 ### Dockerfile Best Practices
+
 - Use multi-stage builds
 - Use minimal base images (alpine or distroless)
 - Copy package files before dependencies for caching
@@ -38,6 +39,7 @@ Infrastructure code defines how Ultra AI is deployed and run in production. This
 - Use specific version tags (not `latest`)
 
 ### Docker Compose
+
 - Define all services in one file
 - Use environment variables for configuration
 - Define networks for service isolation
@@ -46,6 +48,7 @@ Infrastructure code defines how Ultra AI is deployed and run in production. This
 - Configure logging
 
 ### Security
+
 - Scan images for vulnerabilities
 - Don't include secrets in images
 - Use read-only filesystems where possible
@@ -55,12 +58,14 @@ Infrastructure code defines how Ultra AI is deployed and run in production. This
 ## Kubernetes Guidelines
 
 ### Namespace & Labels
+
 - Use dedicated namespace: `ultra-ai`
 - Apply consistent labels to all resources
 - Use annotations for metadata
 - Follow naming conventions
 
 ### Deployments
+
 - Use rolling updates
 - Set resource requests and limits
 - Configure liveness and readiness probes
@@ -68,6 +73,7 @@ Infrastructure code defines how Ultra AI is deployed and run in production. This
 - Set replica counts appropriately
 
 ### Services
+
 - Use ClusterIP for internal services
 - Use LoadBalancer or Ingress for external access
 - Define service accounts
@@ -75,6 +81,7 @@ Infrastructure code defines how Ultra AI is deployed and run in production. This
 - Configure session affinity
 
 ### ConfigMaps & Secrets
+
 - Store configuration in ConfigMaps
 - Store secrets in Kubernetes Secrets
 - Use secret versioning
@@ -82,6 +89,7 @@ Infrastructure code defines how Ultra AI is deployed and run in production. This
 - Encrypt secrets at rest
 
 ### Storage
+
 - Use PersistentVolumeClaims for databases
 - Use appropriate storage classes
 - Set size limits
@@ -89,6 +97,7 @@ Infrastructure code defines how Ultra AI is deployed and run in production. This
 - Use read-only volumes where possible
 
 ### Security
+
 - Use NetworkPolicies to restrict traffic
 - Use PodSecurityPolicies or Pod Security Standards
 - Run containers as non-root
@@ -96,6 +105,7 @@ Infrastructure code defines how Ultra AI is deployed and run in production. This
 - Implement RBAC
 
 ### Monitoring
+
 - Expose metrics endpoints
 - Use Prometheus for metrics collection
 - Configure Grafana dashboards
@@ -105,6 +115,7 @@ Infrastructure code defines how Ultra AI is deployed and run in production. This
 ## Infrastructure as Code
 
 ### Terraform (if used)
+
 - Use modules for reusability
 - Store state remotely
 - Use variables for configuration
@@ -112,6 +123,7 @@ Infrastructure code defines how Ultra AI is deployed and run in production. This
 - Document dependencies
 
 ### Ansible (if used)
+
 - Use idempotent playbooks
 - Use roles for organization
 - Implement error handling
@@ -121,6 +133,7 @@ Infrastructure code defines how Ultra AI is deployed and run in production. This
 ## CI/CD Integration
 
 ### Build Pipeline
+
 - Build Docker images on commit
 - Run security scans
 - Run tests in containers
@@ -128,6 +141,7 @@ Infrastructure code defines how Ultra AI is deployed and run in production. This
 - Push to registry
 
 ### Deployment Pipeline
+
 - Use feature branches for testing
 - Use main branch for staging
 - Use tags for production
@@ -137,18 +151,21 @@ Infrastructure code defines how Ultra AI is deployed and run in production. This
 ## Environment Configuration
 
 ### Development
+
 - Use Docker Compose for local development
 - Hot-reload where possible
 - Use local databases
 - Debug-friendly configuration
 
 ### Staging
+
 - Mirror production environment
 - Use test data
 - Enable detailed logging
 - Run integration tests
 
 ### Production
+
 - Hardened configuration
 - Minimal logging (for performance)
 - Use managed services where possible
@@ -158,6 +175,7 @@ Infrastructure code defines how Ultra AI is deployed and run in production. This
 ## Disaster Recovery
 
 ### Backups
+
 - Automated database backups
 - Backup configuration
 - Test restore procedures
@@ -165,6 +183,7 @@ Infrastructure code defines how Ultra AI is deployed and run in production. This
 - Document recovery procedures
 
 ### High Availability
+
 - Multi-region deployment
 - Load balancing
 - Failover procedures
@@ -174,6 +193,7 @@ Infrastructure code defines how Ultra AI is deployed and run in production. This
 ## Documentation
 
 ### Infrastructure Docs
+
 - Document architecture decisions
 - Provide deployment guides
 - Document configuration options
@@ -181,6 +201,7 @@ Infrastructure code defines how Ultra AI is deployed and run in production. This
 - Keep diagrams up to date
 
 ### Runbooks
+
 - Document common procedures
 - Include incident response procedures
 - Document escalation paths

@@ -129,7 +129,9 @@ export default function CustomersPage() {
   const [clientDraft, setClientDraft] = useState<Client | null>(null);
 
   // 'server' = persisted in core-api (/customers); 'local' = browser-only fallback.
-  const [storage, setStorage] = useState<'loading' | 'server' | 'local'>('loading');
+  const [storage, setStorage] = useState<'loading' | 'server' | 'local'>(
+    'loading'
+  );
 
   useEffect(() => {
     let cancelled = false;
@@ -233,9 +235,12 @@ export default function CustomersPage() {
   };
 
   const deleteClient = (id: string) => {
-    if (!window.confirm('Delete this client? Its teams will be unassigned.')) return;
+    if (!window.confirm('Delete this client? Its teams will be unassigned.'))
+      return;
     setClients((prev) => prev.filter((c) => c.id !== id));
-    setTeams((prev) => prev.map((t) => (t.client === id ? { ...t, client: '' } : t)));
+    setTeams((prev) =>
+      prev.map((t) => (t.client === id ? { ...t, client: '' } : t))
+    );
   };
 
   const save = () => {
@@ -303,7 +308,11 @@ export default function CustomersPage() {
               : 'core-api unreachable: changes are kept in this browser only'
           }
         >
-          {storage === 'server' ? 'Saved on server' : storage === 'local' ? 'Browser only (offline)' : 'Loading…'}
+          {storage === 'server'
+            ? 'Saved on server'
+            : storage === 'local'
+              ? 'Browser only (offline)'
+              : 'Loading…'}
         </span>
       </header>
 
@@ -320,7 +329,10 @@ export default function CustomersPage() {
               <button
                 className="btn-link muted small"
                 onClick={() =>
-                  setClientDraft({ ...c, teams: teams.filter((t) => t.client === c.id).length })
+                  setClientDraft({
+                    ...c,
+                    teams: teams.filter((t) => t.client === c.id).length,
+                  })
                 }
               >
                 edit
@@ -543,9 +555,16 @@ export default function CustomersPage() {
       </div>
 
       {clientDraft && (
-        <div className="uai-modal-backdrop" onClick={() => setClientDraft(null)}>
+        <div
+          className="uai-modal-backdrop"
+          onClick={() => setClientDraft(null)}
+        >
           <div className="modal" onClick={(e) => e.stopPropagation()}>
-            <h3>{clients.some((c) => c.id === clientDraft.id) ? 'Edit Client' : 'New Client'}</h3>
+            <h3>
+              {clients.some((c) => c.id === clientDraft.id)
+                ? 'Edit Client'
+                : 'New Client'}
+            </h3>
             <label>
               Name
               <input

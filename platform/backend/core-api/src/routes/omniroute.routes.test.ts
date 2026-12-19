@@ -48,13 +48,18 @@ describe('omniroute routes', () => {
   });
 
   it('reads the key from the env file', () => {
-    expect(readOmniRouteKey(tmpRepo('FOO=1\nOMNIROUTE_API_KEY="sk-abc"\n'))).toBe('sk-abc');
+    expect(
+      readOmniRouteKey(tmpRepo('FOO=1\nOMNIROUTE_API_KEY="sk-abc"\n'))
+    ).toBe('sk-abc');
     expect(readOmniRouteKey(tmpRepo())).toBeNull();
   });
 
   it('returns 503 for /models when no key is configured', async () => {
     const app = Fastify();
-    await app.register(omniRouteRoutes, { repoRoot: tmpRepo(), fetchImpl: fakeFetch(() => new Response('{}')) });
+    await app.register(omniRouteRoutes, {
+      repoRoot: tmpRepo(),
+      fetchImpl: fakeFetch(() => new Response('{}')),
+    });
     const res = await app.inject({ method: 'GET', url: '/omniroute/models' });
     expect(res.statusCode).toBe(503);
   });
@@ -66,15 +71,25 @@ describe('omniroute routes', () => {
       repoRoot: tmpRepo('OMNIROUTE_API_KEY=sk-secret\n'),
       baseUrl: 'http://omni:20128',
       fetchImpl: fakeFetch((url, init) => {
-        auth = String((init?.headers as Record<string, string>)?.authorization ?? '');
+        auth = String(
+          (init?.headers as Record<string, string>)?.authorization ?? ''
+        );
         expect(url).toBe('http://omni:20128/v1/models');
-        return new Response(JSON.stringify({ data: [{ id: 'ollama/llama3.2:1b', owned_by: 'ollama' }, { x: 1 }] }));
+        return new Response(
+          JSON.stringify({
+            data: [{ id: 'ollama/llama3.2:1b', owned_by: 'ollama' }, { x: 1 }],
+          })
+        );
       }),
     });
     const res = await app.inject({ method: 'GET', url: '/omniroute/models' });
     expect(res.statusCode).toBe(200);
     expect(auth).toBe('Bearer sk-secret');
-    expect(res.json()).toEqual({ up: true, count: 1, models: [{ id: 'ollama/llama3.2:1b', owned_by: 'ollama' }] });
+    expect(res.json()).toEqual({
+      up: true,
+      count: 1,
+      models: [{ id: 'ollama/llama3.2:1b', owned_by: 'ollama' }],
+    });
     expect(res.body).not.toContain('sk-secret');
   });
 
@@ -88,6 +103,10 @@ describe('omniroute routes', () => {
       }),
     });
     const res = await app.inject({ method: 'GET', url: '/omniroute/health' });
-    expect(res.json()).toEqual({ up: false, status: 0, url: 'http://omni:20128' });
+    expect(res.json()).toEqual({
+      up: false,
+      status: 0,
+      url: 'http://omni:20128',
+    });
   });
 });

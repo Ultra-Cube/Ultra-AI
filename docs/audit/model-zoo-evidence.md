@@ -7,11 +7,11 @@
 model that cannot be used until its environment variable is set. The 8 families (llm, lcm, lam, moe,
 vlm, slm, mlm, sam) hold 18 candidates.
 
-| Tier | Candidates | Usable now |
-|---|---|---|
-| Local, Ollama runtime | llama3.2-1b, deepseek-r1-1.5b, phi-4-mini, bge-m3 | llama3.2-1b only (pulled on this host) |
-| Cloud API | deepseek-v3.2, kimi-k2, kimi-k3, claude-api, deepseek-v3.2-moe | none (no API keys set) |
-| Catalog only (`runtime: none`) | 9 entries (lcm, lam, moe, vlm, slm, mlm, sam families) | none; no runner on this host |
+| Tier                           | Candidates                                                     | Usable now                             |
+| ------------------------------ | -------------------------------------------------------------- | -------------------------------------- |
+| Local, Ollama runtime          | llama3.2-1b, deepseek-r1-1.5b, phi-4-mini, bge-m3              | llama3.2-1b only (pulled on this host) |
+| Cloud API                      | deepseek-v3.2, kimi-k2, kimi-k3, claude-api, deepseek-v3.2-moe | none (no API keys set)                 |
+| Catalog only (`runtime: none`) | 9 entries (lcm, lam, moe, vlm, slm, mlm, sam families)         | none; no runner on this host           |
 
 Kimi K2/K3 need `MOONSHOT_API_KEY` (owner item); local weights are about 1 TB. A model is `available`
 only when it can run: an Ollama tag that is pulled, or an API model whose key variable is set.

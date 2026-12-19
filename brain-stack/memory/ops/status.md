@@ -50,11 +50,11 @@
 - Work-dispatch package (this commit): @ultra-ai/work-dispatch at platform/services/work-dispatch implements ultra.work-dispatch.v1 — WorkDispatcher validates task/route, requires explicit confirmation for sensitive or requiresConfirmation tasks (awaiting-confirmation pending map), dispatches through injected DispatchExecutor ports (local/hermes/openhands/ultra-studio/customer/specialist-agent), reports execution.locality (local|escalated), keeps lifecycle trail (received/confirmation-required/confirmed/denied/dispatched/completed/failed), optional Ed25519 signature via injected signer (readiness-only, no chain features); 15/15 Jest tests; repo lint (17/17), type-check (21/21), test (37/37), build (19/19) green
 - Next: remaining roadmap items per `brain-stack/memory/ops/project-map.md` — work-dispatch core-api/bridge/UI wiring + real target executors (P1E), then P1B model gateway, P1D chat/automation hubs + ZeroAI adaptive UI, P1F Model Foundry, P2 desktop runtime
 - P1E completion (commits 710a5b4 + agent-network): desktop-bridge exposes dispatch.{submit,confirm,deny,trail,trailAll} + agents.{register,list,get} + bus.{publish,history} + delegate.check JSON-RPC; @ultra-ai/work-dispatch gained agent-network.ts (AgentRegistry, TaskBus, DelegationPolicy with approval/budget gates); bridge 12/12 tests green
-- P1B model gateway (commits through model-gateway wiring): @ultra-ai/model-gateway — DeepSeek/GLM/Kimi/Manus OpenAI-compatible adapters, quality/cost/latency routing, circuit breaker, metering; wired into desktop-bridge gateway.* methods + core-api /gateway routes + /gateway UI page
+- P1B model gateway (commits through model-gateway wiring): @ultra-ai/model-gateway — DeepSeek/GLM/Kimi/Manus OpenAI-compatible adapters, quality/cost/latency routing, circuit breaker, metering; wired into desktop-bridge gateway.\* methods + core-api /gateway routes + /gateway UI page
 - P1D chat/automation hubs + ZeroAI adaptive UI (commit 3998762): /chat and /automation pages, ZeroAI UI catalog/schema contract + AdaptiveRenderer, /zeroai/ui/{catalog,schema} core-api routes
 - P1C workflow engine (commit f4d6781): @ultra-ai/workflow-engine — unified WorkflowEngine port, sidecar probes, conformance suite (15/15 tests)
 - P1F model foundry (commits 2599c82 + ADR-001 2c768fd): @ultra-ai/model-foundry — dataset/recipe registries, licensing gates, model cards, Ollama GGUF bridge; distillation recipe blocked pending ToS sign-off (14/14 tests)
-- P2 desktop runtime (commits 8f606b1, 76760dc, 3ae8ae8, 73a35e9, 74b85dd): FirstRunWizard (hardware probe -> model suggestions -> engine opt-ins, persisted, 14/14 Jest tests); functional SystemTray + AutoUpdater with platform-adapter seams wired into DesktopUI (23/23 + 31/31 tests); package-desktop.mjs emits .desktop entry + install.sh/install.ps1 + CycloneDX 1.5 SBOM (22 components) + SHA256SUMS, install.sh executable in tarball; embedded OpenHands workspace — @ultra-ai/workspace zero-dep REST client (port 3300), bridge workspace.{health,list,get,open,close}, core-api /workspace/* proxies (503 offline), /workspace session-manager page + /api/workspace routes
+- P2 desktop runtime (commits 8f606b1, 76760dc, 3ae8ae8, 73a35e9, 74b85dd): FirstRunWizard (hardware probe -> model suggestions -> engine opt-ins, persisted, 14/14 Jest tests); functional SystemTray + AutoUpdater with platform-adapter seams wired into DesktopUI (23/23 + 31/31 tests); package-desktop.mjs emits .desktop entry + install.sh/install.ps1 + CycloneDX 1.5 SBOM (22 components) + SHA256SUMS, install.sh executable in tarball; embedded OpenHands workspace — @ultra-ai/workspace zero-dep REST client (port 3300), bridge workspace.{health,list,get,open,close}, core-api /workspace/\* proxies (503 offline), /workspace session-manager page + /api/workspace routes
 - Next: P2 remaining — Ultra Studio runtime surface, desktop E2E, RC+SBOM acceptance; then P3/P4 owner decisions per project-map.md
 - P2 desktop runtime cont. (commits 5fcb25c, fdb4558, 3531df9, 96ad119): engine-supervisor WSL2 runtime — manifests accept runtime:'wsl2' + wslCwd, Python sidecars launch via wsl.exe on Windows while other engines stay native (12/12 tests); package-desktop.mjs emits .deb (in-Node ar writer, no dpkg-deb dep) + THIRD-PARTY-NOTICES.txt + corrected .desktop Exec= installed path + install.sh/install.ps1; frontend /studio page embeds supervised openvscode-server (Ultra Studio, port 8443) with start/stop behind confirm; smoke-desktop.mjs E2E verifies tarballs/.deb/SBOM/notices/launchers — 34/34 checks green on v0.9.0-p2
 - P2 desktop runtime final (commit dc53b9d): package-desktop.mjs emits AppImage squashfs payload (mksquashfs used; appimagetool when present) + Inno Setup .iss script for Windows installer; smoke-desktop.mjs extended to 47 checks covering squashfs superblock, AppRun, .iss content — ALL CHECKS PASSED on v0.9.0-p2; .deb validated via dpkg-deb structure + ar/data/control inspection
@@ -64,6 +64,7 @@
 - Next: P1A-01 Hermes embed-mode spike on real Linux/WSL2/Windows hosts; P0 administrative items (backup tag, clean-sandbox verify) per owner; P3/P4 remain owner-gated.
 
 ## 2026-11-14 — P1A-01 spike attempted (BLOCKED: no Hermes binary)
+
 - Added `distribution/scripts/spike-hermes-embed.sh` — probes CLI/gateway/HTTP modes, emits markdown report.
 - Ran on WSL2 → `docs/spikes/hermes-embed-wsl2-2026-11-14.md`: **BLOCKED** — no `hermes`/`hermes-agent` on PATH in WSL2 or Windows user dirs.
 - P1A-01 stays open (`WORKING`); requires Hermes Agent installed on Linux/WSL2/Windows target hosts. No modes verified.
@@ -89,7 +90,7 @@
 - P4B-06/10/11 mock + contract tests: src/mock-server.ts implements the full contract (keys, ingest w/ signature+idempotency+207 partials, proofs, heads, credits T1-gated, registry, SSE callbacks); src/ultra-core-mock.test.ts 17 tests incl. failure injection (one-shot 503 retry, 250-event batch, tampered key, broken prev_hash); compose service ultra-core-mock :4100 + npm run core:mock / test:core-contract.
 - P4B-07 InboundReceiver (src/inbound-receiver.ts): ultra-core.callback.v1 intake — shape validation, Ed25519 verify vs publisher key registry, clock-skew window, callback_id/nonce dedupe, T2 blocked by G-4.2, dead-letter store (memory + optional JSONL), payloads never executed. 10 tests.
 - P4B-08 handler stubs (src/callback-handlers.ts): anchor.confirmed, credits.balance_changed, governance.policy_changed, registry.item_revoked, approval.decided + wildcard recorder. 4 tests.
-- Frontend: /chat is now the Open WebUI surface (thin Ultra AI bar + full-bleed iframe, honest offline fallback); studio/workspace rebuilt on unified uai-* classes; Tailwind pipeline enabled (postcss+tailwind configs committed in 6e83e8b); services page Start/Stop wired to real engine-supervisor ids via port matching.
+- Frontend: /chat is now the Open WebUI surface (thin Ultra AI bar + full-bleed iframe, honest offline fallback); studio/workspace rebuilt on unified uai-\* classes; Tailwind pipeline enabled (postcss+tailwind configs committed in 6e83e8b); services page Start/Stop wired to real engine-supervisor ids via port matching.
 - Bridge suite: 47/47 tests, tsc clean, eslint clean. Branch release/planning-study pushed through d47233a/6e83e8b.
 - Remaining P4B: P4B-09 CoreClient typed from OpenAPI, P4B-12 env/observability, P4B-13 E2E demo vs mock, P4B-14 evidence report, P4B-15 owner Question Card before first real call.
 
@@ -123,7 +124,6 @@
 - Commits this session: 98433f84, 4c6b9398, 8bcf9112, 200fc9ce on release/planning-study.
 - Still gated: QC-P4B-15 owner answer (first live Ultra-Core call + T1 enable); G-4.2 legal opinion (T2).
 
-
 ## 2026-11-19 (cont.4) — Owner decisions + P4B-13 completion + banner fix
 
 - Banner art fix (23595f9c): ART glyphs in apply-copyright.mjs were malformed (read as garbage/"VLAB"); replaced with proper big-font ULTRA letterforms; re-applied to all ~3,089 files; README verified.
@@ -134,7 +134,7 @@
 ## 2026-11-19 (cont.5) — Real browser verification + T2 design doc
 
 - Playwright MCP visual check EXECUTED (real browser, WSL IP): /chat loads (2 console errors = Open WebUI :8080 auth 401/403, external-service auth not page bug); /integrations fully functional — all connector cards render with live status (Grafana ONLINE 15ms/HTTP200, n8n/OmniRoute/Hermes OFFLINE), "2/9 services up" strip, API console + confirm notice present; sidebar complete (Chat/Build/Platform/System/External sections + collapse button).
-- REAL BUG FOUND+FIXED: /zeroai returned 500s — /api/zeroai/* proxied to :4000 (core-api) which was not running. Started platform/backend/core-api via tsx (health 200); page now renders live state, zero console errors. Note: core-api + next dev are dev-mode processes, not production services.
+- REAL BUG FOUND+FIXED: /zeroai returned 500s — /api/zeroai/\* proxied to :4000 (core-api) which was not running. Started platform/backend/core-api via tsx (health 200); page now renders live state, zero console errors. Note: core-api + next dev are dev-mode processes, not production services.
 - T2 design doc written per owner direction (design, no enable): docs/T2_VALUE_LAYER_DESIGN.md — contract surface draft, component mapping, 5 activation gates, explicit non-goals. G-4.2 remains CLOSED.
 - QC-P4B-15 recorded as ANSWERED (live approved); blocked only on Ultra-Core base URL + credentials supply.
 
@@ -155,7 +155,7 @@
 
 ## 2026-11-21 — Dense-card UI pass + auth/SSO + poller tests
 
-- Auth/SSO (ce467fb5): /login page + /api/auth/{login,logout,me} routes; webui-sso.ts now verifies real HS256 JWTs (jose) from ultra_session cookie or Bearer header against ULTRA_AI_JWT_SECRET; middleware injects trusted headers only post-verification; open-webui compose bound to 127.0.0.1 (middleware is the auth boundary for /webui/*).
+- Auth/SSO (ce467fb5): /login page + /api/auth/{login,logout,me} routes; webui-sso.ts now verifies real HS256 JWTs (jose) from ultra_session cookie or Bearer header against ULTRA_AI_JWT_SECRET; middleware injects trusted headers only post-verification; open-webui compose bound to 127.0.0.1 (middleware is the auth boundary for /webui/\*).
 - Dense-card pass (a99789e7): /models provider latency + capability badges; /workspace KPI strip (engines up, avg latency) + per-engine ms; /studio engine status strip with live up/down.
 - ingest-callbacks.test.ts extended to 5 cases: cursor persistence across poller restarts + wildcard listeners/handler-failure isolation. jest 5/5 PASS.
 - Verification: frontend tsc clean, eslint 0 errors (2 pre-existing any-warnings in models page), routes /dashboard /models /workspace /studio HTTP 200.

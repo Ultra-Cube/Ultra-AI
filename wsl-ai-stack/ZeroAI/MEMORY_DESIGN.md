@@ -55,4 +55,3 @@ Used for commands, failures, successful tool runs, and workflow history.
 
 Memory should be local-first and offline-capable.
 If a memory component needs the network, it should not become a hard dependency for core assistant behavior.
-

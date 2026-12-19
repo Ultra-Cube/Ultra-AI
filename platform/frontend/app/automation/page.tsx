@@ -77,7 +77,11 @@ const STEP_TYPES = [
   { value: 'set', label: 'Set / Transform', hint: 'Map fields between steps' },
   { value: 'if', label: 'IF / Switch', hint: 'Branch on a condition' },
   { value: 'shell', label: 'Shell Command', hint: 'Run a local command' },
-  { value: 'webhook-response', label: 'Webhook Response', hint: 'Reply to caller' },
+  {
+    value: 'webhook-response',
+    label: 'Webhook Response',
+    hint: 'Reply to caller',
+  },
   { value: 'n8n-node', label: 'n8n Node', hint: 'Raw n8n node passthrough' },
 ];
 
@@ -153,7 +157,10 @@ export default function AutomationHubPage() {
   const [localWorkflows, setLocalWorkflows] = useState<LocalWorkflow[]>([]);
   const [localSelected, setLocalSelected] = useState('');
   const [localInput, setLocalInput] = useState('{}');
-  const [localResult, setLocalResult] = useState<Record<string, unknown> | null>(null);
+  const [localResult, setLocalResult] = useState<Record<
+    string,
+    unknown
+  > | null>(null);
   const [localBusy, setLocalBusy] = useState(false);
   const [localError, setLocalError] = useState('');
 
@@ -161,7 +168,9 @@ export default function AutomationHubPage() {
     setLoading(true);
     setError('');
     try {
-      const res = await fetch('/api/n8n/workflows?limit=100', { cache: 'no-store' });
+      const res = await fetch('/api/n8n/workflows?limit=100', {
+        cache: 'no-store',
+      });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       setWorkflows(Array.isArray(data.workflows) ? data.workflows : []);
@@ -181,7 +190,9 @@ export default function AutomationHubPage() {
         const n8n = (d?.apps ?? d ?? []).find?.(
           (a: { id?: string }) => a.id === 'n8n'
         );
-        setN8nOnline(n8n ? n8n.status === 'online' || n8n.online === true : null);
+        setN8nOnline(
+          n8n ? n8n.status === 'online' || n8n.online === true : null
+        );
       })
       .catch(() => setN8nOnline(null));
     fetch('/api/zeroai/workflows', { cache: 'no-store' })
@@ -245,7 +256,9 @@ export default function AutomationHubPage() {
       try {
         JSON.parse(s.params || '{}');
       } catch {
-        return setFormError(`Step "${s.name || s.type}" has invalid JSON params`);
+        return setFormError(
+          `Step "${s.name || s.type}" has invalid JSON params`
+        );
       }
       if (!s.name.trim()) return setFormError('Every step needs a name');
       cleanSteps.push({ ...s, params: s.params.trim() || '{}' });
@@ -294,7 +307,11 @@ export default function AutomationHubPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(
           editing
-            ? { name: form.name.trim(), description: form.description.trim(), definition: { ...definition, type: 'n8n-flow' } }
+            ? {
+                name: form.name.trim(),
+                description: form.description.trim(),
+                definition: { ...definition, type: 'n8n-flow' },
+              }
             : {
                 tenantId: TENANT,
                 userId: USER,
@@ -318,9 +335,12 @@ export default function AutomationHubPage() {
   async function deleteWorkflow(w: N8nWorkflow) {
     if (!window.confirm(`Delete workflow "${w.name}"?`)) return;
     try {
-      const res = await fetch(`/api/n8n/workflows/${encodeURIComponent(w.id)}`, {
-        method: 'DELETE',
-      });
+      const res = await fetch(
+        `/api/n8n/workflows/${encodeURIComponent(w.id)}`,
+        {
+          method: 'DELETE',
+        }
+      );
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       await loadWorkflows();
     } catch (e) {
@@ -421,7 +441,8 @@ export default function AutomationHubPage() {
           <div>
             <h1 className="text-2xl font-bold">Automation Hub</h1>
             <p className="text-sm text-slate-400">
-              Build and run automations — backed by n8n and local ZeroAI workflows
+              Build and run automations — backed by n8n and local ZeroAI
+              workflows
             </p>
           </div>
           <div className="flex items-center gap-3">
@@ -434,7 +455,12 @@ export default function AutomationHubPage() {
                     : 'bg-slate-500/15 text-slate-300 border-slate-500/30'
               }`}
             >
-              n8n {n8nOnline === true ? 'online' : n8nOnline === false ? 'offline' : 'unknown'}
+              n8n{' '}
+              {n8nOnline === true
+                ? 'online'
+                : n8nOnline === false
+                  ? 'offline'
+                  : 'unknown'}
             </span>
             <div className="flex rounded-md border border-slate-700 overflow-hidden text-sm">
               <button
@@ -487,9 +513,9 @@ export default function AutomationHubPage() {
               <div className="rounded-lg border border-dashed border-slate-700 bg-slate-900/40 p-8 text-center">
                 <p className="text-slate-300 font-medium">No workflows yet</p>
                 <p className="text-sm text-slate-500 mt-1">
-                  Create your first automation — no code required. Add steps like
-                  HTTP requests, AI agent calls, or shell commands and connect them
-                  in order.
+                  Create your first automation — no code required. Add steps
+                  like HTTP requests, AI agent calls, or shell commands and
+                  connect them in order.
                 </p>
                 <button
                   onClick={openNew}
@@ -517,14 +543,20 @@ export default function AutomationHubPage() {
                           ) : null}
                         </div>
                         {w.description ? (
-                          <p className="text-sm text-slate-400 mt-1">{w.description}</p>
+                          <p className="text-sm text-slate-400 mt-1">
+                            {w.description}
+                          </p>
                         ) : null}
                         <p className="text-xs text-slate-500 mt-1">
                           {w.definition?.n8n?.steps
                             ? `${(w.definition.n8n.steps as unknown[]).length} step(s)`
                             : ''}
-                          {w.updatedAt ? ` · updated ${new Date(w.updatedAt).toLocaleString()}` : ''}
-                          {w.lastRunAt ? ` · last run ${new Date(w.lastRunAt).toLocaleString()}` : ''}
+                          {w.updatedAt
+                            ? ` · updated ${new Date(w.updatedAt).toLocaleString()}`
+                            : ''}
+                          {w.lastRunAt
+                            ? ` · last run ${new Date(w.lastRunAt).toLocaleString()}`
+                            : ''}
                         </p>
                       </div>
                       <div className="flex gap-2 shrink-0">
@@ -566,7 +598,9 @@ export default function AutomationHubPage() {
                           Recent executions
                         </p>
                         {executions.length === 0 ? (
-                          <p className="text-xs text-slate-500">No executions recorded.</p>
+                          <p className="text-xs text-slate-500">
+                            No executions recorded.
+                          </p>
                         ) : (
                           <ul className="space-y-1.5">
                             {executions.slice(0, 10).map((ex) => (
@@ -579,9 +613,13 @@ export default function AutomationHubPage() {
                                   {new Date(ex.startedAt).toLocaleString()}
                                 </span>
                                 {ex.error ? (
-                                  <span className="text-rose-400 truncate">{ex.error}</span>
+                                  <span className="text-rose-400 truncate">
+                                    {ex.error}
+                                  </span>
                                 ) : ex.output ? (
-                                  <span className="text-slate-400 truncate">{ex.output}</span>
+                                  <span className="text-slate-400 truncate">
+                                    {ex.output}
+                                  </span>
                                 ) : null}
                               </li>
                             ))}
@@ -599,7 +637,8 @@ export default function AutomationHubPage() {
           <div className="rounded-lg border border-slate-800 bg-slate-900/50 p-4 space-y-3 max-w-3xl">
             <h2 className="text-lg font-semibold">Local ZeroAI workflows</h2>
             <p className="text-sm text-slate-400">
-              Lightweight workflows executed by the ZeroAI runtime on this machine.
+              Lightweight workflows executed by the ZeroAI runtime on this
+              machine.
             </p>
             <label className="block text-sm">
               <span className="text-slate-400">Workflow</span>
@@ -633,7 +672,9 @@ export default function AutomationHubPage() {
             >
               {localBusy ? 'Running…' : 'Run workflow'}
             </button>
-            {localError ? <p className="text-sm text-rose-400">{localError}</p> : null}
+            {localError ? (
+              <p className="text-sm text-rose-400">{localError}</p>
+            ) : null}
             {localResult ? (
               <pre className="text-xs text-slate-300 overflow-auto rounded-md border border-slate-800 bg-slate-950/60 p-3">
                 {JSON.stringify(localResult, null, 2)}
@@ -657,7 +698,9 @@ export default function AutomationHubPage() {
                 onChange={(e) => setRunInput(e.target.value)}
               />
             </label>
-            {runError ? <p className="text-sm text-rose-400">{runError}</p> : null}
+            {runError ? (
+              <p className="text-sm text-rose-400">{runError}</p>
+            ) : null}
             {runResult ? (
               <div className="rounded-md border border-slate-800 bg-slate-950/60 p-3 text-xs space-y-1">
                 <div className="flex items-center gap-2">
@@ -667,7 +710,9 @@ export default function AutomationHubPage() {
                 {runResult.error ? (
                   <p className="text-rose-400">{runResult.error}</p>
                 ) : (
-                  <p className="text-slate-400 whitespace-pre-wrap">{runResult.output}</p>
+                  <p className="text-slate-400 whitespace-pre-wrap">
+                    {runResult.output}
+                  </p>
                 )}
               </div>
             ) : null}
@@ -713,7 +758,9 @@ export default function AutomationHubPage() {
                 <input
                   className="mt-1 w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-sm"
                   value={form.description}
-                  onChange={(e) => setForm({ ...form, description: e.target.value })}
+                  onChange={(e) =>
+                    setForm({ ...form, description: e.target.value })
+                  }
                 />
               </label>
               <label className="block text-sm">
@@ -721,7 +768,9 @@ export default function AutomationHubPage() {
                 <select
                   className="mt-1 w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-sm"
                   value={form.trigger}
-                  onChange={(e) => setForm({ ...form, trigger: e.target.value })}
+                  onChange={(e) =>
+                    setForm({ ...form, trigger: e.target.value })
+                  }
                 >
                   {TRIGGERS.map((t) => (
                     <option key={t.value} value={t.value}>
@@ -751,7 +800,8 @@ export default function AutomationHubPage() {
                     className="rounded-md border border-slate-700 bg-slate-950 px-2 py-1 text-xs"
                     value=""
                     onChange={(e) => {
-                      if (e.target.value) setSteps((p) => [...p, newStep(e.target.value)]);
+                      if (e.target.value)
+                        setSteps((p) => [...p, newStep(e.target.value)]);
                     }}
                   >
                     <option value="">+ Add step…</option>
@@ -773,7 +823,9 @@ export default function AutomationHubPage() {
                       className="rounded-md border border-slate-800 bg-slate-950/60 p-3 space-y-2"
                     >
                       <div className="flex items-center gap-2">
-                        <span className="text-xs text-slate-500 w-6">{i + 1}.</span>
+                        <span className="text-xs text-slate-500 w-6">
+                          {i + 1}.
+                        </span>
                         <span className="text-xs font-medium text-indigo-300 w-32 truncate">
                           {meta?.label ?? s.type}
                         </span>
@@ -781,7 +833,9 @@ export default function AutomationHubPage() {
                           className="flex-1 rounded-md border border-slate-700 bg-slate-900 px-2 py-1 text-sm"
                           placeholder="Step name"
                           value={s.name}
-                          onChange={(e) => updateStep(s.id, { name: e.target.value })}
+                          onChange={(e) =>
+                            updateStep(s.id, { name: e.target.value })
+                          }
                         />
                         <button
                           onClick={() => moveStep(s.id, -1)}
@@ -800,7 +854,9 @@ export default function AutomationHubPage() {
                           ↓
                         </button>
                         <button
-                          onClick={() => setSteps((p) => p.filter((x) => x.id !== s.id))}
+                          onClick={() =>
+                            setSteps((p) => p.filter((x) => x.id !== s.id))
+                          }
                           disabled={steps.length === 1}
                           className="text-rose-400 hover:text-rose-300 disabled:opacity-30 text-sm px-1"
                           title="Remove"
@@ -813,10 +869,14 @@ export default function AutomationHubPage() {
                         rows={2}
                         placeholder={`Params JSON — e.g. {"url":"https://api.example.com","method":"GET"}`}
                         value={s.params}
-                        onChange={(e) => updateStep(s.id, { params: e.target.value })}
+                        onChange={(e) =>
+                          updateStep(s.id, { params: e.target.value })
+                        }
                       />
                       {meta?.hint ? (
-                        <p className="text-[11px] text-slate-500">{meta.hint}</p>
+                        <p className="text-[11px] text-slate-500">
+                          {meta.hint}
+                        </p>
                       ) : null}
                     </div>
                   );
@@ -824,7 +884,9 @@ export default function AutomationHubPage() {
               </div>
             </div>
 
-            {formError ? <p className="text-sm text-rose-400">{formError}</p> : null}
+            {formError ? (
+              <p className="text-sm text-rose-400">{formError}</p>
+            ) : null}
 
             <div className="flex justify-end gap-2">
               <button
@@ -838,7 +900,11 @@ export default function AutomationHubPage() {
                 disabled={saving}
                 className="rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium hover:bg-indigo-500 disabled:opacity-50"
               >
-                {saving ? 'Saving…' : editing ? 'Save changes' : 'Create automation'}
+                {saving
+                  ? 'Saving…'
+                  : editing
+                    ? 'Save changes'
+                    : 'Create automation'}
               </button>
             </div>
           </div>

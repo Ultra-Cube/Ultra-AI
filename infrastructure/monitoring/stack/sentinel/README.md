@@ -57,15 +57,15 @@ curl http://127.0.0.1:9200/status
 
 ## Configuration (`sentinel.config.json`)
 
-| Key | Default | Meaning |
-|-----|---------|---------|
-| `pollIntervalMs` | 15000 | Poll cadence |
-| `timeoutMs` | 5000 | Per-check timeout |
-| `failThreshold` | 2 | Consecutive failures before DOWN |
-| `statusPort` | 9200 | Sentinel's own HTTP port |
-| `statusFile` | `status.json` | Snapshot output file |
-| `alertWebhook` | `null` | Alertmanager/Slack-compatible webhook URL |
-| `targets[]` | — | `{name, type: "http"\|"tcp", url\|host+port, expectStatus?}` |
+| Key              | Default       | Meaning                                                      |
+| ---------------- | ------------- | ------------------------------------------------------------ |
+| `pollIntervalMs` | 15000         | Poll cadence                                                 |
+| `timeoutMs`      | 5000          | Per-check timeout                                            |
+| `failThreshold`  | 2             | Consecutive failures before DOWN                             |
+| `statusPort`     | 9200          | Sentinel's own HTTP port                                     |
+| `statusFile`     | `status.json` | Snapshot output file                                         |
+| `alertWebhook`   | `null`        | Alertmanager/Slack-compatible webhook URL                    |
+| `targets[]`      | —             | `{name, type: "http"\|"tcp", url\|host+port, expectStatus?}` |
 
 Default targets cover: api `/health` + `/health/detailed` + `/metrics` (4000),
 gateway `/health` (20129), web (3000), postgres/redis/mongo/ipfs TCP ports,
@@ -74,9 +74,9 @@ alerts when the monitoring stack dies.
 
 ## Relationship to Hermes
 
-| Layer | Component | Role |
-|-------|-----------|------|
-| Infra metrics | `stack/hermes/` (Prometheus/Grafana) | Time-series, dashboards, alert rules |
-| App watchdog | `stack/sentinel/` (this) | Health-endpoint polling, state transitions, webhook alerts |
+| Layer         | Component                            | Role                                                       |
+| ------------- | ------------------------------------ | ---------------------------------------------------------- |
+| Infra metrics | `stack/hermes/` (Prometheus/Grafana) | Time-series, dashboards, alert rules                       |
+| App watchdog  | `stack/sentinel/` (this)             | Health-endpoint polling, state transitions, webhook alerts |
 
 Both are independent: sentinel runs fine with Hermes down and vice versa.

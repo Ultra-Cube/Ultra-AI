@@ -86,7 +86,10 @@ interface SkillFrontmatter {
   triggers?: string[];
 }
 
-function parseSkillFile(file: string, fallbackName: string): SkillDefinition | null {
+function parseSkillFile(
+  file: string,
+  fallbackName: string
+): SkillDefinition | null {
   let raw: string;
   try {
     raw = readFileSync(file, 'utf8');

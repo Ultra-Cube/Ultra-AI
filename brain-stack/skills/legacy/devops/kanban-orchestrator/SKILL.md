@@ -20,9 +20,11 @@
 -->
 
 ---
+
 name: kanban-orchestrator
 description: Orchestrates a feature from epic breakdown through implementation to done, delegates to appropriate tier agents, runs quality gates at checkpoints
 platforms: [darwin, linux, win32]
+
 ---
 
 # Kanban Orchestrator Skill
@@ -55,20 +57,21 @@ Orchestrates complete feature development from epic breakdown through implementa
    - Note any explicit requirements (performance, security, UX)
 
 2. **Delegate to Product Director (Tier 1):**
+
    ```
    delegate_task(
      agent: "product-director",
      task: "Define product vision and strategic direction for: [EPIC_TITLE]
-     
+
      User Request: [original request]
-     
+
      Please:
      1. Clarify requirements with user (ask questions)
      2. Define success criteria: 'We'll know this was right if...'
      3. Identify constraints (technical, business, timeline)
      4. Present 2-3 strategic approaches with trade-offs
      5. DO NOT make autonomous decisions - get user approval on direction
-     
+
      Output format:
      - Vision statement
      - Success criteria (measurable)
@@ -91,14 +94,15 @@ Orchestrates complete feature development from epic breakdown through implementa
 **Goal:** Break epic into implementable stories with clear acceptance criteria
 
 5. **Delegate to Product Manager (Tier 2):**
+
    ```
    delegate_task(
      agent: "product-manager",
      task: "Break down epic into user stories with acceptance criteria
-     
+
      Epic: [EPIC_TITLE]
      Approved Direction: [chosen approach from Phase 1]
-     
+
      Please:
      1. Decompose into 3-8 user stories
      2. Write acceptance criteria for each (observable, testable)
@@ -106,7 +110,7 @@ Orchestrates complete feature development from epic breakdown through implementa
      4. Suggest implementation order
      5. Estimate size (S/M/L or hours)
      6. Flag stories requiring architectural decisions
-     
+
      Story format:
      - Title: As a [user], I want [goal] so that [benefit]
      - Acceptance Criteria: [list of verifiable outcomes]
@@ -114,7 +118,7 @@ Orchestrates complete feature development from epic breakdown through implementa
      - Dependencies: [other story IDs]
      - Estimate: [S/M/L]
      - Requires ADR: [yes/no]
-     
+
      DO NOT implement - only plan and specify."
    )
    ```
@@ -137,8 +141,9 @@ Orchestrates complete feature development from epic breakdown through implementa
    - Group by architectural concern
 
 9. **For each architectural decision needed:**
-   
+
    a. **Run architecture-review skill** (delegate to separate skill):
+
    ```
    Use the architecture-review skill to orchestrate ADR workflow:
    - Gathers context
@@ -146,42 +151,44 @@ Orchestrates complete feature development from epic breakdown through implementa
    - Runs ARCH-FEASIBILITY and ARCH-REVIEW gates
    - Produces accepted ADR document
    ```
-   
+
    b. **Checkpoint:** User approves architecture before proceeding
 
 10. **Delegate to Tech Lead (Tier 2) for technical breakdown:**
+
     ```
     delegate_task(
       agent: "tech-lead",
       task: "Review stories and define technical approach
-      
+
       Stories: [list of approved stories]
       Approved ADRs: [list of ADR references]
-      
+
       Please:
       1. Identify domains affected (backend, frontend, ML, infrastructure)
       2. Define technical approach for each story
       3. Propose API contracts for cross-domain boundaries
       4. Flag technical risks or constraints
       5. Recommend implementation order considering dependencies
-      
+
       Output for each story:
       - Domains affected: [backend/frontend/ml/infra/design]
       - Technical approach: [brief description]
       - API contracts: [if applicable]
       - Open technical questions: [list or none]
       - Risk level: [low/medium/high]
-      
+
       DO NOT implement - propose architecture for approval."
     )
     ```
 
 11. **Run ARCH-REVIEW gate:**
+
     ```
     For each story with technical approach:
     - Execute ARCH-REVIEW gate (check for technical approach, ADR references, open questions)
     - Verdicts: APPROVE | REVISE | REJECT
-    
+
     If REJECT or REVISE:
     - Show blockers to user
     - Tech Lead addresses issues
@@ -197,19 +204,20 @@ Orchestrates complete feature development from epic breakdown through implementa
 **Goal:** Ensure each story is ready for implementation
 
 13. **For each story, run SPEC-READY gate:**
+
     ```
     Execute SPEC-READY gate checking:
     - Design completeness (requirements, acceptance criteria, testable)
     - Architecture completeness (ADRs cited, technical approach, dependencies)
     - Scope clarity (estimate, boundaries, dependencies resolved)
     - No open questions or TBD markers
-    
+
     Verdicts: READY | NEEDS_WORK | BLOCKED
-    
+
     If NEEDS_WORK:
     - Delegate back to Product Manager or Tech Lead to fill gaps
     - Re-run gate after updates
-    
+
     If BLOCKED:
     - Escalate blocker to user
     - Resolve dependency or external blocker
@@ -229,8 +237,9 @@ Orchestrates complete feature development from epic breakdown through implementa
     - Group parallel-implementable stories
 
 16. **For each story in queue:**
-    
+
     a. **Delegate to kanban-worker skill:**
+
     ```
     Use kanban-worker skill to implement the story:
     - Story context (title, acceptance criteria, technical approach, type)
@@ -238,13 +247,14 @@ Orchestrates complete feature development from epic breakdown through implementa
     - Runs CODE-REVIEW gate before marking done
     - Returns implementation result with test evidence
     ```
-    
+
     b. **Monitor progress:**
     - Track story status (ready → in-progress → review → done)
     - Flag blockers immediately
     - Coordinate cross-domain dependencies
-    
+
     c. **Handle escalations:**
+
     ```
     If kanban-worker escalates issue:
     - Identify escalation type (technical, product, cross-domain, scope)
@@ -269,14 +279,15 @@ Orchestrates complete feature development from epic breakdown through implementa
 **Goal:** Validate each completed story meets acceptance criteria
 
 18. **For each completed story:**
-    
+
     a. **Collect test evidence:**
     - Unit tests + results
-    - Integration tests + results  
+    - Integration tests + results
     - Type-specific evidence (API tests for API story, component tests for UI story, etc.)
     - Coverage metrics
-    
+
     b. **Run ACCEPTANCE gate:**
+
     ```
     Execute ACCEPTANCE gate checking:
     - Each acceptance criterion verified
@@ -285,19 +296,19 @@ Orchestrates complete feature development from epic breakdown through implementa
     - No security warnings
     - Documentation updated (if needed)
     - No unplanned scope changes
-    
+
     Verdicts: ACCEPTED | REVISIONS_NEEDED | REJECTED
-    
+
     If REVISIONS_NEEDED:
     - Delegate back to implementing agent with specific fixes
     - Re-run after fixes
-    
+
     If REJECTED:
     - Escalate to Product Manager and Tech Lead
     - Determine root cause (wrong approach, spec mismatch, etc.)
     - User decides: rework or cancel
     ```
-    
+
     c. **User confirms acceptance:**
     - Show test evidence and gate results
     - Ask: "Does this story meet your expectations?"
@@ -310,23 +321,25 @@ Orchestrates complete feature development from epic breakdown through implementa
 **Goal:** Validate entire epic is complete and production-ready
 
 19. **Integration verification:**
+
     ```
     Delegate to QA Engineer (Tier 3):
     "Run end-to-end integration tests across all implemented stories.
-    
+
     Stories completed: [list]
-    
+
     Please:
     1. Execute integration test suite
     2. Test cross-story workflows
     3. Validate acceptance criteria at epic level
     4. Document test evidence
     5. Report any integration issues
-    
+
     Output: Test results + evidence + issues (if any)"
     ```
 
 20. **Run RELEASE-READY gate:**
+
     ```
     Execute RELEASE-READY gate checking:
     - All stories ACCEPTED
@@ -334,9 +347,9 @@ Orchestrates complete feature development from epic breakdown through implementa
     - No critical or high-priority bugs
     - Documentation complete
     - Security scan passed (if applicable)
-    
+
     Verdicts: READY | CONCERNS | BLOCKED
-    
+
     If CONCERNS or BLOCKED:
     - Present issues to user
     - Prioritize fixes
@@ -344,15 +357,16 @@ Orchestrates complete feature development from epic breakdown through implementa
     ```
 
 21. **Impact assessment:**
+
     ```
     Run ARCH-CHANGE-IMPACT gate:
     - List all modified files
     - Breaking changes flagged
     - Migration requirements documented
     - Rollback plan defined (if breaking changes)
-    
+
     Verdicts: LOW_IMPACT | MEDIUM_IMPACT | HIGH_IMPACT
-    
+
     Present impact assessment to user
     ```
 
@@ -373,27 +387,29 @@ Orchestrates complete feature development from epic breakdown through implementa
 
 ## Quality Gate Enforcement Points
 
-| Phase | Gate | Blocking | Purpose |
-|-------|------|----------|---------|
-| 2 | User Approval | Yes | Validate epic breakdown |
-| 3 | ARCH-FEASIBILITY | Yes | Validate technical viability |
-| 3 | ARCH-REVIEW | Yes | Validate architecture decisions |
-| 4 | SPEC-READY | Yes | Ensure story readiness |
-| 5 | CODE-REVIEW | Yes | Validate implementation quality |
-| 6 | ACCEPTANCE | Yes | Validate story completion |
-| 7 | RELEASE-READY | Yes | Validate epic readiness |
-| 7 | ARCH-CHANGE-IMPACT | Advisory | Assess deployment risk |
+| Phase | Gate               | Blocking | Purpose                         |
+| ----- | ------------------ | -------- | ------------------------------- |
+| 2     | User Approval      | Yes      | Validate epic breakdown         |
+| 3     | ARCH-FEASIBILITY   | Yes      | Validate technical viability    |
+| 3     | ARCH-REVIEW        | Yes      | Validate architecture decisions |
+| 4     | SPEC-READY         | Yes      | Ensure story readiness          |
+| 5     | CODE-REVIEW        | Yes      | Validate implementation quality |
+| 6     | ACCEPTANCE         | Yes      | Validate story completion       |
+| 7     | RELEASE-READY      | Yes      | Validate epic readiness         |
+| 7     | ARCH-CHANGE-IMPACT | Advisory | Assess deployment risk          |
 
 ---
 
 ## Agent Selection Logic
 
 **Tier 1 (Strategic):**
+
 - `product-director` → Product vision, feature prioritization, strategic direction
 - `chief-architect` → Architecture decisions, technology choices (via architecture-review skill)
 - `engineering-manager` → Cross-domain conflicts, scope/priority escalations
 
 **Tier 2 (Department Leads):**
+
 - `product-manager` → Epic breakdown, user stories, acceptance criteria
 - `tech-lead` → Technical approach, code architecture, cross-domain coordination
 - `backend-lead` → Backend system design, API contracts
@@ -402,6 +418,7 @@ Orchestrates complete feature development from epic breakdown through implementa
 - `design-lead` → Design system, UX patterns
 
 **Tier 3 (Specialists):**
+
 - Via `kanban-worker` skill → delegates to appropriate specialist based on story type
 
 ---
@@ -409,21 +426,25 @@ Orchestrates complete feature development from epic breakdown through implementa
 ## Escalation Paths
 
 **Technical Issue:**
+
 ```
 Specialist → Lead → Tech Lead → Chief Architect → User
 ```
 
 **Product Ambiguity:**
+
 ```
 Implementer → Product Manager → Product Director → User
 ```
 
 **Cross-Domain Conflict:**
+
 ```
 Lead A + Lead B → Tech Lead or Engineering Manager → User
 ```
 
 **Scope/Priority:**
+
 ```
 Any Agent → Engineering Manager → User
 ```
@@ -441,14 +462,15 @@ Any Agent → Engineering Manager → User
    - Specialists propose implementation → user approves → write
 
 2. **Multi-file changes require explicit confirmation:**
+
    ```
    Agent: "May I write these changes?
    - docs/stories/user-profile-page.md (new)
    - docs/architecture/adr-023-user-data-model.md (new)
    - platform/backend/core-api/src/users/profile.ts (new)
-   
+
    Approve?"
-   
+
    Wait for user "yes" before writing
    ```
 
@@ -470,7 +492,7 @@ Any Agent → Engineering Manager → User
 2. **Phase 2:** Product Manager breaks into 6 stories: data collection, feature engineering, model training, API endpoint, frontend integration, A/B testing
 3. **Phase 3:** Chief Architect creates ADR for ML architecture (feature store, model serving, monitoring)
 4. **Phase 4:** All stories pass SPEC-READY gate
-5. **Phase 5:** 
+5. **Phase 5:**
    - Story 1 → Data Engineer implements data pipeline
    - Story 2 → Data Scientist implements feature engineering
    - Story 3 → ML Engineer trains recommendation model

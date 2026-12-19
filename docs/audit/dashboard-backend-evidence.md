@@ -5,16 +5,16 @@ Code: `platform/backend/core-api/src/routes/control-surface.routes.ts` and
 
 ## New endpoints
 
-| Method | Path | Notes |
-|---|---|---|
-| GET | `/engines/matrix` | lifecycle type, operations, `canStart`/`canStop`, live state, summary |
-| POST | `/engines/:id/restart` | calls the existing stop and start routes (same bridge RPC chain) |
-| GET | `/skills?q=&source=&status=` | aggregated skills; returns counts per source |
-| GET, PUT | `/skills/<id>` | id contains `:` and `/`, for example `brain-stack:ai-engineering/rag` |
-| POST | `/skills/reload` | rescans disk (the spec's per-skill reload is one global rescan) |
-| GET, PUT | `/models/policy` | validated routing policy, persisted in `data/model-policy.json` |
-| GET | `/models/entries?family=` | registry candidates from `model-zoo.yaml` merged with edits |
-| PUT | `/models/entries/<id>` | edit display name, enabled, notes, priority |
+| Method   | Path                         | Notes                                                                 |
+| -------- | ---------------------------- | --------------------------------------------------------------------- |
+| GET      | `/engines/matrix`            | lifecycle type, operations, `canStart`/`canStop`, live state, summary |
+| POST     | `/engines/:id/restart`       | calls the existing stop and start routes (same bridge RPC chain)      |
+| GET      | `/skills?q=&source=&status=` | aggregated skills; returns counts per source                          |
+| GET, PUT | `/skills/<id>`               | id contains `:` and `/`, for example `brain-stack:ai-engineering/rag` |
+| POST     | `/skills/reload`             | rescans disk (the spec's per-skill reload is one global rescan)       |
+| GET, PUT | `/models/policy`             | validated routing policy, persisted in `data/model-policy.json`       |
+| GET      | `/models/entries?family=`    | registry candidates from `model-zoo.yaml` merged with edits           |
+| PUT      | `/models/entries/<id>`       | edit display name, enabled, notes, priority                           |
 
 Edits are stored as overrides in `core-api/data/*.json`; `SKILL.md` files and
 `model-zoo.yaml` are never rewritten. Research-only or gated models cannot be

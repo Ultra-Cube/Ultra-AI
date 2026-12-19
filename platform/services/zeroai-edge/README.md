@@ -33,12 +33,12 @@ Every request passes through the policy layer — no route may bypass it.
 
 ## Routes
 
-| Route | Meaning |
-|---|---|
+| Route         | Meaning                                                                   |
+| ------------- | ------------------------------------------------------------------------- |
 | `local-model` | Local inference lane (Ollama / Hermes runtime via OpenClaw) — **default** |
-| `local-tool` | On-device action via a registered `ToolPort` |
-| `workflow` | Repeatable automation via a `WorkflowPort` (n8n et al.) |
-| `escalate` | Ultra AI gateway — only when policy decides (keywords, explicit hint) |
+| `local-tool`  | On-device action via a registered `ToolPort`                              |
+| `workflow`    | Repeatable automation via a `WorkflowPort` (n8n et al.)                   |
+| `escalate`    | Ultra AI gateway — only when policy decides (keywords, explicit hint)     |
 
 ## Guarantees
 

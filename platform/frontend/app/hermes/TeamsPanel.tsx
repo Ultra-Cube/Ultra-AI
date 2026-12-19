@@ -124,11 +124,7 @@ export default function TeamsPanel() {
           const run = runs[t.id];
           const g = guards[t.id];
           return (
-            <li
-              key={t.id}
-              className="ua-team"
-              style={{ display: 'block' }}
-            >
+            <li key={t.id} className="ua-team" style={{ display: 'block' }}>
               <div
                 style={{
                   display: 'flex',

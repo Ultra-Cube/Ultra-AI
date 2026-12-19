@@ -24,6 +24,7 @@
 ## Container Operations
 
 ### Start & Stop
+
 ```bash
 # Start all services in background
 docker-compose up -d
@@ -45,6 +46,7 @@ docker-compose restart api
 ```
 
 ### View Status
+
 ```bash
 # Show container status
 docker-compose ps
@@ -65,6 +67,7 @@ docker-compose logs -f api
 ## Building & Images
 
 ### Build Images
+
 ```bash
 # Build all services
 docker-compose build
@@ -80,6 +83,7 @@ docker build --no-cache -f Dockerfile.api -t ultra-ai-api:latest .
 ```
 
 ### Image Management
+
 ```bash
 # List images
 docker images
@@ -100,6 +104,7 @@ docker history ultra-ai-api:latest
 ## Container Access
 
 ### Execute Commands
+
 ```bash
 # Run command in running container
 docker-compose exec api npm run build
@@ -115,6 +120,7 @@ docker-compose exec -T api npx prisma migrate deploy
 ```
 
 ### Database Management
+
 ```bash
 # PostgreSQL shell
 docker-compose exec postgres psql -U ultra_ai_user -d ultra_ai_db
@@ -130,6 +136,7 @@ docker-compose exec mysql mysql -u root -p
 ```
 
 ### View File System
+
 ```bash
 # List files in container
 docker-compose exec api ls -la /app
@@ -147,6 +154,7 @@ docker-compose exec api cat /app/package.json
 ## Logs & Debugging
 
 ### View Logs
+
 ```bash
 # All services
 docker-compose logs
@@ -170,6 +178,7 @@ docker-compose logs --since 2m api
 ```
 
 ### Debugging
+
 ```bash
 # Inspect container
 docker inspect container_id
@@ -190,6 +199,7 @@ docker stats container_id
 ## Network & Connectivity
 
 ### Check Connectivity
+
 ```bash
 # Ping container from host
 ping container_id
@@ -205,6 +215,7 @@ docker-compose exec api netstat -tlnp
 ```
 
 ### Networking Diagnostics
+
 ```bash
 # View networks
 docker network ls
@@ -222,6 +233,7 @@ docker network disconnect network_name container_name
 ## Data & Volumes
 
 ### Volume Management
+
 ```bash
 # List volumes
 docker volume ls
@@ -242,6 +254,7 @@ docker run --rm -v postgres_data:/data -v $(pwd):/backup \
 ```
 
 ### Database Backup/Restore
+
 ```bash
 # PostgreSQL dump
 docker-compose exec postgres pg_dump -U ultra_ai_user ultra_ai_db > backup.sql
@@ -259,6 +272,7 @@ docker-compose exec mongodb mongorestore -u ultra_ai_user /tmp/backup
 ## Performance Optimization
 
 ### Monitoring
+
 ```bash
 # Container resource usage
 docker stats
@@ -277,6 +291,7 @@ docker system df -v
 ```
 
 ### Optimization
+
 ```bash
 # Remove dangling images
 docker image prune
@@ -297,6 +312,7 @@ docker-compose pull
 ## Environment & Configuration
 
 ### Environment Variables
+
 ```bash
 # Set at runtime
 docker-compose run -e VAR=value api npm start
@@ -309,6 +325,7 @@ docker inspect api --format='{{.Config.Env}}' | tr ',' '\n'
 ```
 
 ### Configuration Files
+
 ```bash
 # Copy config into container
 docker cp ./config.json container_id:/app/
@@ -325,6 +342,7 @@ docker run -v /host/config.json:/container/config.json ...
 ### Common Issues
 
 **Port already in use:**
+
 ```bash
 # Find process using port
 lsof -i :5555
@@ -336,6 +354,7 @@ kill -9 PID
 ```
 
 **Container exits immediately:**
+
 ```bash
 # Check logs
 docker-compose logs api
@@ -348,6 +367,7 @@ docker inspect api --format='{{.Config.Entrypoint}}'
 ```
 
 **No disk space:**
+
 ```bash
 # Check disk usage
 docker system df
@@ -357,6 +377,7 @@ docker system prune -a --volumes
 ```
 
 **Out of memory:**
+
 ```bash
 # Check memory limits
 docker stats api
@@ -366,6 +387,7 @@ docker-compose up -d
 ```
 
 **Network issues:**
+
 ```bash
 # Check if container can reach another
 docker-compose exec api ping postgres
@@ -380,6 +402,7 @@ docker-compose exec api curl http://postgres:5432
 ## Advanced Operations
 
 ### Building Multi-Architecture Images
+
 ```bash
 # Build for multiple architectures
 docker buildx build --platform linux/amd64,linux/arm64 \
@@ -388,6 +411,7 @@ docker buildx build --platform linux/amd64,linux/arm64 \
 ```
 
 ### Pushing to Registry
+
 ```bash
 # Tag image
 docker tag ultra-ai-api:latest myregistry.com/ultra-ai-api:1.0.0
@@ -400,6 +424,7 @@ docker pull myregistry.com/ultra-ai-api:1.0.0
 ```
 
 ### Running as Service
+
 ```bash
 # Run container as background service
 docker-compose up -d --remove-orphans
@@ -414,6 +439,7 @@ docker update --restart=no container_id
 ## Health Checks
 
 ### Monitor Health Status
+
 ```bash
 # View health status
 docker-compose ps
@@ -426,6 +452,7 @@ docker inspect api --format='{{json .Config.Healthcheck}}'
 ```
 
 ### Manual Health Checks
+
 ```bash
 # API health
 curl -f http://localhost:5555/health || echo "Unhealthy"
@@ -443,6 +470,7 @@ docker-compose exec redis redis-cli ping
 ## Using Docker Compose Override
 
 ### Development Configuration
+
 ```bash
 # Create docker-compose.override.yml for local development
 # This file overrides settings in docker-compose.yml

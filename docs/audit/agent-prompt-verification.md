@@ -8,14 +8,14 @@ Source: `brain-stack/prompts/ultra-ai-master-v3.md` (76 lines)
 
 Required roster — all present:
 
-| Agent | Role | Coverage |
-|-------|------|----------|
-| Auditor | Verify claims, evidence ladder, conflict register, diagram audit | All phases |
-| Git Historian | `git log master..HEAD` review, commit drift, secrets scan | P0.4, P1.1 |
-| Researcher | OSS candidate scan (kiri, aion-ui, LiteLLM, Ollama, vLLM, Langfuse, OmniRoute) | P1.5 |
-| UI Designer | Kombai brand (dark-gray cube + orange circuits), page redesign, /settings | P5 |
-| Integration Owner | Hermes/OpenClaw/n8n/OmniRoute/DCS/engine-supervisor wiring | P2 |
-| Builder / Verifier / Reporter | Implementation, phase gates, heartbeats | all |
+| Agent                         | Role                                                                           | Coverage   |
+| ----------------------------- | ------------------------------------------------------------------------------ | ---------- |
+| Auditor                       | Verify claims, evidence ladder, conflict register, diagram audit               | All phases |
+| Git Historian                 | `git log master..HEAD` review, commit drift, secrets scan                      | P0.4, P1.1 |
+| Researcher                    | OSS candidate scan (kiri, aion-ui, LiteLLM, Ollama, vLLM, Langfuse, OmniRoute) | P1.5       |
+| UI Designer                   | Kombai brand (dark-gray cube + orange circuits), page redesign, /settings      | P5         |
+| Integration Owner             | Hermes/OpenClaw/n8n/OmniRoute/DCS/engine-supervisor wiring                     | P2         |
+| Builder / Verifier / Reporter | Implementation, phase gates, heartbeats                                        | all        |
 
 Evidence ladder (IDEA→SPEC→STUB→WORKING→VERIFIED) and `path:line` citation rule present in prompt sections 2–4.
 

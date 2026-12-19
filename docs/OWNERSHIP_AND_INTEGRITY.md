@@ -27,6 +27,7 @@
 tracked text files:
 
 ```
+
 ```
 
 - Shebangs (`#!/usr/bin/env bash`) and directives (`"use client"`) stay first;
@@ -34,6 +35,7 @@ tracked text files:
 - Skipped: binaries, generated files, lockfile internals where comments are
   invalid, and third-party trees (`.devin/skills/`, `external/`,
   `external-integrations/`, `external/github-forks/`).
+
 ```bash
 npm run copyright:apply   # apply / refresh headers
 npm run copyright:check   # report files missing the header (dry run)

@@ -1,6 +1,7 @@
 import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+
 import { getTeam, loadTeamFile, loadTeams } from './index';
 
 describe('agent-teams registry', () => {

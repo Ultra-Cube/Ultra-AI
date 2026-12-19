@@ -26,11 +26,14 @@ scope + platform + query filtering, pluggable signing/verification, and signed
 pack manifests for import/export.
 
 ```ts
-import { SkillRegistry } from "@ultra-ai/skill-registry";
+import { SkillRegistry } from '@ultra-ai/skill-registry';
 
-const reg = new SkillRegistry({ roots: ["brain-stack/skills"], scopes: ["core"] });
+const reg = new SkillRegistry({
+  roots: ['brain-stack/skills'],
+  scopes: ['core'],
+});
 reg.scan();
-reg.list({ platform: "hermes", query: "eval" });
+reg.list({ platform: 'hermes', query: 'eval' });
 ```
 
 Signing is injected (`sign`/`verify` take caller-provided functions) so the

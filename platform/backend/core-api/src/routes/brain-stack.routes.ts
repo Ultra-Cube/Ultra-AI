@@ -19,6 +19,7 @@
 
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
+
 import type { FastifyInstance } from 'fastify';
 
 const REPO_ROOT = path.resolve(process.cwd(), '../../..');
@@ -134,7 +135,12 @@ async function readFrontmatter(file: string): Promise<Record<string, string>> {
   }
 }
 
-function parseSkillMd(name: string, file: string, fm: Record<string, string>, stat: { mtime: Date }): SkillEntry {
+function parseSkillMd(
+  name: string,
+  file: string,
+  fm: Record<string, string>,
+  stat: { mtime: Date }
+): SkillEntry {
   return {
     id: name,
     name: fm.name || name,
@@ -145,7 +151,12 @@ function parseSkillMd(name: string, file: string, fm: Record<string, string>, st
   };
 }
 
-function parsePromptMd(name: string, file: string, content: string, stat: { mtime: Date }): PromptEntry {
+function parsePromptMd(
+  name: string,
+  file: string,
+  content: string,
+  stat: { mtime: Date }
+): PromptEntry {
   const fm = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
   const meta: Record<string, string> = {};
   if (fm) {
@@ -184,7 +195,10 @@ export async function brainStackRoutes(app: FastifyInstance): Promise<void> {
       name: body.name.trim(),
       desc: body.desc?.trim() || 'Custom component',
       icon: body.icon || '◈',
-      port: typeof body.port === 'number' && Number.isFinite(body.port) ? body.port : undefined,
+      port:
+        typeof body.port === 'number' && Number.isFinite(body.port)
+          ? body.port
+          : undefined,
       status: 'unknown',
       detail: 'Registered via Brain Stack API',
       createdAt: now,
@@ -217,7 +231,8 @@ export async function brainStackRoutes(app: FastifyInstance): Promise<void> {
     const { id } = request.params as { id: string };
     const items = await readJson<BrainComponent[]>(COMPONENTS_FILE, []);
     const next = items.filter((c) => c.id !== id);
-    if (next.length === items.length) return reply.code(404).send({ error: 'not found' });
+    if (next.length === items.length)
+      return reply.code(404).send({ error: 'not found' });
     await writeJson(COMPONENTS_FILE, next);
     return { ok: true };
   });
@@ -244,8 +259,14 @@ export async function brainStackRoutes(app: FastifyInstance): Promise<void> {
   });
 
   app.post('/brain-stack/skills', async (request, reply) => {
-    const body = request.body as { id?: string; name?: string; description?: string; content?: string };
-    if (!body.name?.trim()) return reply.code(400).send({ error: 'name is required' });
+    const body = request.body as {
+      id?: string;
+      name?: string;
+      description?: string;
+      content?: string;
+    };
+    if (!body.name?.trim())
+      return reply.code(400).send({ error: 'name is required' });
     const id = body.id ? safeRelId(body.id) : slugify(body.name);
     if (!id) return reply.code(400).send({ error: 'invalid skill id' });
     const dir = path.join(SKILLS_DIR, id);
@@ -260,15 +281,27 @@ export async function brainStackRoutes(app: FastifyInstance): Promise<void> {
     const bodyText = body.content?.trim() || `# ${body.name.trim()}\n\n${desc}`;
     const content = `---\nname: ${body.name.trim()}\ndescription: ${desc}\n${MANAGED_MARKER}\n---\n\n${bodyText}\n`;
     await fs.mkdir(dir, { recursive: true });
-    await fs.writeFile(file, content.endsWith('\n') ? content : content + '\n', 'utf8');
+    await fs.writeFile(
+      file,
+      content.endsWith('\n') ? content : content + '\n',
+      'utf8'
+    );
     const stat = await fs.stat(file);
-    return reply.code(201).send({ skill: parseSkillMd(id, file, await readFrontmatter(file), stat) });
+    return reply.code(201).send({
+      skill: parseSkillMd(id, file, await readFrontmatter(file), stat),
+    });
   });
 
   app.put('/brain-stack/skills/*', async (request, reply) => {
-    const rel = safeRelId((request.params as Record<string, string>)['*'] || '');
+    const rel = safeRelId(
+      (request.params as Record<string, string>)['*'] || ''
+    );
     if (!rel) return reply.code(400).send({ error: 'invalid skill id' });
-    const body = request.body as { name?: string; description?: string; content?: string };
+    const body = request.body as {
+      name?: string;
+      description?: string;
+      content?: string;
+    };
     const file = path.join(SKILLS_DIR, rel, 'SKILL.md');
     let raw: string;
     try {
@@ -280,22 +313,31 @@ export async function brainStackRoutes(app: FastifyInstance): Promise<void> {
     const name = body.name?.trim() || fm.name || path.basename(rel);
     const desc = body.description?.trim() || fm.description || '';
     const managed = fm[MANAGED_KEY] === 'true' ? MANAGED_MARKER : '';
-    const bodyText = body.content?.trim() ?? raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '').trim();
+    const bodyText =
+      body.content?.trim() ??
+      raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '').trim();
     const next = `---\nname: ${name}\ndescription: ${desc}\n${managed ? managed + '\n' : ''}---\n\n${bodyText}`;
     await fs.writeFile(file, next.endsWith('\n') ? next : next + '\n', 'utf8');
     const stat = await fs.stat(file);
-    return { skill: parseSkillMd(rel, file, await readFrontmatter(file), stat) };
+    return {
+      skill: parseSkillMd(rel, file, await readFrontmatter(file), stat),
+    };
   });
 
   app.delete('/brain-stack/skills/*', async (request, reply) => {
-    const rel = safeRelId((request.params as Record<string, string>)['*'] || '');
+    const rel = safeRelId(
+      (request.params as Record<string, string>)['*'] || ''
+    );
     if (!rel) return reply.code(400).send({ error: 'invalid skill id' });
     const dir = path.join(SKILLS_DIR, rel);
     const file = path.join(dir, 'SKILL.md');
     const fm = await readFrontmatter(file);
     const force = (request.query as { force?: string }).force === '1';
     if (fm[MANAGED_KEY] !== 'true' && !force) {
-      return reply.code(403).send({ error: 'only Ultra-managed skills can be deleted here (pass ?force=1 to override)' });
+      return reply.code(403).send({
+        error:
+          'only Ultra-managed skills can be deleted here (pass ?force=1 to override)',
+      });
     }
     await fs.rm(dir, { recursive: true, force: true });
     return { ok: true };
@@ -309,7 +351,10 @@ export async function brainStackRoutes(app: FastifyInstance): Promise<void> {
     for (const f of files) {
       const file = path.join(PROMPTS_DIR, f);
       try {
-        const [content, stat] = await Promise.all([fs.readFile(file, 'utf8'), fs.stat(file)]);
+        const [content, stat] = await Promise.all([
+          fs.readFile(file, 'utf8'),
+          fs.stat(file),
+        ]);
         out.push(parsePromptMd(f, file, content, stat));
       } catch {
         /* skip unreadable */
@@ -319,8 +364,13 @@ export async function brainStackRoutes(app: FastifyInstance): Promise<void> {
   });
 
   app.post('/brain-stack/prompts', async (request, reply) => {
-    const body = request.body as { name?: string; description?: string; content?: string };
-    if (!body.name?.trim()) return reply.code(400).send({ error: 'name is required' });
+    const body = request.body as {
+      name?: string;
+      description?: string;
+      content?: string;
+    };
+    if (!body.name?.trim())
+      return reply.code(400).send({ error: 'name is required' });
     const id = slugify(body.name);
     const file = path.join(PROMPTS_DIR, `${id}.md`);
     try {
@@ -333,14 +383,29 @@ export async function brainStackRoutes(app: FastifyInstance): Promise<void> {
     const bodyText = body.content?.trim() || desc;
     const content = `---\nname: ${body.name.trim()}\ndescription: ${desc}\n${MANAGED_MARKER}\n---\n\n${bodyText}\n`;
     await fs.mkdir(PROMPTS_DIR, { recursive: true });
-    await fs.writeFile(file, content.endsWith('\n') ? content : content + '\n', 'utf8');
+    await fs.writeFile(
+      file,
+      content.endsWith('\n') ? content : content + '\n',
+      'utf8'
+    );
     const stat = await fs.stat(file);
-    return reply.code(201).send({ prompt: parsePromptMd(`${id}.md`, file, await fs.readFile(file, 'utf8'), stat) });
+    return reply.code(201).send({
+      prompt: parsePromptMd(
+        `${id}.md`,
+        file,
+        await fs.readFile(file, 'utf8'),
+        stat
+      ),
+    });
   });
 
   app.put('/brain-stack/prompts/:id', async (request, reply) => {
     const { id } = request.params as { id: string };
-    const body = request.body as { name?: string; description?: string; content?: string };
+    const body = request.body as {
+      name?: string;
+      description?: string;
+      content?: string;
+    };
     const file = path.join(PROMPTS_DIR, `${slugify(id)}.md`);
     let raw: string;
     try {
@@ -352,11 +417,20 @@ export async function brainStackRoutes(app: FastifyInstance): Promise<void> {
     const name = body.name?.trim() || fm.name || id;
     const desc = body.description?.trim() || fm.description || '';
     const managed = fm[MANAGED_KEY] === 'true' ? MANAGED_MARKER : '';
-    const bodyText = body.content?.trim() ?? raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '').trim();
+    const bodyText =
+      body.content?.trim() ??
+      raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '').trim();
     const next = `---\nname: ${name}\ndescription: ${desc}\n${managed ? managed + '\n' : ''}---\n\n${bodyText}`;
     await fs.writeFile(file, next.endsWith('\n') ? next : next + '\n', 'utf8');
     const stat = await fs.stat(file);
-    return { prompt: parsePromptMd(`${slugify(id)}.md`, file, await fs.readFile(file, 'utf8'), stat) };
+    return {
+      prompt: parsePromptMd(
+        `${slugify(id)}.md`,
+        file,
+        await fs.readFile(file, 'utf8'),
+        stat
+      ),
+    };
   });
 
   app.delete('/brain-stack/prompts/:id', async (request, reply) => {
@@ -365,7 +439,10 @@ export async function brainStackRoutes(app: FastifyInstance): Promise<void> {
     const content = await fs.readFile(file, 'utf8').catch(() => '');
     const force = (request.query as { force?: string }).force === '1';
     if (!content.includes(MANAGED_MARKER) && !force) {
-      return reply.code(403).send({ error: 'only Ultra-managed prompts can be deleted here (pass ?force=1 to override)' });
+      return reply.code(403).send({
+        error:
+          'only Ultra-managed prompts can be deleted here (pass ?force=1 to override)',
+      });
     }
     await fs.rm(file, { force: true });
     return { ok: true };

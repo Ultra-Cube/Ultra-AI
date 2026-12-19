@@ -106,7 +106,9 @@ describe('policy routes', () => {
     expect((await select('bge-m3', 'confidential')).body.allow).toBe(true);
     const cloud = await select('cloud-embed');
     expect(cloud.body.allow).toBe(false);
-    expect(cloud.body.matchedRules).toContain('model-policy:mlm-embedding-local');
+    expect(cloud.body.matchedRules).toContain(
+      'model-policy:mlm-embedding-local'
+    );
     expect((await select('sam-3')).body.allow).toBe(false);
     expect((await select('nope')).body.allow).toBe(false);
   });
@@ -119,20 +121,42 @@ describe('policy routes', () => {
         resource,
         dataClass,
       });
-    expect((await call('write', 'docs/audit/heartbeat/x.md')).body.allow).toBe(true);
+    expect((await call('write', 'docs/audit/heartbeat/x.md')).body.allow).toBe(
+      true
+    );
     expect((await call('write', '/etc/passwd')).body.allow).toBe(false);
-    expect((await call('external-call', 'http://localhost:4000/health')).body.allow).toBe(true);
-    expect((await call('external-call', 'https://evil.example/x')).body.allow).toBe(false);
     expect(
-      (await call('external-call', 'http://localhost:4000/x', 'confidential')).body.allow
+      (await call('external-call', 'http://localhost:4000/health')).body.allow
+    ).toBe(true);
+    expect(
+      (await call('external-call', 'https://evil.example/x')).body.allow
+    ).toBe(false);
+    expect(
+      (await call('external-call', 'http://localhost:4000/x', 'confidential'))
+        .body.allow
     ).toBe(false);
   });
 
   it('rejects malformed input and lists effective rules', async () => {
-    expect((await evaluate({ subject: { type: 'robot', id: 'x' }, action: 'dispatch' })).status).toBe(400);
-    expect((await evaluate({ subject: { type: 'user', id: 'x' }, action: 'fly' })).status).toBe(400);
-    const rules = (await app.inject({ method: 'GET', url: '/policy/rules' })).json();
+    expect(
+      (
+        await evaluate({
+          subject: { type: 'robot', id: 'x' },
+          action: 'dispatch',
+        })
+      ).status
+    ).toBe(400);
+    expect(
+      (await evaluate({ subject: { type: 'user', id: 'x' }, action: 'fly' }))
+        .status
+    ).toBe(400);
+    const rules = (
+      await app.inject({ method: 'GET', url: '/policy/rules' })
+    ).json();
     expect(rules.model.rules.length).toBeGreaterThan(0);
-    expect(rules.teams.map((t: { id: string }) => t.id)).toEqual(['live', 'draft']);
+    expect(rules.teams.map((t: { id: string }) => t.id)).toEqual([
+      'live',
+      'draft',
+    ]);
   });
 });

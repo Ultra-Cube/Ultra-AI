@@ -10,8 +10,13 @@
  */
 
 import { join } from 'node:path';
-import { classify, DOMAIN_VALUES, type Domain, type SkillClassification } from './classify';
-import { scoreComplexity, type ComplexityScore } from './score';
+
+import {
+  classify,
+  DOMAIN_VALUES,
+  type Domain,
+  type SkillClassification,
+} from './classify';
 import {
   loadEnvironment,
   loadModelZoo,
@@ -25,6 +30,7 @@ import {
   toDecisionRecord,
   type RouteDecision,
 } from './route-decision';
+import { scoreComplexity, type ComplexityScore } from './score';
 
 export interface ResolveOptions {
   /** Repository root containing brain-stack/. Required for env/model lookups. */
@@ -71,7 +77,15 @@ export function selectModelForRoute(
           : 'llm';
 
   // Ordered family preference: requested family first, then fallbacks.
-  const familyOrder = [familyPref, 'llm', 'auto', 'ollama', 'claude', 'openai', 'gemini'];
+  const familyOrder = [
+    familyPref,
+    'llm',
+    'auto',
+    'ollama',
+    'claude',
+    'openai',
+    'gemini',
+  ];
   const seen = new Set<string>();
   const ordered = familyOrder.filter((f) => {
     if (seen.has(f) || !zoo.families[f]?.length) return false;
@@ -91,11 +105,9 @@ export function selectModelForRoute(
   const candidates: ModelCandidate[] = [];
   for (const fam of ordered) {
     for (const c of zoo.families[fam] ?? []) {
-      if (c.status && c.status !== 'available' && c.status !== 'planned') continue;
-      if (
-        c.max_complexity &&
-        !acceptedCeilings.includes(c.max_complexity)
-      ) {
+      if (c.status && c.status !== 'available' && c.status !== 'planned')
+        continue;
+      if (c.max_complexity && !acceptedCeilings.includes(c.max_complexity)) {
         continue;
       }
       if (dataClass && c.data_class && c.data_class !== dataClass) continue;
@@ -107,8 +119,9 @@ export function selectModelForRoute(
   const domain = classification.domain;
   const preferred = candidates.find(
     (c) =>
-      (c.specialties ?? []).some((s) => s === domain || domain.includes(s) || s.includes(domain)) ||
-      (c.strengths ?? []).some((s) => s === domain)
+      (c.specialties ?? []).some(
+        (s) => s === domain || domain.includes(s) || s.includes(domain)
+      ) || (c.strengths ?? []).some((s) => s === domain)
   );
   const chosen = preferred ?? candidates[0] ?? null;
 
@@ -175,8 +188,7 @@ export function resolveRoute(
   const now = opts.now ?? new Date();
 
   // 1. classification (Tier-A deterministic, or caller-supplied)
-  let classification =
-    opts.classification ?? classify(request);
+  let classification = opts.classification ?? classify(request);
   if (
     opts.domain &&
     (DOMAIN_VALUES as readonly string[]).includes(opts.domain) &&
@@ -187,14 +199,17 @@ export function resolveRoute(
 
   // 2. complexity score
   const complexity =
-    opts.complexity ?? scoreComplexity(request, { domain: classification.domain });
+    opts.complexity ??
+    scoreComplexity(request, { domain: classification.domain });
 
   // 3. environment
   const envName = classification.environment || 'general';
   const env: EnvironmentSpec | null = loadEnvironment(repoRoot, envName);
   const environment = {
     name: env?.name ?? envName,
-    path: env?.path ?? join(repoRoot, 'brain-stack', 'environments', `${envName}.md`),
+    path:
+      env?.path ??
+      join(repoRoot, 'brain-stack', 'environments', `${envName}.md`),
     token_budget: env?.token_budget ?? null,
   };
 
@@ -239,6 +254,9 @@ export function resolveRoute(
  * explainRoute(id) — fetch a stored decision's rationale by id.
  * Returns null when the id is unknown.
  */
-export function explainRoute(repoRoot: string, id: string): RouteDecision | null {
+export function explainRoute(
+  repoRoot: string,
+  id: string
+): RouteDecision | null {
   return readDecision(repoRoot, id);
 }

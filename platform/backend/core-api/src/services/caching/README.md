@@ -150,8 +150,8 @@ await registerHttpCachingMiddleware(app, cache);
 
 // Register cached routes
 app.cacheRoute('GET', '/api/users/:id', {
-  ttl: 3600,       // Cache for 1 hour
-  tags: ['user', 'user:*'],  // Tags for invalidation
+  ttl: 3600, // Cache for 1 hour
+  tags: ['user', 'user:*'], // Tags for invalidation
   key: (request) => `user:${request.params.id}`,
   shouldCache: (reply) => reply.statusCode === 200,
 });
@@ -190,7 +190,7 @@ console.log('L2 Cache:', stats.l2);
 ### Hit Rate Calculation
 
 ```typescript
-function calculateHitRate(stats: {hits: number, misses: number}): number {
+function calculateHitRate(stats: { hits: number; misses: number }): number {
   const total = stats.hits + stats.misses;
   return total > 0 ? (stats.hits / total) * 100 : 0;
 }
@@ -204,17 +204,17 @@ console.log(`L1 Hit Rate: ${calculateHitRate(l1Stats.l1)}%`);
 ### Latency
 
 | Operation | L1 Cache | L2 Cache | Database |
-|-----------|----------|----------|----------|
+| --------- | -------- | -------- | -------- |
 | Hit       | <1ms     | 5-10ms   | 50-500ms |
 | Miss      | N/A      | 5-10ms   | 50-500ms |
 
 ### Memory
 
-| Layer | Size | Type |
-|-------|------|------|
-| L1    | 100MB (configurable) | In-Process |
-| L2    | Unlimited | Redis |
-| Total | L1 + L2 | ~2-5GB typical |
+| Layer | Size                 | Type           |
+| ----- | -------------------- | -------------- |
+| L1    | 100MB (configurable) | In-Process     |
+| L2    | Unlimited            | Redis          |
+| Total | L1 + L2              | ~2-5GB typical |
 
 ### Throughput
 
@@ -265,13 +265,13 @@ await cache.set('permanent:data', data, undefined, ['permanent']);
 
 ```typescript
 // Fast-changing data: short TTL
-await cache.set('user:trends', data, 60);  // 1 minute
+await cache.set('user:trends', data, 60); // 1 minute
 
 // Semi-static data: medium TTL
-await cache.set('user:profile', data, 3600);  // 1 hour
+await cache.set('user:profile', data, 3600); // 1 hour
 
 // Static data: long TTL
-await cache.set('system:config', data, 86400);  // 1 day
+await cache.set('system:config', data, 86400); // 1 day
 ```
 
 ### 2. Tag Everything for Invalidation
@@ -301,7 +301,7 @@ async function getOrFetch(key: string, fetcher: () => Promise<T>) {
   }
 
   const data = await fetcher();
-  
+
   try {
     await cache.set(key, data, 3600);
   } catch (error) {
@@ -363,15 +363,12 @@ try {
 ```typescript
 // Prefetch related data
 async function getUserWithRelated(userId: string) {
-  const user = await cache.get(`user:${userId}`)
-    || await fetchUser(userId);
-  
+  const user = (await cache.get(`user:${userId}`)) || (await fetchUser(userId));
+
   // Prefetch related data
   const [posts, comments] = await Promise.all([
-    cache.get(`user:${userId}:posts`) 
-      || fetchUserPosts(userId),
-    cache.get(`user:${userId}:comments`)
-      || fetchUserComments(userId),
+    cache.get(`user:${userId}:posts`) || fetchUserPosts(userId),
+    cache.get(`user:${userId}:comments`) || fetchUserComments(userId),
   ]);
 
   return { user, posts, comments };
@@ -385,9 +382,7 @@ async function getUserWithRelated(userId: string) {
 const users = await database.users.find({ ids: [1, 2, 3] });
 
 await Promise.all(
-  users.map(user => 
-    cache.set(`user:${user.id}`, user, 3600, ['user:*'])
-  )
+  users.map((user) => cache.set(`user:${user.id}`, user, 3600, ['user:*']))
 );
 ```
 
@@ -398,7 +393,7 @@ await Promise.all(
 setInterval(async () => {
   const stats = await cache.getStats();
   const l1HitRate = (stats.l1.hits / (stats.l1.hits + stats.l1.misses)) * 100;
-  
+
   if (l1HitRate < 70) {
     console.warn(`Low hit rate: ${l1HitRate}%`);
     // Consider adjusting TTLs or cache size

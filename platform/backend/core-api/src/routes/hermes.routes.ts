@@ -43,7 +43,7 @@ function triggerLabel(trigger: AgentTeam['trigger']): string {
   if (trigger.cadence) parts.push(trigger.cadence);
   if (trigger.channel) parts.push(trigger.channel);
   if (trigger.events?.length) parts.push(trigger.events.join(', '));
-  if (trigger.also?.length) parts.push(`also: ${trigger.also.join(", ")}`);
+  if (trigger.also?.length) parts.push(`also: ${trigger.also.join(', ')}`);
   return parts.join(' · ');
 }
 
@@ -73,22 +73,36 @@ export async function hermesRoutes(app: FastifyInstance) {
   // One limiter for the process so repeated dry-runs are rate limited like real runs.
   const limiter = new RateLimiter();
 
-  app.get<{ Params: { id: string } }>('/hermes/teams/:id/guardrails', async (request, reply) => {
-    const team = getTeam(request.params.id);
-    if (!team) return reply.code(404).send({ error: 'unknown team' });
-    return { teamId: team.id, status: team.status, guardrails: deriveGuardrails(team) };
-  });
+  app.get<{ Params: { id: string } }>(
+    '/hermes/teams/:id/guardrails',
+    async (request, reply) => {
+      const team = getTeam(request.params.id);
+      if (!team) return reply.code(404).send({ error: 'unknown team' });
+      return {
+        teamId: team.id,
+        status: team.status,
+        guardrails: deriveGuardrails(team),
+      };
+    }
+  );
 
   // Simulation only: never starts a workflow or calls an external app.
-  app.post<{ Params: { id: string } }>('/hermes/teams/:id/dry-run', async (request, reply) => {
-    const team = getTeam(request.params.id);
-    if (!team) return reply.code(404).send({ error: 'unknown team' });
-    const transcript = dryRun(team, Date.now(), limiter);
-    if (transcript.steps.some((s) => s.rule.startsWith('rateLimit') && !s.allowed)) {
-      return reply.code(429).send({ error: 'rate limited', transcript });
+  app.post<{ Params: { id: string } }>(
+    '/hermes/teams/:id/dry-run',
+    async (request, reply) => {
+      const team = getTeam(request.params.id);
+      if (!team) return reply.code(404).send({ error: 'unknown team' });
+      const transcript = dryRun(team, Date.now(), limiter);
+      if (
+        transcript.steps.some(
+          (s) => s.rule.startsWith('rateLimit') && !s.allowed
+        )
+      ) {
+        return reply.code(429).send({ error: 'rate limited', transcript });
+      }
+      return { transcript };
     }
-    return { transcript };
-  });
+  );
 
   app.get('/hermes/teams', async () => {
     const teams = loadTeams().map(serializeTeam);
@@ -96,7 +110,14 @@ export async function hermesRoutes(app: FastifyInstance) {
     // silently disappears from the dashboard.
     const declared = new Set(teams.map((t) => t.id));
     const undeclared = AGENT_TEAMS.filter((p) => !declared.has(p.id)).map(
-      (p) => ({ ...p, status: 'undeclared' as const, members: [], capabilities: [], outputs: [], policies: {} })
+      (p) => ({
+        ...p,
+        status: 'undeclared' as const,
+        members: [],
+        capabilities: [],
+        outputs: [],
+        policies: {},
+      })
     );
     return { teams: [...teams, ...undeclared] };
   });
@@ -112,7 +133,16 @@ export async function hermesRoutes(app: FastifyInstance) {
       if (!profile) {
         return reply.code(404).send({ error: 'unknown team' });
       }
-      return { team: { ...profile, status: 'undeclared', members: [], capabilities: [], outputs: [], policies: {} } };
+      return {
+        team: {
+          ...profile,
+          status: 'undeclared',
+          members: [],
+          capabilities: [],
+          outputs: [],
+          policies: {},
+        },
+      };
     }
   );
 }

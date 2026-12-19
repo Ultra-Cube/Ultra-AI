@@ -20,20 +20,23 @@
 -->
 
 ---
+
 name: design
 domain: design
 skills_whitelist:
-  - adaptive-ui-spec
-  - threejs-control-center
-  - diagram-registry
-  - i18n-rtl
-  - ask-with-options
-token_budget: { prompt: 48000, completion: 8192 }
-model_prefs: { tier: vision-capable, fallbacks: [ultra-ai/auto] }
-workflow: [classify, gather-references, draft, review, export]
-device_budget: { cpu: medium, ram_mb: 3072, gpu: true }
-apps: [overlay-mcp, filesystem, frontend:3000, agent-mirror:3008]
-gates: [brand-token-check, owner-approval-for-merge]
+
+- adaptive-ui-spec
+- threejs-control-center
+- diagram-registry
+- i18n-rtl
+- ask-with-options
+  token_budget: { prompt: 48000, completion: 8192 }
+  model_prefs: { tier: vision-capable, fallbacks: [ultra-ai/auto] }
+  workflow: [classify, gather-references, draft, review, export]
+  device_budget: { cpu: medium, ram_mb: 3072, gpu: true }
+  apps: [overlay-mcp, filesystem, frontend:3000, agent-mirror:3008]
+  gates: [brand-token-check, owner-approval-for-merge]
+
 ---
 
 # Environment: design

@@ -319,90 +319,97 @@ export default function ServicesPage() {
                       st.state === 'stopping'
                     : e.up;
                 return (
-                <article key={e.id} className={`svc-card${e.up ? ' up' : ''}`}>
-                  <div className="svc-card-head">
-                    <span className={`svc-dot${e.up ? ' on' : ''}`} />
-                    <h3>{e.label}</h3>
-                    <span className="svc-port mono">:{e.port}</span>
-                  </div>
-                  <p className="svc-desc">{e.description}</p>
-                  <div className="svc-card-foot">
-                    <span className="svc-status mono">
-                      {st
-                        ? external
-                          ? 'external · healthy'
-                          : `${st.state}${st.healthOk ? ' · healthy' : ''}${
-                              st.pid ? ` · pid ${st.pid}` : ''
-                            }`
-                        : e.up
-                          ? `up · ${e.latencyMs ?? '?'}ms`
-                          : 'offline'}
-                    </span>
-                    <span className="spacer" />
-                    {bridgeOnline === false ? (
-                      <span className="svc-status mono">bridge offline</span>
-                    ) : external ? (
-                      <span
-                        className="svc-status mono"
-                        title="Running and healthy, but started outside the engine supervisor; stop it where it was started"
-                      >
-                        external
+                  <article
+                    key={e.id}
+                    className={`svc-card${e.up ? ' up' : ''}`}
+                  >
+                    <div className="svc-card-head">
+                      <span className={`svc-dot${e.up ? ' on' : ''}`} />
+                      <h3>{e.label}</h3>
+                      <span className="svc-port mono">:{e.port}</span>
+                    </div>
+                    <p className="svc-desc">{e.description}</p>
+                    <div className="svc-card-foot">
+                      <span className="svc-status mono">
+                        {st
+                          ? external
+                            ? 'external · healthy'
+                            : `${st.state}${st.healthOk ? ' · healthy' : ''}${
+                                st.pid ? ` · pid ${st.pid}` : ''
+                              }`
+                          : e.up
+                            ? `up · ${e.latencyMs ?? '?'}ms`
+                            : 'offline'}
                       </span>
-                    ) : st === undefined ? (
-                      <span
-                        className="svc-status mono"
-                        title="Not managed by EngineSupervisor"
-                      >
-                        unmanaged
-                      </span>
-                    ) : (
-                      <button
-                        className="svc-btn"
-                        disabled={pending[ctlId] !== undefined}
-                        onClick={() =>
-                          void control(ctlId, running ? 'stop' : 'start')
-                        }
-                      >
-                        {pending[ctlId] === 'start'
-                          ? 'Starting…'
-                          : pending[ctlId] === 'stop'
-                            ? 'Stopping…'
-                            : running
-                              ? 'Stop'
-                              : 'Start'}
-                      </button>
-                    )}
-                    {st !== undefined && bridgeOnline !== false && running && (
-                      <button
+                      <span className="spacer" />
+                      {bridgeOnline === false ? (
+                        <span className="svc-status mono">bridge offline</span>
+                      ) : external ? (
+                        <span
+                          className="svc-status mono"
+                          title="Running and healthy, but started outside the engine supervisor; stop it where it was started"
+                        >
+                          external
+                        </span>
+                      ) : st === undefined ? (
+                        <span
+                          className="svc-status mono"
+                          title="Not managed by EngineSupervisor"
+                        >
+                          unmanaged
+                        </span>
+                      ) : (
+                        <button
+                          className="svc-btn"
+                          disabled={pending[ctlId] !== undefined}
+                          onClick={() =>
+                            void control(ctlId, running ? 'stop' : 'start')
+                          }
+                        >
+                          {pending[ctlId] === 'start'
+                            ? 'Starting…'
+                            : pending[ctlId] === 'stop'
+                              ? 'Stopping…'
+                              : running
+                                ? 'Stop'
+                                : 'Start'}
+                        </button>
+                      )}
+                      {st !== undefined &&
+                        bridgeOnline !== false &&
+                        running && (
+                          <button
+                            className="svc-btn ghost"
+                            disabled={pending[ctlId] !== undefined}
+                            onClick={() => void control(ctlId, 'restart')}
+                          >
+                            {pending[ctlId] === 'restart'
+                              ? 'Restarting…'
+                              : 'Restart'}
+                          </button>
+                        )}
+                      {e.up && e.embed && (
+                        <button
+                          className="svc-btn"
+                          onClick={() => openService(e.url, e.label)}
+                        >
+                          <Icon
+                            d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"
+                            size={14}
+                          />{' '}
+                          Embed
+                        </button>
+                      )}
+                      <a
                         className="svc-btn ghost"
-                        disabled={pending[ctlId] !== undefined}
-                        onClick={() => void control(ctlId, 'restart')}
+                        href={e.url}
+                        target="_blank"
+                        rel="noreferrer"
                       >
-                        {pending[ctlId] === 'restart' ? 'Restarting…' : 'Restart'}
-                      </button>
-                    )}
-                    {e.up && e.embed && (
-                      <button
-                        className="svc-btn"
-                        onClick={() => openService(e.url, e.label)}
-                      >
-                        <Icon
-                          d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"
-                          size={14}
-                        />{' '}
-                        Embed
-                      </button>
-                    )}
-                    <a
-                      className="svc-btn ghost"
-                      href={e.url}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      Open ↗
-                    </a>
-                  </div>
-                </article>
+                        Open ↗
+                      </a>
+                    </div>
+                  </article>
                 );
               })}
             </div>

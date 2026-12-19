@@ -24,7 +24,8 @@ cold-starting on this repo:
 6. `api-catalogue.md` — endpoints added after the audit catalogue; `runbooks/` — how to operate.
 7. `conflicts.md`, `timeline.md`, `idea-index.md`, `project.graph.json`, `glossary.md` — digests.
    The first four are generated: `python3 scripts/gen-project-memory.py`.
-Sibling stores (do not duplicate, link instead):
+   Sibling stores (do not duplicate, link instead):
+
 - `memory/planning/` — facts index, ADR index, contradictions ledger, sources.
 - `memory/ops/` — live ops state (project-map, status, ultra-core status).
 - `memory/diagrams/` — mermaid graph registry.

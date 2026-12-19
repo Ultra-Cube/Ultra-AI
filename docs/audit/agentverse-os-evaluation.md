@@ -12,12 +12,12 @@ network, disk, limits) with VS Code, a terminal, Docker, and six agent CLIs (Cla
 CLI, pi, Antigravity CLI, Oh My Pi). It also ships a store of 978 self-hosted apps, backups, and updates.
 Access is through Tailscale with real certificates; nothing is exposed to the internet.
 
-| Fact | Value | Source |
-|---|---|---|
-| License | Apache-2.0 (compatible with proprietary Ultra-AI; store apps keep their own licenses) | README badge, `LICENSE` |
-| Maturity | alpha 0.2, one test box, single user, no accounts or permissions yet | README status note |
-| Host | Ubuntu 22.04 or newer, dedicated server (bare metal or VM) | README badge and quick start |
-| Install | one command on a clean Ubuntu | README |
+| Fact     | Value                                                                                 | Source                       |
+| -------- | ------------------------------------------------------------------------------------- | ---------------------------- |
+| License  | Apache-2.0 (compatible with proprietary Ultra-AI; store apps keep their own licenses) | README badge, `LICENSE`      |
+| Maturity | alpha 0.2, one test box, single user, no accounts or permissions yet                  | README status note           |
+| Host     | Ubuntu 22.04 or newer, dedicated server (bare metal or VM)                            | README badge and quick start |
+| Install  | one command on a clean Ubuntu                                                         | README                       |
 
 Not verified by this evaluation: the 16-32 GB RAM sizing, the ZFS disk requirement, and the "nested
 ZFS/Incus is unsupported on WSL" statement come from the owner's research notes, not from the README
@@ -25,27 +25,27 @@ excerpt fetched here. Confirm them against the install docs before buying hardwa
 
 ## Fit against Ultra-AI (about 75 to 80 percent)
 
-| Area | Fit | Reason |
-|---|---|---|
-| Dev environment, build, test | ~95% | Turborepo and npm workspaces run unchanged inside a project container with its own Node and Docker |
-| Docker services (Postgres, Redis, n8n, Ollama) | ~90% | Native Docker in the container replaces the Docker Desktop path (C-016) |
-| Multi-project isolation | ~95% | Core feature; per-project RAM, CPU, network, disk limits address the WSL out-of-memory wedge |
-| Dashboard access | ~80% | Reached through a Tailscale URL instead of `localhost` |
-| Local models | ~60% | CPU-only inference on a typical VM; large models are slow |
-| Maturity | ~50 to 60% | Alpha, expect bugs, no multi-user |
+| Area                                           | Fit        | Reason                                                                                             |
+| ---------------------------------------------- | ---------- | -------------------------------------------------------------------------------------------------- |
+| Dev environment, build, test                   | ~95%       | Turborepo and npm workspaces run unchanged inside a project container with its own Node and Docker |
+| Docker services (Postgres, Redis, n8n, Ollama) | ~90%       | Native Docker in the container replaces the Docker Desktop path (C-016)                            |
+| Multi-project isolation                        | ~95%       | Core feature; per-project RAM, CPU, network, disk limits address the WSL out-of-memory wedge       |
+| Dashboard access                               | ~80%       | Reached through a Tailscale URL instead of `localhost`                                             |
+| Local models                                   | ~60%       | CPU-only inference on a typical VM; large models are slow                                          |
+| Maturity                                       | ~50 to 60% | Alpha, expect bugs, no multi-user                                                                  |
 
 AgentVerse-OS is a host and runtime layer. It does not replace any Ultra-AI product work: brain-stack,
 agent teams, model zoo, skills registry, and the dashboard controls stay ours.
 
 ## Mapping to open Ultra-AI problems
 
-| Problem | Today (WSL) | On AgentVerse-OS |
-|---|---|---|
-| C-016 Docker CLI missing in WSL | open (owner toggle) | gone: Docker runs inside the project container |
-| WSL out-of-memory and `0x8007274c` wedges | seen again on 2026-12-09 during the OmniRoute build | per-project limits contain a runaway build |
-| C-002 OmniRoute build | build wedged WSL at 12 GB | a larger or isolated container could build it |
-| Multi-project work | one WSL distro, shared memory | one container per project |
-| Hermes, OpenClaw, n8n | native plus Docker Desktop | native plus container Docker, same commands |
+| Problem                                   | Today (WSL)                                         | On AgentVerse-OS                               |
+| ----------------------------------------- | --------------------------------------------------- | ---------------------------------------------- |
+| C-016 Docker CLI missing in WSL           | open (owner toggle)                                 | gone: Docker runs inside the project container |
+| WSL out-of-memory and `0x8007274c` wedges | seen again on 2026-12-09 during the OmniRoute build | per-project limits contain a runaway build     |
+| C-002 OmniRoute build                     | build wedged WSL at 12 GB                           | a larger or isolated container could build it  |
+| Multi-project work                        | one WSL distro, shared memory                       | one container per project                      |
+| Hermes, OpenClaw, n8n                     | native plus Docker Desktop                          | native plus container Docker, same commands    |
 
 ## Risks
 

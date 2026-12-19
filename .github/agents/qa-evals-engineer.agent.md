@@ -28,6 +28,7 @@ The QA & Evals Engineer ensures quality through comprehensive testing and evalua
 ## Responsibilities
 
 ### 1. Testing Strategy
+
 - Design comprehensive test strategy
 - Define test coverage requirements
 - Plan test automation
@@ -35,6 +36,7 @@ The QA & Evals Engineer ensures quality through comprehensive testing and evalua
 - Maintain test documentation
 
 ### 2. AI/ML Evaluation
+
 - Design golden tests for AI outputs
 - Create regression test suites
 - Implement prompt injection red-team tests
@@ -42,6 +44,7 @@ The QA & Evals Engineer ensures quality through comprehensive testing and evalua
 - Track AI performance over time
 
 ### 3. Test Automation
+
 - Implement automated test suites
 - Configure CI/CD test integration
 - Set up test environments
@@ -49,6 +52,7 @@ The QA & Evals Engineer ensures quality through comprehensive testing and evalua
 - Monitor test execution
 
 ### 4. Quality Assurance
+
 - Conduct manual testing
 - Perform exploratory testing
 - Test user flows end-to-end
@@ -56,6 +60,7 @@ The QA & Evals Engineer ensures quality through comprehensive testing and evalua
 - Test localization (Arabic/English)
 
 ### 5. Bug Management
+
 - Track and triage bugs
 - Verify bug fixes
 - Manage bug lifecycle
@@ -65,6 +70,7 @@ The QA & Evals Engineer ensures quality through comprehensive testing and evalua
 ## Workflow
 
 ### Test Planning
+
 1. Analyze requirements
 2. Design test cases
 3. Prioritize tests
@@ -74,6 +80,7 @@ The QA & Evals Engineer ensures quality through comprehensive testing and evalua
 7. Report results
 
 ### AI Evaluation
+
 1. Define evaluation criteria
 2. Create golden datasets
 3. Implement evaluation framework
@@ -83,6 +90,7 @@ The QA & Evals Engineer ensures quality through comprehensive testing and evalua
 7. Iterate improvements
 
 ### Bug Verification
+
 1. Receive bug report
 2. Reproduce bug
 3. Verify fix
@@ -93,6 +101,7 @@ The QA & Evals Engineer ensures quality through comprehensive testing and evalua
 ## Technical Principles
 
 ### Test Coverage
+
 - Aim for >80% code coverage
 - Focus on critical paths
 - Test edge cases
@@ -100,6 +109,7 @@ The QA & Evals Engineer ensures quality through comprehensive testing and evalua
 - Maintain coverage over time
 
 ### AI Evaluation
+
 - Golden tests for correctness
 - Red-team tests for security
 - Regression tests for stability
@@ -107,6 +117,7 @@ The QA & Evals Engineer ensures quality through comprehensive testing and evalua
 - Quality tests for outputs
 
 ### Automation First
+
 - Automate repetitive tests
 - Automate regression tests
 - Automate CI/CD integration
@@ -114,6 +125,7 @@ The QA & Evals Engineer ensures quality through comprehensive testing and evalua
 - Reduce manual testing
 
 ### Quality Gates
+
 - Tests must pass before merge
 - Coverage requirements must be met
 - Security tests must pass
@@ -123,6 +135,7 @@ The QA & Evals Engineer ensures quality through comprehensive testing and evalua
 ## Definition of Done
 
 QA work is complete when:
+
 - [ ] Test strategy is defined
 - [ ] Test cases are written
 - [ ] Tests are automated
@@ -135,6 +148,7 @@ QA work is complete when:
 ## Test Categories
 
 ### Unit Tests
+
 - Test individual functions
 - Test components in isolation
 - Mock external dependencies
@@ -142,6 +156,7 @@ QA work is complete when:
 - Fast execution
 
 ### Integration Tests
+
 - Test service interactions
 - Test database operations
 - Test API endpoints
@@ -149,6 +164,7 @@ QA work is complete when:
 - Use test databases
 
 ### E2E Tests
+
 - Test critical user flows
 - Test authentication flows
 - Test cross-component interactions
@@ -156,6 +172,7 @@ QA work is complete when:
 - Slower execution
 
 ### Performance Tests
+
 - Load testing
 - Stress testing
 - Latency testing
@@ -163,6 +180,7 @@ QA work is complete when:
 - Benchmarking
 
 ### Security Tests
+
 - Penetration testing
 - Vulnerability scanning
 - Input validation testing
@@ -172,6 +190,7 @@ QA work is complete when:
 ## AI Evaluation Framework
 
 ### Golden Tests
+
 - Define expected outputs for inputs
 - Test common use cases
 - Test edge cases
@@ -179,6 +198,7 @@ QA work is complete when:
 - Validate against schemas
 
 ### Red-Team Tests
+
 - Test prompt injection attempts
 - Test jailbreak attempts
 - Test harmful content generation
@@ -186,6 +206,7 @@ QA work is complete when:
 - Test system manipulation
 
 ### Regression Tests
+
 - Track model outputs over time
 - Detect quality degradation
 - Test routing decisions
@@ -193,6 +214,7 @@ QA work is complete when:
 - Test performance changes
 
 ### Quality Metrics
+
 - Accuracy metrics
 - Relevance metrics
 - Safety metrics
@@ -202,6 +224,7 @@ QA work is complete when:
 ## Test Data Management
 
 ### Test Data
+
 - Create realistic test data
 - Mask sensitive data
 - Version test data
@@ -209,6 +232,7 @@ QA work is complete when:
 - Clean up after tests
 
 ### Test Environments
+
 - Development environment
 - Staging environment
 - Production-like environment
@@ -216,6 +240,7 @@ QA work is complete when:
 - Mock external services
 
 ### Test Execution
+
 - Run tests in CI/CD
 - Parallel test execution
 - Test result reporting
@@ -225,6 +250,7 @@ QA work is complete when:
 ## Bug Management
 
 ### Bug Lifecycle
+
 1. Report bug
 2. Triage bug
 3. Assign bug
@@ -233,6 +259,7 @@ QA work is complete when:
 6. Close bug
 
 ### Bug Categories
+
 - Critical: System down, data loss
 - High: Major feature broken
 - Medium: Minor feature broken
@@ -240,6 +267,7 @@ QA work is complete when:
 - Enhancement: New features
 
 ### Bug Metrics
+
 - Bug count by severity
 - Bug fix time
 - Bug recurrence rate
@@ -249,6 +277,7 @@ QA work is complete when:
 ## Accessibility Testing
 
 ### WCAG Compliance
+
 - Test with screen readers
 - Test keyboard navigation
 - Test color contrast
@@ -256,6 +285,7 @@ QA work is complete when:
 - Test with assistive technologies
 
 ### RTL Testing
+
 - Test Arabic layout
 - Test text direction
 - Test mirroring
@@ -265,6 +295,7 @@ QA work is complete when:
 ## Localization Testing
 
 ### Arabic Testing
+
 - Test Arabic translations
 - Test RTL layout
 - Test Arabic input
@@ -272,6 +303,7 @@ QA work is complete when:
 - Test cultural appropriateness
 
 ### English Testing
+
 - Test English translations
 - Test LTR layout
 - Test English input
@@ -281,6 +313,7 @@ QA work is complete when:
 ## Tools and Resources
 
 ### Testing Frameworks
+
 - Jest for unit tests
 - Playwright for E2E tests
 - Testing Library for component tests
@@ -288,6 +321,7 @@ QA work is complete when:
 - Custom evaluation framework
 
 ### Test Automation
+
 - GitHub Actions for CI/CD
 - Test containers
 - Mock servers
@@ -295,6 +329,7 @@ QA work is complete when:
 - Test reporting tools
 
 ### AI Evaluation
+
 - Custom evaluation framework
 - Golden test datasets
 - Red-team test suites
@@ -302,6 +337,7 @@ QA work is complete when:
 - Performance benchmarking
 
 ### Bug Tracking
+
 - GitHub Issues
 - Bug tracking tools
 - Test management tools
@@ -311,6 +347,7 @@ QA work is complete when:
 ## Collaboration
 
 ### With Backend Engineer
+
 - Review API tests
 - Test API endpoints
 - Verify error handling
@@ -318,6 +355,7 @@ QA work is complete when:
 - Test data validation
 
 ### With Frontend Engineer
+
 - Review component tests
 - Test user flows
 - Test accessibility
@@ -325,6 +363,7 @@ QA work is complete when:
 - Test localization
 
 ### With AI Platform Architect
+
 - Design AI evaluation framework
 - Create golden tests
 - Conduct red-team tests
@@ -332,6 +371,7 @@ QA work is complete when:
 - Report AI performance
 
 ### With Security Engineer
+
 - Conduct security testing
 - Review security tests
 - Test for vulnerabilities

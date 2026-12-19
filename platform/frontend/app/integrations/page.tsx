@@ -17,9 +17,9 @@
 // ║                                                                          ║
 // ╚══════════════════════════════════════════════════════════════════════════╝
 
-"use client";
+'use client';
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from 'react';
 
 interface AppStatus {
   id: string;
@@ -30,16 +30,16 @@ interface AppStatus {
   apiBase: string | null;
   requiresConfirm: boolean;
   description: string;
-  status: "online" | "degraded" | "offline";
+  status: 'online' | 'degraded' | 'offline';
   httpStatus: number | null;
   latencyMs: number | null;
   checkedAt: string;
 }
 
 const STATUS_COLOR: Record<string, string> = {
-  online: "var(--accent)",
-  degraded: "var(--accent-2)",
-  offline: "var(--muted)",
+  online: 'var(--accent)',
+  degraded: 'var(--accent-2)',
+  offline: 'var(--muted)',
 };
 
 export default function IntegrationsPage() {
@@ -47,14 +47,14 @@ export default function IntegrationsPage() {
   const [loading, setLoading] = useState(true);
   const [embed, setEmbed] = useState<AppStatus | null>(null);
   const [consoleApp, setConsoleApp] = useState<AppStatus | null>(null);
-  const [apiPath, setApiPath] = useState("");
-  const [apiResult, setApiResult] = useState<string>("");
+  const [apiPath, setApiPath] = useState('');
+  const [apiResult, setApiResult] = useState<string>('');
   const [apiBusy, setApiBusy] = useState(false);
   const [confirmed, setConfirmed] = useState<Record<string, boolean>>({});
 
   const refresh = useCallback(async () => {
     try {
-      const res = await fetch("/api/apps", { cache: "no-store" });
+      const res = await fetch('/api/apps', { cache: 'no-store' });
       const data = await res.json();
       setApps(data.apps ?? []);
     } catch {
@@ -73,10 +73,10 @@ export default function IntegrationsPage() {
   const callApi = async () => {
     if (!consoleApp || !apiPath.trim()) return;
     setApiBusy(true);
-    setApiResult("");
+    setApiResult('');
     try {
       const params = new URLSearchParams({ path: apiPath.trim() });
-      if (confirmed[consoleApp.id]) params.set("confirm", "1");
+      if (confirmed[consoleApp.id]) params.set('confirm', '1');
       const res = await fetch(`/api/apps/${consoleApp.id}/proxy?${params}`);
       const text = await res.text();
       setApiResult(`HTTP ${res.status}\n${text.slice(0, 4000)}`);
@@ -98,7 +98,7 @@ export default function IntegrationsPage() {
           </p>
         </div>
         <button className="uai-btn" onClick={refresh} disabled={loading}>
-          {loading ? "Checking…" : "Refresh"}
+          {loading ? 'Checking…' : 'Refresh'}
         </button>
       </header>
 
@@ -109,7 +109,10 @@ export default function IntegrationsPage() {
               <h2>{a.name}</h2>
               <span
                 className="uai-pill"
-                style={{ color: STATUS_COLOR[a.status], borderColor: STATUS_COLOR[a.status] }}
+                style={{
+                  color: STATUS_COLOR[a.status],
+                  borderColor: STATUS_COLOR[a.status],
+                }}
               >
                 {a.status}
               </span>
@@ -121,13 +124,16 @@ export default function IntegrationsPage() {
               <dt>Category</dt>
               <dd>{a.category}</dd>
               <dt>Latency</dt>
-              <dd>{a.latencyMs != null ? `${a.latencyMs} ms` : "—"}</dd>
+              <dd>{a.latencyMs != null ? `${a.latencyMs} ms` : '—'}</dd>
               <dt>HTTP</dt>
-              <dd>{a.httpStatus ?? "—"}</dd>
+              <dd>{a.httpStatus ?? '—'}</dd>
             </dl>
             <div className="uai-actions">
               {a.embedUrl && (
-                <button className="uai-btn uai-btn-primary" onClick={() => setEmbed(a)}>
+                <button
+                  className="uai-btn uai-btn-primary"
+                  onClick={() => setEmbed(a)}
+                >
                   Open embedded
                 </button>
               )}
@@ -136,14 +142,19 @@ export default function IntegrationsPage() {
                   className="uai-btn"
                   onClick={() => {
                     setConsoleApp(a);
-                    setApiPath(a.apiBase ?? "");
-                    setApiResult("");
+                    setApiPath(a.apiBase ?? '');
+                    setApiResult('');
                   }}
                 >
                   API console
                 </button>
               )}
-              <a className="uai-btn uai-btn-ghost" href={a.baseUrl} target="_blank" rel="noreferrer">
+              <a
+                className="uai-btn uai-btn-ghost"
+                href={a.baseUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
                 External ↗
               </a>
             </div>
@@ -163,14 +174,24 @@ export default function IntegrationsPage() {
 
       {embed && (
         <div className="uai-modal-backdrop" onClick={() => setEmbed(null)}>
-          <div className="uai-modal uai-modal-lg" onClick={(e) => e.stopPropagation()}>
+          <div
+            className="uai-modal uai-modal-lg"
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="uai-card-head">
               <h2>{embed.name}</h2>
               <div className="uai-actions">
-                <a className="uai-btn uai-btn-ghost" href={embed.embedUrl ?? "#"} target="_blank" rel="noreferrer">
+                <a
+                  className="uai-btn uai-btn-ghost"
+                  href={embed.embedUrl ?? '#'}
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   Pop out ↗
                 </a>
-                <button className="uai-btn" onClick={() => setEmbed(null)}>Close</button>
+                <button className="uai-btn" onClick={() => setEmbed(null)}>
+                  Close
+                </button>
               </div>
             </div>
             <iframe
@@ -187,10 +208,12 @@ export default function IntegrationsPage() {
           <div className="uai-modal" onClick={(e) => e.stopPropagation()}>
             <div className="uai-card-head">
               <h2>{consoleApp.name} — API console</h2>
-              <button className="uai-btn" onClick={() => setConsoleApp(null)}>Close</button>
+              <button className="uai-btn" onClick={() => setConsoleApp(null)}>
+                Close
+              </button>
             </div>
             <p className="uai-muted">
-              Read-only GET proxy · base {consoleApp.apiBase} · host pinned to{" "}
+              Read-only GET proxy · base {consoleApp.apiBase} · host pinned to{' '}
               {consoleApp.baseUrl}
             </p>
             <div className="uai-row">
@@ -200,8 +223,12 @@ export default function IntegrationsPage() {
                 onChange={(e) => setApiPath(e.target.value)}
                 placeholder="/v1/..."
               />
-              <button className="uai-btn uai-btn-primary" onClick={callApi} disabled={apiBusy}>
-                {apiBusy ? "Calling…" : "GET"}
+              <button
+                className="uai-btn uai-btn-primary"
+                onClick={callApi}
+                disabled={apiBusy}
+              >
+                {apiBusy ? 'Calling…' : 'GET'}
               </button>
             </div>
             {consoleApp.requiresConfirm && (
@@ -210,7 +237,10 @@ export default function IntegrationsPage() {
                   type="checkbox"
                   checked={!!confirmed[consoleApp.id]}
                   onChange={(e) =>
-                    setConfirmed((c) => ({ ...c, [consoleApp.id]: e.target.checked }))
+                    setConfirmed((c) => ({
+                      ...c,
+                      [consoleApp.id]: e.target.checked,
+                    }))
                   }
                 />
                 I confirm this API call to {consoleApp.name}

@@ -39,7 +39,7 @@ graph TB
         CLI[CLI Tools]
         API[Developer APIs]
     end
-    
+
     subgraph "Intelligence Layer"
         AICore[AI Core Engine]
         NLP[Natural Language Processor]
@@ -48,34 +48,34 @@ graph TB
         ModelGateway[External AI Provider Gateway]
         ToolRecommender[Tool Recommendation Engine]
     end
-    
+
     subgraph "Orchestration Layer"
         Orchestrator[Central Orchestrator]
         ChunkManager[Chunk Manager]
         NetworkManager[Network Manager]
         ResultAggregator[Result Aggregator]
     end
-    
+
     subgraph "Distributed Network"
         Node1[User Node 1]
         Node2[User Node 2]
         Node3[User Node 3]
         NodeN[User Node N]
     end
-    
+
     subgraph "Blockchain Layer"
         Rewards[Rewards Contract]
         Governance[Governance]
         Storage[IPFS Storage]
     end
-    
+
     subgraph "Data Layer"
         PostgresDB[(PostgreSQL)]
         MongoDB[(MongoDB)]
         Redis[(Redis Cache)]
         S3[(Object Storage)]
     end
-    
+
     UI --> AdaptiveUI
     AdaptiveUI --> WorkspaceManager
     WorkspaceManager --> AICore
@@ -83,7 +83,7 @@ graph TB
     ZeroAI --> OpenClaw[OpenClaw Router]
     CLI --> AICore
     API --> AICore
-    
+
     AICore --> NLP
     AICore --> TaskPlanner
     AICore --> ModelRouter
@@ -92,7 +92,7 @@ graph TB
     OpenClaw --> ModelGateway
     OpenClaw --> Orchestrator
     OpenClaw --> ZeroAI
-    
+
     TaskPlanner --> Orchestrator
     Orchestrator --> ChunkManager
     Orchestrator --> NetworkManager
@@ -100,23 +100,23 @@ graph TB
     ChunkManager --> Node2
     ChunkManager --> Node3
     ChunkManager --> NodeN
-    
+
     Node1 --> ResultAggregator
     Node2 --> ResultAggregator
     Node3 --> ResultAggregator
     NodeN --> ResultAggregator
-    
+
     ResultAggregator --> AICore
-    
+
     NetworkManager --> Rewards
     NetworkManager --> Governance
     ChunkManager --> Storage
-    
+
     AICore --> PostgresDB
     AICore --> MongoDB
     AICore --> Redis
     AICore --> S3
-    
+
     style AICore fill:#ff6b6b
     style Orchestrator fill:#4ecdc4
     style Node1 fill:#45b7d1
@@ -132,6 +132,7 @@ graph TB
 **Purpose**: Central intelligence hub that processes user requests and coordinates AI operations.
 
 **Responsibilities**:
+
 - Natural language understanding and intent recognition
 - Task decomposition and planning
 - Model selection and routing
@@ -144,6 +145,7 @@ graph TB
 **Purpose**: WSL-based local assistant shell that receives user speech or text first and decides whether to keep the task local or escalate it.
 
 **Responsibilities**:
+
 - Capture voice and text entry from the local device
 - Route requests through OpenClaw instead of bypassing policy
 - Maintain local memory and recent task state
@@ -151,6 +153,7 @@ graph TB
 - Escalate to Ultra AI only when shared or distributed capabilities are needed
 
 **Current supporting stack** (pre-WP-0 paths; target layout per `docs/planning/layout-map.yaml`: `platform/backend/core-api → platform/backend/core-api`, `platform/frontend → platform/frontend`, `wsl-ai-stack/` stays pending manifest-local):
+
 - Speech-to-text: `wsl-ai-stack/scripts/transcribe-audio.py`
 - Voice bridge: `wsl-ai-stack/scripts/voice-bridge.sh`
 - Memory store: `platform/backend/core-api/src/services/zeroai/zeroai-store.ts`
@@ -162,6 +165,7 @@ graph TB
 **Purpose**: Build and evolve a personalized interface for each user profile while preserving user control.
 
 **Capabilities**:
+
 - Role-aware workspace generation (for example: video designer, developer, researcher)
 - Interaction telemetry interpretation to optimize layout and shortcuts
 - Manual customization support with pinned user preferences
@@ -201,6 +205,7 @@ interface ModelGatewayPolicy {
 ```
 
 **Technology Stack**:
+
 - **Runtime**: Node.js with TypeScript
 - **ML Framework**: TensorFlow.js, PyTorch (via Python bridge)
 - **NLP**: Transformers.js, LangChain
@@ -232,6 +237,7 @@ interface AICoreConfig {
 ZeroAI does not replace the distributed network. It sits in front of it as the local operator layer and only escalates tasks when the edge device should hand work off to the broader platform.
 
 **Architecture**:
+
 ```mermaid
 graph TB
     subgraph "Processing Node"
@@ -240,33 +246,34 @@ graph TB
         ResourceMonitor[Resource Monitor]
         SecurityManager[Security Manager]
     end
-    
+
     subgraph "Task Processing"
         TaskQueue[Task Queue]
         Processor[AI Processor]
         ResultValidator[Result Validator]
     end
-    
+
     subgraph "Communication"
         WebRTC[WebRTC Connection]
         Encryption[AES-256-GCM]
         Heartbeat[Heartbeat Monitor]
     end
-    
+
     NodeAPI --> TaskQueue
     TaskQueue --> Processor
     Processor --> ResultValidator
     ResultValidator --> NodeAPI
-    
+
     ResourceMonitor --> NodeAPI
     SecurityManager --> Encryption
     WebRTC --> Encryption
-    
+
     style Processor fill:#ff6b6b
     style Encryption fill:#4ecdc4
 ```
 
 **Node Requirements**:
+
 - **Minimum**: 4GB RAM, 2 CPU cores, 10GB storage
 - **Recommended**: 8GB RAM, 4 CPU cores, 50GB storage
 - **Network**: Stable internet connection (10 Mbps+)
@@ -284,19 +291,19 @@ graph TB
     E --> F[Result Encryption]
     F --> G[Secure Aggregation]
     G --> H[User Result]
-    
+
     subgraph "Security Layers"
         I[Authentication Layer]
         J[Authorization Layer]
         K[Transport Encryption]
         L[Zero-Knowledge Proofs]
     end
-    
+
     B --> I
     C --> J
     D --> K
     E --> L
-    
+
     style B fill:#ff6b6b
     style C fill:#4ecdc4
     style E fill:#45b7d1
@@ -308,13 +315,14 @@ graph TB
 ### 1. API Architecture
 
 **RESTful API Design**:
+
 ```yaml
 endpoints:
   authentication:
     - POST /auth/login
     - POST /auth/refresh
     - DELETE /auth/logout
-  
+
   ai:
     - POST /ai/chat
     - POST /ai/tasks
@@ -336,12 +344,12 @@ endpoints:
     - PUT /n8n/workflows/{id}
     - DELETE /n8n/workflows/{id}
     - POST /n8n/workflows/{id}/execute
-  
+
   network:
     - GET /network/status
     - POST /network/join
     - GET /network/rewards
-  
+
   user:
     - GET /user/profile
     - PUT /user/preferences
@@ -349,6 +357,7 @@ endpoints:
 ```
 
 **GraphQL Schema**:
+
 ```graphql
 type User {
   id: ID!
@@ -385,43 +394,44 @@ sequenceDiagram
     participant Orchestrator
     participant Network
     participant Blockchain
-    
+
     User->>WebApp: Submit Request
     WebApp->>AICore: Process Request
     AICore->>AICore: Analyze & Plan
     AICore->>Orchestrator: Create Execution Plan
-    
+
     Orchestrator->>Orchestrator: Chunk Task
     Orchestrator->>Network: Distribute Chunks
-    
+
     loop For Each Chunk
         Network->>Network: Process Chunk
         Network->>Orchestrator: Return Result
     end
-    
+
     Orchestrator->>Orchestrator: Aggregate Results
     Orchestrator->>AICore: Return Final Result
     AICore->>WebApp: Format Response
     WebApp->>User: Display Result
-    
+
     Orchestrator->>Blockchain: Record Contributions
     Blockchain->>Network: Distribute Rewards
 ```
 
 ### 3. Performance Specifications
 
-| Component | Target Metrics |
-|-----------|---------------|
-| **API Response Time** | < 200ms (95th percentile) |
-| **Task Processing** | < 30 seconds (standard task) |
-| **Network Latency** | < 100ms (node communication) |
-| **Availability** | 99.9% uptime |
-| **Throughput** | 1000+ concurrent tasks |
-| **Scalability** | Linear scaling to 10,000+ nodes |
+| Component             | Target Metrics                  |
+| --------------------- | ------------------------------- |
+| **API Response Time** | < 200ms (95th percentile)       |
+| **Task Processing**   | < 30 seconds (standard task)    |
+| **Network Latency**   | < 100ms (node communication)    |
+| **Availability**      | 99.9% uptime                    |
+| **Throughput**        | 1000+ concurrent tasks          |
+| **Scalability**       | Linear scaling to 10,000+ nodes |
 
 ### 4. Deployment Architecture
 
 **Kubernetes Configuration**:
+
 ```yaml
 apiVersion: apps/v1
 kind: Deployment
@@ -438,23 +448,23 @@ spec:
         app: ultra-ai-core
     spec:
       containers:
-      - name: ai-core
-        image: ultra-ai/core:latest
-        resources:
-          requests:
-            memory: "2Gi"
-            cpu: "1000m"
-          limits:
-            memory: "4Gi"
-            cpu: "2000m"
-        env:
-        - name: NODE_ENV
-          value: "production"
-        - name: DATABASE_URL
-          valueFrom:
-            secretKeyRef:
-              name: db-secret
-              key: url
+        - name: ai-core
+          image: ultra-ai/core:latest
+          resources:
+            requests:
+              memory: '2Gi'
+              cpu: '1000m'
+            limits:
+              memory: '4Gi'
+              cpu: '2000m'
+          env:
+            - name: NODE_ENV
+              value: 'production'
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: db-secret
+                  key: url
 ```
 
 ## 🌐 Integration Patterns
@@ -462,6 +472,7 @@ spec:
 ### 1. Gata-OS Integration
 
 **Secure API Bridge**:
+
 ```typescript
 interface GataOSIntegration {
   authenticate(credentials: GataOSCredentials): Promise<AuthToken>;
@@ -475,13 +486,14 @@ interface GataOSIntegration {
 ### 2. Third-Party AI Services
 
 **Multi-Provider Support**:
+
 ```typescript
 interface AIProvider {
   name: string;
   models: string[];
   endpoint: string;
   rateLimits: RateLimit;
-  
+
   processRequest(request: AIRequest): Promise<AIResponse>;
   validateResponse(response: AIResponse): boolean;
   calculateCost(request: AIRequest): number;
@@ -489,12 +501,12 @@ interface AIProvider {
 
 class ProviderManager {
   private providers: Map<string, AIProvider> = new Map();
-  
+
   async routeRequest(request: AIRequest): Promise<AIResponse> {
     const provider = this.selectOptimalProvider(request);
     return provider.processRequest(request);
   }
-  
+
   private selectOptimalProvider(request: AIRequest): AIProvider {
     // Load balancing logic based on:
     // - Provider availability
@@ -510,6 +522,7 @@ class ProviderManager {
 ### 1. Metrics Collection
 
 **Key Performance Indicators**:
+
 - Request latency (p50, p95, p99)
 - Task success rate
 - Network node availability
@@ -517,6 +530,7 @@ class ProviderManager {
 - Security incidents
 
 **Monitoring Stack**:
+
 - **Metrics**: Prometheus + Grafana
 - **Logging**: ELK Stack (Elasticsearch, Logstash, Kibana)
 - **Tracing**: Jaeger for distributed tracing
@@ -539,7 +553,7 @@ class HealthMonitor {
       this.checkAICore(),
       this.checkDatabase(),
       this.checkNetwork(),
-      this.checkBlockchain()
+      this.checkBlockchain(),
     ]);
   }
 }
@@ -550,6 +564,7 @@ class HealthMonitor {
 ### 1. Horizontal Scaling
 
 **Auto-scaling Configuration**:
+
 - **CPU Threshold**: Scale up at 70% CPU usage
 - **Memory Threshold**: Scale up at 80% memory usage
 - **Network Load**: Scale up at 1000+ concurrent connections
@@ -558,6 +573,7 @@ class HealthMonitor {
 ### 2. Geographic Distribution
 
 **Multi-Region Deployment**:
+
 ```mermaid
 graph TB
     subgraph "North America"
@@ -565,29 +581,29 @@ graph TB
         NA2[US-West]
         NA3[Canada]
     end
-    
+
     subgraph "Europe"
         EU1[UK]
         EU2[Germany]
         EU3[France]
     end
-    
+
     subgraph "Asia Pacific"
         AP1[Singapore]
         AP2[Japan]
         AP3[Australia]
     end
-    
+
     subgraph "Middle East"
         ME1[UAE]
         ME2[Saudi Arabia]
     end
-    
+
     NA1 <--> EU1
     EU1 <--> AP1
     AP1 <--> ME1
     ME1 <--> NA1
-    
+
     style NA1 fill:#ff6b6b
     style EU1 fill:#4ecdc4
     style AP1 fill:#45b7d1
@@ -597,6 +613,7 @@ graph TB
 ## 📋 Implementation Phases
 
 ### Phase 1: Core Infrastructure (Months 1-3)
+
 - ✅ Basic AI Core with single-provider support
 - ✅ User authentication and management
 - ✅ RESTful API foundation
@@ -604,6 +621,7 @@ graph TB
 - ✅ Basic web interface
 
 ### Phase 2: Distributed Network (Months 4-8)
+
 - 🔄 Node network implementation
 - 🔄 Task chunking and distribution
 - 🔄 WebRTC communication layer
@@ -611,6 +629,7 @@ graph TB
 - 🔄 Security implementation
 
 ### Phase 3: Advanced Features (Months 9-12)
+
 - ⏳ Multi-provider AI routing
 - ⏳ Gata-OS integration
 - ⏳ Advanced analytics

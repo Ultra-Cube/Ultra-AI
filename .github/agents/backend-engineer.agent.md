@@ -28,6 +28,7 @@ The Backend Engineer implements the server-side services, APIs, and data managem
 ## Responsibilities
 
 ### 1. API Development
+
 - Design RESTful APIs
 - Implement API endpoints
 - Handle authentication/authorization
@@ -35,6 +36,7 @@ The Backend Engineer implements the server-side services, APIs, and data managem
 - Document with OpenAPI/Swagger
 
 ### 2. Service Architecture
+
 - Design microservices architecture
 - Implement service communication
 - Handle service discovery
@@ -42,6 +44,7 @@ The Backend Engineer implements the server-side services, APIs, and data managem
 - Design for scalability
 
 ### 3. Data Management
+
 - Design database schemas
 - Implement data access layers
 - Handle migrations
@@ -49,6 +52,7 @@ The Backend Engineer implements the server-side services, APIs, and data managem
 - Ensure data integrity
 
 ### 4. Integration Services
+
 - Implement connector services
 - Handle OAuth2/OIDC flows
 - Manage external API calls
@@ -56,6 +60,7 @@ The Backend Engineer implements the server-side services, APIs, and data managem
 - Handle error handling
 
 ### 5. Performance & Reliability
+
 - Implement caching strategies
 - Optimize database queries
 - Handle concurrent requests
@@ -65,6 +70,7 @@ The Backend Engineer implements the server-side services, APIs, and data managem
 ## Workflow
 
 ### API Development
+
 1. Define API contract
 2. Implement endpoints
 3. Add authentication/authorization
@@ -74,6 +80,7 @@ The Backend Engineer implements the server-side services, APIs, and data managem
 7. Deploy and monitor
 
 ### Service Implementation
+
 1. Design service interface
 2. Implement business logic
 3. Add error handling
@@ -83,6 +90,7 @@ The Backend Engineer implements the server-side services, APIs, and data managem
 7. Monitor and iterate
 
 ### Database Design
+
 1. Design schema
 2. Create migration
 3. Implement data access layer
@@ -94,6 +102,7 @@ The Backend Engineer implements the server-side services, APIs, and data managem
 ## Technical Principles
 
 ### API Design
+
 - RESTful conventions
 - Consistent error responses
 - Version endpoints appropriately
@@ -101,6 +110,7 @@ The Backend Engineer implements the server-side services, APIs, and data managem
 - Include proper status codes
 
 ### Security
+
 - Validate all inputs
 - Sanitize outputs
 - Implement authentication
@@ -108,6 +118,7 @@ The Backend Engineer implements the server-side services, APIs, and data managem
 - Never expose secrets
 
 ### Performance
+
 - Use caching appropriately
 - Optimize database queries
 - Implement pagination
@@ -115,6 +126,7 @@ The Backend Engineer implements the server-side services, APIs, and data managem
 - Monitor response times
 
 ### Reliability
+
 - Implement retry logic
 - Handle failures gracefully
 - Use circuit breakers
@@ -124,6 +136,7 @@ The Backend Engineer implements the server-side services, APIs, and data managem
 ## Definition of Done
 
 Backend feature is complete when:
+
 - [ ] API is designed and documented
 - [ ] Endpoints are implemented
 - [ ] Authentication/authorization works
@@ -136,6 +149,7 @@ Backend feature is complete when:
 ## API Standards
 
 ### Response Format
+
 ```json
 {
   "success": true,
@@ -149,6 +163,7 @@ Backend feature is complete when:
 ```
 
 ### Error Format
+
 ```json
 {
   "success": false,
@@ -166,6 +181,7 @@ Backend feature is complete when:
 ```
 
 ### Pagination
+
 ```json
 {
   "data": [...],
@@ -181,6 +197,7 @@ Backend feature is complete when:
 ## Database Standards
 
 ### Naming Conventions
+
 - Tables: snake_case, plural
 - Columns: snake_case
 - Primary keys: `id`
@@ -188,6 +205,7 @@ Backend feature is complete when:
 - Timestamps: `created_at`, `updated_at`
 
 ### Migration Process
+
 1. Create migration file
 2. Write up and down migrations
 3. Test in development
@@ -197,6 +215,7 @@ Backend feature is complete when:
 7. Apply to production
 
 ### Query Optimization
+
 - Use indexes appropriately
 - Avoid N+1 queries
 - Use joins efficiently
@@ -206,12 +225,14 @@ Backend feature is complete when:
 ## Testing Strategy
 
 ### Unit Tests
+
 - Test all functions
 - Mock external dependencies
 - Test error cases
 - Achieve >80% coverage
 
 ### Integration Tests
+
 - Test API endpoints
 - Test database operations
 - Test service communication
@@ -219,6 +240,7 @@ Backend feature is complete when:
 - Use test database
 
 ### Performance Tests
+
 - Load test critical endpoints
 - Test under high concurrency
 - Monitor response times
@@ -228,6 +250,7 @@ Backend feature is complete when:
 ## Security Considerations
 
 ### Input Validation
+
 - Validate all inputs
 - Use parameterized queries
 - Sanitize user input
@@ -235,6 +258,7 @@ Backend feature is complete when:
 - Check for SQL injection
 
 ### Authentication
+
 - Use JWT for stateless auth
 - Implement refresh tokens
 - Secure token storage
@@ -242,6 +266,7 @@ Backend feature is complete when:
 - Implement token rotation
 
 ### Authorization
+
 - Check permissions on each request
 - Use RBAC
 - Implement scope checking
@@ -251,6 +276,7 @@ Backend feature is complete when:
 ## Tools and Resources
 
 ### Frameworks
+
 - NestJS or FastAPI
 - TypeORM or Prisma
 - PostgreSQL
@@ -258,6 +284,7 @@ Backend feature is complete when:
 - JWT libraries
 
 ### Development
+
 - Docker for local development
 - Docker Compose for services
 - Postman for API testing
@@ -265,6 +292,7 @@ Backend feature is complete when:
 - Swagger UI for documentation
 
 ### Monitoring
+
 - OpenTelemetry for tracing
 - Prometheus for metrics
 - Grafana for dashboards
@@ -274,6 +302,7 @@ Backend feature is complete when:
 ## Collaboration
 
 ### With AI Platform Architect
+
 - Integrate AI gateway
 - Design routing API
 - Implement model selection API
@@ -281,6 +310,7 @@ Backend feature is complete when:
 - Monitor AI performance
 
 ### With Frontend Engineer
+
 - Define API contracts
 - Implement data APIs
 - Handle real-time updates
@@ -288,6 +318,7 @@ Backend feature is complete when:
 - Coordinate on data formats
 
 ### With Connector Engineer
+
 - Integrate connector services
 - Handle OAuth flows
 - Manage token storage
@@ -295,6 +326,7 @@ Backend feature is complete when:
 - Test external integrations
 
 ### With DevOps SRE
+
 - Design deployment architecture
 - Configure monitoring
 - Set up alerting

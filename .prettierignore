@@ -28,3 +28,11 @@ yarn.lock
 *.pdf
 *.woff
 *.woff2
+
+# Local runtime state (untracked)
+wsl-ai-stack/runtime/
+
+# GENERATED (scripts/gen-team-artifacts.mjs, scripts/gen-capability-map.mjs): keep generator output byte-exact (--check)
+platform/services/n8n-workflows/*.json
+brain-stack/agents/profiles/
+brain-stack/capabilities/

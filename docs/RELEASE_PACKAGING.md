@@ -8,21 +8,21 @@ Generated content (the JSON bundles, READMEs, indexes) is written to a temp dire
 
 Output for each type: `release-assets/<tag>/ultra-ai-<type>-<tag>.tar.gz` (the `release-assets/` directory is gitignored).
 
-| Type | Contents |
-|---|---|
-| `skills` | `brain-stack` skills, agents, commands, rules, hooks, capability map |
-| `devin-skills` | `.devin/skills` and `.devin/agents` |
-| `openwebui-bundle` | Open WebUI loader, branding, setup script |
+| Type               | Contents                                                                                                                                                                              |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `skills`           | `brain-stack` skills, agents, commands, rules, hooks, capability map                                                                                                                  |
+| `devin-skills`     | `.devin/skills` and `.devin/agents`                                                                                                                                                   |
+| `openwebui-bundle` | Open WebUI loader, branding, setup script                                                                                                                                             |
 | `openwebui-import` | `tools.json` and `functions.json` for Open WebUI import, generated from the tracked `.py` files (type inferred from the class: `Tools`, `Pipe`, `Action`, `Filter`), plus the sources |
-| `docker-stack` | Compose stack, monitoring, nginx, env templates, dev-stack scripts |
-| `compose-bundle` | Compose files and env templates only, with a README |
-| `automation` | n8n tooling, team-artifact generator and importer |
-| `n8n-bundle` | `platform/services/n8n-workflows/*.json` plus combined `workflows-all.json` |
-| `openapi-bundle` | OpenAPI specs (`contracts/`, `docs/api/`, `platform/api/contracts/`) with a sha256 `index.json` |
-| `desktop-bridge` | Desktop bridge, control-center, Ultra Studio `product.json`, desktop UI, distribution scripts (source only) |
-| `control-plane` | `control/` tree |
-| `docs` | Documentation and governance files |
-| `source-core` | `platform/` source and root workspace files, no build output |
+| `docker-stack`     | Compose stack, monitoring, nginx, env templates, dev-stack scripts                                                                                                                    |
+| `compose-bundle`   | Compose files and env templates only, with a README                                                                                                                                   |
+| `automation`       | n8n tooling, team-artifact generator and importer                                                                                                                                     |
+| `n8n-bundle`       | `platform/services/n8n-workflows/*.json` plus combined `workflows-all.json`                                                                                                           |
+| `openapi-bundle`   | OpenAPI specs (`contracts/`, `docs/api/`, `platform/api/contracts/`) with a sha256 `index.json`                                                                                       |
+| `desktop-bridge`   | Desktop bridge, control-center, Ultra Studio `product.json`, desktop UI, distribution scripts (source only)                                                                           |
+| `control-plane`    | `control/` tree                                                                                                                                                                       |
+| `docs`             | Documentation and governance files                                                                                                                                                    |
+| `source-core`      | `platform/` source and root workspace files, no build output                                                                                                                          |
 
 Every run also writes, next to the archives:
 
@@ -48,14 +48,14 @@ CI: the manual workflow `.github/workflows/release.yml` (`workflow_dispatch` wit
 
 The workflow `.github/workflows/publish-packages.yml` fills the repository's **Packages** section. It runs on every `vX.Y.Z` tag push and on manual `workflow_dispatch` (input `version`), using only the built-in `GITHUB_TOKEN` (`contents: write`, `packages: write`).
 
-| Package | Registry | Contents |
-|---|---|---|
-| `@ultra-cube/ultra-ai-core` | npm.pkg.github.com | Router: classify, score, resolve (compiled with `tsc` plus `src/`) |
-| `@ultra-cube/ultra-ai-skills` | npm.pkg.github.com | `brain-stack` skills, `CATALOG.md`, capability map, generated `index.json` |
-| `@ultra-cube/ultra-ai-openwebui-bundle` | npm.pkg.github.com | Open WebUI loader, CSS, branding, tools, functions, `openwebui-setup.sh` |
-| `@ultra-cube/ultra-ai-vscode` | npm.pkg.github.com | The VS Code / Kiro / Code-OSS extension sources |
-| `@ultra-cube/ultra-ai-agent-teams-config` | npm.pkg.github.com | Team YAML, Hermes/OpenClaw profiles, n8n workflow JSON |
-| `ghcr.io/ultra-cube/ultra-ai-openwebui` | GHCR | Open WebUI image (`:<version>` and `:latest`) with loader, CSS, branding and tools baked in |
+| Package                                   | Registry           | Contents                                                                                    |
+| ----------------------------------------- | ------------------ | ------------------------------------------------------------------------------------------- |
+| `@ultra-cube/ultra-ai-core`               | npm.pkg.github.com | Router: classify, score, resolve (compiled with `tsc` plus `src/`)                          |
+| `@ultra-cube/ultra-ai-skills`             | npm.pkg.github.com | `brain-stack` skills, `CATALOG.md`, capability map, generated `index.json`                  |
+| `@ultra-cube/ultra-ai-openwebui-bundle`   | npm.pkg.github.com | Open WebUI loader, CSS, branding, tools, functions, `openwebui-setup.sh`                    |
+| `@ultra-cube/ultra-ai-vscode`             | npm.pkg.github.com | The VS Code / Kiro / Code-OSS extension sources                                             |
+| `@ultra-cube/ultra-ai-agent-teams-config` | npm.pkg.github.com | Team YAML, Hermes/OpenClaw profiles, n8n workflow JSON                                      |
+| `ghcr.io/ultra-cube/ultra-ai-openwebui`   | GHCR               | Open WebUI image (`:<version>` and `:latest`) with loader, CSS, branding and tools baked in |
 
 The npm scope must equal the GitHub organisation, so packages are published as `@ultra-cube/*` (the in-repo names such as `@ultra-ai/core` are rewritten). `scripts/publish-npm-packages.mjs` copies tracked files only (never `.env` or `*.local.*`), rewrites `package.json` (name, version = tag without `v`, `publishConfig`, `repository`, no `private`, workspace dependencies mapped to the published names or dropped) and runs `npm publish`. Try it without credentials:
 

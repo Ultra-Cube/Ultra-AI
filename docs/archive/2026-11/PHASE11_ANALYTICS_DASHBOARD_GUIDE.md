@@ -28,6 +28,7 @@ Phase 11 introduces a comprehensive analytics and monitoring system that provide
 ## ✨ Key Features
 
 ### 1. **Event Tracking System**
+
 - Real-time event capture for all API calls
 - Custom event tracking with metadata
 - Event categorization (PAGE_VIEW, API_CALL, USER_ACTION, ERROR, etc.)
@@ -36,6 +37,7 @@ Phase 11 introduces a comprehensive analytics and monitoring system that provide
 - Response time monitoring
 
 ### 2. **User Activity Logging**
+
 - Detailed action tracking per user
 - Change tracking (before/after snapshots)
 - Resource-level audit trail
@@ -43,6 +45,7 @@ Phase 11 introduces a comprehensive analytics and monitoring system that provide
 - Tenant-scoped activity isolation
 
 ### 3. **Metrics Aggregation**
+
 - Time-window based aggregation
 - Multi-dimensional grouping (up to 3 dimensions)
 - Support for multiple metric types:
@@ -52,6 +55,7 @@ Phase 11 introduces a comprehensive analytics and monitoring system that provide
   - **SUMMARY**: Statistical summaries
 
 ### 4. **System Performance Monitoring**
+
 - CPU usage tracking
 - Memory usage monitoring
 - Response time analysis
@@ -59,6 +63,7 @@ Phase 11 introduces a comprehensive analytics and monitoring system that provide
 - Host-based metric grouping
 
 ### 5. **Dashboard Statistics**
+
 - Total events and users
 - Active users (24-hour window)
 - Error rate calculation
@@ -69,6 +74,7 @@ Phase 11 introduces a comprehensive analytics and monitoring system that provide
 - System health indicators
 
 ### 6. **Custom Reporting**
+
 - Export to JSON or CSV
 - Flexible date range filtering
 - Event type filtering
@@ -78,47 +84,49 @@ Phase 11 introduces a comprehensive analytics and monitoring system that provide
 ## 🗄️ Database Schema
 
 ### Analytics Event Model
+
 ```prisma
 model AnalyticsEvent {
   id          String         @id @default(cuid())
   tenantId    String
   userId      String?
-  
+
   eventType   EventType      // PAGE_VIEW, API_CALL, USER_ACTION, etc.
   eventName   String
   severity    EventSeverity  @default(INFO)
-  
+
   path        String?
   method      String?
   statusCode  Int?
   duration    Int?           // milliseconds
-  
+
   metadata    Json?
   userAgent   String?
   ipAddress   String?
-  
+
   success     Boolean        @default(true)
   errorMessage String?
   errorStack   String?
-  
+
   timestamp   DateTime       @default(now())
 }
 ```
 
 ### User Activity Model
+
 ```prisma
 model UserActivity {
   id          String    @id @default(cuid())
   tenantId    String
   userId      String
-  
+
   action      String    // "created_report", "updated_settings"
   resource    String?   // "report", "user"
   resourceId  String?
-  
+
   before      Json?     // Before state
   after       Json?     // After state
-  
+
   ipAddress   String?
   userAgent   String?
   timestamp   DateTime  @default(now())
@@ -126,21 +134,22 @@ model UserActivity {
 ```
 
 ### Analytics Metric Model
+
 ```prisma
 model AnalyticsMetric {
   id          String     @id @default(cuid())
   tenantId    String
-  
+
   metricType  MetricType // COUNTER, GAUGE, HISTOGRAM, SUMMARY
   metricName  String
-  
+
   value       Float
   count       Int        @default(1)
-  
+
   dimension1  String?    // For grouping (e.g., "endpoint")
   dimension2  String?
   dimension3  String?
-  
+
   timestamp   DateTime   @default(now())
   windowStart DateTime
   windowEnd   DateTime
@@ -148,18 +157,19 @@ model AnalyticsMetric {
 ```
 
 ### System Metric Model
+
 ```prisma
 model SystemMetric {
   id          String    @id @default(cuid())
-  
+
   metricName  String    // "cpu_usage", "memory_usage"
   value       Float
   unit        String?   // "percent", "ms", "bytes"
-  
+
   host        String?
   service     String?
   tags        Json?
-  
+
   timestamp   DateTime  @default(now())
 }
 ```
@@ -173,29 +183,33 @@ The main service class providing all analytics functionality:
 ```typescript
 class AnalyticsService {
   // Event tracking
-  trackEvent(tenantId, userId, eventData): Promise<AnalyticsEvent>
-  
+  trackEvent(tenantId, userId, eventData): Promise<AnalyticsEvent>;
+
   // Activity logging
-  trackActivity(tenantId, userId, activityData): Promise<UserActivity>
-  
+  trackActivity(tenantId, userId, activityData): Promise<UserActivity>;
+
   // Metrics recording
-  recordMetric(tenantId, metricData): Promise<AnalyticsMetric>
-  recordSystemMetric(name, value, options): Promise<SystemMetric>
-  
+  recordMetric(tenantId, metricData): Promise<AnalyticsMetric>;
+  recordSystemMetric(name, value, options): Promise<SystemMetric>;
+
   // Data retrieval
-  getEvents(tenantId, query): Promise<AnalyticsEvent[]>
-  getUserActivities(tenantId, userId?, limit?): Promise<UserActivity[]>
-  getMetrics(tenantId, query): Promise<AnalyticsMetric[]>
-  
+  getEvents(tenantId, query): Promise<AnalyticsEvent[]>;
+  getUserActivities(tenantId, userId?, limit?): Promise<UserActivity[]>;
+  getMetrics(tenantId, query): Promise<AnalyticsMetric[]>;
+
   // Dashboard
-  getDashboardStats(tenantId): Promise<DashboardStats>
-  
+  getDashboardStats(tenantId): Promise<DashboardStats>;
+
   // Reporting
-  generateReport(tenantId, query, options): Promise<string>
-  
+  generateReport(tenantId, query, options): Promise<string>;
+
   // Maintenance
-  cleanOldData(daysToKeep): Promise<number>
-  getEventCountByType(tenantId, startDate?, endDate?): Promise<Record<string, number>>
+  cleanOldData(daysToKeep): Promise<number>;
+  getEventCountByType(
+    tenantId,
+    startDate?,
+    endDate?
+  ): Promise<Record<string, number>>;
 }
 ```
 
@@ -209,6 +223,7 @@ app.addHook('preHandler', analyticsMiddleware);
 ```
 
 Features:
+
 - Automatically tracks all API calls
 - Measures response time
 - Captures HTTP method, path, status code
@@ -219,6 +234,7 @@ Features:
 ## 📊 API Endpoints
 
 ### 1. Track Custom Event
+
 ```http
 POST /analytics/events
 Authorization: Bearer <token>
@@ -238,6 +254,7 @@ Content-Type: application/json
 ```
 
 **Response:**
+
 ```json
 {
   "id": "event_clxxx",
@@ -246,12 +263,14 @@ Content-Type: application/json
 ```
 
 ### 2. Get Analytics Events
+
 ```http
 GET /analytics/events?eventType=API_CALL&limit=50&startDate=2024-03-01
 Authorization: Bearer <token>
 ```
 
 **Query Parameters:**
+
 - `eventType` - Filter by event type
 - `eventName` - Filter by event name
 - `userId` - Filter by user
@@ -261,12 +280,14 @@ Authorization: Bearer <token>
 - `offset` - Pagination offset (default: 0)
 
 ### 3. Get Dashboard Statistics
+
 ```http
 GET /analytics/dashboard
 Authorization: Bearer <token>
 ```
 
 **Response:**
+
 ```json
 {
   "totalEvents": 15432,
@@ -286,9 +307,7 @@ Authorization: Bearer <token>
     { "date": "2024-03-01", "count": 12 },
     { "date": "2024-03-02", "count": 15 }
   ],
-  "errorsByType": [
-    { "eventType": "ERROR", "count": 45 }
-  ],
+  "errorsByType": [{ "eventType": "ERROR", "count": 45 }],
   "systemHealth": {
     "cpuUsage": 45.2,
     "memoryUsage": 62.8,
@@ -298,12 +317,14 @@ Authorization: Bearer <token>
 ```
 
 ### 4. Get User Activities
+
 ```http
 GET /analytics/activities?userId=user_123&limit=20
 Authorization: Bearer <token>
 ```
 
 **Response:**
+
 ```json
 [
   {
@@ -323,12 +344,14 @@ Authorization: Bearer <token>
 ```
 
 ### 5. Generate Analytics Report
+
 ```http
 GET /analytics/report?format=csv&startDate=2024-03-01&endDate=2024-03-31
 Authorization: Bearer <token>
 ```
 
 **Query Parameters:**
+
 - `format` - Output format: `json` or `csv` (default: json)
 - `eventType` - Filter by event type
 - `startDate` - Start date
@@ -336,6 +359,7 @@ Authorization: Bearer <token>
 - `includeMetadata` - Include metadata column (CSV only)
 
 **CSV Response:**
+
 ```csv
 timestamp,eventType,eventName,userId,path,method,statusCode,duration,success
 2024-03-05T10:00:00.000Z,API_CALL,GET /api/users,user_123,/api/users,GET,200,45,true
@@ -343,12 +367,14 @@ timestamp,eventType,eventName,userId,path,method,statusCode,duration,success
 ```
 
 ### 6. Get Event Count by Type
+
 ```http
 GET /analytics/events/count-by-type?startDate=2024-03-01
 Authorization: Bearer <token>
 ```
 
 **Response:**
+
 ```json
 {
   "API_CALL": 8924,
@@ -360,6 +386,7 @@ Authorization: Bearer <token>
 ```
 
 ### 7. Clean Old Analytics Data
+
 ```http
 DELETE /analytics/cleanup?daysToKeep=90
 Authorization: Bearer <token>
@@ -368,6 +395,7 @@ Authorization: Bearer <token>
 **Requirements:** ADMIN role
 
 **Response:**
+
 ```json
 {
   "message": "Analytics data cleanup completed",
@@ -378,25 +406,23 @@ Authorization: Bearer <token>
 ## 🚀 Usage Examples
 
 ### Track Custom User Action
+
 ```typescript
 // In your application code
-await analyticsService.trackActivity(
-  tenantId,
-  userId,
-  {
-    action: 'report_created',
-    resource: 'report',
-    resourceId: report.id,
-    after: {
-      name: report.name,
-      type: report.type,
-    },
-    ipAddress: request.ip,
-  }
-);
+await analyticsService.trackActivity(tenantId, userId, {
+  action: 'report_created',
+  resource: 'report',
+  resourceId: report.id,
+  after: {
+    name: report.name,
+    type: report.type,
+  },
+  ipAddress: request.ip,
+});
 ```
 
 ### Record Custom Metric
+
 ```typescript
 // Record API endpoint latency
 await analyticsService.recordMetric(tenantId, {
@@ -411,6 +437,7 @@ await analyticsService.recordMetric(tenantId, {
 ```
 
 ### Query Events Programmatically
+
 ```typescript
 // Get all errors from last 24 hours
 const yesterday = new Date(Date.now() - 24 * 60 * 60 * 1000);
@@ -432,10 +459,10 @@ The analytics system provides all data needed for a real-time dashboard:
 const fetchDashboardData = async () => {
   const response = await fetch('/analytics/dashboard', {
     headers: {
-      'Authorization': `Bearer ${token}`,
+      Authorization: `Bearer ${token}`,
     },
   });
-  
+
   const stats = await response.json();
   updateCharts(stats);
 };
@@ -446,42 +473,50 @@ setInterval(fetchDashboardData, 30000);
 ### Visualization Recommendations
 
 **Event Timeline Chart:**
+
 - X-axis: Time (hourly/daily buckets)
 - Y-axis: Event count
 - Group by: Event type
 - Data: `topEvents` from dashboard stats
 
 **Error Rate Trend:**
+
 - Line chart showing error rate over time
 - Alert threshold at 5%
 - Data: `errorRate` + historical queries
 
 **User Growth Chart:**
+
 - Area chart showing cumulative user count
 - Data: `userGrowth` from dashboard stats
 
 **Top Pages Bar Chart:**
+
 - Horizontal bar chart
 - Data: `topPages` from dashboard stats
 
 ## 🔒 Security & Privacy
 
 ### Tenant Isolation
+
 - All analytics data is tenant-scoped
 - Automatic tenant filtering on all queries
 - No cross-tenant data access possible
 
 ### PII Handling
+
 - Email addresses stored only if needed
 - IP addresses stored for audit purposes
 - User agent strings captured for analytics
 
 ### Data Retention
+
 - Automatic cleanup of old data
 - Configurable retention period (default: 90 days)
 - ADMIN-only access to cleanup endpoint
 
 ### Access Control
+
 - All endpoints require authentication
 - Tenant context required (except admin cleanup)
 - ADMIN role required for data cleanup
@@ -489,11 +524,13 @@ setInterval(fetchDashboardData, 30000);
 ## 🧪 Testing
 
 **Test Coverage:**
+
 - 16 comprehensive tests
 - All core functionality covered
 - Mocked Prisma client (no database required)
 
 **Test Categories:**
+
 1. Event tracking (3 tests)
 2. Activity tracking (1 test)
 3. Metrics recording (3 tests)
@@ -505,6 +542,7 @@ setInterval(fetchDashboardData, 30000);
 9. Event aggregation (1 test)
 
 **Run Tests:**
+
 ```bash
 npm test --workspace=platform/backend/core-api
 ```
@@ -512,6 +550,7 @@ npm test --workspace=platform/backend/core-api
 ## 🎛️ Configuration
 
 ### Environment Variables
+
 ```env
 # Optional: Configure Redis for distributed metrics aggregation
 REDIS_HOST=localhost
@@ -537,7 +576,9 @@ const middleware = createAnalyticsMiddleware(analyticsService, {
 ## 📊 Performance Considerations
 
 ### Indexing Strategy
+
 The schema includes strategic indexes for optimal query performance:
+
 - `tenantId` - Primary filtering
 - `userId` - User-specific queries
 - `eventType` - Type-based filtering
@@ -545,16 +586,19 @@ The schema includes strategic indexes for optimal query performance:
 - Composite indexes for common query patterns
 
 ### Write Optimization
+
 - Analytics middleware uses `setImmediate()` to avoid blocking responses
 - Events written asynchronously after response sent
 - Batch metric upserts using Prisma's upsert operation
 
 ### Query Optimization
+
 - Dashboard stats use parallel queries (Promise.all)
 - Pagination support for large result sets
 - Selective field loading (don't load unnecessary data)
 
 ### Storage Management
+
 - Automatic cleanup of old data
 - Configurable retention periods
 - JSONB columns for flexible metadata storage
@@ -562,6 +606,7 @@ The schema includes strategic indexes for optimal query performance:
 ## 🔧 Maintenance
 
 ### Regular Cleanup
+
 Set up a cron job to clean old analytics data:
 
 ```bash
@@ -571,7 +616,9 @@ Set up a cron job to clean old analytics data:
 ```
 
 ### Monitoring Analytics System
+
 Monitor the analytics system itself:
+
 - Event write latency
 - Query response times
 - Storage growth rate
@@ -580,16 +627,19 @@ Monitor the analytics system itself:
 ### Troubleshooting
 
 **Issue: Events not appearing**
+
 - Check if tenant context is properly set
 - Verify authentication token is valid
 - Check application logs for tracking errors
 
 **Issue: Slow dashboard queries**
+
 - Review index usage with EXPLAIN queries
 - Consider increasing retention cleanup frequency
 - Check database resources (CPU, memory)
 
 **Issue: High storage usage**
+
 - Review retention period setting
 - Run manual cleanup if needed
 - Consider archiving old data to cold storage
@@ -617,6 +667,7 @@ Consider these enhancements for future phases:
 ---
 
 **Phase 11 Status:** ✅ Complete
+
 - Schema: ✅ 4 new models, 3 enums
 - Service: ✅ 14 methods, 700+ lines
 - Middleware: ✅ Automatic tracking

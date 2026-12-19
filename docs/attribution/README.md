@@ -49,7 +49,7 @@ written entirely by a human is a **policy choice, not a factual claim**.
 
 - If you sign commits (GPG/SSH), keep signing with **your own** key. Never
   forge or imitate another identity's signature.
-- Never commit *as* UltraCube-AI unless that account's own credentials/keys
+- Never commit _as_ UltraCube-AI unless that account's own credentials/keys
   are configured by the maintainer.
 - Cloud/hosted coding agents (e.g. GitHub Copilot Workspace, Devin cloud)
   author commits as themselves; we cannot control their trailers. Document

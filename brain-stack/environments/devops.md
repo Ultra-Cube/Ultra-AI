@@ -20,21 +20,24 @@
 -->
 
 ---
+
 name: devops
 domain: devops
 skills_whitelist:
-  - engine-adapter
-  - sidecar-lifecycle
-  - reverse-proxy-sso
-  - llmops
-  - evidence-report
-  - gate-os-contract
-token_budget: { prompt: 48000, completion: 8192 }
-model_prefs: { tier: local-first, fallbacks: [ultra-ai/auto] }
-workflow: [classify, check-ports, change, verify, report]
-device_budget: { cpu: medium, ram_mb: 2048, gpu: false }
-apps: [docker, dev-stack.sh, port-matrix.sh, n8n:5678, grafana:3001]
-gates: [port-matrix-check, owner-approval-for-restarts, no-force-push]
+
+- engine-adapter
+- sidecar-lifecycle
+- reverse-proxy-sso
+- llmops
+- evidence-report
+- gate-os-contract
+  token_budget: { prompt: 48000, completion: 8192 }
+  model_prefs: { tier: local-first, fallbacks: [ultra-ai/auto] }
+  workflow: [classify, check-ports, change, verify, report]
+  device_budget: { cpu: medium, ram_mb: 2048, gpu: false }
+  apps: [docker, dev-stack.sh, port-matrix.sh, n8n:5678, grafana:3001]
+  gates: [port-matrix-check, owner-approval-for-restarts, no-force-push]
+
 ---
 
 # Environment: devops

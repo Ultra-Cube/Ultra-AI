@@ -5,13 +5,13 @@
 
 ## 1. Sources recovered
 
-| Source | Path | Role |
-|--------|------|------|
-| Master Plan V3 | `docs/planning/ULTRA_AI_MASTER_PLAN_V3.md` | R1–R36 requirements inventory, P0–P6 phases, G0–G6 gates |
-| Plan reconciliation | `docs/planning/PLAN_RECONCILIATION_2026-11.md` | v1/v2 → v3 mapping |
-| Living To-Do Board | `brain-stack/workflows/ULTRA_AI_TODO.md` | 114 phase-keyed tasks (P0a…P4B) |
-| Plan Extension 2026-11-21 | prompt appendix (M1–M10, phases P-A…P-F) | Open WebUI shell, integration facades, Agent OS, agent teams, model zoo, skills, OSS research, design audit |
-| Prior audit artifacts | `docs/audit/*` (v3.0 series, commits 43ffe1ad…f01d2bfc) | P0–P6 + G6 findings reused |
+| Source                    | Path                                                    | Role                                                                                                        |
+| ------------------------- | ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Master Plan V3            | `docs/planning/ULTRA_AI_MASTER_PLAN_V3.md`              | R1–R36 requirements inventory, P0–P6 phases, G0–G6 gates                                                    |
+| Plan reconciliation       | `docs/planning/PLAN_RECONCILIATION_2026-11.md`          | v1/v2 → v3 mapping                                                                                          |
+| Living To-Do Board        | `brain-stack/workflows/ULTRA_AI_TODO.md`                | 114 phase-keyed tasks (P0a…P4B)                                                                             |
+| Plan Extension 2026-11-21 | prompt appendix (M1–M10, phases P-A…P-F)                | Open WebUI shell, integration facades, Agent OS, agent teams, model zoo, skills, OSS research, design audit |
+| Prior audit artifacts     | `docs/audit/*` (v3.0 series, commits 43ffe1ad…f01d2bfc) | P0–P6 + G6 findings reused                                                                                  |
 
 ## 2. Rollup
 
@@ -43,20 +43,20 @@
 
 ## 4. Phase crosswalk (v3.1 audit phases → plan areas)
 
-| Audit phase | Covers | Deliverable |
-|-------------|--------|-------------|
-| P0 intake | env, Q1–Q16 decisions | `environment.md`, `decisions-2026-11-21.md` |
-| P1 git audit | all refs, 336 commits | `git-audit.md` + `git-audit.csv` |
-| P2 (this) | idea inventory, conflicts, traceability | `idea-traceability.csv`, this file, register C-020… |
-| P3 verification | runtime probes Node 24 | `verification-report.md` (refresh) |
-| P4 memory | `brain-stack/memory/project/**` | project memory artifacts |
-| P5 agent teams | R9, M3/M5/M7; AT-01…06 | team YAMLs + services + n8n workflows + docs |
-| P6 model zoo + skills | R10–R14, R21, M4/M6/M8 | model-zoo.yaml, backend, n8n nodes, 8 SKILL.md |
-| P7 integration facades | M2, R7/R22/R26 | `docs/integration/*.md`, facade specs |
-| P8 OSS research | M9, R30 | `docs/research/oss-evaluation-2026-11.md` |
-| P9 design/brand | R15–R20, M10 | design audit refresh |
-| P10 legal/consolidate | R31, C-018/C-019 | licence matrix, SBOM, TODO reconcile |
-| P11 final | R29 wrap-up | gate report + push `autopilot/2026-11-21` |
+| Audit phase            | Covers                                  | Deliverable                                         |
+| ---------------------- | --------------------------------------- | --------------------------------------------------- |
+| P0 intake              | env, Q1–Q16 decisions                   | `environment.md`, `decisions-2026-11-21.md`         |
+| P1 git audit           | all refs, 336 commits                   | `git-audit.md` + `git-audit.csv`                    |
+| P2 (this)              | idea inventory, conflicts, traceability | `idea-traceability.csv`, this file, register C-020… |
+| P3 verification        | runtime probes Node 24                  | `verification-report.md` (refresh)                  |
+| P4 memory              | `brain-stack/memory/project/**`         | project memory artifacts                            |
+| P5 agent teams         | R9, M3/M5/M7; AT-01…06                  | team YAMLs + services + n8n workflows + docs        |
+| P6 model zoo + skills  | R10–R14, R21, M4/M6/M8                  | model-zoo.yaml, backend, n8n nodes, 8 SKILL.md      |
+| P7 integration facades | M2, R7/R22/R26                          | `docs/integration/*.md`, facade specs               |
+| P8 OSS research        | M9, R30                                 | `docs/research/oss-evaluation-2026-11.md`           |
+| P9 design/brand        | R15–R20, M10                            | design audit refresh                                |
+| P10 legal/consolidate  | R31, C-018/C-019                        | licence matrix, SBOM, TODO reconcile                |
+| P11 final              | R29 wrap-up                             | gate report + push `autopilot/2026-11-21`           |
 
 ## 5. Caveats
 

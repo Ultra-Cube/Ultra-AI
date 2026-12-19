@@ -43,7 +43,8 @@ interface RouteResult {
 
 function statusClass(status: string): string {
   if (status === 'active') return 'ok';
-  if (status === 'declared' || status === 'activated' || status === 'paused') return 'warn';
+  if (status === 'declared' || status === 'activated' || status === 'paused')
+    return 'warn';
   return 'err';
 }
 

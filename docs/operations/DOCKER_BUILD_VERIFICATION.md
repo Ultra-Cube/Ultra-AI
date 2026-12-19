@@ -88,11 +88,11 @@ docker images | grep ultra-ai-api
 ```
 
 **What happens during build:**
+
 1. Stage 1 (Builder):
    - Install dependencies (npm install)
    - Build application (npm run build)
    - Generate Prisma Client
-   
 2. Stage 2 (Production):
    - Copy built artifacts
    - Install production dependencies only
@@ -100,6 +100,7 @@ docker images | grep ultra-ai-api
    - Setup health checks
 
 **Expected output:**
+
 ```
 Successfully built [IMAGE_ID]
 Successfully tagged ultra-ai-api:latest
@@ -116,6 +117,7 @@ docker images | grep ultra-ai-web
 ```
 
 **Expected output:**
+
 ```
 Successfully built [IMAGE_ID]
 Successfully tagged ultra-ai-web:latest
@@ -251,6 +253,7 @@ docker system prune -a --volumes
 **Cause**: package.json not found in build context
 
 **Solution**:
+
 ```bash
 # Ensure you're in project root
 cd /path/to/Ultra-AI
@@ -268,6 +271,7 @@ ls -la packages/web/
 **Cause**: File path in Dockerfile doesn't match actual structure
 
 **Solution**:
+
 ```bash
 # List directory structure
 tree -L 2
@@ -281,6 +285,7 @@ cat Dockerfile.api | grep COPY
 **Cause**: Broken build or missing node modules
 
 **Solution**:
+
 ```bash
 # Rebuild without cache
 docker build --no-cache -f Dockerfile.api -t ultra-ai-api:latest .
@@ -294,6 +299,7 @@ docker run --rm ultra-ai-api:latest which node
 **Cause**: Service already running on that port
 
 **Solution**:
+
 ```bash
 # Find process using port
 lsof -i :5555
@@ -310,6 +316,7 @@ kill -9 [PID]
 **Cause**: Alpine Linux package repository issue
 
 **Solution**:
+
 ```bash
 # Use different base image
 # Change: FROM node:20-alpine
@@ -364,6 +371,7 @@ docker logs -f ultra-ai-api
 When ready to move to Kubernetes:
 
 1. Push images to container registry:
+
    ```bash
    docker tag ultra-ai-api:latest myregistry.azurecr.io/ultra-ai-api:1.0.0
    docker push myregistry.azurecr.io/ultra-ai-api:1.0.0
@@ -402,6 +410,7 @@ When ready to move to Kubernetes:
 **Phase 18 Status**: ✅ DOCKER CONFIGURATION COMPLETE
 
 From this point, you can:
+
 1. Run `docker-compose up -d` to start all services
 2. Access API at `http://localhost:5555`
 3. Access Web UI at `http://localhost:3000`

@@ -1,11 +1,11 @@
 # CP-B2 — Dashboard frontend evidence
 
-| Page or file | Change |
-|---|---|
-| `app/api/core/[...path]/route.ts` | Allow-listed proxy to core-api (engines matrix and restart, skills, models policy and entries, hermes teams). Any other path returns 404. |
-| `app/skills/page.tsx` | Searchable skills table (name, source, description, status), source filter chips, edit form for description, status and tags, "Reload from disk". Linked from the sidebar. |
-| `app/models/ModelPolicyPanel.tsx` (mounted in `app/models/page.tsx`) | Editable registry entries (display name, priority, enabled), routing rules (add and remove), policy toggles. Closes T-17 / U10 for editing and routing policy. |
-| `app/services/page.tsx` | Restart button next to Stop for running, supervisor-managed engines; goes through `/api/core/engines/:id/restart`. |
+| Page or file                                                         | Change                                                                                                                                                                     |
+| -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `app/api/core/[...path]/route.ts`                                    | Allow-listed proxy to core-api (engines matrix and restart, skills, models policy and entries, hermes teams). Any other path returns 404.                                  |
+| `app/skills/page.tsx`                                                | Searchable skills table (name, source, description, status), source filter chips, edit form for description, status and tags, "Reload from disk". Linked from the sidebar. |
+| `app/models/ModelPolicyPanel.tsx` (mounted in `app/models/page.tsx`) | Editable registry entries (display name, priority, enabled), routing rules (add and remove), policy toggles. Closes T-17 / U10 for editing and routing policy.             |
+| `app/services/page.tsx`                                              | Restart button next to Stop for running, supervisor-managed engines; goes through `/api/core/engines/:id/restart`.                                                         |
 
 ## Evidence
 

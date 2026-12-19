@@ -15,6 +15,7 @@
   Status: SYNCED to matrix; PENDING items require owner action before release.
 
 ### New conflict
+
 - C-019: root + `platform/shared` `package.json` say `"license": "MIT"` but the
   repo LICENSE is proprietary. `private: true` blocks npm publish; owner must
   decide SPDX field before any public release.
@@ -22,6 +23,7 @@
 ## P6.2 Doc sync
 
 Status docs updated with audit note (append-only, no rewrites):
+
 - `RESUME.md` — audit P6 status note
 - `brain-stack/workflows/ULTRA_AI_TODO.md` — audit P0–P6 summary + open conflicts
 - Other located status docs (`docs/planning/COMPLETION_STATUS.md`,
@@ -31,15 +33,15 @@ Status docs updated with audit note (append-only, no rewrites):
 
 ## P6.3 Static verifications
 
-| Check | Result | Evidence |
-|---|---|---|
-| LICENSE exists + proprietary terms | PASS | `LICENSE:1-20` banner + license text |
-| THIRD_PARTY_NOTICES covers matrix | PASS (post-edit) | `docs/legal/THIRD_PARTY_NOTICES.md` L-14…L-26 entries |
-| package.json license field | FAIL→C-019 | `package.json:15` `"license": "MIT"` |
-| `private: true` (no accidental publish) | PASS | `package.json:4` |
-| Apply-copyright banner on root LICENSE | PASS | Kombai banner present |
-| npm install / build / test / lint | UNVERIFIED — needs WSL (C-017) | Windows-side only |
-| Docker/Grafana/Prometheus runtime | UNVERIFIED — needs WSL/Docker | C-016/C-017 |
+| Check                                   | Result                         | Evidence                                              |
+| --------------------------------------- | ------------------------------ | ----------------------------------------------------- |
+| LICENSE exists + proprietary terms      | PASS                           | `LICENSE:1-20` banner + license text                  |
+| THIRD_PARTY_NOTICES covers matrix       | PASS (post-edit)               | `docs/legal/THIRD_PARTY_NOTICES.md` L-14…L-26 entries |
+| package.json license field              | FAIL→C-019                     | `package.json:15` `"license": "MIT"`                  |
+| `private: true` (no accidental publish) | PASS                           | `package.json:4`                                      |
+| Apply-copyright banner on root LICENSE  | PASS                           | Kombai banner present                                 |
+| npm install / build / test / lint       | UNVERIFIED — needs WSL (C-017) | Windows-side only                                     |
+| Docker/Grafana/Prometheus runtime       | UNVERIFIED — needs WSL/Docker  | C-016/C-017                                           |
 
 ## Open legal items for owner (pre-release)
 
